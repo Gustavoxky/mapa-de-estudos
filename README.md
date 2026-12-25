@@ -17,10 +17,9 @@ npm run build && npm run test:e2e   # navegador, contra o build; usa o Google Ch
 | `componentes/` | Partes interativas |
 | `app/` | Páginas |
 | `testes/`, `e2e/` | Testes |
+| `pesquisa/` | O experimento usado na trilha de Pesquisa e criação |
 | `laboratorios/` | Exercícios em Python, que rodam na sua máquina e não vão para o site |
 
 **Aulas novas entram no fim do arquivo.** O progresso é salvo pela posição (`engenharia-3`), então inserir no meio troca o que já foi concluído.
 
 O progresso fica no navegador de cada pessoa (`localStorage`). Não há conta nem sincronização entre aparelhos.
-
-`montar.mjs` e `modelo.html` geram a versão antiga, de um arquivo só, com `npm run artefato`.
