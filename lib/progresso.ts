@@ -1,0 +1,56 @@
+import type { Cartao } from "@/lib/conteudo";
+
+/** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento. */
+export type Progresso = {
+  done: Record<string, { v: boolean; t: number }>;
+  cards: Record<string, { b: number; due: number; t: number }>;
+};
+export type CartaoDeAula = Cartao & { aula: { id: string; nome: string } };
+
+export const vazio: Progresso = { done: {}, cards: {} };
+
+const DIA = 86_400_000;
+const DEZ_MINUTOS = 600_000;
+const INTERVALOS = [1, 3, 7, 16, 35];
+
+export const aulaFeita = (p: Progresso, aula: string) => p.done[aula]?.v === true;
+
+export function alternarAula(p: Progresso, aula: string, agora: number): Progresso {
+  return { ...p, done: { ...p.done, [aula]: { v: !aulaFeita(p, aula), t: agora } } };
+}
+
+export function responder(p: Progresso, cartao: string, acertou: boolean, agora: number): Progresso {
+  const b = acertou ? Math.min((p.cards[cartao]?.b ?? 0) + 1, INTERVALOS.length) : 0;
+  const due = agora + (acertou ? INTERVALOS[b - 1]! * DIA : DEZ_MINUTOS);
+  return { ...p, cards: { ...p.cards, [cartao]: { b, due, t: agora } } };
+}
+
+export function paraRevisar<C extends { id: string; aula: { id: string } }>(
+  cartoes: C[], p: Progresso, agora: number, todos = false,
+): C[] {
+  return cartoes.filter((c) => {
+    const visto = p.cards[c.id];
+    return visto ? visto.due <= agora : todos || aulaFeita(p, c.aula.id);
+  });
+}
+
+function validos<T>(valor: unknown, campos: Record<string, string>): Record<string, T> {
+  if (typeof valor !== "object" || valor === null) return {};
+  return Object.fromEntries(
+    Object.entries(valor).filter(([, v]) =>
+      Object.entries(campos).every(([campo, tipo]) => typeof (v as Record<string, unknown> | null)?.[campo] === tipo)),
+  ) as Record<string, T>;
+}
+
+/** O navegador pode devolver qualquer coisa: aproveita o que estiver íntegro. */
+export function lerProgresso(texto: string | null): Progresso {
+  try {
+    const bruto = JSON.parse(texto ?? "null");
+    return {
+      done: validos(bruto?.done, { v: "boolean", t: "number" }),
+      cards: validos(bruto?.cards, { b: "number", due: "number", t: "number" }),
+    };
+  } catch {
+    return vazio;
+  }
+}

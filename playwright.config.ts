@@ -1,0 +1,17 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const porta = 3111;
+
+// Testa o build de produção: rode "npm run build" antes.
+export default defineConfig({
+  testDir: "e2e",
+  fullyParallel: true,
+  workers: 4,
+  forbidOnly: !!process.env.CI,
+  use: { baseURL: `http://127.0.0.1:${porta}`, channel: "chrome", trace: "retain-on-failure" },
+  projects: [
+    { name: "computador", use: { ...devices["Desktop Chrome"], channel: "chrome" } },
+    { name: "celular", use: { ...devices["Pixel 7"], channel: "chrome" } },
+  ],
+  webServer: { command: `npx next start -H 127.0.0.1 -p ${porta}`, port: porta, reuseExistingServer: false },
+});

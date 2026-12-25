@@ -1,0 +1,57 @@
+[
+ {
+  "id": "staff",
+  "nome": "Staff e principal",
+  "projeto": "Escolha um problema real que atravesse pelo menos dois times. Leve do diagnóstico à estratégia, à decisão e ao resultado medido."
+ },
+ {
+  "id": "especialista",
+  "nome": "Laboratórios de especialista",
+  "projeto": "Junte os laboratórios 1, 2 e 3 em um banco replicado com transações. Depois escreva testes que tentem quebrá-lo e publique o que encontrou."
+ },
+ {
+  "id": "pesquisa",
+  "nome": "Pesquisa e criação",
+  "projeto": "Reproduza um artigo, encontre a condição em que o resultado deixa de valer e publique o código, os dados e a explicação."
+ },
+ {
+  "id": "engenharia",
+  "nome": "Engenharia de software",
+  "projeto": "Pegue um projeto seu e deixe-o publicável: testes na CI, deploy automático e um painel com erros e latência. Depois leve uma mudança pequena até a produção pelas etapas do caso resolvido, no fim da trilha: pergunta de sucesso, regra pura, modo que decide sem agir e resultado medido."
+ },
+ {
+  "id": "arquitetura",
+  "nome": "Arquitetura de software",
+  "projeto": "Faça com um sistema real o que o caso da clínica faz: meça dependências, ciclos e o que muda junto; escolha três qualidades; desenhe os dois primeiros níveis do C4; escreva três registros de decisão e um plano com uma melhoria visível no primeiro mês. Depois compare com o caso resolvido, no fim da trilha."
+ },
+ {
+  "id": "system-design",
+  "nome": "System design",
+  "projeto": "Projete um sistema por semana em 45 minutos, no papel, e só depois abra o projeto resolvido: são sete, da linha do tempo aos ingressos. Compare as decisões, não os desenhos. No fim, construa um deles em pequeno: o laboratório 8, em Laboratórios de especialista."
+ },
+ {
+  "id": "solucoes",
+  "nome": "Arquitetura de soluções",
+  "projeto": "Escreva a proposta completa para um problema de uma empresa real, em duas páginas: descoberta, desenho, alternativas, custo, retorno com cenário ruim, riscos e uma primeira fase barata que teste a maior incerteza. Depois compare com a proposta resolvida, no fim da trilha."
+ },
+ {
+  "id": "ia",
+  "nome": "Engenharia e arquitetura de IA",
+  "projeto": "Construa um assistente sobre documentos que você conhece bem. Comece pelo laboratório 10, em Laboratórios de especialista, troque os dados pelos seus e meça a qualidade com 100 perguntas próprias antes de acrescentar o modelo de linguagem."
+ },
+ {
+  "id": "pentest",
+  "nome": "Pentest",
+  "projeto": "Faça um pentest completo em uma máquina de laboratório e entregue um relatório como se fosse para um cliente."
+ },
+ {
+  "id": "fundamentos",
+  "nome": "Artigos e fundamentos explicados",
+  "projeto": ""
+ },
+ {
+  "id": "futuro",
+  "nome": "Temas para 2027 em diante",
+  "projeto": ""
+ }
+]

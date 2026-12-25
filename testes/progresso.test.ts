@@ -1,0 +1,70 @@
+import { describe, expect, it } from "vitest";
+import { alternarAula, aulaFeita, lerProgresso, paraRevisar, responder, vazio } from "@/lib/progresso";
+
+const AGORA = 1_800_000_000_000;
+const DIA = 86_400_000;
+const c = (id: string, aula: string) => ({ id, pergunta: "?", resposta: "!", aula: { id: aula, nome: aula } });
+const cartoes = [c("a-1-1", "a-1"), c("a-1-2", "a-1"), c("a-2-1", "a-2")];
+
+describe("aulas", () => {
+  it("conclui, desfaz e não altera o estado recebido", () => {
+    const feito = alternarAula(vazio, "a-1", AGORA);
+    expect(aulaFeita(feito, "a-1")).toBe(true);
+    expect(aulaFeita(vazio, "a-1")).toBe(false);
+    expect(aulaFeita(alternarAula(feito, "a-1", AGORA + 1), "a-1")).toBe(false);
+  });
+});
+
+describe("revisão espaçada", () => {
+  it("libera só os cartões de aulas concluídas", () => {
+    expect(paraRevisar(cartoes, vazio, AGORA)).toEqual([]);
+    const p = alternarAula(vazio, "a-1", AGORA);
+    expect(paraRevisar(cartoes, p, AGORA).map((x) => x.id)).toEqual(["a-1-1", "a-1-2"]);
+  });
+
+  it("pode incluir todos, menos os que ainda não venceram", () => {
+    const p = responder(vazio, "a-2-1", true, AGORA);
+    expect(paraRevisar(cartoes, p, AGORA, true).map((x) => x.id)).toEqual(["a-1-1", "a-1-2"]);
+  });
+
+  it("aumenta o intervalo a cada acerto: 1, 3, 7, 16, 35 e fica em 35 dias", () => {
+    let p = vazio, agora = AGORA;
+    const dias = [];
+    for (let i = 0; i < 6; i++) {
+      p = responder(p, "a-1-1", true, agora);
+      dias.push((p.cards["a-1-1"]!.due - agora) / DIA);
+      agora = p.cards["a-1-1"]!.due;
+    }
+    expect(dias).toEqual([1, 3, 7, 16, 35, 35]);
+  });
+
+  it("volta em dez minutos e recomeça do início depois de um erro", () => {
+    let p = responder(responder(vazio, "a-1-1", true, AGORA), "a-1-1", true, AGORA);
+    p = responder(p, "a-1-1", false, AGORA);
+    expect(p.cards["a-1-1"]!.due - AGORA).toBe(10 * 60_000);
+    p = responder(p, "a-1-1", true, AGORA);
+    expect(p.cards["a-1-1"]!.due - AGORA).toBe(DIA);
+  });
+
+  it("mostra o cartão no instante em que vence, mesmo se a aula foi desmarcada", () => {
+    const p = responder(vazio, "a-1-1", true, AGORA);
+    expect(paraRevisar(cartoes, p, AGORA + DIA - 1)).toEqual([]);
+    expect(paraRevisar(cartoes, p, AGORA + DIA).map((x) => x.id)).toEqual(["a-1-1"]);
+  });
+});
+
+describe("lerProgresso", () => {
+  it("lê o formato que o site antigo já gravava", () => {
+    const antigo = { done: { "a-1": { v: true, t: 1 } }, cards: { "a-1-1": { b: 2, due: 5, t: 1 } } };
+    expect(lerProgresso(JSON.stringify(antigo))).toEqual(antigo);
+  });
+
+  it.each([null, "", "{", "null", "[]", "3", '{"done":7}', '{"cards":null}'])("devolve vazio para %j", (texto) => {
+    expect(lerProgresso(texto)).toEqual(vazio);
+  });
+
+  it("descarta só as entradas estragadas", () => {
+    const texto = '{"done":{"a":{"v":true,"t":1},"b":5},"cards":{"c":{"b":"x"},"d":{"b":1,"due":2,"t":3}}}';
+    expect(lerProgresso(texto)).toEqual({ done: { a: { v: true, t: 1 } }, cards: { d: { b: 1, due: 2, t: 3 } } });
+  });
+});
