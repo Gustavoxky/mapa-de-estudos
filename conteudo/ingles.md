@@ -20,9 +20,9 @@ Só ler não ensina a falar. Cada habilidade melhora com o uso dela mesma.
 Um falante fluente não monta frases do zero. Ele encaixa **blocos prontos**. Guarde a frase inteira, com a situação em que serve:
 
 ```en
-I'm not sure I follow. Could you walk me through it?
-Let me double-check and get back to you.
-It depends on how much traffic we expect.
+I'm not sure I follow. Could you walk me through it? {Acho que não entendi bem. Você pode me explicar passo a passo?}
+Let me double-check and get back to you. {Vou conferir e te respondo depois.}
+It depends on how much traffic we expect. {Depende de quanto tráfego a gente espera.}
 ```
 
 *Walk me through* é "me explique passo a passo". *Get back to you* é "te respondo depois". Traduzidas palavra por palavra, as duas ficam estranhas; como bloco, resolvem dezenas de reuniões.
@@ -52,14 +52,14 @@ O objetivo é ser entendido, e não parecer nativo. Boa parte das conversas de t
 
 ### Pratique
 
-Grave um minuto respondendo em inglês: *What do you do, and what are you working on?* Não prepare um texto. Guarde a gravação para comparar no fim da trilha.
+Grave um minuto respondendo em inglês: *What do you do, and what are you working on?* {O que você faz e em que está trabalhando?} Não prepare um texto. Guarde a gravação para comparar no fim da trilha.
 
 <details><summary>Um modelo para comparar</summary>
 
 ```en
-I'm a backend engineer at a logistics company.
-Right now I'm working on our tracking service. We're moving it from polling to events, so customers see updates faster.
-The tricky part is making sure we don't lose events during the switch.
+I'm a backend engineer at a logistics company. {Trabalho com engenharia de backend em uma empresa de logística.}
+Right now I'm working on our tracking service. We're moving it from polling to events, so customers see updates faster. {No momento, trabalho no nosso serviço de rastreamento. Estamos trocando a consulta periódica por eventos, para os clientes verem as atualizações mais rápido.}
+The tricky part is making sure we don't lose events during the switch. {A parte difícil é garantir que nenhum evento se perca durante a troca.}
 ```
 
 Repare na estrutura: papel, trabalho atual, dificuldade. São três frases curtas, todas no presente. Você pode usar a mesma estrutura em entrevistas e apresentações.
@@ -95,8 +95,8 @@ A RFC 2119 define palavras que muitas especificações usam, em maiúsculas, com
 *You must not* é proibição. *You don't have to* é só falta de obrigação. Confundir os dois inverte o sentido:
 
 ```en
-You must not retry this request.
-You don't have to retry this request.
+You must not retry this request. {Você não pode repetir esta requisição.}
+You don't have to retry this request. {Você não precisa repetir esta requisição.}
 ```
 
 A primeira proíbe tentar de novo. A segunda diz que não é preciso, mas pode.
@@ -145,6 +145,8 @@ Keys expire after 24 hours by default.
 
 O cliente **pode** tentar de novo, no máximo três vezes, e **não** quando a resposta for da família 4xx: *unless* cria a exceção. A chave é recomendada, mas não obrigatória, por causa de *should*. Sem ela, uma nova tentativa **pode** cobrar duas vezes. O prazo de 24 horas é só o padrão, então confira se alguém mudou.
 
+Em português: os clientes podem repetir uma requisição que falhou até três vezes, a não ser que a resposta seja 4xx. As requisições devem incluir uma chave de idempotência. Caso contrário, uma repetição pode gerar uma cobrança duplicada. As chaves expiram em 24 horas por padrão.
+
 O erro mais comum é ler *may retry* como "deve tentar". É permissão, e não obrigação.
 
 </details>
@@ -183,20 +185,20 @@ Alguns erros vêm direto do português. Como são sempre os mesmos, dá para eli
 
 | Evite | Prefira |
 |---|---|
-| *I have a doubt* | *I have a question* |
-| *I have 30 years* | *I'm 30 years old* |
-| *Explain me this* | *Explain this to me* |
-| *It depends of the case* | *It depends on the case* |
-| *I am agree* | *I agree* |
-| *The people is* | *People are* |
-| *Is slow* | *It is slow* |
-| *We discussed about it* | *We discussed it* |
+| *I have a doubt* | *I have a question* {Tenho uma dúvida} |
+| *I have 30 years* | *I'm 30 years old* {Tenho 30 anos} |
+| *Explain me this* | *Explain this to me* {Explique isto para mim} |
+| *It depends of the case* | *It depends on the case* {Depende do caso} |
+| *I am agree* | *I agree* {Eu concordo} |
+| *The people is* | *People are* {As pessoas são} |
+| *Is slow* | *It is slow* {Está lento} |
+| *We discussed about it* | *We discussed it* {Nós discutimos isso} |
 
 A frase em inglês quase sempre precisa de **sujeito**. Onde o português começa com o verbo, coloque *it* ou *there*:
 
 ```en
-It takes about ten minutes to deploy.
-There are two ways to fix this.
+It takes about ten minutes to deploy. {O deploy leva uns dez minutos.}
+There are two ways to fix this. {Há duas formas de corrigir isso.}
 ```
 
 ### Palavras sem plural
@@ -204,33 +206,33 @@ There are two ways to fix this.
 Estas não ganham "s" nem *an*: *information*, *feedback*, *software*, *hardware*, *advice*, *equipment*. Para contar, use *a piece of*:
 
 ```en
-I got some useful feedback on the design.
-That's a good piece of advice.
+I got some useful feedback on the design. {Recebi comentários úteis sobre o projeto.}
+That's a good piece of advice. {Esse é um bom conselho.}
 ```
 
 ### Passado simples ou presente perfeito
 
-- **Quando** aconteceu importa: passado simples. *I fixed the bug yesterday.*
-- O **resultado agora** importa: presente perfeito. *I've fixed the bug.*
+- **Quando** aconteceu importa: passado simples. *I fixed the bug yesterday.* {Corrigi o defeito ontem.}
+- O **resultado agora** importa: presente perfeito. *I've fixed the bug.* {Já corrigi o defeito.}
 
-Com *yesterday*, *last week* ou *in 2024*, use sempre o passado simples. Para algo que começou antes e continua, use *I've worked here for three years*, e não *I work here for three years*.
+Com *yesterday*, *last week* ou *in 2024*, use sempre o passado simples. Para algo que começou antes e continua, use *I've worked here for three years* {Trabalho aqui há três anos}, e não *I work here for three years*.
 
 ### Pratique
 
 Corrija as quatro frases:
 
-1. *I have a doubt about the API.*
-2. *Actually we are using version 2, but eventually we use version 1.*
-3. *Is possible to see the logs?*
-4. *I work in this team since 2023.*
+1. *I have a doubt about the API.* {O que se quis dizer: tenho uma dúvida sobre a API.}
+2. *Actually we are using version 2, but eventually we use version 1.* {O que se quis dizer: atualmente usamos a versão 2, mas eventualmente usamos a 1.}
+3. *Is possible to see the logs?* {O que se quis dizer: é possível ver os logs?}
+4. *I work in this team since 2023.* {O que se quis dizer: trabalho neste time desde 2023.}
 
 <details><summary>Correção</summary>
 
 ```en
-I have a question about the API.
-We're currently using version 2, but we occasionally use version 1.
-Is it possible to see the logs?
-I've been on this team since 2023.
+I have a question about the API. {Tenho uma dúvida sobre a API.}
+We're currently using version 2, but we occasionally use version 1. {Atualmente usamos a versão 2, mas de vez em quando usamos a versão 1.}
+Is it possible to see the logs? {É possível ver os logs?}
+I've been on this team since 2023. {Estou neste time desde 2023.}
 ```
 
 Na primeira, *doubt* existe, mas significa desconfiança: *I have doubts about this design* quer dizer que você não acredita nele. Na última, *since* marca algo que continua até hoje, e por isso pede o presente perfeito.
@@ -257,7 +259,7 @@ Você não precisa apagar o sotaque. Precisa acertar os poucos sons que mudam a 
 Em português, quase toda palavra termina em vogal. Por isso *web* vira "uébi" e *check* vira "tchéqui". Termine na consoante, seco:
 
 ```en
-web, stack, bug, Git, test, check, patch
+web, stack, bug, Git, test, check, patch {web, pilha, defeito, Git, teste, verificação, correção}
 ```
 
 O mesmo vale para o começo: *Spring*, *stack* e *script* começam com o som de "s", sem "i" antes.
@@ -294,14 +296,14 @@ São três sons, e só um deles acrescenta uma sílaba:
 Errar a sílaba forte atrapalha mais que errar um som. Muitas palavras mudam de sentido com ela: como substantivo, a força fica no começo; como verbo, no fim.
 
 ```en
-We keep a record of every change.
-Please record the meeting.
+We keep a record of every change. {Mantemos um registro de cada mudança.}
+Please record the meeting. {Por favor, grave a reunião.}
 ```
 
 Nestas quatro, a força cai sempre na **segunda** sílaba, ao contrário do que o português sugere:
 
 ```en
-develop, component, analysis, parameter
+develop, component, analysis, parameter {desenvolver, componente, análise, parâmetro}
 ```
 
 ### Pares que confundem
@@ -309,9 +311,9 @@ develop, component, analysis, parameter
 O "th" de *think* sai com a ponta da língua entre os dentes. Se for difícil, tudo bem: o contexto ajuda. Mais importante é separar a vogal curta da longa:
 
 ```en
-ship, sheep
-live, leave
-fill, feel
+ship, sheep {navio ou lançar, ovelha}
+live, leave {morar, sair}
+fill, feel {preencher, sentir}
 ```
 
 *Let's ship it* é "vamos lançar". A vogal é curta e relaxada.
@@ -321,9 +323,9 @@ fill, feel
 Leia em voz alta e grave. Depois ouça o áudio e compare:
 
 ```en
-We cached the results and pushed the update.
-The queue was stuck, so we determined the root cause.
-The architecture has some tech debt, but the test suite passed.
+We cached the results and pushed the update. {Guardamos os resultados em cache e enviamos a atualização.}
+The queue was stuck, so we determined the root cause. {A fila estava travada, então descobrimos a causa raiz.}
+The architecture has some tech debt, but the test suite passed. {A arquitetura tem alguma dívida técnica, mas os testes passaram.}
 ```
 
 <details><summary>O que conferir na gravação</summary>
@@ -356,12 +358,12 @@ São os textos em inglês que você mais escreve. São curtos, seguem modelos e 
 
 ### O título do commit
 
-A convenção do Git é usar o verbo no **imperativo**. O título completa a frase *If applied, this commit will...*:
+A convenção do Git é usar o verbo no **imperativo**. O título completa a frase *If applied, this commit will...* {Se for aplicado, este commit vai...}:
 
 ```en
-Add retry with backoff to the payment client
-Fix crash when the cart is empty
-Remove unused feature flag
+Add retry with backoff to the payment client {Adiciona novas tentativas com espera crescente ao cliente de pagamentos}
+Fix crash when the cart is empty {Corrige a falha que ocorre com o carrinho vazio}
+Remove unused feature flag {Remove uma chave de funcionalidade sem uso}
 ```
 
 Evite *Added*, *Fixing* e *Changes*. Diga **o que muda** no título. No corpo, explique o **porquê**.
@@ -386,38 +388,38 @@ Evite *Added*, *Fixing* e *Changes*. Diga **o que muda** no título. No corpo, e
 Quem lê precisa reproduzir. Use quatro partes:
 
 ```en
-Checkout fails when the coupon has expired
+Checkout fails when the coupon has expired {A finalização da compra falha quando o cupom está vencido}
 
-Steps to reproduce: add any item, apply an expired coupon, and click Pay.
-Expected: an error message next to the coupon field.
-Actual: a blank page. The console shows a 500 error.
-Environment: Chrome on Android, version 2.4.1. It happens every time.
+Steps to reproduce: add any item, apply an expired coupon, and click Pay. {Passos para reproduzir: adicione qualquer item, aplique um cupom vencido e clique em Pagar.}
+Expected: an error message next to the coupon field. {Esperado: uma mensagem de erro ao lado do campo do cupom.}
+Actual: a blank page. The console shows a 500 error. {O que acontece: uma página em branco. O console mostra um erro 500.}
+Environment: Chrome on Android, version 2.4.1. It happens every time. {Ambiente: Chrome no Android, versão 2.4.1. Acontece sempre.}
 ```
 
-Para defeitos que aparecem às vezes, diga a frequência: *It happens intermittently, about once in ten attempts.*
+Para defeitos que aparecem às vezes, diga a frequência: *It happens intermittently, about once in ten attempts.* {Acontece de forma intermitente, cerca de uma vez a cada dez tentativas.}
 
 ### Descrever um pull request
 
 ```en
-What: Cache product details for five minutes.
-Why: The product page makes the same query on every request, which overloads the database at peak times.
-How to test: Open a product twice and check that the second request doesn't hit the database.
-Risk: Prices may be up to five minutes old. Checkout still reads the current price.
+What: Cache product details for five minutes. {O quê: guardar os detalhes do produto em cache por cinco minutos.}
+Why: The product page makes the same query on every request, which overloads the database at peak times. {Por quê: a página do produto faz a mesma consulta a cada requisição, o que sobrecarrega o banco nos horários de pico.}
+How to test: Open a product twice and check that the second request doesn't hit the database. {Como testar: abra um produto duas vezes e confira que a segunda requisição não chega ao banco.}
+Risk: Prices may be up to five minutes old. Checkout still reads the current price. {Risco: os preços podem ter até cinco minutos de atraso. A finalização da compra continua lendo o preço atual.}
 ```
 
 *Up to five minutes old* é um bloco útil: "com até cinco minutos de atraso".
 
 ### Pratique
 
-Reescreva o título e o corpo deste commit: *Fixed some problems in login*. O que aconteceu: usuários com espaço no fim do e-mail não conseguiam entrar.
+Reescreva o título e o corpo deste commit: *Fixed some problems in login* {Corrigidos alguns problemas no login}. O que aconteceu: usuários com espaço no fim do e-mail não conseguiam entrar.
 
 <details><summary>Uma boa versão</summary>
 
 ```en
-Trim whitespace from email on login
+Trim whitespace from email on login {Remove espaços das pontas do e-mail no login}
 
-Mobile keyboards often add a trailing space after autocomplete.
-The lookup then failed, and users saw "invalid password".
+Mobile keyboards often add a trailing space after autocomplete. {Teclados de celular costumam pôr um espaço no fim depois do preenchimento automático.}
+The lookup then failed, and users saw "invalid password". {A busca então falhava, e os usuários viam "senha inválida".}
 ```
 
 O título diz a mudança, com verbo no imperativo. O corpo conta a causa e o que o usuário via. *Trailing space* é o espaço no fim; no começo, seria *leading space*.
@@ -443,10 +445,10 @@ Em texto não há tom de voz. Uma tradução direta do português pode soar como
 
 | Direto demais | Melhor |
 |---|---|
-| *Change this.* | *Could we rename this to make the unit clear?* |
-| *This is wrong.* | *I think this breaks when the list is empty.* |
-| *Why did you do this?* | *What was the reason for doing it this way?* |
-| *You forgot the tests.* | *Could you add a test for the empty case?* |
+| *Change this.* {Mude isto.} | *Could we rename this to make the unit clear?* {Podemos renomear isto para deixar a unidade clara?} |
+| *This is wrong.* {Isto está errado.} | *I think this breaks when the list is empty.* {Acho que isto quebra quando a lista está vazia.} |
+| *Why did you do this?* {Por que você fez isto?} | *What was the reason for doing it this way?* {Qual foi o motivo de fazer assim?} |
+| *You forgot the tests.* {Você esqueceu os testes.} | *Could you add a test for the empty case?* {Você pode adicionar um teste para o caso vazio?} |
 
 *Why did you...* soa como cobrança. *What was the reason...* soa como curiosidade. E *we* no lugar de *you* mostra que o código é do time.
 
@@ -455,10 +457,10 @@ Em texto não há tom de voz. Uma tradução direta do português pode soar como
 Muitos times começam o comentário com um rótulo:
 
 ```en
-Nit: there's an extra blank line here.
-Question: does this run inside the transaction?
-Suggestion: a dictionary would make this lookup simpler.
-Blocking: this logs the user's password in plain text.
+Nit: there's an extra blank line here. {Detalhe: há uma linha em branco a mais aqui.}
+Question: does this run inside the transaction? {Pergunta: isto roda dentro da transação?}
+Suggestion: a dictionary would make this lookup simpler. {Sugestão: um dicionário deixaria esta busca mais simples.}
+Blocking: this logs the user's password in plain text. {Impede a aprovação: isto registra a senha do usuário em texto puro.}
 ```
 
 *Nit* vem de *nitpick*: detalhe pequeno, que não impede a aprovação. Quando algo **precisa** mudar, diga isso com todas as letras. Suavizar um problema de segurança é pior que ser direto.
@@ -468,8 +470,8 @@ Blocking: this logs the user's password in plain text.
 Um comentário completo tem três partes: o que você viu, por que importa e o que sugere.
 
 ```en
-This query runs once per item, so a cart with 50 items makes 50 queries.
-Could we load them all at once? I'm happy to pair on it if that helps.
+This query runs once per item, so a cart with 50 items makes 50 queries. {Esta consulta roda uma vez por item, então um carrinho com 50 itens faz 50 consultas.}
+Could we load them all at once? I'm happy to pair on it if that helps. {Dá para carregar todos de uma vez? Posso fazer junto com você, se ajudar.}
 ```
 
 *I'm happy to...* oferece ajuda sem impor. *Pair on it* é fazer junto.
@@ -478,16 +480,16 @@ Could we load them all at once? I'm happy to pair on it if that helps.
 
 | Situação | Resposta |
 |---|---|
-| Concordou e corrigiu | *Good catch! Fixed in the last commit.* |
-| Não entendeu | *I'm not sure I follow. Do you mean the outer loop?* |
-| Discorda | *I see your point. I kept it because the API returns nulls here. What do you think?* |
-| Fica para depois | *Agreed. I'd rather do it in a follow-up to keep this one small.* |
+| Concordou e corrigiu | *Good catch! Fixed in the last commit.* {Bem observado! Corrigido no último commit.} |
+| Não entendeu | *I'm not sure I follow. Do you mean the outer loop?* {Acho que não entendi. Você fala do laço de fora?} |
+| Discorda | *I see your point. I kept it because the API returns nulls here. What do you think?* {Entendo o seu ponto. Mantive porque a API devolve nulos aqui. O que você acha?} |
+| Fica para depois | *Agreed. I'd rather do it in a follow-up to keep this one small.* {Concordo. Prefiro fazer em uma mudança seguinte, para manter esta pequena.} |
 
 *Good catch* agradece por alguém ter percebido o problema. *Follow-up* é uma mudança seguinte.
 
 ### Aprovar
 
-*LGTM* é *looks good to me*. Se puder, acrescente algo específico: *Nice cleanup. The new names make this much easier to follow.*
+*LGTM* é *looks good to me* {parece bom para mim}. Se puder, acrescente algo específico: *Nice cleanup. The new names make this much easier to follow.* {Boa limpeza. Com os novos nomes, ficou muito mais fácil de entender.}
 
 ### Pratique
 
@@ -496,9 +498,9 @@ Transforme em um comentário respeitoso e completo: "Isso está errado, vai dar 
 <details><summary>Uma boa versão</summary>
 
 ```en
-Blocking: I think there's a race condition here.
-If two people click at the same time, both can pass the check before either one saves, and we'd sell the same seat twice.
-Could we move the check into the update itself?
+Blocking: I think there's a race condition here. {Impede a aprovação: acho que há uma condição de corrida aqui.}
+If two people click at the same time, both can pass the check before either one saves, and we'd sell the same seat twice. {Se duas pessoas clicarem ao mesmo tempo, as duas podem passar pela verificação antes de qualquer uma gravar, e venderíamos o mesmo lugar duas vezes.}
+Could we move the check into the update itself? {Dá para levar a verificação para dentro do próprio update?}
 ```
 
 O rótulo diz o peso. *I think* não enfraquece a crítica, porque logo depois vem o cenário exato. A pergunta final sugere um caminho e deixa espaço para outro.
@@ -523,9 +525,9 @@ A daily é o melhor lugar para começar a falar: dura pouco, se repete todo dia 
 ### Uma estrutura para a daily
 
 ```en
-Yesterday I finished the export endpoint.
-Today I'm going to write the tests and open a pull request.
-I'm blocked on the staging credentials. Who can help me with that?
+Yesterday I finished the export endpoint. {Ontem terminei o endpoint de exportação.}
+Today I'm going to write the tests and open a pull request. {Hoje vou escrever os testes e abrir um pull request.}
+I'm blocked on the staging credentials. Who can help me with that? {Estou parado por falta das credenciais de homologação. Quem pode me ajudar com isso?}
 ```
 
 Três tempos verbais resolvem quase tudo: passado simples para o que terminou, *I'm going to* para o plano e *I'm still working on* para o que continua.
@@ -548,9 +550,9 @@ Três tempos verbais resolvem quase tudo: passado simples para o que terminou, *
 Pedir para repetir é normal. Seja específico, para a pessoa não repetir tudo:
 
 ```en
-Sorry, I didn't catch the last part.
-Could you say that again, a bit more slowly?
-Just to make sure I understood: we ship on Monday, without the export. Is that right?
+Sorry, I didn't catch the last part. {Desculpe, não peguei a última parte.}
+Could you say that again, a bit more slowly? {Você pode repetir, um pouco mais devagar?}
+Just to make sure I understood: we ship on Monday, without the export. Is that right? {Só para ter certeza de que entendi: lançamos na segunda, sem a exportação. É isso?}
 ```
 
 A última é a mais poderosa. Repetir com as suas palavras confirma o entendimento e ajuda quem também não entendeu e ficou quieto.
@@ -560,19 +562,19 @@ A última é a mais poderosa. Repetir com as suas palavras confirma o entendimen
 Em grupo, esperar uma pausa perfeita é ficar calado. Use uma frase de entrada:
 
 ```en
-Can I jump in here?
-Sorry to interrupt. I have a quick question.
-Going back to what Priya said about the cache.
+Can I jump in here? {Posso entrar na conversa?}
+Sorry to interrupt. I have a quick question. {Desculpe interromper. Tenho uma pergunta rápida.}
+Going back to what Priya said about the cache. {Voltando ao que a Priya disse sobre o cache.}
 ```
 
-Para ganhar tempo para pensar: *Let me think about that for a second.* É melhor que o silêncio.
+Para ganhar tempo para pensar: *Let me think about that for a second.* {Deixe-me pensar nisso um instante.} É melhor que o silêncio.
 
 ### Conduzir e encerrar
 
 ```en
-Let's get started. We have two topics today.
-Let's take this offline, so we don't run over time.
-So, to recap: Ana will check the logs, and I'll write to the vendor by Friday.
+Let's get started. We have two topics today. {Vamos começar. Temos dois assuntos hoje.}
+Let's take this offline, so we don't run over time. {Vamos continuar isso fora da reunião, para não passar do horário.}
+So, to recap: Ana will check the logs, and I'll write to the vendor by Friday. {Então, resumindo: a Ana vai conferir os logs, e eu escrevo para o fornecedor até sexta.}
 ```
 
 *Take this offline* é continuar o assunto fora da reunião. *Run over time* é passar do horário.
@@ -584,10 +586,10 @@ Prepare e diga em voz alta, em até 45 segundos: ontem você corrigiu o cálculo
 <details><summary>Um modelo</summary>
 
 ```en
-Yesterday I fixed the shipping calculation, and it's already in production.
-Today I'm starting the order history page.
-It's taking a bit longer than I expected, because the API isn't documented.
-Does anyone know who owns that service?
+Yesterday I fixed the shipping calculation, and it's already in production. {Ontem corrigi o cálculo do frete, e já está em produção.}
+Today I'm starting the order history page. {Hoje começo a página do histórico de pedidos.}
+It's taking a bit longer than I expected, because the API isn't documented. {Está demorando um pouco mais do que eu esperava, porque a API não está documentada.}
+Does anyone know who owns that service? {Alguém sabe quem é responsável por esse serviço?}
 ```
 
 *Who owns that service?* é a forma usual de perguntar quem é o responsável. Terminar com uma pergunta direta transforma o relato em pedido de ajuda.
@@ -612,9 +614,9 @@ Em times espalhados por fusos diferentes, uma mensagem incompleta custa um dia. 
 ### Não mande só "Hi"
 
 ```en
-Hi Sam! I'm getting a 403 from the billing API in staging.
-My token works in production, and I've already checked that it hasn't expired.
-Do I need a different role for staging? There's no rush, tomorrow is fine.
+Hi Sam! I'm getting a 403 from the billing API in staging. {Oi, Sam! Estou recebendo um 403 da API de cobrança em homologação.}
+My token works in production, and I've already checked that it hasn't expired. {Meu token funciona em produção, e já conferi que ele não venceu.}
+Do I need a different role for staging? There's no rush, tomorrow is fine. {Preciso de outro papel em homologação? Não tem pressa, pode ser amanhã.}
 ```
 
 Contexto, o que você já tentou, uma pergunta clara e a urgência. *There's no rush* diz que não é urgente.
@@ -625,12 +627,12 @@ Do mais direto ao mais cuidadoso:
 
 | Pedido | Quando |
 |---|---|
-| *Please review this by Friday.* | Combinado antes, com prazo |
-| *Can you take a look at this?* | Colega próximo |
-| *Could you take a look when you have a minute?* | Pedido comum |
-| *Would you mind taking another look?* | Quando é um favor maior |
+| *Please review this by Friday.* {Por favor, revise isto até sexta.} | Combinado antes, com prazo |
+| *Can you take a look at this?* {Você pode dar uma olhada nisto?} | Colega próximo |
+| *Could you take a look when you have a minute?* {Você poderia dar uma olhada quando tiver um minuto?} | Pedido comum |
+| *Would you mind taking another look?* {Você se importaria de dar mais uma olhada?} | Quando é um favor maior |
 
-Depois de *would you mind*, o verbo termina em "ing". E a resposta que aceita é *Not at all*, porque a pergunta é "você se importa?".
+Depois de *would you mind*, o verbo termina em "ing". E a resposta que aceita é *Not at all* {De forma alguma}, porque a pergunta é "você se importa?".
 
 ### Prazos sem ambiguidade
 
@@ -642,8 +644,8 @@ Depois de *would you mind*, o verbo termina em "ing". E a resposta que aceita é
 ### Cobrar sem irritar
 
 ```en
-Hi Sam, just following up on this. Do you need anything else from me?
-Quick reminder: the certificate expires on Thursday, so we need an answer by Wednesday.
+Hi Sam, just following up on this. Do you need anything else from me? {Oi, Sam, passando para saber se há novidade. Você precisa de mais alguma coisa de mim?}
+Quick reminder: the certificate expires on Thursday, so we need an answer by Wednesday. {Lembrete rápido: o certificado vence na quinta, então precisamos de uma resposta até quarta.}
 ```
 
 *Just following up* é o jeito usual de cobrar. A segunda frase mostra a consequência, e por isso funciona melhor.
@@ -651,30 +653,30 @@ Quick reminder: the certificate expires on Thursday, so we need an answer by Wed
 ### Um e-mail curto
 
 ```en
-Subject: Decision needed by May 12: database upgrade window
+Subject: Decision needed by May 12: database upgrade window {Assunto: Decisão necessária até 12 de maio: horário da atualização do banco}
 
-Hi all,
+Hi all, {Olá, pessoal,}
 
-We need a two-hour maintenance window to upgrade the database.
-We suggest Sunday, May 18, from 2 am to 4 am UTC. The site will be read-only.
-Please reply by May 12 if this doesn't work for your team.
+We need a two-hour maintenance window to upgrade the database. {Precisamos de uma janela de manutenção de duas horas para atualizar o banco de dados.}
+We suggest Sunday, May 18, from 2 am to 4 am UTC. The site will be read-only. {Sugerimos domingo, 18 de maio, das 2h às 4h UTC. O site ficará somente para leitura.}
+Please reply by May 12 if this doesn't work for your team. {Respondam até 12 de maio se isso não funcionar para o time de vocês.}
 
-Thanks,
-Marina
+Thanks, {Agradeço,}
+Marina {Marina}
 ```
 
 O assunto já diz a ação e o prazo. A primeira frase traz o pedido, e não a história. Fechos seguros: *Thanks*, *Best* e *Best regards*.
 
 ### Pratique
 
-Reescreva: *Hello. The deploy is not working. Can you help me? It is urgent.*
+Reescreva: *Hello. The deploy is not working. Can you help me? It is urgent.* {Olá. O deploy não está funcionando. Você pode me ajudar? É urgente.}
 
 <details><summary>Uma boa versão</summary>
 
 ```en
-Hi Leo, the deploy to production has been failing since 2 pm UTC, and we can't ship a payment fix.
-The error is "permission denied" when it pushes the image. Nothing changed on our side.
-Could you check whether the registry credentials were rotated? This is urgent: customers are affected right now.
+Hi Leo, the deploy to production has been failing since 2 pm UTC, and we can't ship a payment fix. {Oi, Leo, o deploy em produção está falhando desde as 14h UTC, e não conseguimos lançar uma correção de pagamentos.}
+The error is "permission denied" when it pushes the image. Nothing changed on our side. {O erro é "permissão negada" ao enviar a imagem. Nada mudou do nosso lado.}
+Could you check whether the registry credentials were rotated? This is urgent: customers are affected right now. {Você pode verificar se as credenciais do registro foram trocadas? É urgente: há clientes afetados neste momento.}
 ```
 
 *It is urgent* ganha força com o motivo. A mensagem diz desde quando, qual erro, o que não mudou e o que verificar.
@@ -699,11 +701,11 @@ Explicar um sistema em inglês exige poucos verbos e uma ordem clara: do todo pa
 ### Do geral ao detalhe
 
 ```en
-At a high level, this system does three things: it takes orders, charges customers, and notifies the warehouse.
-Let me walk you through what happens when someone places an order.
-First, the request hits the load balancer, which routes it to one of the API servers.
-The API writes the order to the database and publishes an event.
-Then a worker picks up the event and charges the card.
+At a high level, this system does three things: it takes orders, charges customers, and notifies the warehouse. {Em linhas gerais, este sistema faz três coisas: recebe pedidos, cobra os clientes e avisa o depósito.}
+Let me walk you through what happens when someone places an order. {Vou explicar passo a passo o que acontece quando alguém faz um pedido.}
+First, the request hits the load balancer, which routes it to one of the API servers. {Primeiro, a requisição chega ao balanceador de carga, que a encaminha a um dos servidores da API.}
+The API writes the order to the database and publishes an event. {A API grava o pedido no banco e publica um evento.}
+Then a worker picks up the event and charges the card. {Depois, um worker pega o evento e cobra o cartão.}
 ```
 
 *At a high level* anuncia o resumo. *First*, *then* e *finally* guiam quem ouve.
@@ -728,9 +730,9 @@ Use o presente simples para descrever como funciona: *the worker picks up*, e n�
 Arquitetura é escolha. Tenha estas estruturas prontas:
 
 ```en
-The trade-off is that writes are slower, but reads never hit the database.
-We chose a queue over direct calls because the provider is often down.
-This works well up to about a thousand requests per second. Beyond that, we'd need to shard.
+The trade-off is that writes are slower, but reads never hit the database. {A troca é que as escritas ficam mais lentas, mas as leituras nunca chegam ao banco.}
+We chose a queue over direct calls because the provider is often down. {Preferimos uma fila a chamadas diretas, porque o fornecedor cai com frequência.}
+This works well up to about a thousand requests per second. Beyond that, we'd need to shard. {Isso funciona bem até cerca de mil requisições por segundo. Acima disso, precisaríamos dividir os dados.}
 ```
 
 *Choose A over B* é preferir A a B. *Beyond that* marca o limite.
@@ -760,11 +762,11 @@ Explique em inglês, em até um minuto, um encurtador de links: ele recebe um en
 <details><summary>Um modelo</summary>
 
 ```en
-At a high level, the service does two things: it creates short links and redirects people to the original address.
-When you submit a link, the API generates a short code and writes both to the database.
-When someone opens the short link, we look up the code in the cache first and fall back to the database.
-The trade-off is that, if you edit a link, the old address may live in the cache for a few minutes.
-We accepted that because reads are far more common than edits.
+At a high level, the service does two things: it creates short links and redirects people to the original address. {Em linhas gerais, o serviço faz duas coisas: cria links curtos e redireciona as pessoas ao endereço original.}
+When you submit a link, the API generates a short code and writes both to the database. {Quando você envia um link, a API gera um código curto e grava os dois no banco.}
+When someone opens the short link, we look up the code in the cache first and fall back to the database. {Quando alguém abre o link curto, procuramos o código primeiro no cache e, se não achar, recorremos ao banco.}
+The trade-off is that, if you edit a link, the old address may live in the cache for a few minutes. {A troca é que, se você editar um link, o endereço antigo pode ficar no cache por alguns minutos.}
+We accepted that because reads are far more common than edits. {Aceitamos isso porque as leituras são muito mais comuns que as edições.}
 ```
 
 Repare que a troca vem com o motivo. *Look up* é consultar algo por uma chave.
@@ -793,9 +795,9 @@ Em muitos times internacionais, ficar em silêncio é lido como concordar. Disco
 3. Proponha ou pergunte.
 
 ```en
-I see why you want to rewrite it. The current code is hard to change.
-My concern is that a rewrite would take a quarter, and we'd ship nothing new.
-What if we start with the billing module and see how it goes?
+I see why you want to rewrite it. The current code is hard to change. {Entendo por que você quer reescrever. O código atual é difícil de mudar.}
+My concern is that a rewrite would take a quarter, and we'd ship nothing new. {Minha preocupação é que uma reescrita levaria um trimestre, e não lançaríamos nada novo.}
+What if we start with the billing module and see how it goes? {E se começarmos pelo módulo de cobrança e virmos como fica?}
 ```
 
 *I see why* reconhece sem concordar. *My concern is that* é mais preciso que *I don't like it*. *What if we* abre uma alternativa.
@@ -804,21 +806,21 @@ What if we start with the billing module and see how it goes?
 
 | Força | Frase |
 |---|---|
-| Leve | *I'm not sure about that.* |
-| Média | *I see it differently.* |
-| Clara | *I don't think that will work, because...* |
-| Forte | *I strongly disagree with this approach.* |
+| Leve | *I'm not sure about that.* {Não tenho certeza disso.} |
+| Média | *I see it differently.* {Vejo de outra forma.} |
+| Clara | *I don't think that will work, because...* {Acho que isso não vai funcionar, porque...} |
+| Forte | *I strongly disagree with this approach.* {Discordo totalmente desta abordagem.} |
 
-Entenda também o que **ouve**. Principalmente entre britânicos, *That's an interesting idea* e *I have a few minor comments* podem esconder uma objeção séria. Na dúvida, pergunte: *Is this a blocker for you?*
+Entenda também o que **ouve**. Principalmente entre britânicos, *That's an interesting idea* {É uma ideia interessante} e *I have a few minor comments* {Tenho alguns comentários pequenos} podem esconder uma objeção séria. Na dúvida, pergunte: *Is this a blocker for you?* {Isto impede você de aprovar?}
 
 ### Dizer não a um prazo
 
 "Não dá" fecha a conversa. Ofereça opções:
 
 ```en
-We can't do all of this by June.
-We can ship the import by then, or the whole thing by the end of July.
-Which one matters more to you?
+We can't do all of this by June. {Não conseguimos fazer tudo isso até junho.}
+We can ship the import by then, or the whole thing by the end of July. {Podemos lançar a importação até lá, ou tudo até o fim de julho.}
+Which one matters more to you? {Qual das duas importa mais para você?}
 ```
 
 A escolha volta para quem tem o contexto do negócio.
@@ -826,9 +828,9 @@ A escolha volta para quem tem o contexto do negócio.
 ### Estimar com honestidade
 
 ```en
-My best guess is two to three weeks.
-That assumes the vendor gives us access by Monday.
-I'll have a better estimate once I've looked at the data.
+My best guess is two to three weeks. {Minha melhor estimativa é de duas a três semanas.}
+That assumes the vendor gives us access by Monday. {Isso supõe que o fornecedor nos dê acesso até segunda.}
+I'll have a better estimate once I've looked at the data. {Terei uma estimativa melhor depois de olhar os dados.}
 ```
 
 *My best guess* sinaliza incerteza sem parecer descuido. *That assumes* mostra do que o prazo depende.
@@ -838,8 +840,8 @@ I'll have a better estimate once I've looked at the data.
 Quando a decisão já foi tomada:
 
 ```en
-I still have some concerns, but I understand the decision, and I'm on board.
-Can we agree on what would make us change course?
+I still have some concerns, but I understand the decision, and I'm on board. {Ainda tenho algumas preocupações, mas entendo a decisão e estou dentro.}
+Can we agree on what would make us change course? {Podemos combinar o que nos faria mudar de rumo?}
 ```
 
 *I'm on board* quer dizer "estou dentro". A pergunta final combina, antes, o sinal para rever a decisão.
@@ -851,9 +853,9 @@ O gerente quer lançar na sexta à noite. Você acha arriscado, porque não há 
 <details><summary>Uma boa resposta</summary>
 
 ```en
-I understand we want this out before the campaign starts on Monday.
-My concern is that nobody is on call this weekend, so a problem on Friday night could last until Monday.
-Could we ship on Thursday morning, or turn it on for 5% of users on Friday and watch it?
+I understand we want this out before the campaign starts on Monday. {Entendo que queremos isso no ar antes de a campanha começar, na segunda.}
+My concern is that nobody is on call this weekend, so a problem on Friday night could last until Monday. {Minha preocupação é que não há ninguém de plantão neste fim de semana, então um problema na sexta à noite poderia durar até segunda.}
+Could we ship on Thursday morning, or turn it on for 5% of users on Friday and watch it? {Podemos lançar na quinta de manhã, ou ligar para 5% dos usuários na sexta e acompanhar?}
 ```
 
 A primeira frase mostra o objetivo do outro. A segunda traz um fato, e não uma opinião. A terceira dá duas saídas que atendem ao objetivo. *On call* é estar de plantão.
@@ -878,9 +880,9 @@ Durante um incidente, frases curtas e fatos. Depois dele, um relato que explica 
 ### Avisar
 
 ```en
-Heads up: checkout is down for some customers.
-We started seeing errors at 14:05 UTC. About 20% of payments are failing.
-We're investigating. The next update is in 15 minutes.
+Heads up: checkout is down for some customers. {Atenção: a finalização da compra está fora do ar para alguns clientes.}
+We started seeing errors at 14:05 UTC. About 20% of payments are failing. {Começamos a ver erros às 14h05 UTC. Cerca de 20% dos pagamentos estão falhando.}
+We're investigating. The next update is in 15 minutes. {Estamos investigando. O próximo aviso sai em 15 minutos.}
 ```
 
 *Heads up* é "atenção, aviso". Diga o impacto, o que se sabe e **quando** virá a próxima notícia.
@@ -902,9 +904,9 @@ We're investigating. The next update is in 15 minutes.
 ### Separar fato de hipótese
 
 ```en
-We know that the errors started right after the deploy.
-We suspect the new connection limit, but we haven't confirmed it yet.
-We've ruled out the payment provider.
+We know that the errors started right after the deploy. {Sabemos que os erros começaram logo depois do deploy.}
+We suspect the new connection limit, but we haven't confirmed it yet. {Suspeitamos do novo limite de conexões, mas ainda não confirmamos.}
+We've ruled out the payment provider. {Descartamos o provedor de pagamentos.}
 ```
 
 *Ruled out* é "descartamos". *We suspect* e *it looks like* deixam claro que ainda é uma hipótese.
@@ -914,9 +916,9 @@ We've ruled out the payment provider.
 Chame pelo nome e confirme:
 
 ```en
-Priya, can you roll back the last deploy?
-On it.
-Tom, please post an update on the status page and let me know when it's done.
+Priya, can you roll back the last deploy? {Priya, você pode voltar o último deploy?}
+On it. {Pode deixar, estou fazendo.}
+Tom, please post an update on the status page and let me know when it's done. {Tom, por favor, publique um aviso na página de status e me avise quando terminar.}
 ```
 
 *On it* quer dizer "pode deixar, estou fazendo". É a resposta mais útil de um incidente.
@@ -926,13 +928,13 @@ Tom, please post an update on the status page and let me know when it's done.
 O texto fala do **sistema**, no passado, com horários:
 
 ```en
-At 14:02 UTC, a deploy lowered the connection limit from 100 to 10.
-The change passed review because the setting had no description.
-Alerts fired at 14:05, and we rolled back at 14:21.
-We will add a check that blocks limits below 50.
+At 14:02 UTC, a deploy lowered the connection limit from 100 to 10. {Às 14h02 UTC, um deploy reduziu o limite de conexões de 100 para 10.}
+The change passed review because the setting had no description. {A mudança passou na revisão porque a configuração não tinha descrição.}
+Alerts fired at 14:05, and we rolled back at 14:21. {Os alertas dispararam às 14h05, e voltamos a versão às 14h21.}
+We will add a check that blocks limits below 50. {Vamos adicionar uma verificação que bloqueia limites abaixo de 50.}
 ```
 
-A voz passiva é útil aqui: *the limit was lowered* em vez de *John lowered the limit*. Mas não a use para esconder: diga **como** o sistema permitiu o erro.
+A voz passiva é útil aqui: *the limit was lowered* {o limite foi reduzido} em vez de *John lowered the limit* {John reduziu o limite}. Mas não a use para esconder: diga **como** o sistema permitiu o erro.
 
 ### Pratique
 
@@ -941,9 +943,9 @@ Escreva o primeiro aviso: desde as 9h10 UTC, o login está lento para usuários 
 <details><summary>Um modelo</summary>
 
 ```en
-Heads up: logins have been slow for users in Europe since 9:10 UTC.
-We suspect the session cache, but we haven't confirmed it yet.
-We're looking into it. The next update is in 30 minutes.
+Heads up: logins have been slow for users in Europe since 9:10 UTC. {Atenção: o login está lento para usuários da Europa desde as 9h10 UTC.}
+We suspect the session cache, but we haven't confirmed it yet. {Suspeitamos do cache de sessões, mas ainda não confirmamos.}
+We're looking into it. The next update is in 30 minutes. {Estamos investigando. O próximo aviso sai em 30 minutos.}
 ```
 
 *Have been slow since* é a forma certa para algo que começou antes e continua. *Are slow since* é uma tradução direta do português. *Look into* é investigar.
@@ -982,9 +984,9 @@ Um bom documento técnico convence quem não estava na conversa. Em inglês, iss
 ### Comece pela decisão
 
 ```en
-We propose moving image processing to a queue.
-Today, uploads fail when processing takes more than 30 seconds, which happens in 4% of cases.
-With a queue, the upload returns right away, and the image appears within a minute.
+We propose moving image processing to a queue. {Propomos levar o processamento de imagens para uma fila.}
+Today, uploads fail when processing takes more than 30 seconds, which happens in 4% of cases. {Hoje, os envios falham quando o processamento passa de 30 segundos, o que acontece em 4% dos casos.}
+With a queue, the upload returns right away, and the image appears within a minute. {Com uma fila, o envio responde na hora, e a imagem aparece em até um minuto.}
 ```
 
 O padrão é proposta, problema com número e resultado.
@@ -995,13 +997,13 @@ O português aceita frases longas. Em inglês técnico, uma ideia por frase:
 
 | Longo | Curto |
 |---|---|
-| *in order to* | *to* |
-| *due to the fact that* | *because* |
-| *at this point in time* | *now* |
-| *has the ability to* | *can* |
-| *it is important to note that* | corte |
+| *in order to* {a fim de} | *to* |
+| *due to the fact that* {devido ao fato de que} | *because* |
+| *at this point in time* {neste momento} | *now* |
+| *has the ability to* {tem a capacidade de} | *can* |
+| *it is important to note that* {é importante notar que} | corte |
 
-E prefira a voz ativa quando o responsável importa: *The API validates the file*, e não *The file is validated*.
+E prefira a voz ativa quando o responsável importa: *The API validates the file* {A API valida o arquivo}, e não *The file is validated* {O arquivo é validado}.
 
 ### Ligar as ideias
 
@@ -1013,13 +1015,13 @@ E prefira a voz ativa quando o responsável importa: *The API validates the file
 | Exemplo | *for example*, *such as* |
 | Condição | *if*, *unless*, *as long as* |
 
-*However* no começo da frase pede vírgula: *However, this adds latency.*
+*However* no começo da frase pede vírgula: *However, this adds latency.* {No entanto, isso aumenta a latência.}
 
 ### Descartar alternativas com respeito
 
 ```en
-We considered increasing the timeout. It is simpler, but users would still wait, and mobile connections drop.
-We also looked at a managed service. It would work, but it costs three times more at our volume.
+We considered increasing the timeout. It is simpler, but users would still wait, and mobile connections drop. {Consideramos aumentar o tempo limite. É mais simples, mas os usuários continuariam esperando, e conexões de celular caem.}
+We also looked at a managed service. It would work, but it costs three times more at our volume. {Também avaliamos um serviço gerenciado. Funcionaria, mas custa três vezes mais no nosso volume.}
 ```
 
 Mostre a vantagem de cada alternativa antes do motivo. Isso dá confiança em quem lê.
@@ -1029,23 +1031,23 @@ Mostre a vantagem de cada alternativa antes do motivo. Isso dá confiança em qu
 Escreva você e peça revisão, e não o texto pronto. Um pedido que ajuda a aprender:
 
 ```en
-Fix grammar and unnatural phrasing in this text. Keep my structure and meaning.
-Then list the three most important corrections and explain each one.
+Fix grammar and unnatural phrasing in this text. Keep my structure and meaning. {Corrija a gramática e as frases pouco naturais deste texto. Mantenha a minha estrutura e o sentido.}
+Then list the three most important corrections and explain each one. {Depois, liste as três correções mais importantes e explique cada uma.}
 ```
 
 Não cole dados de clientes ou segredos em ferramentas que a sua empresa não aprovou.
 
 ### Pratique
 
-Corte pela metade: *Due to the fact that the current system does not have the ability to process more than 100 files at the same time, it is important to note that we need to make a change in order to support growth.*
+Corte pela metade: *Due to the fact that the current system does not have the ability to process more than 100 files at the same time, it is important to note that we need to make a change in order to support growth.* {Devido ao fato de que o sistema atual não tem a capacidade de processar mais de 100 arquivos ao mesmo tempo, é importante notar que precisamos fazer uma mudança a fim de acompanhar o crescimento.}
 
 <details><summary>Uma boa versão</summary>
 
 ```en
-The current system can't process more than 100 files at once. We need to change it to support growth.
+The current system can't process more than 100 files at once. We need to change it to support growth. {O sistema atual não consegue processar mais de 100 arquivos ao mesmo tempo. Precisamos mudá-lo para acompanhar o crescimento.}
 ```
 
-De 40 palavras para 19, sem perder informação. Ainda dá para melhorar trocando *growth* por um número: *We expect 300 by December.*
+De 40 palavras para 19, sem perder informação. Ainda dá para melhorar trocando *growth* por um número: *We expect 300 by December.* {Esperamos 300 até dezembro.}
 
 </details>
 
@@ -1066,12 +1068,12 @@ A entrevista comportamental avalia como você trabalha. As perguntas se repetem,
 
 ### Apresentar-se em um minuto
 
-*Tell me about yourself* não pede a sua biografia. Use presente, passado e futuro:
+*Tell me about yourself* {Fale sobre você} não pede a sua biografia. Use presente, passado e futuro:
 
 ```en
-I'm a backend engineer with six years of experience, mostly in payments.
-At my current company, I led the move to a new provider, which cut failed payments by a third.
-Now I'm looking for a team where I can work on larger systems, and that's what caught my attention here.
+I'm a backend engineer with six years of experience, mostly in payments. {Trabalho com engenharia de backend há seis anos, a maior parte em pagamentos.}
+At my current company, I led the move to a new provider, which cut failed payments by a third. {Na minha empresa atual, liderei a mudança para um novo provedor, que reduziu em um terço os pagamentos com falha.}
+Now I'm looking for a team where I can work on larger systems, and that's what caught my attention here. {Agora procuro um time em que eu possa trabalhar com sistemas maiores, e foi isso que me chamou a atenção aqui.}
 ```
 
 *Cut by a third* é reduzir em um terço. *Cut to a third* seria reduzir **a** um terço.
@@ -1090,26 +1092,26 @@ Now I'm looking for a team where I can work on larger systems, and that's what c
 Brasileiros costumam dizer *we* por modéstia, e o entrevistador fica sem saber o que você fez. Separe os papéis:
 
 ```en
-We decided as a team to split the service.
-I designed the migration, and I wrote the script that compared both versions.
+We decided as a team to split the service. {Decidimos, como time, dividir o serviço.}
+I designed the migration, and I wrote the script that compared both versions. {Eu projetei a migração e escrevi o script que comparava as duas versões.}
 ```
 
 ### Verbos fortes no passado
 
 | Em vez de | Diga |
 |---|---|
-| *I helped with* | *I built*, *I designed* |
-| *I was responsible for* | *I led*, *I owned* |
-| *I did a change that improved* | *I reduced*, *I increased* |
+| *I helped with* {Ajudei com} | *I built* {Construí}, *I designed* {Projetei} |
+| *I was responsible for* {Eu era responsável por} | *I led* {Liderei}, *I owned* {Era minha responsabilidade} |
+| *I did a change that improved* {Fiz uma mudança que melhorou} | *I reduced* {Reduzi}, *I increased* {Aumentei} |
 
 Use só o que for verdade. Uma pergunta de aprofundamento desmonta o exagero em segundos.
 
 ### A pergunta sobre falhas
 
 ```en
-I once shipped a change without checking how it behaved with old data, and it broke reports for two days.
-I told the team right away, fixed the data, and wrote a check that runs before every release.
-Since then, we haven't had that problem again.
+I once shipped a change without checking how it behaved with old data, and it broke reports for two days. {Uma vez lancei uma mudança sem conferir como ela se comportava com dados antigos, e ela quebrou os relatórios por dois dias.}
+I told the team right away, fixed the data, and wrote a check that runs before every release. {Avisei o time na hora, corrigi os dados e escrevi uma verificação que roda antes de cada lançamento.}
+Since then, we haven't had that problem again. {Desde então, não tivemos mais esse problema.}
 ```
 
 Escolha uma falha real, assuma a sua parte e termine com o que mudou.
@@ -1117,23 +1119,23 @@ Escolha uma falha real, assuma a sua parte e termine com o que mudou.
 ### Perguntar no final
 
 ```en
-What does success look like in the first six months?
-How does the team decide what to work on?
-What's the hardest part of this job?
+What does success look like in the first six months? {O que é ter sucesso nos primeiros seis meses?}
+How does the team decide what to work on? {Como o time decide no que trabalhar?}
+What's the hardest part of this job? {Qual é a parte mais difícil deste trabalho?}
 ```
 
 ### Pratique
 
-Responda em voz alta, em até dois minutos: *Tell me about a time you disagreed with a teammate.* Grave e marque o tempo de cada parte.
+Responda em voz alta, em até dois minutos: *Tell me about a time you disagreed with a teammate.* {Conte uma vez em que você discordou de um colega.} Grave e marque o tempo de cada parte.
 
 <details><summary>Um exemplo completo</summary>
 
 ```en
-Last year, a teammate wanted to cache customer balances to speed up the home page.
-I owned the billing service, so an old balance would have been my problem.
-I was worried about showing wrong numbers, but I didn't want to just say no. So I measured it. The slow part was actually a missing index.
-I shared the numbers with him and suggested we try the index first. He agreed, and we did it together.
-The page went from two seconds to 200 milliseconds, and we didn't need the cache. I learned to bring data early, before the discussion gets personal.
+Last year, a teammate wanted to cache customer balances to speed up the home page. {No ano passado, um colega queria guardar o saldo dos clientes em cache para acelerar a página inicial.}
+I owned the billing service, so an old balance would have been my problem. {Eu era responsável pelo serviço de cobrança, então um saldo desatualizado seria problema meu.}
+I was worried about showing wrong numbers, but I didn't want to just say no. So I measured it. The slow part was actually a missing index. {Eu tinha receio de mostrar números errados, mas não queria só dizer não. Então medi. Na verdade, a parte lenta era um índice que faltava.}
+I shared the numbers with him and suggested we try the index first. He agreed, and we did it together. {Mostrei os números a ele e sugeri tentarmos o índice primeiro. Ele concordou, e fizemos juntos.}
+The page went from two seconds to 200 milliseconds, and we didn't need the cache. I learned to bring data early, before the discussion gets personal. {A página passou de dois segundos para 200 milissegundos, e não precisamos do cache. Aprendi a trazer dados cedo, antes que a discussão vire pessoal.}
 ```
 
 A história mostra respeito pelo colega, uma ação concreta e um número. Observe que *actually* aparece com o sentido certo: "na verdade".
@@ -1158,10 +1160,10 @@ Na entrevista técnica, o silêncio esconde o seu raciocínio. Você não precis
 ### Entender o problema
 
 ```en
-Let me make sure I understand the problem.
-Can I assume the input fits in memory?
-What should happen if the list is empty?
-Let me go through a small example first.
+Let me make sure I understand the problem. {Quero ter certeza de que entendi o problema.}
+Can I assume the input fits in memory? {Posso supor que a entrada cabe na memória?}
+What should happen if the list is empty? {O que deve acontecer se a lista estiver vazia?}
+Let me go through a small example first. {Vou passar por um exemplo pequeno primeiro.}
 ```
 
 *Can I assume* é a pergunta mais útil da entrevista. Aqui *assume* tem o sentido correto: supor.
@@ -1169,9 +1171,9 @@ Let me go through a small example first.
 ### Dizer o plano antes de escrever
 
 ```en
-The simplest approach is to compare every pair, but that's quadratic.
-We can do better with a hash map, which gives us linear time at the cost of extra memory.
-Does that sound good, or would you like me to explore something else?
+The simplest approach is to compare every pair, but that's quadratic. {A abordagem mais simples é comparar todos os pares, mas isso é quadrático.}
+We can do better with a hash map, which gives us linear time at the cost of extra memory. {Dá para melhorar com um dicionário, que nos dá tempo linear ao custo de memória extra.}
+Does that sound good, or would you like me to explore something else? {Parece bom, ou você prefere que eu explore outra coisa?}
 ```
 
 | Escrito | Falado |
@@ -1180,15 +1182,15 @@ Does that sound good, or would you like me to explore something else?
 | O(n²) | *O of n squared*, ou *quadratic* |
 | O(log n) | *O of log n*, ou *logarithmic* |
 | `a[i]` | *a at i*, ou *a sub i* |
-| `x != y` | *x is not equal to y* |
+| `x != y` | *x is not equal to y* {x é diferente de y} |
 | `i += 1` | *increment i* |
 
 ### Narrar enquanto escreve
 
 ```en
-I'll start with the main function and fill in the helper later.
-Here I'm keeping track of the last position of each character.
-This loop runs until the two pointers meet.
+I'll start with the main function and fill in the helper later. {Vou começar pela função principal e completar a auxiliar depois.}
+Here I'm keeping track of the last position of each character. {Aqui estou guardando a última posição de cada caractere.}
+This loop runs until the two pointers meet. {Este laço roda até os dois ponteiros se encontrarem.}
 ```
 
 *Keep track of* é acompanhar ou registrar. Não narre cada letra. Diga a **intenção** de cada bloco.
@@ -1196,9 +1198,9 @@ This loop runs until the two pointers meet.
 ### Quando travar
 
 ```en
-I'm stuck on how to handle duplicates. Let me think out loud.
-I could sort the list first, but I'd lose the original order.
-Am I on the right track?
+I'm stuck on how to handle duplicates. Let me think out loud. {Travei em como tratar as repetições. Vou pensar em voz alta.}
+I could sort the list first, but I'd lose the original order. {Eu poderia ordenar a lista primeiro, mas perderia a ordem original.}
+Am I on the right track? {Estou no caminho certo?}
 ```
 
 *Am I on the right track?* é "estou no caminho certo?". Pedir uma direção é melhor que cinco minutos calado.
@@ -1206,9 +1208,9 @@ Am I on the right track?
 ### Testar e encerrar
 
 ```en
-Let me trace through this with the example.
-I see a bug: this fails when there's only one element. Let me fix that.
-If I had more time, I'd add tests for very large inputs.
+Let me trace through this with the example. {Vou seguir o código passo a passo com o exemplo.}
+I see a bug: this fails when there's only one element. Let me fix that. {Vi um defeito: isto falha quando há só um elemento. Vou corrigir.}
+If I had more time, I'd add tests for very large inputs. {Se eu tivesse mais tempo, adicionaria testes para entradas muito grandes.}
 ```
 
 *Trace through* é seguir o código passo a passo, com valores. Achar o próprio erro conta a favor.
@@ -1216,10 +1218,10 @@ If I had more time, I'd add tests for very large inputs.
 ### Projeto de sistemas
 
 ```en
-Before I draw anything, I'd like to agree on the scope.
-How many users do we expect, and is it read-heavy or write-heavy?
-Let me do a rough estimate.
-I'd like to go deeper into the feed, unless you'd rather focus on storage.
+Before I draw anything, I'd like to agree on the scope. {Antes de desenhar qualquer coisa, gostaria de combinar o escopo.}
+How many users do we expect, and is it read-heavy or write-heavy? {Quantos usuários esperamos? E há mais leituras ou mais escritas?}
+Let me do a rough estimate. {Vou fazer uma estimativa aproximada.}
+I'd like to go deeper into the feed, unless you'd rather focus on storage. {Gostaria de aprofundar o feed, a não ser que você prefira focar no armazenamento.}
 ```
 
 *Read-heavy* é um sistema com muito mais leituras que escritas. *Rough estimate* é uma conta aproximada.
@@ -1231,12 +1233,12 @@ Escolha um dos exercícios de algoritmos deste site e resolva-o falando em ingl�
 <details><summary>Um roteiro para "maior soma de k valores seguidos"</summary>
 
 ```en
-So I need the largest sum of k consecutive values. Can the numbers be negative? OK.
-The simplest approach is to add up every window, which takes n times k.
-But when the window moves, only two values change: one comes in and one goes out.
-So I can keep a running sum and update it in constant time. That's linear overall.
-Let me start with the first window, not with zero, because the values may be negative.
-Let me trace through the example: 3, 6, 6, 4. The answer is 6.
+So I need the largest sum of k consecutive values. Can the numbers be negative? OK. {Então preciso da maior soma de k valores consecutivos. Os números podem ser negativos? Certo.}
+The simplest approach is to add up every window, which takes n times k. {A abordagem mais simples é somar cada janela, o que leva n vezes k.}
+But when the window moves, only two values change: one comes in and one goes out. {Mas, quando a janela anda, só dois valores mudam: um entra e um sai.}
+So I can keep a running sum and update it in constant time. That's linear overall. {Então posso manter uma soma corrente e atualizá-la em tempo constante. No total, é linear.}
+Let me start with the first window, not with zero, because the values may be negative. {Vou começar com a primeira janela, e não com zero, porque os valores podem ser negativos.}
+Let me trace through the example: 3, 6, 6, 4. The answer is 6. {Vou seguir o exemplo passo a passo: 3, 6, 6, 4. A resposta é 6.}
 ```
 
 *Running sum* é a soma que você vai atualizando. Agora ouça de novo a gravação da primeira aula e compare com esta.

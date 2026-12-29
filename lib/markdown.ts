@@ -31,7 +31,10 @@ export function converter(texto: string, ingles = false): { html: string; secoes
         const [linguagem, ...marcas] = (informacao ?? "").split(" ");
         if (linguagem === "mermaid") return desenhar(codigo);
         if (linguagem === "en") {
-          const falas = codigo.split("\n").filter((l) => l.trim()).map((l) => `<p>${escapar(l)}</p>`).join("");
+          const falas = codigo.split("\n").filter((l) => l.trim()).map((l) => {
+            const [, frase = l, traducao] = /^(.*?) \{(.+)\}$/.exec(l) ?? [];
+            return `<p>${escapar(frase)}</p>${traducao ? `<p class="traducao" lang="pt-BR">${escapar(traducao)}</p>` : ""}`;
+          }).join("");
           return `<div class="ingles"><div lang="en">${falas}</div><div class="falar"></div></div>\n`;
         }
         // só o sandbox usa: linhas que fazem o exemplo anterior mostrar um resultado
@@ -47,5 +50,7 @@ export function converter(texto: string, ingles = false): { html: string; secoes
         `<div class="rolagem"><table><thead>${cabecalho}</thead><tbody>${corpo}</tbody></table></div>\n`,
     },
   });
-  return { html: marked.parse(texto, { async: false }) as string, secoes };
+  // "*frase* {tradução}": a tradução vem junto da frase, na tela e fora do áudio
+  const html = marked.parse(texto, { async: false }) as string;
+  return { html: ingles ? html.replace(/<\/em> \{([^{}]+)\}/g, '</em> <small class="traducao">$1</small>') : html, secoes };
 }

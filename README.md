@@ -27,7 +27,7 @@ npm run build && npm run test:e2e   # navegador, contra o build; usa o Google Ch
 
 **Exercícios** ficam em `conteudo/exercicios.md`. Cada um tem o código inicial, uma solução, os testes e as dicas. Em Python, cada linha `chamada → esperado` é um teste (o esperado pode ser um erro, como `ValueError`), e as outras preparam. Em SQL, o resultado é comparado com o da solução em dois bancos: o de exemplo e o mesmo com as linhas de `testes`. Os testes de navegador conferem se o código inicial falha e se a solução passa.
 
-**Inglês.** Na trilha `ingles`, todo `*itálico*` é inglês, e um bloco ` ```en ` é uma fala com botão para ouvir. O áudio da aula troca de voz nesses trechos.
+**Inglês.** Na trilha `ingles`, todo `*itálico*` é inglês, e um bloco ` ```en ` é uma fala com botão para ouvir. A tradução vai entre chaves, na mesma linha: `*I agree* {Eu concordo}`. Ela aparece na tela, mas não no áudio. O áudio da aula troca de voz nesses trechos.
 
 **Diagramas** são blocos `mermaid`, desenhados no build. A primeira linha, `%% frase`, é obrigatória: vira a legenda, o texto do leitor de tela e a fala do áudio. Para uma seta que volta, escreva `A <---|motivo| B`, com A em cima; `B --> A` viraria o desenho de cabeça para baixo. Declare os grupos (`subgraph`) antes das setas que entram neles.
 

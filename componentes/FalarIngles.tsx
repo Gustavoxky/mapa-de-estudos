@@ -24,7 +24,7 @@ export function FalarIngles() {
     speechSynthesis.cancel();
     if (falando === chave) return setFalando(null);
     document.querySelectorAll("audio").forEach((a) => a.pause());
-    const frases = [...lugar.previousElementSibling!.children].map((p) => p.textContent!);
+    const frases = [...lugar.previousElementSibling!.querySelectorAll("p:not(.traducao)")].map((p) => p.textContent!);
     frases.forEach((frase, i) => {
       const fala = new SpeechSynthesisUtterance(frase);
       fala.lang = "en-US";

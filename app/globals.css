@@ -258,9 +258,15 @@ body:has(.tocador) { padding-bottom: 130px; }
 
 /* inglês */
 .ingles { margin: 20px 0; padding: 14px 20px; border-left: 3px solid var(--cor); border-radius: 0 10px 10px 0; background: var(--painel); }
-.ingles p { margin: 6px 0; }
+.ingles p { margin: 12px 0 0; }
+.ingles p:first-child { margin-top: 2px; }
+.ingles .traducao { margin: 0; }
+.traducao { color: var(--suave); font-size: 15.5px; }
+td .traducao, li .traducao { display: block; }
+p .traducao::before { content: "("; }
+p .traducao::after { content: ")"; }
 .falar { display: flex; gap: 10px; }
-.falar button { margin: 8px 0 4px; padding: 6px 14px; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); font-size: 15.5px; }
+.falar button { margin: 14px 0 4px; padding: 6px 14px; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); font-size: 15.5px; }
 .falar button:hover { border-color: var(--cor); }
 .exercicios .estacoes a { flex-wrap: wrap; gap: 0 10px; }
 @media (max-width: 480px) { body > header nav { gap: 15px; font-size: 16px; } }

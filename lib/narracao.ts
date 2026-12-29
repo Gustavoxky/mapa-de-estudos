@@ -150,7 +150,8 @@ function separarIngles(texto: string): { texto: string; frases: string[] } {
   let emCodigo = false;
   const linhas = texto.split("\n").map((l) => {
     if (l.startsWith("```")) emCodigo = !emCodigo;
-    return emCodigo ? l : l.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, (_, f: string) => String.fromCharCode(0xe000 + frases.push(f) - 1));
+    const limpa = l.replace(/ \{[^{}]+\}/g, ""); // as traduções são só para os olhos
+    return emCodigo ? limpa : limpa.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, (_, f: string) => String.fromCharCode(0xe000 + frases.push(f) - 1));
   });
   return { texto: linhas.join("\n"), frases };
 }

@@ -77,12 +77,20 @@ it("nenhuma aula real manda símbolos ou marcação para a voz", () => {
 });
 
 it("fala em inglês o que está em inglês, e só isso", () => {
-  const [aula] = lerAulas("ingles", "## A\n\nDiga *It depends on X*, e não **outra** coisa.\n\n```en\nHi Sam!\n\nThanks\n```\n\n| *cache* | igual a *cash* |\n|---|---|\n| *must* | dever |\n\n| Evite | Prefira |\n|---|---|\n| *I am agree* | *I agree* |\n");
-  expect(aula!.html).toContain('<em lang="en">It depends on X</em>');
-  expect(aula!.html).toContain('<div lang="en"><p>Hi Sam!</p><p>Thanks</p></div>');
+  const [aula] = lerAulas("ingles", "## A\n\nDiga *It depends on X* {Depende de X}, e não **outra** coisa.\n\n```en\nHi Sam! {Oi, Sam!}\n\nThanks\n```\n\n| *cache* | igual a *cash* |\n|---|---|\n| *must* | dever |\n\n| Evite | Prefira |\n|---|---|\n| *I am agree* | *I agree* |\n");
+  expect(aula!.html).toContain('<em lang="en">It depends on X</em> <small class="traducao">Depende de X</small>,');
+  expect(aula!.html).toContain('<div lang="en"><p>Hi Sam!</p><p class="traducao" lang="pt-BR">Oi, Sam!</p><p>Thanks</p></div>');
   const falas = roteiro(aula!, "Inglês", 1, true).slice(2, -1);
   expect(falas.map((t) => [t.idioma ?? "pt", t.texto])).toEqual([
     ["pt", "Diga"], ["en", "It depends on X"], ["pt", "e não outra coisa."], ["en", "Hi Sam!"], ["en", "Thanks"], ["en", "must"], ["pt", "dever."],
     ["pt", "Evite:"], ["en", "I am agree"], ["pt", "Prefira:"], ["en", "I agree"],
   ]);
+});
+
+it("toda frase em inglês dos blocos tem tradução, menos o exercício de leitura", () => {
+  const sem = trilhas.filter((t) => EM_INGLES.has(t.id)).flatMap((t) => t.aulas).flatMap((a) =>
+    [...a.html.matchAll(/<div lang="en">([\s\S]*?)<\/div>/g)].flatMap((b) => [...b[1]!.matchAll(/<p>([^<]*)<\/p>(?!<p class="traducao")/g)].map((m) => `${a.id}: ${m[1]}`)));
+  expect(sem).toHaveLength(3);
+  expect(sem.every((l) => l.startsWith("ingles-2:"))).toBe(true);
+  expect(trilhas.flatMap((t) => t.aulas).filter((a) => a.id.startsWith("ingles-") && /[{}]/.test(a.html)).map((a) => a.id)).toEqual([]);
 });
