@@ -25,6 +25,10 @@ npm run build && npm run test:e2e   # navegador, contra o build; usa o Google Ch
 
 **Sandbox.** Todo bloco `python` ou `sql` ganha o botão "Executar e editar" e aparece na página `/sandbox`. Se ele não roda sozinho, escreva ` ```python trecho`. Se ele não mostra nada, ponha logo depois um bloco ` ```python saida` com as linhas que imprimem o resultado: elas só aparecem no sandbox. Python (Pyodide) e PostgreSQL (PGlite) executam no navegador, em um worker sem acesso à internet (a política em `app/layout.tsx` bloqueia); `sandbox/preparar.mjs` copia os motores para `public/` antes de `dev` e `build`. As tabelas dos exemplos ficam em `public/sandbox/base.sql`.
 
+**Exercícios** ficam em `conteudo/exercicios.md`. Cada um tem o código inicial, uma solução, os testes e as dicas. Em Python, cada linha `chamada → esperado` é um teste (o esperado pode ser um erro, como `ValueError`), e as outras preparam. Em SQL, o resultado é comparado com o da solução em dois bancos: o de exemplo e o mesmo com as linhas de `testes`. Os testes de navegador conferem se o código inicial falha e se a solução passa.
+
+**Inglês.** Na trilha `ingles`, todo `*itálico*` é inglês, e um bloco ` ```en ` é uma fala com botão para ouvir. O áudio da aula troca de voz nesses trechos.
+
 **Diagramas** são blocos `mermaid`, desenhados no build. A primeira linha, `%% frase`, é obrigatória: vira a legenda, o texto do leitor de tela e a fala do áudio. Para uma seta que volta, escreva `A <---|motivo| B`, com A em cima; `B --> A` viraria o desenho de cabeça para baixo. Declare os grupos (`subgraph`) antes das setas que entram neles.
 
 ## Publicar
@@ -50,4 +54,4 @@ A voz é o modelo aberto Kokoro, que roda na sua máquina: o texto não sai dela
 
 Os arquivos ficam em `public/audio/`, fora do Git. Sem eles, o app funciona e só não mostra o player.
 
-O progresso fica no navegador de cada pessoa (`localStorage`). Não há conta nem sincronização entre aparelhos.
+O progresso fica no navegador de cada pessoa (`localStorage`). Não há conta nem sincronização entre aparelhos; no rodapé dá para baixar uma cópia e restaurá-la em outro, juntando as duas.

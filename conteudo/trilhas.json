@@ -73,5 +73,10 @@
   "id": "pesquisa-matematica",
   "nome": "Pesquisa matemática com IA",
   "projeto": "Siga as oito semanas da última aula: escolha uma pergunta que um programa consiga testar, chegue a uma conjectura sua, procure-a na literatura, prove um caso, formalize um lema em Lean e escreva quatro páginas com a declaração de uso de IA."
+ },
+ {
+  "id": "ingles",
+  "nome": "Inglês para tecnologia",
+  "projeto": "Durante quatro semanas, escreva em inglês todos os commits e um relato diário de três frases. Na última semana, grave uma explicação de cinco minutos de um sistema seu, transcreva, corrija e grave de novo. Compare com a gravação da primeira aula."
  }
 ]

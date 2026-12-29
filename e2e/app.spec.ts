@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { expect, test as base } from "@playwright/test";
 
 /** Todo teste falha se a página registrar um erro, inclusive de hidratação. */
@@ -125,7 +126,7 @@ test("o teclado pula direto para o conteúdo", async ({ page }) => {
 for (const parte of [0, 1, 2]) {
   test(`nenhuma página estoura a largura (${parte + 1} de 3)`, async ({ page, request }) => {
     const aulas: { id: string }[] = await (await request.get(`${RAIZ}/busca.json`)).json();
-    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados"];
+    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados", "/exercicios", "/exercicios/evento-uma-vez", "/sandbox"];
     const largas = [];
     for (const url of [...fixas, ...aulas.filter((_, i) => i % 3 === parte).map((a) => `/aulas/${a.id}`)]) {
       await page.goto(url, { waitUntil: "domcontentloaded" });
@@ -182,7 +183,7 @@ test("executa e altera o exemplo de uma aula", async ({ page }) => {
   await editor.pressSequentially("print('volta', i)");
   await editor.press("ControlOrMeta+Enter");
   await expect(page.getByLabel("Resultado")).toHaveText("volta 0\nvolta 1");
-  await page.getByRole("button", { name: "Restaurar" }).click();
+  await page.getByRole("button", { name: "Restaurar", exact: true }).click();
   await expect(editor).toHaveValue(/def collatz/);
   await page.getByRole("button", { name: "Fechar" }).click();
   await expect(page.getByRole("button", { name: "Executar e editar" })).toBeVisible();
@@ -278,4 +279,71 @@ test("com rede lenta, digitar a busca não perde letras nem a página anterior",
   expect(pedidos).toBeLessThan(4);
   await page.goBack();
   await expect(page).toHaveURL(/\/plano\/?$/);
+});
+
+const exercicios = [...readFileSync(join("conteudo", "exercicios.md"), "utf8").matchAll(/^## \[(.+?)\][\s\S]*?^```(python|sql) inicio/gm)].map((m) => ({ id: m[1]!, linguagem: m[2]! }));
+for (const parte of [0, 1, 2]) {
+  test(`cada exercício recusa o código inicial e aceita a solução (${parte + 1} de 3)`, async ({ page }, info) => {
+    test.skip(info.project.name !== "computador", "a correção é a mesma no celular");
+    test.setTimeout(120_000);
+    expect(exercicios.length).toBeGreaterThan(20);
+    const falhas: string[] = [];
+    for (const { id, linguagem } of exercicios.filter((_, i) => i % 3 === parte)) {
+      await page.goto(`/exercicios/${id}`);
+      const editor = page.getByLabel(linguagem === "sql" ? "Código em PostgreSQL" : "Código em Python");
+      for (const [codigo, esperado] of [[null, /^(Ainda não|Terminou com erro)/], [await page.locator("[data-solucao]").textContent(), /^Certo!/]] as const) {
+        if (codigo) await editor.fill(codigo);
+        await page.getByRole("button", { name: "Conferir", exact: true }).click();
+        await expect(page.locator(".situacao")).toHaveText(/^(Certo|Ainda não|Terminou)/, { timeout: 30_000 });
+        if (!esperado.test(await page.locator(".situacao").innerText())) falhas.push(`${id} (${codigo ? "solução" : "início"}): ${await page.getByLabel("Resultado").innerText()}`);
+      }
+    }
+    expect(falhas).toEqual([]);
+  });
+}
+
+test("resolve um exercício com dica, e a cópia leva o progresso para outro navegador", async ({ page, browser, baseURL }, info) => {
+  await page.goto("/aulas/engenharia-2");
+  await page.getByRole("link", { name: /Centavos que não somem/ }).click();
+  await page.getByRole("button", { name: "Mostrar uma dica (1 de 2)" }).click();
+  await expect(page.locator(".dica")).toContainText("inteiros");
+  const editor = page.getByLabel("Código em Python");
+  await editor.fill("def dividir(total, pessoas):\n    return [total // pessoas] * pessoas");
+  await editor.press("ControlOrMeta+Enter");
+  await expect(page.getByText(/^Ainda não/)).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByLabel("Resultado")).toContainText("esperado: [334, 333, 333]");
+  await editor.fill("def dividir(total, pessoas):\n    p, s = divmod(total, pessoas)\n    return [p + (i < s) for i in range(pessoas)]");
+  await page.getByRole("button", { name: "Conferir", exact: true }).click();
+  await expect(page.getByText(/^Exercício resolvido/)).toBeVisible();
+
+  const espera = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Baixar uma cópia" }).click();
+  const arquivo = info.outputPath("copia.json");
+  await (await espera).saveAs(arquivo);
+
+  const outro = await (await browser.newContext({ baseURL })).newPage();
+  await outro.goto(`${RAIZ}/exercicios`);
+  await expect(outro.getByRole("link", { name: /resolvido/ })).toHaveCount(0);
+  await outro.getByLabel("Arquivo da cópia").setInputFiles({ name: "x.json", mimeType: "application/json", buffer: Buffer.from("{}") });
+  await expect(outro.getByText(/^Não encontrei progresso/)).toBeVisible();
+  await outro.getByLabel("Arquivo da cópia").setInputFiles(arquivo);
+  await expect(outro.getByText(/^Cópia restaurada: .* 1 exercícios?/)).toBeVisible();
+  await expect(outro.getByRole("link", { name: /Centavos que não somem.*resolvido/ })).toBeVisible();
+  await outro.context().close();
+});
+
+test("a aula de inglês fala as frases com a voz do navegador", async ({ page }) => {
+  await page.addInitScript(() => {
+    const ditas: string[] = [];
+    Object.assign(window, { ditas });
+    speechSynthesis.speak = (f) => { ditas.push(`${f.lang} ${f.rate.toFixed(2)} ${f.text}`); };
+  });
+  await page.goto("/aulas/ingles-7");
+  await page.getByRole("button", { name: "Devagar" }).first().click();
+  await expect(page.getByRole("button", { name: "Parar" })).toBeVisible();
+  const ditas = await page.evaluate(() => (window as unknown as { ditas: string[] }).ditas);
+  expect(ditas).toHaveLength(3);
+  expect(ditas[0]).toBe("en-US 0.65 Yesterday I finished the export endpoint.");
+  await page.getByRole("button", { name: "Parar" }).click();
+  await expect(page.getByRole("button", { name: "Parar" })).toHaveCount(0);
 });

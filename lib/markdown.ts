@@ -13,7 +13,7 @@ const ancora = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** Converte uma aula: âncoras nas seções, código colorido e tabelas que rolam no celular. */
-export function converter(texto: string): { html: string; secoes: Secao[] } {
+export function converter(texto: string, ingles = false): { html: string; secoes: Secao[] } {
   const secoes: Secao[] = [];
   const usadas = new Map<string, number>();
   const marked = new Marked({
@@ -26,9 +26,14 @@ export function converter(texto: string): { html: string; secoes: Secao[] } {
         secoes.push({ id, nome });
         return `<h3 id="${id}">${conteudo}</h3>\n`;
       },
+      em: (conteudo) => (ingles ? `<em lang="en">${conteudo}</em>` : `<em>${conteudo}</em>`),
       code(codigo, informacao) {
         const [linguagem, ...marcas] = (informacao ?? "").split(" ");
         if (linguagem === "mermaid") return desenhar(codigo);
+        if (linguagem === "en") {
+          const falas = codigo.split("\n").filter((l) => l.trim()).map((l) => `<p>${escapar(l)}</p>`).join("");
+          return `<div class="ingles"><div lang="en">${falas}</div><div class="falar"></div></div>\n`;
+        }
         // só o sandbox usa: linhas que fazem o exemplo anterior mostrar um resultado
         if (marcas.includes("saida")) return `<div class="demonstracao" hidden>${escapar(codigo)}</div>\n`;
         if (linguagem && LINGUAGENS.includes(linguagem)) {

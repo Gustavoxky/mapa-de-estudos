@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
 import { CampoBusca } from "@/componentes/CampoBusca";
+import { Copia } from "@/componentes/Copia";
 import { Menu } from "@/componentes/Menu";
 import "./globals.css";
 
@@ -37,7 +38,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </Suspense>
         </header>
         <main id="conteudo" tabIndex={-1}>{children}</main>
-        <footer>Progresso salvo neste navegador</footer>
+        <footer><Copia /></footer>
       </body>
     </html>
   );

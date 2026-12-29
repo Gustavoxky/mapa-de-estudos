@@ -18,6 +18,7 @@ ARQUIVOS = {
     "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
 }
 TAXA = 24000
+VOZ_INGLES = "af_heart"  # os trechos em inglês da trilha de idiomas
 kokoro = None
 
 
@@ -69,7 +70,8 @@ def gravar(tarefa):
         if "secao" in trecho:
             capitulos.append({"secao": trecho["secao"], "inicio": round(amostras / TAXA, 2)})
         for i, pedaco in enumerate(pedacos(trecho["texto"])):
-            som, taxa = kokoro.create(pedaco, voice=voz, speed=1.0, lang="pt-br")
+            ingles = trecho.get("idioma") == "en"
+            som, taxa = kokoro.create(pedaco, voice=VOZ_INGLES if ingles else voz, speed=0.95 if ingles else 1.0, lang="en-us" if ingles else "pt-br")
             assert taxa == TAXA
             if i:
                 partes.append(np.zeros(int(0.25 * TAXA), dtype=np.float32))

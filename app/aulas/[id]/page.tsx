@@ -3,10 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BotaoConcluir } from "@/componentes/BotaoConcluir";
 import { ExemplosVivos } from "@/componentes/ExemplosVivos";
+import { FalarIngles } from "@/componentes/FalarIngles";
 import { Indice } from "@/componentes/Indice";
+import { ListaExercicios } from "@/componentes/ListaExercicios";
 import { Ouvir } from "@/componentes/Ouvir";
 import { audioDa } from "@/lib/audio";
-import { trilhas } from "@/lib/conteudo";
+import { EM_INGLES, trilhas } from "@/lib/conteudo";
+import { exercicios } from "@/lib/exercicios";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -29,6 +32,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Pagina(props: Props) {
   const { aula, trilha, posicao, anterior, proxima } = await achar(props);
   const audio = audioDa(aula.id);
+  const praticar = exercicios.filter((e) => e.aula.id === aula.id).map(({ id, nome, nivel, tema }) => ({ id, nome, nivel, tema }));
   return (
     <article className="aula" data-cor={trilha.cor}>
       <header>
@@ -43,6 +47,13 @@ export default async function Pagina(props: Props) {
       {/* HTML gerado no build a partir de conteudo/, nunca de texto enviado por visitantes */}
       <div className="texto" dangerouslySetInnerHTML={{ __html: aula.html }} />
       <ExemplosVivos />
+      {EM_INGLES.has(trilha.id) && <FalarIngles />}
+      {praticar.length > 0 && (
+        <aside className="praticar">
+          <h2>Exercícios com correção</h2>
+          <ListaExercicios exercicios={praticar} porTema={false} />
+        </aside>
+      )}
       <footer>
         <BotaoConcluir aula={aula.id} />
         <nav aria-label="Outras aulas da trilha">

@@ -2,7 +2,7 @@ import { legenda } from "@/lib/diagrama";
 import type { Secao } from "@/lib/markdown";
 
 /** Um trecho falado. `secao` marca o começo de um capítulo; `pausa` é o silêncio antes dele, em segundos. */
-export type Trecho = { texto: string; pausa: number; secao?: string };
+export type Trecho = { texto: string; pausa: number; secao?: string; idioma?: "en" };
 
 const LETRAS: Record<string, string> = {
   A: "á", B: "bê", C: "cê", D: "dê", E: "é", F: "éfi", G: "gê", H: "agá", I: "i", J: "jóta", K: "cá", L: "éli", M: "êmi",
@@ -119,6 +119,9 @@ function tabela(linhas: string[]): string[] {
     const primeira = /^[\d.,% ]+$/.test(rotulo) ? `${cabecalho[0]} ${rotulo}` : rotulo;
     const partes = resto.map((c, i) => [cabecalho[i + 1] ?? "", c] as const).filter(([, c]) => c);
     if (!partes.length) return comPonto(falar(primeira));
+    // duas frases em inglês lado a lado: sem os títulos, não se sabe qual é a certa
+    if (partes.length === 1 && [rotulo, partes[0]![1]].every((c) => /^[\uE000-\uF8FF]/.test(c)))
+      return `${falar(cabecalho[0]!)}: ${rotulo}. ${falar(partes[0]![0])}: ${falar(partes[0]![1])}.`;
     const valores = partes.length === 1
       ? falar(partes[0]![1])
       : partes.map(([nome, c]) => (nome ? `${falar(nome)}, ${falar(c)}` : falar(c))).join("; ");
@@ -140,16 +143,37 @@ function bloco(linguagem: string, linhas: string[]): string {
   return curta ? comPonto(falar(formula(cheias[0]!))) : "Acompanhe na tela.";
 }
 
+const TROCA = /([\uE000-\uF8FF])/;
+/** Troca cada *trecho em inglês* por uma marca, para a tradução em fala não mexer nele. */
+function separarIngles(texto: string): { texto: string; frases: string[] } {
+  const frases: string[] = [];
+  let emCodigo = false;
+  const linhas = texto.split("\n").map((l) => {
+    if (l.startsWith("```")) emCodigo = !emCodigo;
+    return emCodigo ? l : l.replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, (_, f: string) => String.fromCharCode(0xe000 + frases.push(f) - 1));
+  });
+  return { texto: linhas.join("\n"), frases };
+}
+
 /** Roteiro da aula: a mesma ordem do texto, sem o que só funciona para os olhos. */
-export function roteiro(aula: { nome: string; texto: string; secoes: Secao[] }, trilha: string, posicao: number): Trecho[] {
+export function roteiro(aula: { nome: string; texto: string; secoes: Secao[] }, trilha: string, posicao: number, ingles = false): Trecho[] {
+  const { texto: corpoDaAula, frases } = ingles ? separarIngles(aula.texto) : { texto: aula.texto, frases: [] };
   const saida: Trecho[] = [
     { texto: `${comPonto(falar(trilha))} Aula ${posicao}.`, pausa: 0 },
     { texto: comPonto(falar(aula.nome)), pausa: 0.5 },
   ];
   const dizer = (texto: string, pausa: number, secao?: string) => {
-    if (/[\p{L}\d]/u.test(texto)) saida.push({ texto, pausa, ...(secao ? { secao } : {}) });
+    let antes = pausa, capitulo = secao;
+    for (const parte of texto.split(TROCA)) {
+      const frase = TROCA.test(parte) ? frases[parte.charCodeAt(0) - 0xe000] : undefined;
+      const fala = frase ?? (antes === pausa ? parte : parte.replace(/^[\s,.;:!?]+/, ""));
+      if (!/[\p{L}\d]/u.test(fala)) continue;
+      const virgula = frase === undefined && antes !== pausa && /^\s*[,.;:!?]/.test(parte);
+      saida.push({ texto: fala.trim(), pausa: virgula ? 0.3 : antes, ...(capitulo && { secao: capitulo }), ...(frase !== undefined && { idioma: "en" as const }) });
+      [antes, capitulo] = [/[,.;:!?]\s*$/.test(parte) ? 0.25 : 0.05, undefined];
+    }
   };
-  const linhas = aula.texto.split("\n");
+  const linhas = corpoDaAula.split("\n");
   let titulo = 0, pausa = 0.9;
   for (let i = 0; i < linhas.length; i++) {
     const linha = linhas[i]!.trim();
@@ -163,6 +187,11 @@ export function roteiro(aula: { nome: string; texto: string; secoes: Secao[] }, 
       const corpo: string[] = [];
       while (++i < linhas.length && !linhas[i]!.startsWith("```")) corpo.push(linhas[i]!);
       if (linha.endsWith(" saida")) continue; // só aparece no sandbox
+      if (linha === "```en") {
+        for (const fala of corpo.filter((l) => l.trim())) saida.push({ texto: fala.trim(), pausa: 0.6, idioma: "en" });
+        pausa = 0.9;
+        continue;
+      }
       dizer(bloco(linha.slice(3).split(" ")[0]!.trim(), corpo), 0.4);
       pausa = 0.6;
     } else if (/^#{3,4} /.test(linha)) {

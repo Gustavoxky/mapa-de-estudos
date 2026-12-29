@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternarAula, aulaFeita, lerProgresso, paraRevisar, proximaAula, responder, vazio } from "@/lib/progresso";
+import { alternarAula, aulaFeita, contar, exercicioFeito, guardarExercicio, juntar, lerProgresso, paraRevisar, proximaAula, responder, vazio } from "@/lib/progresso";
 
 const AGORA = 1_800_000_000_000;
 const DIA = 86_400_000;
@@ -88,5 +88,25 @@ describe("lerProgresso", () => {
   it("descarta só as entradas estragadas", () => {
     const texto = '{"done":{"a":{"v":true,"t":1},"b":5},"cards":{"c":{"b":"x"},"d":{"b":1,"due":2,"t":3}}}';
     expect(lerProgresso(texto)).toEqual({ done: { a: { v: true, t: 1 } }, cards: { d: { b: 1, due: 2, t: 3 } } });
+  });
+});
+
+describe("exercícios e cópias", () => {
+  it("guarda o código e não desfaz um exercício resolvido", () => {
+    let p = guardarExercicio(vazio, "e", "a", false, 1);
+    expect(exercicioFeito(p, "e")).toBe(false);
+    p = guardarExercicio(guardarExercicio(p, "e", "b", true, 2), "e", "c", false, 3);
+    expect(p.ex!.e).toEqual({ v: true, codigo: "c", t: 3 });
+    expect(lerProgresso(JSON.stringify(p))).toEqual(p);
+  });
+
+  it("junta duas cópias sem perder nada: vale o mais recente de cada item", () => {
+    const aqui = guardarExercicio(alternarAula(alternarAula(vazio, "a", 5), "b", 1), "e", "novo", false, 9);
+    const la = guardarExercicio(alternarAula(alternarAula(alternarAula(vazio, "b", 1), "b", 2), "c", 3), "e", "antigo", true, 4);
+    const junto = juntar(aqui, la);
+    expect([aulaFeita(junto, "a"), aulaFeita(junto, "b"), aulaFeita(junto, "c")]).toEqual([true, false, true]);
+    expect(junto.ex!.e).toEqual({ v: true, codigo: "novo", t: 9 });
+    expect(juntar(junto, la)).toEqual(junto);
+    expect(contar(junto)).toEqual({ aulas: 2, cartoes: 0, exercicios: 1 });
   });
 });

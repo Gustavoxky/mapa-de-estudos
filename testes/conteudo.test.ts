@@ -85,17 +85,17 @@ describe("conteúdo real", () => {
     expect(trilhas.map((t) => t.id)).toEqual([
       "engenharia", "arquitetura", "system-design", "solucoes", "ia", "pentest",
       "futuro", "staff", "especialista", "fundamentos", "pesquisa",
-      "matematica", "matematica-ia", "problemas-abertos", "pesquisa-matematica",
+      "matematica", "matematica-ia", "problemas-abertos", "pesquisa-matematica", "ingles",
     ]);
     const grupos = trilhas.map((t) => t.grupo);
     expect(grupos.filter((g, i) => g !== grupos[i - 1])).toEqual([
-      "Temas que você pediu", "Temas novos que sugiro", "Para ir mais fundo", "Matemática",
+      "Temas que você pediu", "Temas novos que sugiro", "Para ir mais fundo", "Matemática", "Idiomas",
     ]);
   });
 
   it("dá a mesma cor às trilhas do mesmo grupo", () => {
     const cores = new Map(trilhas.map((t) => [t.grupo, t.cor]));
-    expect([...cores.values()]).toEqual(["ambar", "menta", "lilas", "azul"]);
+    expect([...cores.values()]).toEqual(["ambar", "menta", "lilas", "azul", "rosa"]);
     expect(trilhas.every((t) => cores.get(t.grupo) === t.cor)).toBe(true);
     expect(cartoes[0]!.aula.cor).toBe("ambar");
   });

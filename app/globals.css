@@ -11,6 +11,7 @@
   --menta: #6fcfb5;
   --lilas: #b9a7f7;
   --azul: #80c4f2;
+  --rosa: #f5a3b7;
   --cor: var(--ambar);
   --codigo: #0b1219;
   --cod-palavra: #b9a7f7;
@@ -35,6 +36,7 @@
 [data-cor="menta"] { --cor: var(--menta); }
 [data-cor="lilas"] { --cor: var(--lilas); }
 [data-cor="azul"] { --cor: var(--azul); }
+[data-cor="rosa"] { --cor: var(--rosa); }
 
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-padding-top: 88px; scrollbar-color: var(--linha) var(--fundo); }
@@ -118,7 +120,7 @@ body > footer { padding: 0 16px 32px; text-align: center; color: var(--suave); f
 .aula > * { grid-column: 1; }
 .aula > header p { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 10px; }
 .aula > header span { color: var(--suave); }
-.indice.largo { grid-column: 2; grid-row: 1 / span 4; align-self: start; position: sticky; top: 96px; max-height: calc(100vh - 116px); overflow-y: auto; font-size: 15.5px; line-height: 1.4; }
+.indice.largo { grid-column: 2; grid-row: 1 / span 6; align-self: start; position: sticky; top: 96px; max-height: calc(100vh - 116px); overflow-y: auto; font-size: 15.5px; line-height: 1.4; }
 .indice.largo p { margin: 0 0 8px; font-weight: 650; }
 .indice.estreito { display: none; margin: 8px 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--linha); }
@@ -236,3 +238,29 @@ body:has(.tocador) { padding-bottom: 130px; }
   .aula > footer nav { grid-template-columns: 1fr; }
   .aula > footer nav .seguinte { grid-column: 1; text-align: left; }
 }
+
+/* exercícios */
+.exercicio { max-width: 860px; margin: 0 auto; }
+.trilho { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 10px; }
+.trilho span { color: var(--suave); }
+.exercicio > .trilho:last-child { margin-top: 32px; }
+.exercicios h2 { margin: 36px 0 10px; }
+.exercicios small { color: var(--suave); font: 400 15px var(--f-leitura), sans-serif; }
+.praticar { margin-top: 44px; }
+.praticar .exercicios h2, .praticar h2 { margin: 0 0 10px; font-size: 25px; }
+.feito { margin: 18px 0 0; padding: 12px 16px; border-left: 3px solid var(--cor); background: var(--painel); }
+.ajudas { margin-top: 24px; }
+.dica { margin: 0 0 12px; padding: 4px 16px; border-left: 3px solid var(--linha); background: var(--painel); }
+.dica p { margin: 6px 0; }
+.ajudas details { margin-top: 18px; }
+.copia { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.copia button { padding: 4px 0; border: 0; background: none; color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
+
+/* inglês */
+.ingles { margin: 20px 0; padding: 14px 20px; border-left: 3px solid var(--cor); border-radius: 0 10px 10px 0; background: var(--painel); }
+.ingles p { margin: 6px 0; }
+.falar { display: flex; gap: 10px; }
+.falar button { margin: 8px 0 4px; padding: 6px 14px; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); font-size: 15.5px; }
+.falar button:hover { border-color: var(--cor); }
+.exercicios .estacoes a { flex-wrap: wrap; gap: 0 10px; }
+@media (max-width: 480px) { body > header nav { gap: 15px; font-size: 16px; } }

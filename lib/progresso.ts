@@ -1,9 +1,11 @@
 import type { Cartao, Cor } from "@/lib/conteudo";
 
-/** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento. */
+/** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento.
+ *  `ex` guarda os exercícios: o código escrito e se ele já passou nos testes alguma vez. */
 export type Progresso = {
   done: Record<string, { v: boolean; t: number }>;
   cards: Record<string, { b: number; due: number; t: number }>;
+  ex?: Record<string, { v: boolean; codigo: string; t: number }>;
 };
 export type CartaoDeAula = Cartao & { aula: { id: string; nome: string; cor: Cor } };
 
@@ -65,7 +67,9 @@ function validos<T>(valor: unknown, campos: Record<string, string>): Record<stri
 export function lerProgresso(texto: string | null): Progresso {
   try {
     const bruto = JSON.parse(texto ?? "null");
+    const ex = validos<NonNullable<Progresso["ex"]>[string]>(bruto?.ex, { v: "boolean", codigo: "string", t: "number" });
     return {
+      ...(Object.keys(ex).length && { ex }),
       done: validos(bruto?.done, { v: "boolean", t: "number" }),
       cards: validos(bruto?.cards, { b: "number", due: "number", t: "number" }),
     };
@@ -73,3 +77,27 @@ export function lerProgresso(texto: string | null): Progresso {
     return vazio;
   }
 }
+
+export const exercicioFeito = (p: Progresso, id: string) => p.ex?.[id]?.v === true;
+
+/** Um exercício resolvido continua resolvido, mesmo que o código mude depois. */
+export function guardarExercicio(p: Progresso, id: string, codigo: string, passou: boolean, agora: number): Progresso {
+  return { ...p, ex: { ...p.ex, [id]: { v: passou || exercicioFeito(p, id), codigo, t: agora } } };
+}
+
+function maisNovos<T extends { t: number }>(a: Record<string, T> = {}, b: Record<string, T> = {}): Record<string, T> {
+  return { ...a, ...Object.fromEntries(Object.entries(b).filter(([id, x]) => !(id in a) || x.t > a[id]!.t)) };
+}
+
+/** Junta duas cópias: em cada item vale a mudança mais recente. */
+export function juntar(a: Progresso, b: Progresso): Progresso {
+  const ex = Object.fromEntries(Object.entries(maisNovos(a.ex, b.ex)).map(([id, x]) =>
+    [id, { ...x, v: exercicioFeito(a, id) || exercicioFeito(b, id) }]));
+  return { ...(Object.keys(ex).length && { ex }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
+}
+
+export const contar = (p: Progresso) => ({
+  aulas: Object.values(p.done).filter((x) => x.v).length,
+  cartoes: Object.keys(p.cards).length,
+  exercicios: Object.values(p.ex ?? {}).filter((x) => x.v).length,
+});

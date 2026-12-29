@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lerAulas, trilhas } from "@/lib/conteudo";
+import { lerAulas, trilhas, EM_INGLES } from "@/lib/conteudo";
 import { falar, roteiro } from "@/lib/narracao";
 
 describe("falar", () => {
@@ -71,7 +71,18 @@ Assim.
 });
 
 it("nenhuma aula real manda símbolos ou marcação para a voz", () => {
-  const sujos = trilhas.flatMap((t) => t.aulas.flatMap((a, i) => roteiro(a, t.nome, i + 1)))
+  const sujos = trilhas.flatMap((t) => t.aulas.flatMap((a, i) => roteiro(a, t.nome, i + 1, EM_INGLES.has(t.id))))
     .filter((t) => /[`*|<>_{}[\]\\=×→−√²ᵀ₀-₉⁰-⁹Σ∇]/.test(t.texto)).map((t) => t.texto);
   expect(sujos).toEqual([]);
+});
+
+it("fala em inglês o que está em inglês, e só isso", () => {
+  const [aula] = lerAulas("ingles", "## A\n\nDiga *It depends on X*, e não **outra** coisa.\n\n```en\nHi Sam!\n\nThanks\n```\n\n| *cache* | igual a *cash* |\n|---|---|\n| *must* | dever |\n\n| Evite | Prefira |\n|---|---|\n| *I am agree* | *I agree* |\n");
+  expect(aula!.html).toContain('<em lang="en">It depends on X</em>');
+  expect(aula!.html).toContain('<div lang="en"><p>Hi Sam!</p><p>Thanks</p></div>');
+  const falas = roteiro(aula!, "Inglês", 1, true).slice(2, -1);
+  expect(falas.map((t) => [t.idioma ?? "pt", t.texto])).toEqual([
+    ["pt", "Diga"], ["en", "It depends on X"], ["pt", "e não outra coisa."], ["en", "Hi Sam!"], ["en", "Thanks"], ["en", "must"], ["pt", "dever."],
+    ["pt", "Evite:"], ["en", "I am agree"], ["pt", "Prefira:"], ["en", "I agree"],
+  ]);
 });

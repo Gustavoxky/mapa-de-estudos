@@ -5,7 +5,9 @@ import { converter, type Secao } from "@/lib/markdown";
 
 export type Cartao = { id: string; pergunta: string; resposta: string };
 /** Cada grupo de trilhas tem uma cor, a mesma em todo o app. */
-export type Cor = "ambar" | "menta" | "lilas" | "azul";
+export type Cor = "ambar" | "menta" | "lilas" | "azul" | "rosa";
+/** Nestas trilhas, *itálico* é sempre inglês: ganha marcação de idioma e voz própria. */
+export const EM_INGLES = new Set(["ingles"]);
 export type Aula = { id: string; nome: string; html: string; secoes: Secao[]; texto: string; cartoes: Cartao[] };
 export type Trilha = { id: string; nome: string; projeto: string; grupo: string; cor: Cor; aulas: Aula[] };
 
@@ -14,6 +16,7 @@ const GRUPOS: [string, Cor, string[]][] = [
   ["Temas novos que sugiro", "menta", ["futuro"]],
   ["Para ir mais fundo", "lilas", ["staff", "especialista", "fundamentos", "pesquisa"]],
   ["Matemática", "azul", ["matematica", "matematica-ia", "problemas-abertos", "pesquisa-matematica"]],
+  ["Idiomas", "rosa", ["ingles"]],
 ];
 
 /** Divide nos títulos "## ", ignorando os que estão dentro de blocos de código. */
@@ -39,7 +42,7 @@ export function lerAulas(trilha: string, markdown: string): Aula[] {
       pergunta: m[1]!,
       resposta: m[2]!,
     }));
-    return { id, nome: secao.slice(0, fim), ...converter(texto), texto, cartoes };
+    return { id, nome: secao.slice(0, fim), ...converter(texto, EM_INGLES.has(trilha)), texto, cartoes };
   });
 }
 

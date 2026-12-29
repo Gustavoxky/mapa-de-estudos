@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { executar, parar, precisaCarregar, type Fim, type Linguagem } from "@/lib/sandbox";
+import type { Resultado } from "@/lib/conferir";
+import { executar, parar, precisaCarregar, type Linguagem } from "@/lib/sandbox";
 
 type Props = {
   linguagem: Linguagem;
@@ -9,24 +10,26 @@ type Props = {
   aoMudar: (codigo: string) => void;
   aoFechar?: () => void;
   executarAoAbrir?: boolean;
+  /** Nos exercícios: corrige o código. Vira a ação principal. */
+  conferir?: (codigo: string, escrever: (texto: string) => void) => Promise<Resultado>;
 };
 const NOMES = { python: "Python", sql: "PostgreSQL" };
 
-export function Executor({ linguagem, original, codigo, aoMudar, aoFechar, executarAoAbrir }: Props) {
+export function Executor({ linguagem, original, codigo, aoMudar, aoFechar, executarAoAbrir, conferir }: Props) {
   const [estado, setEstado] = useState<"parado" | "carregando" | "rodando">("parado");
   const [saida, setSaida] = useState<string | null>(null);
-  const [fim, setFim] = useState<Fim | null>(null);
+  const [fim, setFim] = useState<Resultado | null>(null);
   const editor = useRef<HTMLTextAreaElement>(null);
   const sairComTab = useRef(false);
   const vivo = useRef(true);
   const id = useId();
 
-  const rodar = async () => {
+  const rodar = async (acao: NonNullable<Props["conferir"]> = (c, escrever) => executar(linguagem, c, escrever)) => {
     let texto = "";
     setSaida("");
     setFim(null);
     setEstado(precisaCarregar(linguagem) ? "carregando" : "rodando");
-    const resultado = await executar(linguagem, codigo, (parte) => {
+    const resultado = await acao(codigo, (parte) => {
       texto += parte;
       if (vivo.current) { setSaida(texto); setEstado("rodando"); }
     });
@@ -47,7 +50,7 @@ export function Executor({ linguagem, original, codigo, aoMudar, aoFechar, execu
   const teclar = (e: KeyboardEvent<HTMLTextAreaElement>) => {
     const { value, selectionStart: i } = e.currentTarget;
     const inserir = (texto: string) => { e.preventDefault(); document.execCommand("insertText", false, texto); };
-    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (estado === "parado") void rodar(); }
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (estado === "parado") void rodar(conferir); }
     else if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       const linha = value.slice(value.lastIndexOf("\n", i - 1) + 1, i);
       const recuo = /^ */.exec(linha)![0] + (linguagem === "python" && linha.trimEnd().endsWith(":") ? "    " : "");
@@ -64,17 +67,24 @@ export function Executor({ linguagem, original, codigo, aoMudar, aoFechar, execu
         aria-describedby={`${id}-ajuda`} />
       <div className="comandos">
         {estado === "parado"
-          ? <button type="button" className="principal" onClick={rodar}>Executar</button>
+          ? (
+            <>
+              {conferir && <button type="button" className="principal" onClick={() => rodar(conferir)}>Conferir</button>}
+              <button type="button" className={conferir ? undefined : "principal"} onClick={() => rodar()}>Executar</button>
+            </>
+          )
           : <button type="button" className="principal" onClick={() => parar(linguagem)}>Parar</button>}
         <button type="button" onClick={() => aoMudar(original)} disabled={codigo === original}>Restaurar</button>
         {aoFechar && <button type="button" onClick={aoFechar}>Fechar</button>}
-        <small id={`${id}-ajuda`}>Ctrl ou ⌘ + Enter executa. Esc e depois Tab sai do editor.</small>
+        <small id={`${id}-ajuda`}>{`Ctrl ou ⌘ + Enter ${conferir ? "confere" : "executa"}. Esc e depois Tab sai do editor.`}</small>
       </div>
       <div role="status" className="situacao">
         {estado === "carregando" && `Preparando o ${NOMES[linguagem]}. A primeira vez demora alguns segundos.`}
         {estado === "rodando" && "Executando…"}
         {fim === "ok" && "Terminou sem erros."}
         {fim === "erro" && "Terminou com erro."}
+        {fim === "passou" && "Certo! Todos os testes passaram."}
+        {fim === "falhou" && "Ainda não. Veja abaixo o que cada teste esperava."}
         {fim === "parado" && "Parado."}
       </div>
       {!!saida && <pre className="saida" data-fim={fim ?? undefined} tabIndex={0} aria-label="Resultado"><code>{saida.trimEnd()}</code></pre>}
