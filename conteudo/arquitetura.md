@@ -34,6 +34,21 @@ Escolha **três**. Quem pede quinze não priorizou, e cada qualidade custa outra
 
 O **monólito modular** é o ponto de partida recomendado para quase todo produto novo. Os limites que você descobrir nele mostram onde cortar depois, se for preciso.
 
+```mermaid
+%% No monólito modular, os limites existem dentro de um só processo. Em microsserviços, os mesmos limites passam pela rede.
+flowchart TD
+  subgraph mono[Monólito modular: uma publicação]
+    V1[Vendas] -->|chamada de função| E1[Estoque]
+    V1 -->|tabelas de vendas| D1[(Um banco)]
+    E1 -->|tabelas de estoque| D1
+  end
+  subgraph micro[Microsserviços: duas publicações]
+    V2[Vendas] -->|rede: pode falhar| E2[Estoque]
+    V2 --> D2[(Banco de vendas)]
+    E2 --> D3[(Banco de estoque)]
+  end
+```
+
 ### Acoplamento tem graus
 
 Não basta dizer "acoplado". Dois componentes podem depender um do outro por:
@@ -49,6 +64,19 @@ Quanto mais forte o acoplamento, mais **perto** as partes devem ficar. Forte den
 ### Dependências apontam para o que é estável
 
 As regras do negócio não devem conhecer banco, tela ou fornecedor. O núcleo define a interface de que precisa, e a borda a implementa. É a ideia por trás dos nomes hexagonal, limpa e cebola. Vale quando há regras de verdade; em um cadastro simples, só cria arquivos.
+
+```mermaid
+%% As setas de dependência entram no núcleo. O banco e o fornecedor implementam interfaces que o núcleo define.
+flowchart TD
+  subgraph nucleo[Núcleo: não conhece nada de fora]
+    R[Regras do negócio] --> P[Interface: guardar pedido]
+    R --> C[Interface: cobrar]
+  end
+  T[Tela web] --> R
+  X[Testes] --> R
+  P <-.-|implementa| B[Adaptador do PostgreSQL]
+  C <-.-|implementa| F[Adaptador do provedor]
+```
 
 ### Pratique
 
@@ -122,11 +150,26 @@ O modelo **C4** funciona como um mapa com zoom:
 
 Os dois primeiros bastam na maioria dos casos.
 
+```mermaid
+%% Nível 1, contexto: o sistema é uma caixa só, com quem o usa e os sistemas de que depende.
+flowchart TD
+  C([Cliente]) -->|compra pelo site| S[Sistema de pedidos]
+  A([Atendente]) -->|consulta e corrige| S
+  S -->|cobra| P[Provedor de pagamento]
+  S -->|envia avisos| M[Serviço de e-mail]
 ```
-[Cliente] ──compra pelo site──► [Loja web] ──HTTPS/JSON──► [API de pedidos]
-                                                            │ SQL      │ publica "pedido criado"
-                                                            ▼          ▼
-                                                       [Banco]      [Fila] ──► [Cobrança] ──► (Provedor)
+
+```mermaid
+%% Nível 2, contêineres: a mesma caixa aberta, mostrando o que roda separado e como cada parte conversa.
+flowchart TD
+  subgraph sis[Sistema de pedidos]
+    L[Loja web] -->|HTTPS com JSON| A[API de pedidos]
+    A -->|SQL| B[(Banco)]
+    A -->|publica pedido criado| F[[Fila]]
+    F --> K[Cobrança]
+  end
+  C([Cliente]) -->|compra pelo site| L
+  K -->|HTTPS| P[Provedor de pagamento]
 ```
 
 ### Regras para um diagrama que se explica
@@ -177,7 +220,25 @@ INSERT INTO eventos (id, tipo, corpo) VALUES ('e-9', 'pedido_criado', '{"id":42}
 COMMIT;
 ```
 
+```sql saida
+SELECT id, total FROM pedidos WHERE id = 42;
+SELECT id, tipo, corpo, publicado FROM eventos;
+```
+
 O preço: o processo pode publicar e cair antes de anotar, então a mensagem pode chegar **duas vezes**. Daí o padrão seguinte ser obrigatório.
+
+```mermaid
+%% Com a caixa de saída, o dado e o evento são gravados na mesma transação. Publicar vira um passo à parte, que pode ser repetido.
+flowchart TD
+  S[Serviço] -->|uma só transação| B
+  subgraph B[Banco do serviço]
+    P[(pedidos)]
+    E[(eventos)]
+  end
+  E -->|lê os não publicados| R[Publicador]
+  R -->|publica e depois anota| F[[Fila]]
+  F -->|pode chegar duas vezes| C[Consumidor idempotente]
+```
 
 ### Idempotência
 
@@ -190,6 +251,11 @@ UPDATE saldos SET valor = valor - 300 WHERE conta = 7;
 COMMIT;
 ```
 
+```sql saida
+SELECT * FROM processadas;
+SELECT * FROM saldos WHERE conta = 7;
+```
+
 "Entrega exatamente uma vez" na prática é entrega repetida com processamento idempotente.
 
 ### Saga
@@ -200,6 +266,24 @@ Uma compra envolve pedido, pagamento e estoque, cada um com seu banco. Sem trans
 - **Orquestração**: um coordenador guarda o estado e manda. Mais fácil de entender e de consertar.
 
 Compensar não é desfazer: um e-mail enviado não volta. Deixe os passos irreversíveis para o **fim**.
+
+```mermaid
+%% Uma saga orquestrada: o estoque falha, e o coordenador compensa o que já tinha sido feito.
+sequenceDiagram
+  participant C as Coordenador
+  participant P as Pedido
+  participant G as Pagamento
+  participant E as Estoque
+  C->>P: criar pedido
+  P-->>C: criado
+  C->>G: cobrar
+  G-->>C: aprovado
+  C->>E: reservar
+  E-->>C: sem estoque
+  Note over C,E: daqui em diante, compensar
+  C->>G: estornar
+  C->>P: cancelar
+```
 
 ### Catálogo curto
 
@@ -248,6 +332,14 @@ Em uma loja, "produto" é uma foto e um preço para vendas, um volume e um peso 
 
 Um **contexto delimitado** é a região em que cada palavra tem um só significado. Dentro dele, equipe, código e conversa usam os mesmos termos: é a **linguagem ubíqua**. Se o especialista diz "suspender" e o código diz `setFlag2`, há uma tradução, e traduções perdem informação.
 
+```mermaid
+%% O mesmo produto em três contextos: só o código em comum liga os três modelos.
+flowchart TD
+  K([código do produto]) --- V[Vendas: foto, preço, descrição]
+  K --- L[Logística: volume, peso]
+  K --- F[Financeiro: código fiscal]
+```
+
 ### Onde investir
 
 | Subdomínio | O que é | O que fazer |
@@ -275,6 +367,16 @@ Escrever o próprio sistema de login e comprar pronto o cálculo que diferencia 
 - **Camada anticorrupção**: você traduz na borda para proteger seu modelo. Use com legado e fornecedores.
 - **Núcleo compartilhado**: dois times dividem código. Só funciona com muita proximidade.
 
+```mermaid
+%% Um exemplo de mapa de contextos: cada seta diz que tipo de relação existe entre os times.
+flowchart TD
+  C[Catálogo] -->|fornecedor| V[Vendas]
+  V -->|fornecedor| L[Logística]
+  V --> A{{Camada anticorrupção}}
+  A -->|traduz| G[Legado fiscal]
+  L -->|conformista| T[Transportadora]
+```
+
 ### Dentro do contexto
 
 - **Entidade**: tem identidade, mesmo que tudo mude. Uma conta.
@@ -294,6 +396,19 @@ class Pedido:                      # raiz do agregado
         if len(self._itens) >= self.LIMITE:
             raise RegraVioladaError("limite de itens")
         self._itens.append(item)
+```
+
+```python saida
+class RegraVioladaError(Exception): pass
+
+pedido = Pedido()
+for n in range(50):
+    pedido.adicionar(f"item {n}")
+print("itens:", len(pedido._itens))
+try:
+    pedido.adicionar("mais um")
+except RegraVioladaError as e:
+    print("recusado:", e)
 ```
 
 Um agregado por transação, e **pequeno**: grande demais, ele cria disputa entre usuários. Referencie outros agregados pelo identificador, não pelo objeto.
@@ -348,6 +463,21 @@ Idempotency-Key: 7f3c-…
 ```
 
 Guarde a chave, um resumo do corpo e a resposta. Mesma chave com corpo diferente é erro do cliente, não uma repetição.
+
+```mermaid
+%% A resposta se perde, o cliente repete com a mesma chave, e a cobrança acontece uma vez só.
+sequenceDiagram
+  participant C as Cliente
+  participant A as API
+  participant B as Banco
+  C->>A: pagar, chave 7f3c
+  A->>B: grava tudo junto
+  Note over C,A: a resposta se perde na rede
+  C->>A: repete, chave 7f3c
+  A->>B: a chave já existe?
+  B-->>A: sim, com a resposta
+  A-->>C: a mesma resposta
+```
 
 ### Listas
 
@@ -456,6 +586,21 @@ print(em_ciclo)      # ['agenda', 'cobranca', 'convenios']
 
 Coloque a verificação na CI. Se já houver ciclos, grave a lista atual e faça o teste falhar apenas quando ela **crescer**. Exigir zero no primeiro dia só faz o teste ser desligado.
 
+```mermaid
+%% À esquerda, três módulos em ciclo, que só mudam juntos. À direita, o ciclo foi quebrado: a cobrança avisa por evento.
+flowchart TD
+  subgraph antes[Com ciclo]
+    A1[Agenda] --> B1[Cobrança]
+    B1 --> C1[Convênios]
+    C1 --> A1
+  end
+  subgraph depois[Sem ciclo]
+    A2[Agenda] --> B2[Cobrança]
+    B2 --> C2[Convênios]
+    B2 -.->|publica evento| E2[[Eventos]]
+  end
+```
+
 ### Quem depende e de quem se depende
 
 Para cada módulo, conte quantos o usam (**entrada**) e quantos ele usa (**saída**). A instabilidade é `saída ÷ (entrada + saída)`:
@@ -555,6 +700,21 @@ No primeiro, uma mudança na agenda toca quatro pastas, e tudo é visível a tod
 
 A segunda é a mais violada e a mais importante. Código se separa em uma semana; dados misturados levam um ano.
 
+```mermaid
+%% Cada módulo tem uma porta e suas próprias tabelas. A chamada passa pela porta, e o aviso de volta é um evento.
+flowchart TD
+  subgraph agenda[Módulo agenda]
+    A1[api.py] --> A2[_regras.py]
+    A2 --> A3[(tabelas da agenda)]
+  end
+  subgraph cobranca[Módulo cobrança]
+    B1[api.py] --> B2[_regras.py]
+    B2 --> B3[(tabelas da cobrança)]
+  end
+  A2 -->|só pela porta| B1
+  A1 <-.-|evento: guia paga| B2
+```
+
 ### Impor, não pedir
 
 ```python
@@ -611,6 +771,16 @@ Código confuso, separado pela rede, continua confuso e ganha falhas parciais.
 
 A ordem segura: feche a porta; separe os **dados**, ainda no mesmo processo; troque chamadas diretas por mensagens onde a resposta não é necessária; só então mova para outro processo. Em cada passo, dá para parar e já ter ganhado algo.
 
+```mermaid
+%% A ordem segura de extração. Em qualquer passo dá para parar e já ter ganhado algo.
+flowchart TD
+  A[1. Fechar a porta do módulo] --> B[2. Separar os dados, no mesmo processo]
+  B --> C[3. Trocar chamadas por mensagens onde não se espera resposta]
+  C --> D{{Há motivo medido?}}
+  D -->|sim| E[4. Mover para outro processo]
+  D -->|não| F([Parar aqui])
+```
+
 ### Pratique
 
 O módulo de cobrança faz um `JOIN` com a tabela de pacientes para imprimir o nome na fatura. Alguém diz que a regra "cada tabela tem um dono" é purismo. O que você responde, e como resolve?
@@ -653,6 +823,28 @@ Um "evento" chamado `EnviarEmail` é um comando disfarçado. O nome importa porq
 
 Regra prática: inclua o que era verdade **no momento do fato** e que os ouvintes conhecidos usam. Não publique a linha da tabela.
 
+```mermaid
+%% Evento magro: leva só o número, e quem ouve volta a perguntar ao emissor.
+sequenceDiagram
+  participant P as Pedidos
+  participant F as Fila
+  participant E as Entrega
+  P->>F: pedido 42 criado
+  F->>E: pedido 42 criado
+  E->>P: qual o endereço do 42?
+  P-->>E: endereço
+```
+
+```mermaid
+%% Evento gordo: leva os dados, e quem ouve trabalha sozinho.
+sequenceDiagram
+  participant P as Pedidos
+  participant F as Fila
+  participant E as Entrega
+  P->>F: 43 criado, endereço X
+  F->>E: 43 criado, endereço X
+```
+
 ### Ordem
 
 As filas particionadas garantem ordem só **dentro de uma partição**. Escolha a chave pela regra que precisa de ordem, em geral o identificador do agregado. Duas consequências:
@@ -667,6 +859,17 @@ Sempre que possível, dispense a ordem: carregue uma **versão** no evento e ign
 Um evento que sempre falha trava a partição inteira. Depois de algumas tentativas, mova-o para uma fila de **mortas**. Ela exige três coisas que costumam faltar: alerta, dono e um jeito de reprocessar. Sem isso, é uma lixeira.
 
 E pense na ordem: se o evento 7 da conta X foi para a fila de mortas, aplicar o 8 pode ser errado. Nesse caso, separe a **conta** inteira, não o evento.
+
+```mermaid
+%% O caminho de uma mensagem que falha: poucas tentativas e, depois, uma fila com alerta e dono.
+flowchart TD
+  F[[Fila principal]] --> C[Consumidor]
+  C --> Q{{Deu certo?}}
+  Q -->|sim| K([Confirmada])
+  Q -->|não, 5 vezes| M[[Fila de mortas]]
+  F <---|nova tentativa, com espera crescente| Q
+  M --> A[Alerta para o dono, que corrige e reprocessa]
+```
 
 ### Mudar o formato
 
@@ -706,6 +909,17 @@ Quando só falta saber quem mudou o quê, uma tabela de auditoria resolve por um
 
 O **laboratório 13** faz você construir contas assim: conversão de eventos antigos, disputa entre dois saques, instantâneos e projeções que podem ser refeitas.
 
+```mermaid
+%% O log de eventos é a verdade. As visões são derivadas dele e podem ser refeitas do zero.
+flowchart TD
+  C[Comando: sacar 50] --> V{{Saldo permite?}}
+  V -->|não| R([Recusado])
+  V -->|sim| L[(Log de eventos)]
+  L --> S[Projeção: saldo atual]
+  L --> E[Projeção: extrato]
+  L --> M[Projeção nova, criada depois]
+```
+
 ### Enxergar o fluxo
 
 Leve em cada mensagem um identificador da **operação** e o da mensagem que a **causou**. Com os dois, dá para desenhar a árvore do que aconteceu. Mantenha também um catálogo: evento, dono, quem ouve. Sem ele, ninguém tem coragem de remover nada.
@@ -744,6 +958,21 @@ Em um software vendido por assinatura, a mesma instalação atende centenas de e
 | Um banco, ou ambiente, por cliente | Forte | Alto | Uma vez por cliente, com frota para gerir |
 
 Comece pelo compartilhado e ofereça o separado como plano caro para quem exige. O **mesmo código** deve servir aos dois: um cadastro diz em qual banco cada cliente está.
+
+```mermaid
+%% As três formas de separar clientes, da mais barata à mais isolada: por uma coluna, por um esquema ou por um banco próprio.
+flowchart TD
+  subgraph a[Tabelas compartilhadas]
+    A1[Clientes A e B] --> A2[(empresa_id)]
+  end
+  subgraph b[Um esquema por cliente]
+    B1[Clientes A e B] --> B2[(esquemas A e B)]
+  end
+  subgraph c[Um banco por cliente]
+    C1[Cliente A] --> C2[(Banco A)]
+    C3[Cliente B] --> C4[(Banco B)]
+  end
+```
 
 ### Não confie na memória do programador
 
@@ -850,6 +1079,16 @@ Cada passo é uma publicação e permite voltar **um** passo. Entre o 4 e o 6, e
 
 A mesma dança serve para APIs, eventos, configurações e chaves de cifra. A regra geral: **primeiro quem lê aprende o formato novo; só depois alguém o escreve**.
 
+```mermaid
+%% Os seis passos. Até o quinto dá para voltar um passo; depois de remover a coluna, não.
+flowchart TD
+  A[1. Criar a coluna nova] <--> B[2. Gravar nas duas]
+  B <--> C[3. Preencher o passado]
+  C <--> D[4. Ler da nova, gravar nas duas]
+  D <--> E[5. Gravar só na nova]
+  E ==>|sem volta| F[6. Remover a antiga]
+```
+
 ### Conferir que as versões convivem
 
 ```python
@@ -891,7 +1130,13 @@ CREATE INDEX CONCURRENTLY i_origem ON pedidos (origem);   -- fora de transação
 
 ALTER TABLE pedidos ADD CONSTRAINT origem_ok
   CHECK (origem IS NOT NULL) NOT VALID;           -- vale só para o que for gravado agora
+UPDATE pedidos SET origem = 'site' WHERE origem IS NULL;   -- em produção, em lotes
 ALTER TABLE pedidos VALIDATE CONSTRAINT origem_ok;  -- confere o passado sem parar as escritas
+```
+
+```sql saida
+SELECT id, total, origem FROM pedidos ORDER BY id;
+SELECT conname AS regra, convalidated AS validada FROM pg_constraint WHERE conname = 'origem_ok';
 ```
 
 Preencha milhões de linhas em lotes de alguns milhares, com pausa, observando o atraso das réplicas.
@@ -915,6 +1160,18 @@ Para substituir uma peça importante, como o cálculo de frete:
 3. Rode as duas, **respondendo com a antiga**, e registre as diferenças.
 4. Investigue cada diferença. Algumas serão defeitos antigos dos quais alguém depende.
 5. Vire aos poucos, e apague a antiga.
+
+```mermaid
+%% Execução em paralelo: a antiga responde, a nova só é comparada.
+flowchart TD
+  P([Pedido]) --> I[Interface de frete]
+  I --> A[Cálculo antigo]
+  I -.->|cópia do pedido| N[Cálculo novo]
+  A -->|responde| R([Resposta ao cliente])
+  A -.-> C[Comparador]
+  N -.-> C
+  C --> D[(Diferenças a investigar)]
+```
 
 ### Pratique
 
@@ -1071,6 +1328,27 @@ Ficaram de fora, por escrito: escala dez vezes maior e operação em vários pa�
 **ADR 3. `consultas` vira três coisas.** Horário na Agenda, atendimento no Prontuário, guia no Faturamento. É a decisão mais cara e a que destrava as outras. Feita por expandir e contrair, um leitor por vez.
 
 **ADR 4. Regras de convênio viram dados.** Tabelas com vigência, testadas com guias reais, sem nomes. Consequência ruim: alguém precisa ser dono da tela que as edita.
+
+```mermaid
+%% Antes: quatro partes do sistema disputam a mesma tabela.
+flowchart TD
+  A1[Agenda] --> X[(consultas)]
+  A2[Prontuário] --> X
+  A3[Faturamento] --> X
+  A4[Relatórios] --> X
+```
+
+```mermaid
+%% Depois: três tabelas, cada uma com um dono, e os relatórios saem para a réplica.
+flowchart TD
+  B1[Agenda] --> Y1[(horários)]
+  B2[Prontuário] --> Y2[(atendimentos)]
+  B3[Faturamento] --> Y3[(guias)]
+  Y1 -.-> R[(Réplica de leitura)]
+  Y2 -.-> R
+  Y3 -.-> R
+  R --> B4[Relatórios]
+```
 
 ### A ordem
 

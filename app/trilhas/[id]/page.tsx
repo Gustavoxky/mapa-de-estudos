@@ -22,12 +22,12 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Pagina(props: Props) {
   const trilha = await achar(props);
   return (
-    <>
-      <Link className="volta" href="/">Voltar ao mapa</Link>
+    <div className="coluna trilha" data-cor={trilha.cor}>
+      <p><Link href="/">Voltar ao mapa</Link></p>
       <h1>{trilha.nome}</h1>
-      {trilha.projeto && <div className="proj"><b className="f">Projeto da trilha</b><p>{trilha.projeto}</p></div>}
+      {trilha.projeto && <div className="projeto"><b>Projeto da trilha</b><p>{trilha.projeto}</p></div>}
       <h2>Aulas</h2>
-      <div className="lista"><ListaAulas aulas={trilha.aulas.map(({ id, nome }) => ({ id, nome }))} /></div>
-    </>
+      <ListaAulas aulas={trilha.aulas.map((a) => ({ id: a.id, nome: a.nome, cartoes: a.cartoes.length }))} />
+    </div>
   );
 }

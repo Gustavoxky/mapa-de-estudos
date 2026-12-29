@@ -6,7 +6,7 @@ export function BotaoConcluir({ aula }: { aula: string }) {
   const progresso = useProgresso();
   const feita = progresso !== null && aulaFeita(progresso, aula);
   return (
-    <button className="b" onClick={() => mudarProgresso((p) => alternarAula(p, aula, Date.now()))}>
+    <button className={feita ? "botao leve" : "botao"} onClick={() => mudarProgresso((p) => alternarAula(p, aula, Date.now()))}>
       {feita ? "Desmarcar conclusão" : "Concluir e revisar os cartões depois"}
     </button>
   );

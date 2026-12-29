@@ -1,11 +1,18 @@
+import { existsSync, readFileSync } from "node:fs";
 import { expect, test as base } from "@playwright/test";
 
 /** Todo teste falha se a página registrar um erro, inclusive de hidratação. */
+const RAIZ = process.env.RAIZ ?? "";
 const test = base.extend<{ semErros: void }>({
+  page: async ({ page }, use) => {
+    const ir = page.goto.bind(page);
+    page.goto = (url, opcoes) => ir(RAIZ + url, opcoes);
+    await use(page);
+  },
   semErros: [async ({ page }, use) => {
     const erros: string[] = [];
     page.on("pageerror", (e) => erros.push(e.message));
-    page.on("console", (m) => { if (m.type() === "error" && !m.text().includes("404")) erros.push(m.text()); });
+    page.on("console", (m) => { if (m.type() === "error" && !/404|example\.com/.test(m.text())) erros.push(m.text()); });
     await use();
     expect(erros).toEqual([]);
   }, { auto: true }],
@@ -14,8 +21,8 @@ const test = base.extend<{ semErros: void }>({
 test("do mapa à revisão, com o progresso guardado", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /^Pentest/ }).click();
-  await page.locator(".folha").first().click();
-  await expect(page).toHaveURL(/\/aulas\/pentest-1$/);
+  await page.locator(".painel li a").first().click();
+  await expect(page).toHaveURL(/\/aulas\/pentest-1\/?$/);
   await page.getByRole("button", { name: /^Concluir/ }).click();
   await page.reload();
   await expect(page.getByRole("button", { name: "Desmarcar conclusão" })).toBeVisible();
@@ -33,15 +40,15 @@ test("do mapa à revisão, com o progresso guardado", async ({ page }) => {
 test("busca sem acento, abre a aula e volta", async ({ page }) => {
   await page.goto("/plano");
   await page.getByRole("searchbox").pressSequentially("monolito modular", { delay: 20 });
-  await expect(page).toHaveURL("/busca?q=monolito%20modular");
-  await page.locator(".folha").first().click();
+  await expect(page).toHaveURL(/\/busca\/?\?q=monolito%20modular$/);
+  await page.locator(".item").first().click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Monólito modular na prática");
   await expect(page.getByRole("searchbox")).toHaveValue("");
   await page.goBack();
-  await expect(page.locator(".folha").first()).toContainText("Monólito modular na prática");
+  await expect(page.locator(".item").first()).toContainText("Monólito modular na prática");
   await expect(page.getByRole("searchbox")).toHaveValue("monolito modular");
   await page.goBack();
-  await expect(page).toHaveURL("/plano");
+  await expect(page).toHaveURL(/\/plano\/?$/);
 });
 
 test("abre um endereço de busca direto", async ({ page }) => {
@@ -53,7 +60,7 @@ test("abre um endereço de busca direto", async ({ page }) => {
 test("a aula é legível sem JavaScript", async ({ browser, baseURL }) => {
   const contexto = await browser.newContext({ javaScriptEnabled: false, baseURL });
   const page = await contexto.newPage();
-  await page.goto("/aulas/engenharia-9");
+  await page.goto(`${RAIZ}/aulas/engenharia-9`);
   await expect(page).toHaveTitle("SQL que responde perguntas · Mapa de estudos");
   await expect(page.getByRole("heading", { name: "Quatro armadilhas" })).toBeVisible();
   await contexto.close();
@@ -66,27 +73,58 @@ test("endereço desconhecido devolve 404 em português", async ({ page }) => {
 });
 
 test("envia cabeçalhos de proteção", async ({ request }) => {
+  test.skip(!!RAIZ, "o GitHub Pages não aceita cabeçalhos próprios");
   const h = (await request.get("/")).headers();
   expect(h["x-content-type-options"]).toBe("nosniff");
   expect(h["x-frame-options"]).toBe("DENY");
   expect(h["x-powered-by"]).toBeUndefined();
 });
 
-test("o mapa liga o tema aberto às aulas no computador", async ({ page }, info) => {
+test("as aulas ficam ao lado das trilhas no computador e abaixo no celular", async ({ page }, info) => {
   await page.goto("/");
-  const linhas = page.locator(".mapa path.on");
-  if (info.project.name === "celular") {
-    await expect(page.locator(".mapa > svg")).toBeHidden();
-    const tema = await page.locator(".tema.on").boundingBox(), folha = await page.locator(".folha").first().boundingBox();
-    expect(folha!.y).toBeGreaterThan(tema!.y);
-  } else {
-    await expect(linhas).toHaveCount(1 + (await page.locator(".folha").count()));
+  await page.getByRole("button", { name: /^Pentest/ }).click();
+  const tema = (await page.locator(".tema.on").boundingBox())!, painel = (await page.locator(".painel").boundingBox())!;
+  if (info.project.name === "celular") expect(painel.y).toBeGreaterThanOrEqual(tema.y + tema.height);
+  else {
+    expect(painel.x).toBeGreaterThan(tema.x + tema.width);
+    await page.getByRole("button", { name: /^Pesquisa e criação/ }).click();
+    await expect(page.locator(".painel li")).toHaveCount(9);
+    await expect(page.locator(".painel")).toBeInViewport({ ratio: 0.99 });
+    await page.keyboard.press("End");
+    await expect.poll(async () => (await page.locator(".painel h3").boundingBox())!.y).toBeGreaterThan(64);
   }
+});
+
+test("é escuro mesmo se o aparelho preferir claro", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const [r, g, b] = await page.evaluate(() => getComputedStyle(document.body).backgroundColor.match(/\d+/g)!.map(Number));
+  expect(Math.max(r!, g!, b!)).toBeLessThan(60);
+  await expect(page.locator('meta[name="theme-color"]')).toHaveCount(1);
+});
+
+test("o índice leva à seção, sem escondê-la sob o cabeçalho", async ({ page }, info) => {
+  await page.goto("/aulas/engenharia-9");
+  if (info.project.name === "celular") await page.locator("summary", { hasText: "Nesta aula" }).click();
+  await page.getByRole("navigation", { name: "Nesta aula" }).getByRole("link", { name: "Funções de janela" }).click();
+  await expect(page).toHaveURL(/#funcoes-de-janela$/);
+  const titulo = page.getByRole("heading", { name: "Funções de janela" });
+  await expect(titulo).toBeInViewport();
+  const topo = (await titulo.boundingBox())!.y, barra = (await page.locator("body > header").boundingBox())!;
+  expect(topo).toBeGreaterThanOrEqual(barra.y + barra.height);
+});
+
+test("o teclado pula direto para o conteúdo", async ({ page }) => {
+  await page.goto("/plano");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Pular para o conteúdo" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
 });
 
 for (const parte of [0, 1, 2]) {
   test(`nenhuma página estoura a largura (${parte + 1} de 3)`, async ({ page, request }) => {
-    const aulas: { id: string }[] = await (await request.get("/busca.json")).json();
+    const aulas: { id: string }[] = await (await request.get(`${RAIZ}/busca.json`)).json();
     const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados"];
     const largas = [];
     for (const url of [...fixas, ...aulas.filter((_, i) => i % 3 === parte).map((a) => `/aulas/${a.id}`)]) {
@@ -96,3 +134,136 @@ for (const parte of [0, 1, 2]) {
     expect(largas).toEqual([]);
   });
 }
+
+const comAudio = existsSync("public/audio/indice.json")
+  ? Object.entries(JSON.parse(readFileSync("public/audio/indice.json", "utf8")) as Record<string, { duracao: number; capitulos: { inicio: number }[] }>) : [];
+
+test("ouve a aula, pula de parte e retoma de onde parou", async ({ page }) => {
+  test.skip(!comAudio.length, "sem áudios gerados: npm run audio");
+  const [id, { capitulos }] = comAudio[0]!;
+  await page.goto(`/aulas/${id}`);
+  await page.getByRole("button", { name: /^Ouvir a aula/ }).click();
+  const agora = () => page.locator("audio").evaluate((a: HTMLAudioElement) => a.currentTime);
+  await expect(page.getByRole("button", { name: "Pausar" })).toBeVisible();
+  await expect.poll(agora).toBeGreaterThan(0.3);
+  await page.getByLabel("Velocidade").selectOption("1.5");
+  await page.getByLabel("Parte da aula").selectOption("1");
+  await expect.poll(agora).toBeGreaterThan(capitulos[1]!.inicio);
+  expect(await page.locator("audio").evaluate((a: HTMLAudioElement) => a.playbackRate)).toBe(1.5);
+  await page.getByRole("button", { name: "Pausar" }).click();
+  await page.reload();
+  await page.getByRole("button", { name: /^Ouvir a aula/ }).click();
+  await expect.poll(agora).toBeGreaterThan(capitulos[1]!.inicio - 1);
+  await expect(page.getByLabel("Velocidade")).toHaveValue("1.5");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});
+
+test("ao terminar, segue para a próxima aula e continua tocando", async ({ page }) => {
+  const par = comAudio.find(([id]) => comAudio.some(([o]) => o === id.replace(/\d+$/, (n) => String(Number(n) + 1))));
+  test.skip(!par, "sem duas aulas seguidas em áudio");
+  await page.goto(`/aulas/${par![0]}`);
+  await page.getByRole("button", { name: /^Ouvir a aula/ }).click();
+  await page.locator("audio").evaluate((a: HTMLAudioElement) => new Promise<void>((r) => {
+    const ir = () => { a.currentTime = a.duration - 0.5; r(); };
+    if (a.readyState) ir(); else a.onloadedmetadata = ir;
+  }));
+  await expect(page).not.toHaveURL(new RegExp(`${par![0]}/?$`));
+  await expect(page.getByRole("button", { name: "Pausar" })).toBeVisible();
+});
+
+test("executa e altera o exemplo de uma aula", async ({ page }) => {
+  await page.goto("/aulas/problemas-abertos-2");
+  await page.getByRole("button", { name: "Executar e editar" }).click();
+  await expect(page.getByLabel("Resultado")).toContainText("(111, 9232)", { timeout: 20_000 });
+  const editor = page.getByLabel("Código em Python");
+  await editor.fill("for i in range(2):");
+  await editor.press("End");
+  await editor.press("Enter");
+  await editor.pressSequentially("print('volta', i)");
+  await editor.press("ControlOrMeta+Enter");
+  await expect(page.getByLabel("Resultado")).toHaveText("volta 0\nvolta 1");
+  await page.getByRole("button", { name: "Restaurar" }).click();
+  await expect(editor).toHaveValue(/def collatz/);
+  await page.getByRole("button", { name: "Fechar" }).click();
+  await expect(page.getByRole("button", { name: "Executar e editar" })).toBeVisible();
+});
+
+test("o sandbox para um laço infinito, mostra o erro e não acessa a internet", async ({ page }) => {
+  await page.goto("/sandbox");
+  const editor = page.getByLabel("Código em Python");
+  const rodar = async (codigo: string) => { await editor.fill(codigo); await page.getByRole("button", { name: "Executar", exact: true }).click(); };
+  await rodar("print('começou')\nwhile True: pass");
+  await expect(page.getByLabel("Resultado")).toContainText("começou", { timeout: 20_000 });
+  await page.getByRole("button", { name: "Parar", exact: true }).click();
+  await expect(page.getByLabel("Resultado")).toContainText("Execução interrompida");
+  await rodar("x = 1\nprint(1 / 0)");
+  await expect(page.getByLabel("Resultado")).toContainText('File "sandbox.py", line 2', { timeout: 20_000 });
+  await rodar("from js import fetch\nr = await fetch('https://example.com', mode='no-cors')\nprint('saiu')");
+  await expect(page.getByText("Terminou com erro.")).toBeVisible();
+  await expect(page.getByLabel("Resultado")).not.toHaveText("saiu");
+});
+
+test("o banco recomeça a cada execução e o rascunho fica guardado", async ({ page }) => {
+  await page.goto("/sandbox");
+  await page.getByRole("button", { name: "SQL", exact: true }).click();
+  await page.getByLabel("Código em PostgreSQL").fill("DELETE FROM pedidos; SELECT count(*) AS n FROM pedidos;");
+  for (let vez = 0; vez < 2; vez++) {
+    await page.getByRole("button", { name: "Executar", exact: true }).click();
+    await expect(page.getByText("Terminou sem erros.")).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByLabel("Resultado")).toHaveText("DELETE: 4 linhas\nn\n-\n0\n(1 linha)");
+  }
+  await page.reload();
+  await expect(page.getByLabel("Código em PostgreSQL")).toHaveValue(/^DELETE FROM pedidos/);
+});
+
+for (const aba of ["Python", "SQL"]) {
+  test(`todos os exemplos em ${aba} executam`, async ({ page }, info) => {
+    test.skip(info.project.name !== "computador", "o motor é o mesmo no celular");
+    test.setTimeout(90_000);
+    await page.goto("/sandbox");
+    await page.getByRole("button", { name: aba, exact: true }).click();
+    const ids = await page.locator("[data-exemplo]").evaluateAll((os) => os.map((o) => (o as HTMLElement).dataset.exemplo!));
+    expect(ids.length).toBeGreaterThan(aba === "Python" ? 40 : 12);
+    const falhas: string[] = [];
+    for (const id of ids) {
+      await page.locator(`[data-exemplo="${id}"]`).click();
+      await page.getByRole("button", { name: "Executar", exact: true }).click();
+      await expect(page.locator(".situacao")).toHaveText(/^Terminou/, { timeout: 30_000 });
+      const saida = await page.getByLabel("Resultado").innerText();
+      if (!saida.trim() || /Nada foi impresso/.test(saida) || !/^(?!\w+: ok$).+/m.test(saida)) falhas.push(`${id}: não mostra resultado`);
+      if (!(await page.locator(".situacao").innerText()).includes("sem erros")) falhas.push(`${id}: ${await page.getByLabel("Resultado").innerText()}`);
+    }
+    expect(falhas).toEqual([]);
+  });
+}
+
+test("acha um exemplo pela lista do sandbox e protege o que foi escrito", async ({ page }) => {
+  await page.goto("/sandbox");
+  const editor = page.getByLabel("Código em Python");
+  await page.getByLabel("Filtrar exemplos").fill("construcoes guloso");
+  await page.getByRole("button", { name: /Uma busca honesta/ }).click();
+  await expect(editor).toHaveValue(/def guloso/);
+  await expect(editor).toBeInViewport();
+  await expect(page.getByRole("link", { name: "Buscar construções com IA" })).toBeVisible();
+  await editor.fill("meu = 1");
+  page.once("dialog", (d) => void d.dismiss());
+  await page.getByRole("button", { name: "Código livre" }).click();
+  await expect(editor).toHaveValue("meu = 1");
+  await page.getByLabel("Filtrar exemplos").fill("zzzz");
+  await expect(page.getByText("Nenhum exemplo com esse texto.")).toBeVisible();
+});
+
+test("mostra um resultado mesmo sem print, e o exemplo da aula traz a demonstração", async ({ page }) => {
+  await page.goto("/sandbox");
+  const editor = page.getByLabel("Código em Python");
+  for (const [codigo, saida] of [["1.0 + 1", "2.0"], ["x = 3\nnome = 'Ana'", "Nada foi impresso. Valores ao final:\nx = 3\nnome = 'Ana'"],
+    ["def f(): pass", "Nada foi impresso. Definido, mas ainda não usado: f"]]) {
+    await editor.fill(codigo!);
+    await page.getByRole("button", { name: "Executar", exact: true }).click();
+    await expect(page.getByLabel("Resultado")).toHaveText(saida!, { timeout: 20_000 });
+  }
+  await page.goto("/aulas/ia-3");
+  await expect(page.locator(".demonstracao").first()).toBeHidden();
+  await page.getByRole("button", { name: "Executar e editar" }).first().click();
+  await expect(page.getByLabel("Resultado").first()).toContainText("Entrega urgente!'} -> outro", { timeout: 20_000 });
+});

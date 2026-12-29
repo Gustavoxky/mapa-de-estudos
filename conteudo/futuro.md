@@ -82,6 +82,15 @@ O perigo cresce quando o mesmo agente tem as três:
 
 Com as três, um texto escondido em um documento pode levar o agente a buscar um dado e enviá-lo para fora. Isso se chama **injeção indireta de prompt**. A defesa mais sólida é **retirar uma das três** em cada tarefa.
 
+```mermaid
+%% As três condições juntas abrem o caminho do vazamento. Tirar qualquer uma o fecha.
+flowchart TD
+  D[Dados privados] --> A[Agente]
+  C[Conteúdo não confiável] --> A
+  A --> S[Canal de saída]
+  S --> V([Vazamento])
+```
+
 ### Os dez riscos do OWASP para aplicações com agentes
 
 | Código | Risco | Defesa principal |
@@ -327,7 +336,7 @@ Agentes de código aumentam o valor disso: eles também precisam de comandos pad
 
 Processos longos, como integrar um cliente ou rodar um agente por horas, sobrevivem mal a reinícios. Ferramentas de **execução durável** (Temporal, Restate, DBOS e serviços dos provedores) gravam o resultado de cada passo e **retomam de onde parou**.
 
-```python
+```python trecho
 # Pseudocódigo
 def integrar_cliente(id):
     conta = passo("criar_conta", lambda: criar_conta(id))
@@ -370,8 +379,16 @@ Modelos são trocados em uma tarde; dados ruins ficam por anos. A vantagem durad
 
 ### O caminho dos dados
 
-```
-fontes → ingestão → bruto → tratado → pronto para uso → painéis, modelos, agentes
+```mermaid
+%% Do dado bruto ao pronto para uso: cada etapa pode ser refeita a partir da anterior.
+flowchart TD
+  F([Fontes]) --> I[Ingestão]
+  I --> B[(Bruto)]
+  B --> T[(Tratado)]
+  T --> P[(Pronto para uso)]
+  P --> U[Painéis]
+  P --> M[Modelos]
+  P --> A[Agentes]
 ```
 
 - **Bruto**: cópia fiel, que permite reprocessar.
@@ -716,14 +733,14 @@ Robôs, veículos, fábricas e redes de energia unem software, modelos e **físi
 
 ### Arquitetura em camadas de tempo
 
-```
-Planejar (segundos)          modelo grande, sem garantia
-   ▼ objetivos
-Decidir (100 ms)             política aprendida
-   ▼ comandos propostos
-Supervisor de segurança      regras simples, verificáveis
-   ▼ comandos permitidos
-Controlar (1 ms)             controle clássico
+```mermaid
+%% Camadas por tempo de resposta: o supervisor, simples e verificável, filtra o que a parte aprendida propõe.
+flowchart TD
+  P[Planejar, em segundos: modelo grande] -->|objetivos| D[Decidir, em 100 ms: política aprendida]
+  D -->|comandos propostos| S[Supervisor de segurança: regras simples]
+  S -->|comandos permitidos| C[Controlar, em 1 ms: controle clássico]
+  S -.->|fora do limite| R[Controlador simples assume]
+  R --> C
 ```
 
 A peça central é o **supervisor**: pequeno, separado e verificável, ele limita velocidade, força e espaço. Se o módulo aprendido propõe algo fora do limite, assume um controlador simples e confiável. Assim, a segurança não depende de provar nada sobre a rede neural. É o mesmo princípio dos agentes digitais: **limites fora do modelo**.

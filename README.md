@@ -16,10 +16,38 @@ npm run build && npm run test:e2e   # navegador, contra o build; usa o Google Ch
 | `lib/` | Regras: leitura das aulas, progresso, busca, plano |
 | `componentes/` | Partes interativas |
 | `app/` | Páginas |
+| `audio/` | Geração das aulas em áudio |
 | `testes/`, `e2e/` | Testes |
 | `pesquisa/` | O experimento usado na trilha de Pesquisa e criação |
 | `laboratorios/` | Exercícios em Python, que rodam na sua máquina e não vão para o site |
 
 **Aulas novas entram no fim do arquivo.** O progresso é salvo pela posição (`engenharia-3`), então inserir no meio troca o que já foi concluído.
+
+**Sandbox.** Todo bloco `python` ou `sql` ganha o botão "Executar e editar" e aparece na página `/sandbox`. Se ele não roda sozinho, escreva ` ```python trecho`. Se ele não mostra nada, ponha logo depois um bloco ` ```python saida` com as linhas que imprimem o resultado: elas só aparecem no sandbox. Python (Pyodide) e PostgreSQL (PGlite) executam no navegador, em um worker sem acesso à internet (a política em `app/layout.tsx` bloqueia); `sandbox/preparar.mjs` copia os motores para `public/` antes de `dev` e `build`. As tabelas dos exemplos ficam em `public/sandbox/base.sql`.
+
+**Diagramas** são blocos `mermaid`, desenhados no build. A primeira linha, `%% frase`, é obrigatória: vira a legenda, o texto do leitor de tela e a fala do áudio. Para uma seta que volta, escreva `A <---|motivo| B`, com A em cima; `B --> A` viraria o desenho de cabeça para baixo. Declare os grupos (`subgraph`) antes das setas que entram neles.
+
+## Publicar
+
+O site está em https://gustavoxky.github.io/mapa-de-estudos/, servido pelo GitHub Pages a partir do branch `gh-pages`.
+
+```bash
+npm run publicar -- --testar   # só gera out/ e roda os testes de navegador nele
+npm run publicar               # gera e publica
+```
+
+A publicação sai da sua máquina porque os áudios não ficam no Git. Depois dela, rode `npm run build` antes de `npm start`.
+
+## Aulas em áudio
+
+```bash
+npm run audio                    # gera só as aulas novas ou alteradas
+npm run audio -- --so ia-3       # uma aula
+npm run audio -- --voz pm_santa  # outra voz: pf_dora, pm_alex ou pm_santa
+```
+
+A voz é o modelo aberto Kokoro, que roda na sua máquina: o texto não sai dela. Precisa de `uv` e `ffmpeg`; a primeira vez baixa 350 MB para `~/.cache/mapa-de-estudos`. `lib/narracao.ts` transforma cada aula em roteiro falado; para corrigir uma pronúncia, mude o dicionário no começo dele.
+
+Os arquivos ficam em `public/audio/`, fora do Git. Sem eles, o app funciona e só não mostra o player.
 
 O progresso fica no navegador de cada pessoa (`localStorage`). Não há conta nem sincronização entre aparelhos.

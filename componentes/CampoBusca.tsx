@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 export function CampoBusca() {
   const caminho = usePathname(), rota = useRouter(), consulta = useSearchParams().get("q") ?? "";
-  const naBusca = caminho === "/busca";
+  const naBusca = /^\/busca\/?$/.test(caminho);
   const [valor, setValor] = useState(naBusca ? consulta : "");
   const campo = useRef<HTMLInputElement>(null);
   const indoParaBusca = useRef(false);

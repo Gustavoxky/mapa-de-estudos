@@ -85,6 +85,23 @@ Distribui requisições entre cópias do serviço. Só funciona bem se elas fore
 
 A verificação de saúde tem uma armadilha: se ela testa o banco e o banco fica lento, **todos** os servidores saem ao mesmo tempo. Verifique se *este* processo consegue atender, e não o mundo inteiro.
 
+```mermaid
+%% Servidores sem estado: qualquer cópia atende qualquer pedido, porque sessão, arquivos e dados ficam fora.
+flowchart TD
+  U([Usuários]) --> L[Balanceador]
+  L --> A[Servidor 1]
+  L --> B[Servidor 2]
+  L --> C[Servidor 3]
+  subgraph estado[O estado fica aqui]
+    S[(Sessões)]
+    D[(Banco)]
+    O[(Arquivos)]
+  end
+  A --> estado
+  B --> estado
+  C --> estado
+```
+
 ### Cache
 
 O padrão mais comum: procure no cache; se faltar, busque no banco e guarde com validade.
@@ -98,6 +115,22 @@ O padrão mais comum: procure no cache; se faltar, busque no banco e guarde com 
 
 A conta que importa é a dos **erros** de cache. Passar de 98% para 99% de acerto parece pouco e corta pela metade a carga do banco. O inverso também: cair de 99% para 95% a multiplica por cinco. Seu banco aguenta o cache vazio?
 
+```mermaid
+%% Cache com busca no banco quando falta: a primeira leitura paga a viagem, as seguintes não.
+sequenceDiagram
+  participant A as Aplicação
+  participant C as Cache
+  participant B as Banco
+  A->>C: produto 7?
+  C-->>A: não tenho
+  A->>B: produto 7?
+  B-->>A: dados
+  A->>C: guarda por 5 minutos
+  Note over A,B: próximas leituras
+  A->>C: produto 7?
+  C-->>A: dados, sem tocar no banco
+```
+
 ### Fila e log
 
 - **Fila**: cada mensagem é de um consumidor e some depois. Boa para tarefas.
@@ -105,9 +138,33 @@ A conta que importa é a dos **erros** de cache. Passar de 98% para 99% de acert
 
 No log, a ordem vale **por partição**. Use como chave o que precisa de ordem, como a conta. A fila absorve picos, mas não cria capacidade: se a entrada supera a saída o tempo todo, a espera cresce sem limite. Monitore a **idade da mensagem mais antiga**, não só a quantidade. E mande para uma fila separada o que falhou várias vezes.
 
+```mermaid
+%% Na fila, cada mensagem vai para um consumidor só. No log, cada grupo lê tudo, no seu ritmo.
+flowchart TD
+  subgraph fila[Fila: dividir trabalho]
+    F[[1 2 3 4]] -->|1 e 3| T1[Trabalhador A]
+    F -->|2 e 4| T2[Trabalhador B]
+  end
+  subgraph log[Log: vários interessados]
+    L[[1 2 3 4]] -->|já leu até 4| G1[Cobrança]
+    L -->|já leu até 2| G2[Relatórios]
+  end
+```
+
 ### Replicação
 
 Uma cópia recebe escritas e as repassa às outras. Se a confirmação não espera as réplicas, uma queda pode perder os últimos dados, e quem acabou de gravar pode não ver o que gravou. Solução comum: por alguns segundos, leia da principal o que o próprio usuário alterou.
+
+```mermaid
+%% Escritas vão à principal. Quem acabou de gravar lê dela por alguns segundos, para não ver dado velho.
+flowchart TD
+  E([Escritas]) --> P[(Principal)]
+  M([Leitura de quem acabou de gravar]) --> P
+  P -.->|cópia com atraso| R1[(Réplica 1)]
+  P -.->|cópia com atraso| R2[(Réplica 2)]
+  L([Demais leituras]) --> R1
+  L --> R2
+```
 
 ### Particionamento
 
@@ -190,6 +247,15 @@ class Relogio:
         return self.t
 ```
 
+```python saida
+a, b = Relogio(), Relogio()
+print("A trabalha:        ", a.evento())
+envio = a.evento()
+print("A envia, com valor:", envio)
+print("B trabalha:        ", b.evento())
+print("B recebe:          ", b.receber(envio), "(maior que o envio)")
+```
+
 Se A aconteceu antes de B, o número de A é menor. O contrário **não** vale: número menor não prova que veio antes. Para detectar simultaneidade, use relógios vetoriais, explicados na aula sobre o Dynamo.
 
 ### CAP, sem lenda
@@ -202,11 +268,38 @@ A escolha é por **operação**, não por sistema. A mesma loja aceita catálogo
 
 Com `N` cópias, grave em `W` e leia de `R`. Se `W + R > N`, toda leitura toca ao menos uma cópia atualizada. Com N = 3, W = 2 e R = 2, tolera uma máquina fora. Sozinho, isso ainda não garante o comportamento de uma cópia única: escritas simultâneas ou incompletas podem fazer duas leituras seguidas verem o novo e depois o velho.
 
+```mermaid
+%% Três cópias, gravação em duas e leitura de duas: a cópia 2 aparece nos dois grupos e traz o valor novo.
+flowchart TD
+  W([Gravar em 2]) --> A[(Cópia 1: novo)]
+  W --> B[(Cópia 2: novo)]
+  B <--- R([Ler de 2])
+  C[(Cópia 3: velho)] <--- R
+```
+
 ### A trava que não trava
 
 Um processo pega uma trava com validade de 30 segundos, faz uma pausa de 40 e continua gravando. Outro já pegou a mesma trava. Os dois gravam.
 
 A correção é um **número de guarda**: cada concessão da trava devolve um número crescente, e o armazenamento **recusa** números menores que o último visto. A proteção fica em quem recebe a escrita, não em quem acha que tem a trava.
+
+```mermaid
+%% O número de guarda em ação: a escrita atrasada, com número menor, é recusada.
+sequenceDiagram
+  participant A as Processo A
+  participant T as Travas
+  participant D as Armazenamento
+  participant B as Processo B
+  A->>T: quero a trava
+  T-->>A: sua, número 33
+  Note over A: pausa de 40 segundos
+  B->>T: quero a trava
+  T-->>B: a de A venceu, sua, número 34
+  B->>D: gravar, número 34
+  D-->>B: aceito
+  A->>D: gravar, número 33
+  D-->>A: recusado, já vi o 34
+```
 
 ### Quando preciso de consenso
 
@@ -266,6 +359,16 @@ Um relatório pesado no banco de produção derruba a loja. Envie os dados para 
 
 Para cada dado, declare **um** dono. Cache, índice de busca e armazém são derivados: podem ser apagados e reconstruídos. Alimente-os pelo log de mudanças do banco, e não com gravação dupla na aplicação. Teste: *se eu apagar o índice de busca agora, sei reconstruí-lo?*
 
+```mermaid
+%% Um dono e vários derivados: tudo o que vem depois do log pode ser apagado e reconstruído.
+flowchart TD
+  A[Aplicação] -->|grava só aqui| B[(Banco: fonte da verdade)]
+  B --> L[[Log de mudanças]]
+  L --> C[(Cache)]
+  L --> I[(Índice de busca)]
+  L --> W[(Armazém analítico)]
+```
+
 ### Isolamento, na prática
 
 Dois plantonistas consultam "há outro de plantão?", os dois veem que sim e os dois saem. Ninguém fica. Cada transação estava certa sozinha. Isso passa em níveis de isolamento comuns, inclusive por fotografia. Defesas: nível serializável com repetição, travar as linhas lidas com `SELECT … FOR UPDATE`, ou uma restrição no banco. A teoria está na aula de serializabilidade, em Artigos e fundamentos.
@@ -275,6 +378,11 @@ Para saldo e estoque, evite ler, calcular e gravar. Faça em um comando, com a c
 ```sql
 UPDATE estoque SET qtd = qtd - 1 WHERE item = 9 AND qtd >= 1;
 -- 0 linhas alteradas: esgotado
+```
+
+```sql saida
+UPDATE estoque SET qtd = qtd - 1 WHERE item = 9 AND qtd >= 1;   -- o segundo comprador
+SELECT * FROM estoque WHERE item = 9;
 ```
 
 ### Pratique
@@ -338,15 +446,32 @@ Funciona até alguns milhões de usuários. Quebra porque cada leitura junta cen
 
 **Combinar**: entregar na escrita para autores comuns; para os que passam de, digamos, 100 mil seguidores, buscar na leitura e juntar. Não entregar a quem não entra há 30 dias; ao voltar, a linha é reconstruída.
 
+```mermaid
+%% A combinação: autor comum entrega na escrita, famoso fica para a leitura.
+flowchart TD
+  P([Nova publicação]) --> Q{{Autor passa de 100 mil seguidores?}}
+  Q -->|não| E[Entregar na linha de cada seguidor ativo]
+  Q -->|sim| G[Só guardar a publicação]
+  E --> L[Leitura: linha pronta]
+  G --> B[Leitura: buscar os famosos que sigo]
+  L --> J([Juntar e mostrar])
+  B --> J
+```
+
 ### Desenho
 
-```
-publicar → [API] → [Banco de publicações] → [Log de eventos] → [Entregadores]
-                                                                  │
-                                                                  ▼
-ler → [API] → [Linhas em memória: últimos 800 ids por usuário] ←──┘
-        ├──→ publicações recentes dos famosos que sigo
-        └──→ [Cache de publicações] busca o conteúdo pelos ids
+```mermaid
+%% O caminho de quem publica e o de quem lê encontram-se nas linhas em memória.
+flowchart TD
+  P([Quem publica]) --> A1[API de publicação]
+  A1 --> B[(Banco de publicações)]
+  B --> L[[Log de eventos]]
+  L --> E[Entregadores]
+  E --> M[(Linhas em memória: últimos 800 ids)]
+  M <---|1. minha linha| A2[API de leitura]
+  B <---|2. famosos que sigo| A2
+  A2 -->|3. conteúdo pelos ids| C[(Cache de publicações)]
+  R([Quem lê]) --> A2
 ```
 
 A lista guarda só **identificadores**: 800 × 8 bytes = 6,4 KB por usuário, 640 GB para 100 milhões, antes da sobrecarga da estrutura. Guardar o texto multiplicaria isso e tornaria impossível editar.
@@ -424,6 +549,12 @@ class Balde:
             self.fichas -= 1
             return True
         return False
+```
+
+```python saida
+balde = Balde(por_segundo=1, capacidade=3)
+for agora in (0, 0, 0, 0, 0.5, 1.2, 5, 5):
+    print(f"t = {agora:>3} s ->", "passa" if balde.permitir(agora) else "recusado")
 ```
 
 Use um relógio **monotônico**, que nunca volta. Limite por cliente, não só no total, para que um não consuma a cota de todos.
@@ -534,16 +665,24 @@ assert c.enviar("a1", "oi") == 1                    # a confirmação tinha se p
 assert c.depois_de(1) == [(2, "chegou?")]
 ```
 
+```python saida
+print("reenvio de a1 recebe o número", c.enviar("a1", "oi"))
+print("quem viu até 0 recebe:", c.depois_de(0))
+print("quem viu até 1 recebe:", c.depois_de(1))
+```
+
 ### Desenho
 
-```
-[App] ⇄ conexão aberta ⇄ [Porteiros]   registram: usuário → porteiro, com validade
-                             │ enviar            ▲ avisar
-                             ▼                   │
-                      [Serviço de conversas] → [Log por conversa] → [Distribuidor]
-                             │                                         │ sem conexão
-                             ▼                                         ▼
-                      [Histórico: chave conversa, ordem número]   [Aviso no celular]
+```mermaid
+%% A mensagem é gravada antes de ser distribuída. Quem está sem conexão recebe um aviso no celular.
+flowchart TD
+  A([Aplicativo]) <-->|conexão aberta| P[Porteiros]
+  P -->|enviar| S[Serviço de conversas]
+  S --> H[(Histórico: por conversa e número)]
+  S --> L[[Log por conversa]]
+  L --> D[Distribuidor]
+  P <---|avisar quem está conectado| D
+  D -->|sem conexão| V[Aviso no celular]
 ```
 
 A confirmação ao remetente só sai depois da gravação replicada. Os três sinais da tela correspondem a três fatos: gravada, recebida pelo aparelho, lida.
@@ -635,14 +774,29 @@ assert saldos()["a receber do provedor"] == 0
 assert sum(saldos().values()) == 0
 ```
 
+```python saida
+for conta, valor in saldos().items():
+    print(f"{conta:<24}{valor / 100:>10.2f}")
+print(f"{'soma':<24}{sum(saldos().values()) / 100:>10.2f}")
+```
+
 Dinheiro em centavos **inteiros**. Ao dividir, decida quem fica com o resto: R$ 100,00 em três partes são 33,34, 33,33 e 33,33.
 
 ### Decisão 2: o pagamento é uma máquina de estados
 
-```
-criado → processando → aprovado → parcialmente estornado → estornado
-              │  └──→ recusado
-              └──→ desconhecido → (consulta ou repetição) → aprovado | recusado
+```mermaid
+%% Os estados de um pagamento. De desconhecido só se sai consultando ou repetindo com a mesma chave.
+stateDiagram-v2
+  [*] --> Criado
+  Criado --> Processando
+  Processando --> Aprovado
+  Processando --> Recusado
+  Processando --> Desconhecido: sem resposta
+  Desconhecido --> Aprovado: consulta
+  Desconhecido --> Recusado: consulta
+  Aprovado --> Parcial: estorno de parte
+  Aprovado --> Estornado: estorno total
+  Parcial --> Estornado: resto
 ```
 
 Grave **processando** antes de chamar o provedor. Se o processo cair, alguém saberá que havia algo em andamento. Só transições previstas são aceitas, com condição no próprio comando:
@@ -651,6 +805,12 @@ Grave **processando** antes de chamar o provedor. Se o processo cair, alguém sa
 UPDATE pagamentos SET situacao = 'aprovado'
 WHERE id = 'pg-7' AND situacao IN ('processando', 'desconhecido');
 -- 0 linhas: outro processo já resolveu; releia antes de agir
+```
+
+```sql saida
+UPDATE pagamentos SET situacao = 'aprovado'
+WHERE id = 'pg-8' AND situacao IN ('processando', 'desconhecido');   -- este já foi recusado
+SELECT * FROM pagamentos ORDER BY id;
 ```
 
 ### Decisão 3: idempotência em cada fronteira
@@ -687,13 +847,17 @@ Todo dia, compare três fontes: seu livro, o relatório do provedor e o extrato 
 
 ### Desenho
 
-```
-[Tela] → [API de pagamentos] → [Banco: pagamentos, livro, eventos a publicar]
-               │  ▲                         │
-               ▼  │ webhooks                ▼
-           [Provedor]                  [Fila] → repasses, notas, e-mails
-               │
-               └── relatório diário → [Conciliação] ← extrato bancário
+```mermaid
+%% O pagamento e seus eventos são gravados juntos. A conciliação confere tudo por fora, uma vez por dia.
+flowchart TD
+  T([Tela]) --> A[API de pagamentos]
+  A --> B[(Banco: pagamentos, livro, eventos)]
+  A <-->|cobrança e webhooks| P[Provedor]
+  B --> F[[Fila]]
+  F --> R[Repasses, notas, e-mails]
+  P -->|relatório diário| C[Conciliação]
+  B -->|livro| C
+  X[Extrato bancário] --> C
 ```
 
 ### Segurança
@@ -768,6 +932,11 @@ assert buscar("tênis") == {1, 3} and buscar("corridas") == {1, 2}
 assert buscar("tenis corrida") == {1}
 ```
 
+```python saida
+for consulta in ("tênis", "corridas", "tenis corrida", "bota"):
+    print(consulta, "->", [produtos[i] for i in sorted(buscar(consulta))])
+```
+
 Dois cuidados: a consulta passa pelo **mesmo** tratamento do documento, e a interseção começa pela lista menor. A regra de plural acima é grosseira de propósito: "tênis" e "ônibus" perdem o "s" dos dois lados e ainda se encontram, mas "flores" e "flor", não. Na prática, usa-se um analisador da língua.
 
 ### Dividir o índice
@@ -781,8 +950,12 @@ O preço da primeira é a **cauda**: com 4 partes, se cada uma é lenta em 1% da
 
 ### Relevância em etapas
 
-```
-20 milhões → filtros e palavras → 1.000 candidatos → modelo com 50 sinais → 40 resultados
+```mermaid
+%% O funil da busca: etapas baratas cortam muito, e a etapa cara só vê o que sobrou.
+flowchart TD
+  A[20 milhões de produtos] -->|filtros e palavras: barato| B[1.000 candidatos]
+  B -->|modelo com 50 sinais: caro| C[40 resultados]
+  C -->|diversidade, patrocinados, esgotados| D([Página])
 ```
 
 1. **Recuperar** barato, sem deixar nada bom de fora.
@@ -797,8 +970,16 @@ Junte 200 consultas reais, inclusive raras, e marque quais resultados são bons.
 
 ### Manter atualizado
 
-```
-[Banco de produtos] → log de mudanças → [Montador do documento] → [Índice]
+```mermaid
+%% O índice é alimentado pelo log de mudanças. Um índice novo é montado ao lado e trocado pelo apelido.
+flowchart TD
+  B[(Banco de produtos)] --> L[[Log de mudanças]]
+  L --> M[Montador do documento]
+  M --> V1[(Índice atual)]
+  M -.->|montagem em paralelo| V2[(Índice novo)]
+  A[Aplicação] --> N{{Apelido: produtos}}
+  N --> V1
+  N -.->|depois da troca| V2
 ```
 
 O índice é **derivado**. Preço e estoque mudam muito mais que descrição; atualizar o documento inteiro a cada venda é caro. Agrupe por alguns segundos, ou guarde só "tem estoque: sim ou não", que muda pouco.
@@ -875,6 +1056,13 @@ assert escolher(banda=10, reserva_s=8, atual=2.5) == 2.5
 assert escolher(banda=2, reserva_s=20, atual=5.0) == 1.0
 ```
 
+```python saida
+atual = 2.5
+for banda, reserva in ((10, 8), (10, 20), (4, 18), (2, 12), (9, 3)):
+    atual = escolher(banda, reserva, atual)
+    print(f"banda {banda:>2} Mb/s, reserva {reserva:>2} s -> qualidade {atual} Mb/s")
+```
+
 Repare que a decisão usa a **reserva** já baixada, e não só a banda. Travar irrita muito mais que perder qualidade. E segmentos são arquivos comuns, imutáveis, que qualquer cache HTTP entende.
 
 ### Decisão 2: o caminho do envio
@@ -885,11 +1073,21 @@ Repare que a decisão usa a **reserva** já baixada, e não só a banda. Travar 
 4. Juntam-se as listas, geram-se miniaturas e legendas, verifica-se o conteúdo.
 5. Publica-se com a primeira qualidade pronta; as outras chegam depois.
 
-```
-[App] → [Armazenamento de originais] → [Fila] → [Coordenador] → [Conversores ×N]
-                                                      │                │
-                                                      ▼                ▼
-[App] ← [CDN] ← [Escudo] ← [Armazenamento de segmentos] ←──────────────┘
+```mermaid
+%% O envio, da câmera ao público: o arquivo não passa pela API, e a conversão roda em paralelo.
+flowchart TD
+  U([Quem envia]) -->|direto, em partes| O[(Originais)]
+  O -->|arquivo completo| F[[Fila]]
+  F --> C[Coordenador]
+  C --> V1[Conversor: trecho 1]
+  C --> V2[Conversor: trecho 2]
+  C --> V3[Conversor: trecho 3]
+  V1 --> S[(Segmentos)]
+  V2 --> S
+  V3 --> S
+  S --> E[Escudo]
+  E --> D[CDN]
+  D --> P([Quem assiste])
 ```
 
 Cada conversão é idempotente, com nome de saída definido pela entrada. Por isso pode rodar em **máquinas interrompíveis**, muito mais baratas. Se um arquivo derruba o conversor três vezes, separe-o: decodificadores de vídeo processam entrada hostil e devem rodar isolados, sem rede.
@@ -977,12 +1175,18 @@ Um código de acesso que chega depois de 20 minutos é pior que nenhum. Toda not
 
 ### Desenho
 
-```
-[Times] → [API: modelo, usuário, dados, chave]
-              → [Decisor: preferência, silêncio, limite, canal]
-                    → [Fila crítica] [Fila transacional] [Fila promocional]
-                              → [Enviadores por provedor]
-                                     → resposta → [Situação e métricas]
+```mermaid
+%% Os times enviam o fato. O decisor escolhe canal e fila, e uma campanha nunca atrasa um código de acesso.
+flowchart TD
+  T([Times]) -->|modelo, usuário, dados, chave| A[API]
+  A --> D[Decisor: preferência, silêncio, limite, canal]
+  D --> F1[[Fila crítica]]
+  D --> F2[[Fila transacional]]
+  D --> F3[[Fila promocional]]
+  F1 --> E[Enviadores por provedor]
+  F2 --> E
+  F3 --> E
+  E --> M[(Situação e métricas)]
 ```
 
 Os times enviam **o fato**: "pedido 42 enviado". O serviço decide canal, idioma e texto. Se cada time mandasse o texto pronto, ninguém conseguiria limitar, traduzir ou corrigir.
@@ -1067,6 +1271,23 @@ De um milhão, 98% **não vão comprar**. Todo recurso gasto com eles é tirado 
 
 O passo 4 é o coração: um milhão de pessoas esperando custam **uma** requisição por segundo a cada ponto da CDN.
 
+```mermaid
+%% A fila virtual: a espera inteira é atendida pela CDN, e só quem tem passe chega à API.
+sequenceDiagram
+  participant P as Pessoa
+  participant C as CDN
+  participant A as API de compra
+  P->>C: página de espera
+  C-->>P: bilhete 48.210
+  Note over P,C: a cada 10 a 30 segundos
+  P->>C: até que número entrou?
+  C-->>P: 31.000, igual para todos
+  Note over P,C: minutos depois
+  P->>C: até que número entrou?
+  C-->>P: 48.500: sua vez
+  P->>A: comprar, com o passe
+```
+
 ### Quantos admitir
 
 Pela lei de Little: se cada pessoa leva 4 minutos comprando e o sistema suporta 24 mil ao mesmo tempo, admita 24.000 ÷ 240 s = **100 por segundo**. Os 33 mil entram em cerca de 5 minutos e meio. Ajuste pelo que mede: se a compra ficar lenta, reduza. É o acelerador do sistema inteiro.
@@ -1083,6 +1304,13 @@ UPDATE lugares
    AND vendido = false
    AND (pedido IS NULL OR reservado_ate < now());
 -- alterou 2 linhas? COMMIT. Menos que isso? ROLLBACK: alguém chegou antes.
+```
+
+```sql saida
+COMMIT;
+UPDATE lugares SET pedido = 'p-10'                                   -- outra pessoa, logo depois
+ WHERE evento = 1 AND id IN ('F11', 'F12') AND (pedido IS NULL OR reservado_ate < now());
+SELECT id, pedido, reservado_ate > now() AS reservado FROM lugares ORDER BY id;
 ```
 
 A condição está **junto** da escrita, então não há intervalo entre ver e pegar. Tudo ou nada. Dois pedidos que travam lugares em ordem oposta podem formar um impasse; o banco cancela um deles, e basta repetir. Travar antes, com `SELECT … ORDER BY id FOR UPDATE`, evita isso.
@@ -1105,17 +1333,33 @@ A segunda é a melhor. Ao começar a pagar, o pedido sai de "reservado", que exp
 
 Atenção à armadilha: consultar o provedor e ouvir "não conheço esse pagamento" não prova que ele não vai acontecer. O pedido pode ainda estar a caminho. O **laboratório 8** faz você enfrentar exatamente esse caso.
 
+```mermaid
+%% Os estados de um lugar: reservado expira, pagando não expira.
+flowchart TD
+  L([Livre]) -->|escolheu| R([Reservado])
+  L <---|passou o prazo| R
+  R -->|iniciou o pagamento| P([Pagando])
+  L <---|recusado, com certeza| P
+  P -->|aprovado| V([Vendido])
+```
+
 ### Mapa de lugares
 
 O mapa é lido muito mais do que muda. Sirva uma cópia com 1 a 2 segundos de atraso, como um mapa de bits: 50 mil lugares são **6 KB**. Estará sempre um pouco errado, e tudo bem, porque a verdade é conferida na reserva. Se a disputa for grande, ofereça "escolha os melhores para mim": o sistema distribui grupos diferentes para pessoas diferentes, e as falhas por conflito quase somem.
 
 ### Desenho
 
-```
-1 milhão → [CDN: espera + número admitido] → passe → [API de compra] → [Banco]
-                       ▲                                   │              ▲
-                       └── [Controle de admissão] ← métricas              │
-                                                     [Provedor] ⇄ [Resolvedor de pendentes]
+```mermaid
+%% Um milhão de pessoas para na CDN. O controle de admissão abre a porta no ritmo que o banco aguenta.
+flowchart TD
+  P([1 milhão de pessoas]) --> C[CDN: espera e número admitido]
+  C -->|com passe| A[API de compra]
+  A --> B[(Banco de lugares)]
+  A --> V[Provedor de pagamento]
+  A -.->|métricas| K[Controle de admissão]
+  C <-.-|novo número| K
+  V <-->|consulta| R[Resolvedor de pendentes]
+  B <--- R
 ```
 
 ### Robôs

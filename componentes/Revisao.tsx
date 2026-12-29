@@ -20,7 +20,7 @@ export function Revisao({ cartoes }: { cartoes: CartaoDeAula[] }) {
       <>
         <h1>Nada para revisar agora</h1>
         <p className="sub">Conclua uma aula para liberar os cartões dela{todos ? "." : ", ou comece já com todos os cartões."}</p>
-        {!todos && <button className="b" onClick={() => setTodos(true)}>Revisar todos os cartões</button>}
+        {!todos && <button className="botao" onClick={() => setTodos(true)}>Revisar todos os cartões</button>}
       </>
     );
   }
@@ -36,19 +36,19 @@ export function Revisao({ cartoes }: { cartoes: CartaoDeAula[] }) {
     <>
       <h1>Revisão</h1>
       <p className="sub">{`${fila.length} ${fila.length === 1 ? "cartão" : "cartões"} para hoje. Responda em voz alta antes de ver.`}</p>
-      <div className="cartao">
+      <div className="cartao" data-cor={cartao.aula.cor}>
         <Link href={`/aulas/${cartao.aula.id}`}>{cartao.aula.nome}</Link>
-        <p className="f">{cartao.pergunta}</p>
-        <div aria-live="polite">{aberto === cartao.id && cartao.resposta}</div>
+        <p className="pergunta">{cartao.pergunta}</p>
+        <div className="resposta" aria-live="polite">{aberto === cartao.id && cartao.resposta}</div>
       </div>
-      <div className="linha">
+      <div className="acoes">
         {aberto === cartao.id ? (
           <>
-            <button key="errei" className="b s" onClick={() => julgar(false)}>Errei</button>
-            <button key="acertei" className="b" autoFocus onClick={() => julgar(true)}>Acertei</button>
+            <button key="errei" className="botao leve" onClick={() => julgar(false)}>Errei</button>
+            <button key="acertei" className="botao" autoFocus onClick={() => julgar(true)}>Acertei</button>
           </>
         ) : (
-          <button key={cartao.id} className="b" autoFocus={respondeu} onClick={() => setAberto(cartao.id)}>Ver resposta</button>
+          <button key={cartao.id} className="botao" autoFocus={respondeu} onClick={() => setAberto(cartao.id)}>Ver resposta</button>
         )}
       </div>
     </>

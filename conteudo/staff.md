@@ -243,6 +243,16 @@ O **gatilho** recebe a culpa no relatório, mas o culpado é o **ciclo de susten
 
 Daí a consequência incômoda: otimizações que melhoram o caso comum podem **aprofundar** a vulnerabilidade, porque o sistema passa a operar em um nível de carga que só existe enquanto elas funcionam.
 
+```mermaid
+%% O laço que mantém o sistema no chão mesmo depois que o pico passou.
+flowchart TD
+  P([Pico passageiro]) --> L[Respostas lentas]
+  L --> T[Clientes desistem de esperar]
+  T --> R[Clientes repetem o pedido]
+  R --> C[Carga maior que a capacidade]
+  L <---|o laço se alimenta sozinho| C
+```
+
 ### Perguntas de revisão
 
 1. Qual trabalho **aumenta** quando o sistema piora?

@@ -1,11 +1,11 @@
-import type { Cartao } from "@/lib/conteudo";
+import type { Cartao, Cor } from "@/lib/conteudo";
 
 /** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento. */
 export type Progresso = {
   done: Record<string, { v: boolean; t: number }>;
   cards: Record<string, { b: number; due: number; t: number }>;
 };
-export type CartaoDeAula = Cartao & { aula: { id: string; nome: string } };
+export type CartaoDeAula = Cartao & { aula: { id: string; nome: string; cor: Cor } };
 
 export const vazio: Progresso = { done: {}, cards: {} };
 
@@ -32,6 +32,25 @@ export function paraRevisar<C extends { id: string; aula: { id: string } }>(
     const visto = p.cards[c.id];
     return visto ? visto.due <= agora : todos || aulaFeita(p, c.aula.id);
   });
+}
+
+/** Segue a trilha da última aula concluída; depois, a primeira que faltar em qualquer trilha. */
+export function proximaAula<T extends { aulas: { id: string }[] }>(
+  trilhas: T[], p: Progresso,
+): { trilha: T; aula: T["aulas"][number] } | null {
+  let atual: T | undefined, ultima = -1, quando = -Infinity;
+  for (const t of trilhas) {
+    t.aulas.forEach((a, i) => {
+      const d = p.done[a.id];
+      if (d?.v && d.t > quando) [atual, ultima, quando] = [t, i, d.t];
+    });
+  }
+  const falta = (a: { id: string }) => !aulaFeita(p, a.id);
+  for (const trilha of atual ? [atual, ...trilhas] : trilhas) {
+    const aula = (trilha === atual ? trilha.aulas.slice(ultima + 1).find(falta) : undefined) ?? trilha.aulas.find(falta);
+    if (aula) return { trilha, aula };
+  }
+  return null;
 }
 
 function validos<T>(valor: unknown, campos: Record<string, string>): Record<string, T> {

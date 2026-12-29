@@ -53,5 +53,25 @@
   "id": "futuro",
   "nome": "Temas para 2027 em diante",
   "projeto": ""
+ },
+ {
+  "id": "matematica",
+  "nome": "Matemática avançada",
+  "projeto": "Escolha um teorema desta trilha e escreva a prova completa, sem consultar. Depois remova uma hipótese por vez e ache um contraexemplo para cada. Termine com um programa que ilustre o teorema em números."
+ },
+ {
+  "id": "matematica-ia",
+  "nome": "Matemática para IA",
+  "projeto": "Treine uma rede pequena só com NumPy: derive os gradientes no papel, confira-os numericamente, meça a curvatura durante o treino e compare a margem de erro do teste com a prevista por Hoeffding."
+ },
+ {
+  "id": "problemas-abertos",
+  "nome": "Problemas matemáticos em aberto",
+  "projeto": "Faça o projeto de quatro semanas da última aula: explore uma família parecida com Collatz, formule uma conjectura sua, tente derrubá-la e escreva duas páginas com o que encontrou."
+ },
+ {
+  "id": "pesquisa-matematica",
+  "nome": "Pesquisa matemática com IA",
+  "projeto": "Siga as oito semanas da última aula: escolha uma pergunta que um programa consiga testar, chegue a uma conjectura sua, procure-a na literatura, prove um caso, formalize um lema em Lean e escreva quatro páginas com a declaração de uso de IA."
  }
 ]

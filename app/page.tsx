@@ -1,16 +1,23 @@
 import { Mapa } from "@/componentes/Mapa";
+import { Retomar } from "@/componentes/Retomar";
 import { trilhas } from "@/lib/conteudo";
 
 export default function Pagina() {
-  const total = trilhas.reduce((n, t) => n + t.aulas.length, 0);
+  const mapa = trilhas.map(({ id, nome, grupo, cor, projeto, aulas }) => ({
+    id, nome, grupo, cor, projeto,
+    aulas: aulas.map((a) => ({ id: a.id, nome: a.nome, cartoes: a.cartoes.length })),
+  }));
+  const total = mapa.reduce((n, t) => n + t.aulas.length, 0);
   return (
     <>
-      <h1>Mapa de estudos</h1>
-      <p className="sub">{`${trilhas.length} trilhas e ${total} aulas em português, com exercícios comentados. Toque em um tema para abrir.`}</p>
-      <Mapa trilhas={trilhas.map((t) => ({
-        id: t.id, nome: t.nome, grupo: t.grupo, temProjeto: t.projeto !== "",
-        aulas: t.aulas.map(({ id, nome }) => ({ id, nome })),
-      }))} />
+      <div className="abertura">
+        <div>
+          <h1>Mapa de estudos</h1>
+          <p className="sub">{`${mapa.length} trilhas e ${total} aulas em português, com exercícios comentados.`}</p>
+        </div>
+        <Retomar trilhas={mapa} />
+      </div>
+      <Mapa trilhas={mapa} />
     </>
   );
 }

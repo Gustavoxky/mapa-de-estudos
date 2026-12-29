@@ -135,9 +135,16 @@ A divisão pela raiz da dimensão evita notas grandes demais, que fariam o softm
 
 ### O bloco
 
-```
-entrada → atenção (troca entre posições) → soma com a entrada
-        → rede simples (processa cada posição) → soma com a entrada → próximo bloco
+```mermaid
+%% Um bloco do modelo: duas etapas, cada uma com um atalho que soma a entrada ao resultado.
+flowchart TD
+  E([Entrada]) --> A[Atenção: troca entre posições]
+  A --> S1((+))
+  E -->|atalho| S1
+  S1 --> R[Rede simples: cada posição]
+  R --> S2((+))
+  S1 -->|atalho| S2
+  S2 --> P([Próximo bloco])
 ```
 
 As somas são **atalhos** que mantêm o gradiente vivo em dezenas de camadas. No fim, uma última etapa transforma o vetor em notas para cada token do vocabulário.
@@ -224,6 +231,11 @@ def interpretar(resposta):
     return fila if fila in FILAS else "outro"
 ```
 
+```python saida
+for resposta in ({"fila": "entrega"}, {"fila": "Entrega urgente!"}, {}):
+    print(resposta, "->", interpretar(resposta))
+```
+
 ### O contexto é um orçamento
 
 Uma janela enorme não significa atenção perfeita. Texto irrelevante distrai, custa e atrasa. Para cada pedaço, pergunte: *se eu tirar isto, o resultado piora?* Em conversas longas, resuma o que passou, guardando decisões e pendências.
@@ -269,9 +281,18 @@ Se tudo cabe na janela com folga, comece colocando tudo, com reaproveitamento de
 
 ### O caminho
 
-```
-preparar: documentos → extrair texto → dividir → indexar com metadados
-responder: pergunta → buscar → reordenar → montar contexto → gerar → conferir fontes
+```mermaid
+%% Duas linhas de trabalho: preparar os documentos, uma vez, e responder, a cada pergunta.
+flowchart TD
+  D[Documentos] --> X[Extrair texto]
+  X --> V[Dividir]
+  V --> I[(Índice com metadados)]
+  Q([Pergunta]) --> B[Buscar]
+  I --> B
+  B --> R[Reordenar]
+  R --> C[Montar contexto]
+  C --> G[Gerar]
+  G --> F([Conferir fontes])
 ```
 
 ### Dividir
@@ -390,7 +411,33 @@ def agente(pedido, modelo, ferramentas, max_passos=10):
     return "limite de passos atingido"
 ```
 
+```python saida
+def modelo_falso(historico, ferramentas):      # no lugar do modelo real
+    ultima = historico[-1]
+    if ultima["papel"] == "usuario":
+        return {"chamada": ("situacao", {"pedido": 42})}
+    return {"texto": f"Seu pedido 42 está: {ultima['texto']}."}
+
+def situacao(pedido):
+    print("ferramenta chamada com o pedido", pedido)
+    return "a caminho"
+
+print(agente("Cadê meu pedido 42?", modelo_falso, {"situacao": situacao}))
+```
+
 É só isso: um laço, com limite. O modelo **pede** a ação; quem executa é o seu código, e é nele que ficam as permissões. A segurança tem aula própria em Temas para 2027.
+
+```mermaid
+%% O laço de um agente: o modelo pede, e o seu código decide se executa.
+flowchart TD
+  T([Tarefa]) --> M[Modelo]
+  M --> Q{{O que ele devolveu?}}
+  Q -->|resposta final| R([Fim])
+  Q -->|pedido de ferramenta| P{{Seu código permite?}}
+  P -->|sim| E[Executar]
+  M <---|recusa| P
+  M <---|resultado| E
+```
 
 ### Ferramentas bem projetadas
 
@@ -540,10 +587,17 @@ Ajuste fino ensina **comportamento**, não é um bom lugar para fatos que mudam.
 
 ### Arquitetura
 
-```
-pedido → limites e identidade → contexto (busca, memória) → roteador de modelo
-       → modelo → verificação da saída → resposta
-                  registro de tudo ↘ avaliação contínua
+```mermaid
+%% O modelo é uma peça entre várias. O registro de tudo alimenta a avaliação contínua.
+flowchart TD
+  P([Pedido]) --> L[Limites e identidade]
+  L --> C[Contexto: busca e memória]
+  C --> R[Roteador de modelo]
+  R --> M[Modelo]
+  M --> V[Verificação da saída]
+  V --> S([Resposta])
+  V -.-> G[(Registro de tudo)]
+  G --> A[Avaliação contínua]
 ```
 
 Coloque uma camada **sua** entre o produto e o provedor: instruções versionadas, registros, limites, troca de modelo. Ela não precisa ser grande.
@@ -1013,6 +1067,17 @@ c = r.propor(ana, "7")["proposta"]
 assert r.confirmar(ana, c) == {"ok": "7"} and "erro" in r.confirmar(ana, c)
 ```
 
+```python saida
+r = Reembolsos({"7": {"cliente": "ana", "valor": 5_000, "reembolsado": False},
+                "8": {"cliente": "ana", "valor": 90_000, "reembolsado": False}})
+print("Bia pede o da Ana:  ", r.propor(bia, "7"))
+proposta = r.propor(ana, "7")
+print("Ana pede o seu:     ", proposta)
+print("Ana confirma:       ", r.confirmar(ana, proposta["proposta"]))
+print("Ana pede de novo:   ", r.propor(ana, "7"))
+print("Valor alto:         ", r.propor(ana, "8"))
+```
+
 A tela mostra o valor **vindo do sistema**, não do texto do modelo. Convencer o modelo de qualquer coisa rende, no máximo, uma proposta dentro da política.
 
 ### Decisão 3: o que é fluxo e o que é agente
@@ -1021,12 +1086,15 @@ Troca tem etapas fixas: item, motivo, prazo, forma de envio. É um **fluxo** em 
 
 ### Desenho
 
-```
-[Cliente] → [Conversa: estado salvo] → [Modelo + ferramentas de leitura]
-                    │                          │ propor
-                    │                          ▼
-                    │                   [Política em código] → [Botão] → [Sistemas]
-                    └→ [Fila de pessoas] ← resumo, passos feitos, o que falta
+```mermaid
+%% O modelo só lê e propõe. Quem age é a política em código, depois do botão do cliente.
+flowchart TD
+  C([Cliente]) --> V[(Conversa: estado salvo)]
+  V --> M[Modelo e ferramentas de leitura]
+  M -->|propõe| P[Política em código]
+  P --> B[Botão de confirmar]
+  B --> S[Sistemas]
+  V -->|resumo e o que falta| H[Fila de pessoas]
 ```
 
 O estado fica no **banco**, e não só no texto da conversa: qual pedido, que proposta está aberta, o que já foi feito. Se o processo cair, a conversa continua. Mensagens simultâneas do mesmo cliente são tratadas uma por vez.

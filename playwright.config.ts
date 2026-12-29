@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const porta = 3111;
+const raiz = process.env.RAIZ; // com ela, testa o site estático de out/
 
 // Testa o build de produção: rode "npm run build" antes.
 export default defineConfig({
@@ -13,5 +14,5 @@ export default defineConfig({
     { name: "computador", use: { ...devices["Desktop Chrome"], channel: "chrome" } },
     { name: "celular", use: { ...devices["Pixel 7"], channel: "chrome" } },
   ],
-  webServer: { command: `npx next start -H 127.0.0.1 -p ${porta}`, port: porta, reuseExistingServer: false },
+  webServer: { command: raiz ? `node e2e/pages.mjs ${raiz} ${porta}` : `npx next start -H 127.0.0.1 -p ${porta}`, port: porta, reuseExistingServer: false },
 });

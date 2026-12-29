@@ -1,0 +1,46 @@
+import { Marked } from "marked";
+import { desenhar } from "@/lib/diagrama";
+import { createCssVariablesTheme, createHighlighter } from "shiki";
+
+export type Secao = { id: string; nome: string };
+
+const LINGUAGENS = ["python", "sql", "bash", "json", "yaml", "c", "dockerfile", "hcl", "markdown", "lean"];
+const tema = createCssVariablesTheme({ name: "estudos", variablePrefix: "--cod-", fontStyle: false });
+const realce = await createHighlighter({ themes: [tema], langs: LINGUAGENS });
+
+const escapar = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const ancora = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Converte uma aula: âncoras nas seções, código colorido e tabelas que rolam no celular. */
+export function converter(texto: string): { html: string; secoes: Secao[] } {
+  const secoes: Secao[] = [];
+  const usadas = new Map<string, number>();
+  const marked = new Marked({
+    renderer: {
+      heading(conteudo, nivel, nome) {
+        if (nivel !== 3) return `<h${nivel}>${conteudo}</h${nivel}>\n`;
+        const base = ancora(nome), vez = (usadas.get(base) ?? 0) + 1;
+        usadas.set(base, vez);
+        const id = vez === 1 ? base : `${base}-${vez}`;
+        secoes.push({ id, nome });
+        return `<h3 id="${id}">${conteudo}</h3>\n`;
+      },
+      code(codigo, informacao) {
+        const [linguagem, ...marcas] = (informacao ?? "").split(" ");
+        if (linguagem === "mermaid") return desenhar(codigo);
+        // só o sandbox usa: linhas que fazem o exemplo anterior mostrar um resultado
+        if (marcas.includes("saida")) return `<div class="demonstracao" hidden>${escapar(codigo)}</div>\n`;
+        if (linguagem && LINGUAGENS.includes(linguagem)) {
+          const html = realce.codeToHtml(codigo, { lang: linguagem, theme: "estudos" });
+          const executa = (linguagem === "python" || linguagem === "sql") && !marcas.includes("trecho");
+          return executa ? `${html}<div class="vivo" data-executar="${linguagem}"></div>\n` : html;
+        }
+        return `<pre tabindex="0"><code>${escapar(codigo)}</code></pre>\n`;
+      },
+      table: (cabecalho, corpo) =>
+        `<div class="rolagem"><table><thead>${cabecalho}</thead><tbody>${corpo}</tbody></table></div>\n`,
+    },
+  });
+  return { html: marked.parse(texto, { async: false }) as string, secoes };
+}

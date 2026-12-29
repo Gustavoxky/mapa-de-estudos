@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BotaoConcluir } from "@/componentes/BotaoConcluir";
+import { ExemplosVivos } from "@/componentes/ExemplosVivos";
+import { Indice } from "@/componentes/Indice";
+import { Ouvir } from "@/componentes/Ouvir";
+import { audioDa } from "@/lib/audio";
 import { trilhas } from "@/lib/conteudo";
 
 type Props = { params: Promise<{ id: string }> };
@@ -14,7 +18,7 @@ async function achar({ params }: Props) {
   const trilha = trilhas.find((t) => t.aulas.some((a) => a.id === id));
   if (!trilha) notFound();
   const i = trilha.aulas.findIndex((a) => a.id === id);
-  return { trilha, aula: trilha.aulas[i]!, anterior: trilha.aulas[i - 1], proxima: trilha.aulas[i + 1] };
+  return { trilha, posicao: i + 1, aula: trilha.aulas[i]!, anterior: trilha.aulas[i - 1], proxima: trilha.aulas[i + 1] };
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -23,18 +27,29 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function Pagina(props: Props) {
-  const { aula, trilha, anterior, proxima } = await achar(props);
+  const { aula, trilha, posicao, anterior, proxima } = await achar(props);
+  const audio = audioDa(aula.id);
   return (
-    <article className="aula">
-      <Link className="volta" href={`/trilhas/${trilha.id}`}>{trilha.nome}</Link>
-      <h1>{aula.nome}</h1>
+    <article className="aula" data-cor={trilha.cor}>
+      <header>
+        <p><Link href={`/trilhas/${trilha.id}`}>{trilha.nome}</Link> <span>{`Aula ${posicao} de ${trilha.aulas.length}`}</span></p>
+        <h1>{aula.nome}</h1>
+        {audio && (
+          <Ouvir key={aula.id} aula={{ id: aula.id, nome: aula.nome, trilha: trilha.nome }} audio={audio} secoes={aula.secoes}
+            proxima={proxima && audioDa(proxima.id) ? { id: proxima.id, nome: proxima.nome } : undefined} />
+        )}
+      </header>
+      <Indice secoes={aula.secoes} />
       {/* HTML gerado no build a partir de conteudo/, nunca de texto enviado por visitantes */}
-      <div dangerouslySetInnerHTML={{ __html: aula.html }} />
-      <div className="linha">
+      <div className="texto" dangerouslySetInnerHTML={{ __html: aula.html }} />
+      <ExemplosVivos />
+      <footer>
         <BotaoConcluir aula={aula.id} />
-        {anterior && <Link className="b s" href={`/aulas/${anterior.id}`}>Anterior</Link>}
-        {proxima && <Link className="b s" href={`/aulas/${proxima.id}`}>Próxima: {proxima.nome}</Link>}
-      </div>
+        <nav aria-label="Outras aulas da trilha">
+          {anterior && <Link href={`/aulas/${anterior.id}`}><small>Anterior</small>{anterior.nome}</Link>}
+          {proxima && <Link className="seguinte" href={`/aulas/${proxima.id}`}><small>Próxima</small>{proxima.nome}</Link>}
+        </nav>
+      </footer>
     </article>
   );
 }

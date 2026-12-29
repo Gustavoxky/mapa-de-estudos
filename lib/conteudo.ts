@@ -1,16 +1,19 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { marked } from "marked";
 import catalogo from "@/conteudo/trilhas.json";
+import { converter, type Secao } from "@/lib/markdown";
 
 export type Cartao = { id: string; pergunta: string; resposta: string };
-export type Aula = { id: string; nome: string; html: string; texto: string; cartoes: Cartao[] };
-export type Trilha = { id: string; nome: string; projeto: string; grupo: string; aulas: Aula[] };
+/** Cada grupo de trilhas tem uma cor, a mesma em todo o app. */
+export type Cor = "ambar" | "menta" | "lilas" | "azul";
+export type Aula = { id: string; nome: string; html: string; secoes: Secao[]; texto: string; cartoes: Cartao[] };
+export type Trilha = { id: string; nome: string; projeto: string; grupo: string; cor: Cor; aulas: Aula[] };
 
-const GRUPOS: [string, string[]][] = [
-  ["Temas que você pediu", ["engenharia", "arquitetura", "system-design", "solucoes", "ia", "pentest"]],
-  ["Temas novos que sugiro", ["futuro"]],
-  ["Para ir mais fundo", ["staff", "especialista", "fundamentos", "pesquisa"]],
+const GRUPOS: [string, Cor, string[]][] = [
+  ["Temas que você pediu", "ambar", ["engenharia", "arquitetura", "system-design", "solucoes", "ia", "pentest"]],
+  ["Temas novos que sugiro", "menta", ["futuro"]],
+  ["Para ir mais fundo", "lilas", ["staff", "especialista", "fundamentos", "pesquisa"]],
+  ["Matemática", "azul", ["matematica", "matematica-ia", "problemas-abertos", "pesquisa-matematica"]],
 ];
 
 /** Divide nos títulos "## ", ignorando os que estão dentro de blocos de código. */
@@ -36,21 +39,18 @@ export function lerAulas(trilha: string, markdown: string): Aula[] {
       pergunta: m[1]!,
       resposta: m[2]!,
     }));
-    const html = (marked.parse(texto, { async: false }) as string)
-      .replaceAll("<table>", '<div class="scroll"><table>')
-      .replaceAll("</table>", "</table></div>");
-    return { id, nome: secao.slice(0, fim), html, texto, cartoes };
+    return { id, nome: secao.slice(0, fim), ...converter(texto), texto, cartoes };
   });
 }
 
-function carregar(id: string, grupo: string): Trilha {
+function carregar(id: string, grupo: string, cor: Cor): Trilha {
   const dados = catalogo.find((t) => t.id === id);
   const markdown = readFileSync(join(process.cwd(), "conteudo", `${id}.md`), "utf8");
-  return { id, grupo, nome: dados?.nome ?? id, projeto: dados?.projeto ?? "", aulas: lerAulas(id, markdown) };
+  return { id, grupo, cor, nome: dados?.nome ?? id, projeto: dados?.projeto ?? "", aulas: lerAulas(id, markdown) };
 }
 
-export const trilhas: Trilha[] = GRUPOS.flatMap(([grupo, ids]) => ids.map((id) => carregar(id, grupo)));
+export const trilhas: Trilha[] = GRUPOS.flatMap(([grupo, cor, ids]) => ids.map((id) => carregar(id, grupo, cor)));
 
 export const cartoes = trilhas.flatMap((t) =>
-  t.aulas.flatMap((a) => a.cartoes.map((c) => ({ ...c, aula: { id: a.id, nome: a.nome } }))),
+  t.aulas.flatMap((a) => a.cartoes.map((c) => ({ ...c, aula: { id: a.id, nome: a.nome, cor: t.cor } }))),
 );

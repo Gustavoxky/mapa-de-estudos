@@ -89,7 +89,7 @@ O valor de um teste não está em provar que o código funciona hoje. Está em p
 - **Não muda quando você refatora.** Se renomear um método privado quebra dez testes, eles testam a implementação.
 - **Diz o que houve** sem depurador.
 
-```python
+```python trecho
 # Frágil: repete a implementação
 def test_desconto_chama_repositorio():
     repo = Mock()
@@ -140,6 +140,11 @@ for semente in range(1000):
     r = random.Random(semente)
     texto = "".join(r.choice("ab") for _ in range(r.randint(0, 20)))
     assert decodificar(codificar(texto)) == texto, semente
+```
+
+```python saida
+print("1000 textos sorteados voltaram iguais")
+print(codificar("aaabba"), "->", decodificar(codificar("aaabba")))
 ```
 
 Propriedades comuns: ida e volta, resultado igual ao de uma versão lenta e óbvia, repetir não altera, a soma se conserva.
@@ -236,6 +241,16 @@ def frete(pedido):
     return 0 if pedido.total > 200 else 20
 ```
 
+```python saida
+from types import SimpleNamespace as Pedido
+
+for pedido in (Pedido(itens=["livro"], total=250), Pedido(itens=["livro"], total=80), Pedido(itens=[], total=0), None):
+    try:
+        print(pedido, "-> frete", frete(pedido))
+    except ValueError as e:
+        print(pedido, "-> erro:", e)
+```
+
 Refatoração e mudança de regra vão em **commits separados**. Misturadas, ninguém consegue revisar.
 
 ### Torne o errado impossível
@@ -321,6 +336,12 @@ def menor_capacidade(pesos, dias):
 assert menor_capacidade([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5) == 15
 ```
 
+```python saida
+pesos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+for dias in (1, 2, 5, 10):
+    print(dias, "dias -> capacidade", menor_capacidade(pesos, dias))
+```
+
 ### Método para resolver
 
 1. Refaça o enunciado com um exemplo pequeno, à mão.
@@ -353,6 +374,11 @@ def maior_sem_repetir(s):
         ultimo[c] = i
         melhor = max(melhor, i - inicio + 1)
     return melhor
+```
+
+```python saida
+print("posições que somam 9:", dois_que_somam([2, 7, 11, 15], 9))
+print("maior trecho sem repetir em 'abcabcbb':", maior_sem_repetir("abcabcbb"))
 ```
 
 No primeiro, a consulta vem **antes** de guardar, para não usar o mesmo número duas vezes. No segundo, a invariante é "o trecho de `inicio` a `i` não tem repetidos". O início nunca volta: por isso é linear, mesmo parecendo ter dois laços.
@@ -395,6 +421,15 @@ ORDER BY criado_em DESC
 LIMIT 20;            -- lê cerca de 20 entradas, não importa quantos pedidos haja
 ```
 
+```sql saida
+-- O cliente 7 ainda não tem pedidos. Cria 5 mil, de vários clientes, e olha o plano:
+INSERT INTO pedidos (id, cliente_id, total, criado_em)
+SELECT n, n % 100, n % 300, now() - n * interval '1 hour' FROM generate_series(100, 5099) AS n;
+ANALYZE pedidos;
+SELECT id, total FROM pedidos WHERE cliente_id = 7 ORDER BY criado_em DESC LIMIT 5;
+EXPLAIN SELECT id, total FROM pedidos WHERE cliente_id = 7 ORDER BY criado_em DESC LIMIT 20;
+```
+
 ### O que impede o uso do índice
 
 | Escrita | Motivo | Correção |
@@ -406,7 +441,7 @@ LIMIT 20;            -- lê cerca de 20 entradas, não importa quantos pedidos h
 
 ### Ler um plano de execução
 
-```sql
+```sql trecho
 EXPLAIN (ANALYZE, BUFFERS) SELECT ...;
 ```
 
@@ -416,7 +451,7 @@ Procure, nesta ordem: linhas **estimadas** muito diferentes das reais, o que ind
 
 `OFFSET 100000 LIMIT 20` lê e joga fora cem mil linhas. Use a última chave vista:
 
-```sql
+```sql trecho
 WHERE (criado_em, id) < ('2026-03-01 10:00', 991)
 ORDER BY criado_em DESC, id DESC LIMIT 20
 ```
@@ -471,9 +506,17 @@ A descoberta importante: **velocidade e estabilidade andam juntas**. Times que p
 
 ### Um caminho até a produção
 
-```
-commit → formatação e tipos → testes rápidos → pacote único → testes médios
-       → 1% do tráfego → 25% → 100%
+```mermaid
+%% Um pacote só, da CI ao público inteiro, com volta ensaiada em cada etapa.
+flowchart TD
+  A([Commit]) --> B[Formatação, tipos e testes rápidos]
+  B --> D[Pacote único]
+  D --> E[Testes médios]
+  E --> F[1% do tráfego]
+  F --> G[25%]
+  G --> H([100%])
+  F -.->|métricas ruins| R[Voltar à versão anterior]
+  G -.->|métricas ruins| R
 ```
 
 - O **mesmo pacote** passa por todos os ambientes. Só a configuração muda.
@@ -646,7 +689,7 @@ O formato é sempre o mesmo: **conferir e depois agir**, com um espaço no meio.
 4. **Uma operação indivisível.** No banco, `UPDATE ... SET n = n - 1 WHERE n >= 1` e conferir quantas linhas mudaram.
 5. **Trava**, em volta de conferir **e** agir.
 
-```python
+```python trecho
 import threading
 
 class Estoque:
@@ -672,6 +715,15 @@ A trava só vale dentro do **processo**. Com dois servidores, a defesa precisa e
 
 A tarefa 1 segura A e quer B; a 2 segura B e quer A. As duas esperam para sempre. Remédios: pegar travas sempre na **mesma ordem**, por exemplo pelo menor identificador de conta; segurar uma por vez; ter limite de espera. Nunca chame rede nem código de terceiros segurando uma trava.
 
+```mermaid
+%% O abraço mortal é um ciclo: cada tarefa segura o que a outra espera.
+flowchart TD
+  T1[Tarefa 1] -->|espera| B[Trava B]
+  B -->|está com| T2[Tarefa 2]
+  T2 -->|espera| A[Trava A]
+  T1 <---|está com| A
+```
+
 ### Threads, processos ou assíncrono?
 
 | Trabalho | Escolha em Python | Motivo |
@@ -688,7 +740,7 @@ Em `asyncio`, a troca só ocorre em um `await`. Isso reduz as disputas, mas não
 
 Abrir mil tarefas para mil itens derruba o serviço do outro lado. Use um número fixo de trabalhadores:
 
-```python
+```python trecho
 from concurrent.futures import ThreadPoolExecutor
 
 def buscar(i):
@@ -748,6 +800,10 @@ INSERT INTO pedidos VALUES (1,1,'2026-03-01',100,1), (2,1,'2026-03-05',50,1),
 def ver(sql):
     for linha in db.execute(sql):
         print(linha)
+```
+
+```python saida
+ver("SELECT c.nome, p.dia, p.total FROM clientes c JOIN pedidos p ON p.cliente_id = c.id ORDER BY p.id")
 ```
 
 ### Quatro armadilhas
@@ -893,6 +949,20 @@ def resgatar(db, usuario_id, codigo):
         return False
 ```
 
+```python saida
+class BancoFalso:                     # mostra o comando que chegaria ao banco
+    def query(self, sql):
+        print("consulta:", sql)
+        return [{"id": 1, "usos": 0, "limite": 1, "valor": 50}]
+    def execute(self, sql, *valores):
+        print("executa: ", sql, valores)
+def enviar_email(usuario, texto): print("e-mail:  ", usuario, texto)
+
+print(resgatar(BancoFalso(), 7, "PROMO"))
+print("\nCom um código malicioso:")
+print(resgatar(BancoFalso(), 7, "x' OR '1'='1"))
+```
+
 Pare e faça a sua lista antes de continuar.
 
 | Gravidade | Problema |
@@ -1024,13 +1094,21 @@ class Cep:
 assert Cep("01310-100").valor == "01310100"
 ```
 
+```python saida
+for texto in ("01310-100", "01.310-100", "1310-100", "abcde-fgh"):
+    try:
+        print(texto, "->", Cep(texto).valor)
+    except ValueError as e:
+        print(texto, "->", e)
+```
+
 Daqui em diante, quem recebe um `Cep` não precisa conferir de novo. Use `fullmatch`: com `match`, um `01310100<script>` passaria.
 
 ### Permissão
 
 A falha mais comum em sistemas reais é simples: `GET /pedidos/43` devolve o pedido de outra pessoa. Estar logado não basta. Ponha o dono **na consulta**:
 
-```sql
+```sql trecho
 SELECT * FROM pedidos WHERE id = ? AND cliente_id = ?
 ```
 
@@ -1048,7 +1126,7 @@ E negue por padrão: uma rota nova sem regra declarada deve **recusar**, e um te
 
 Não guarde nem cifre senhas: guarde o resultado de uma função **lenta**, própria para isso, com sal. Prefira Argon2id, por uma biblioteca mantida. Só com a biblioteca padrão do Python, há o PBKDF2, mais antigo e aceitável com muitas repetições:
 
-```python
+```python trecho
 import hashlib, hmac, os
 
 REPETICOES = 600_000
@@ -1147,6 +1225,10 @@ with operacao("requisicao", rota="/pedidos", cliente=7):
 
 eventos = [json.loads(s) for s in saida]
 assert len({e["rastro"] for e in eventos}) == 1 and eventos[1]["token"] == "***"
+```
+
+```python saida
+print("\n".join(saida))
 ```
 
 O que faz diferença aqui:
@@ -1269,6 +1351,12 @@ for boleto, hoje, esperado in casos:
     assert deve_lembrar(boleto, hoje) == esperado
 ```
 
+```python saida
+for boleto, hoje, _ in casos:
+    print(hoje, "lembra" if deve_lembrar(boleto, hoje) else "não lembra",
+          "| pago" if boleto["pago"] else "", "| pediu para não receber" if boleto["sem_lembrete"] else "")
+```
+
 Por que uma **faixa**, e não `vence == hoje + 2`? Se a tarefa falhar um dia, a igualdade perde aqueles clientes para sempre. A faixa se recupera sozinha, mas pode repetir. Por isso, o próximo passo.
 
 ### Enviar uma vez só
@@ -1280,6 +1368,12 @@ CREATE TABLE lembretes (
   tentativas int  NOT NULL DEFAULT 0,
   criado_em  timestamptz NOT NULL DEFAULT now()
 );
+```
+
+```sql saida
+INSERT INTO lembretes (boleto_id, situacao) VALUES (10, 'pendente'), (11, 'pendente');
+INSERT INTO lembretes (boleto_id, situacao) VALUES (10, 'pendente') ON CONFLICT DO NOTHING;   -- repetido
+SELECT boleto_id, situacao, tentativas FROM lembretes;
 ```
 
 Uma tarefa **decide** e insere, ignorando os que já existem. Outra **envia** os pendentes, com limite de velocidade, e repete as falhas passageiras. Separadas, a lentidão do e-mail não atrapalha a decisão, e dá para ver quantos estão parados.

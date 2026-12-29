@@ -2,10 +2,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const PAGINAS = [["/", "Mapa"], ["/revisao", "Revisão"], ["/plano", "Plano"]] as const;
+const PAGINAS = [["/", "Mapa"], ["/revisao", "Revisão"], ["/plano", "Plano"], ["/sandbox", "Sandbox"]] as const;
 
 export function Menu() {
-  const caminho = usePathname();
+  const caminho = usePathname().replace(/(.)\/$/, "$1");
   return (
     <nav>
       {PAGINAS.map(([href, nome]) => (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternarAula, aulaFeita, lerProgresso, paraRevisar, responder, vazio } from "@/lib/progresso";
+import { alternarAula, aulaFeita, lerProgresso, paraRevisar, proximaAula, responder, vazio } from "@/lib/progresso";
 
 const AGORA = 1_800_000_000_000;
 const DIA = 86_400_000;
@@ -12,6 +12,28 @@ describe("aulas", () => {
     expect(aulaFeita(feito, "a-1")).toBe(true);
     expect(aulaFeita(vazio, "a-1")).toBe(false);
     expect(aulaFeita(alternarAula(feito, "a-1", AGORA + 1), "a-1")).toBe(false);
+  });
+});
+
+describe("proximaAula", () => {
+  const trilhas = [["a-1", "a-2", "a-3"], ["b-1", "b-2"]].map((ids) => ({ id: ids[0]![0]!, aulas: ids.map((id) => ({ id, nome: id })) }));
+  const feitas = (...ids: string[]) => ids.reduce((p, id, i) => alternarAula(p, id, AGORA + i), vazio);
+  const proxima = (...ids: string[]) => proximaAula(trilhas, feitas(...ids))?.aula.id;
+
+  it("começa pela primeira", () => expect(proxima()).toBe("a-1"));
+  it("segue a trilha da última aula concluída", () => {
+    expect(proxima("a-1", "b-1")).toBe("b-2");
+    expect(proxima("b-1", "a-1")).toBe("a-2");
+  });
+  it("volta às que foram puladas na trilha e depois às outras trilhas", () => {
+    expect(proxima("a-3")).toBe("a-1");
+    expect(proxima("b-1", "b-2")).toBe("a-1");
+  });
+  it("não sugere nada quando tudo foi concluído", () => {
+    expect(proximaAula(trilhas, feitas("a-1", "a-2", "a-3", "b-1", "b-2"))).toBeNull();
+  });
+  it("ignora aulas desmarcadas", () => {
+    expect(proximaAula(trilhas, alternarAula(feitas("b-1"), "b-1", AGORA + 9))?.aula.id).toBe("a-1");
   });
 });
 

@@ -1,12 +1,23 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
 import { CampoBusca } from "@/componentes/CampoBusca";
 import { Menu } from "@/componentes/Menu";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--inter" });
-const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--grotesk" });
+const leitura = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--f-leitura" });
+const titulo = Bricolage_Grotesque({ subsets: ["latin"], variable: "--f-titulo" });
+const codigo = JetBrains_Mono({ subsets: ["latin"], variable: "--f-codigo" });
+
+// Vale também para o código do sandbox: só este site, nada de fora. Fica na página porque o GitHub Pages não aceita cabeçalhos.
+const DEV = process.env.NODE_ENV === "development";
+const POLITICA = [
+  "default-src 'self'", `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${DEV ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "worker-src 'self' blob:",
+  `connect-src 'self'${DEV ? " ws:" : ""}`, "object-src 'none'", "base-uri 'none'", "form-action 'self'",
+].join("; ");
+
+export const viewport: Viewport = { themeColor: "#111922", colorScheme: "dark" };
 
 export const metadata: Metadata = {
   title: { default: "Mapa de estudos", template: "%s · Mapa de estudos" },
@@ -15,15 +26,17 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${grotesk.variable}`}>
+    <html lang="pt-BR" className={`${leitura.variable} ${titulo.variable} ${codigo.variable}`}>
+      <head><meta httpEquiv="Content-Security-Policy" content={POLITICA} /></head>
       <body>
+        <a className="pular" href="#conteudo">Pular para o conteúdo</a>
         <header>
           <Menu />
           <Suspense fallback={<input type="search" placeholder="Buscar nas aulas" aria-label="Buscar nas aulas" disabled />}>
             <CampoBusca />
           </Suspense>
         </header>
-        <main>{children}</main>
+        <main id="conteudo" tabIndex={-1}>{children}</main>
         <footer>Progresso salvo neste navegador</footer>
       </body>
     </html>

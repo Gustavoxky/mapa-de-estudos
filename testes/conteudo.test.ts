@@ -41,7 +41,26 @@ describe("lerAulas", () => {
   });
 
   it("envolve tabelas para rolarem no celular", () => {
-    expect(aulas[0]!.html).toMatch(/<div class="scroll"><table>[\s\S]*<\/table>\s*<\/div>/);
+    expect(aulas[0]!.html).toMatch(/<div class="rolagem"><table>[\s\S]*<\/table>\s*<\/div>/);
+  });
+
+  it("lista as seções da aula, com âncoras únicas e sem os cartões", () => {
+    const [a] = lerAulas("t", "## A\n\n### O que é `x`?\n\n### Exceções\n\n### Exceções\n\n### Cartões\n\n**P:** a\n**R:** b\n");
+    expect(a!.secoes).toEqual([
+      { id: "o-que-e-x", nome: "O que é x?" },
+      { id: "excecoes", nome: "Exceções" },
+      { id: "excecoes-2", nome: "Exceções" },
+    ]);
+    for (const s of a!.secoes) expect(a!.html).toContain(`<h3 id="${s.id}">`);
+  });
+
+  it("colore o código no build, sem perder nem interpretar o conteúdo", () => {
+    const [a] = lerAulas("t", '## A\n\n```python\nif a < 1:\n    return "<b>"\n```\n\n```\n<i> puro\n```\n');
+    expect(a!.html).toMatch(/<span style="color:var\(--cod-/);
+    const texto = a!.html.replace(/<[^>]+>/g, "").replace(/&#x3C;|&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+    expect(texto).toContain('if a < 1:\n    return "<b>"');
+    expect(texto).toContain("<i> puro");
+    expect(a!.html).not.toContain("<b>");
   });
 
   it("extrai os cartões com id estável", () => {
@@ -66,11 +85,19 @@ describe("conteúdo real", () => {
     expect(trilhas.map((t) => t.id)).toEqual([
       "engenharia", "arquitetura", "system-design", "solucoes", "ia", "pentest",
       "futuro", "staff", "especialista", "fundamentos", "pesquisa",
+      "matematica", "matematica-ia", "problemas-abertos", "pesquisa-matematica",
     ]);
     const grupos = trilhas.map((t) => t.grupo);
     expect(grupos.filter((g, i) => g !== grupos[i - 1])).toEqual([
-      "Temas que você pediu", "Temas novos que sugiro", "Para ir mais fundo",
+      "Temas que você pediu", "Temas novos que sugiro", "Para ir mais fundo", "Matemática",
     ]);
+  });
+
+  it("dá a mesma cor às trilhas do mesmo grupo", () => {
+    const cores = new Map(trilhas.map((t) => [t.grupo, t.cor]));
+    expect([...cores.values()]).toEqual(["ambar", "menta", "lilas", "azul"]);
+    expect(trilhas.every((t) => cores.get(t.grupo) === t.cor)).toBe(true);
+    expect(cartoes[0]!.aula.cor).toBe("ambar");
   });
 
   it("tem aulas em todas as trilhas e ids únicos", () => {

@@ -3,9 +3,10 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { buscar, indexar, type Documento, type Indice } from "@/lib/busca";
+import { RAIZ } from "@/lib/raiz";
 
 async function baixar(): Promise<Documento[]> {
-  const r = await fetch("/busca.json");
+  const r = await fetch(`${RAIZ}/busca.json`);
   if (!r.ok) throw new Error(`busca.json: ${r.status}`);
   return r.json();
 }
@@ -32,7 +33,7 @@ export function Resultados({ carregar = baixar }: { carregar?: () => Promise<Doc
       <p className="sub">Para “{consulta}”</p>
       <div className="lista">
         {achados.map((a) => (
-          <Link key={a.id} className="folha" href={`/aulas/${a.id}`} prefetch={false}><b>{a.nome}</b> (aula de {a.trilha})</Link>
+          <Link key={a.id} className="item" href={`/aulas/${a.id}`} prefetch={false}><b>{a.nome}</b> (aula de {a.trilha})</Link>
         ))}
       </div>
     </>

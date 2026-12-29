@@ -7,3 +7,6 @@ playwright-report/
 __pycache__/
 .env*
 .vercel/
+public/audio/
+public/sandbox/motores/
+out/

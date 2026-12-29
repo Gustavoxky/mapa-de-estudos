@@ -4,5 +4,5 @@ import { cartoes } from "@/lib/conteudo";
 export const metadata = { title: "Revisão" };
 
 export default function Pagina() {
-  return <div className="aula"><Revisao cartoes={cartoes} /></div>;
+  return <div className="coluna"><Revisao cartoes={cartoes} /></div>;
 }

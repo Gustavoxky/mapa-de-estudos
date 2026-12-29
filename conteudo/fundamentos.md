@@ -144,6 +144,17 @@ Se uma entrada foi confirmada, ela estará no log de todo líder futuro. Daí de
 
 Duas maiorias quaisquer do mesmo grupo têm ao menos um membro em comum. Confirmação exige maioria, eleição também. Portanto, existe sempre uma **testemunha**: um nó que guardou a entrada *e* votou no novo líder.
 
+```mermaid
+%% Cinco nós: a maioria que confirmou a entrada e a que elegeu o líder se cruzam no nó 3, a testemunha.
+flowchart TD
+  E([Entrada confirmada]) --> N1[Nó 1]
+  E --> N2[Nó 2]
+  E --> N3[Nó 3: testemunha]
+  N3 <--- V([Voto no novo líder])
+  N4[Nó 4] <--- V
+  N5[Nó 5] <--- V
+```
+
 ### Ingrediente 2: logs que coincidem uma vez coincidem para trás
 
 Se dois logs têm uma entrada com o mesmo índice e termo, todo o prefixo é igual. Prova por indução: um líder cria só uma entrada por índice em seu termo, e o seguidor só aceita entradas novas se a anterior conferir.
@@ -504,6 +515,15 @@ Diffie-Hellman permite combinar um segredo em canal aberto, mas não diz **com q
 
 Cada objeto tem sua chave de dados; ela é cifrada por uma chave mestra, que nunca sai do serviço de chaves. Rotacionar a mestra exige recifrar só chaves pequenas. Apagar a chave de um objeto equivale a apagá-lo, mesmo em cópias antigas.
 
+```mermaid
+%% Duas camadas de chave: a mestra nunca sai do serviço, e trocá-la não exige recifrar os objetos.
+flowchart TD
+  M[Chave mestra: não sai do serviço] -->|cifra| K1[Chave do objeto 1]
+  M -->|cifra| K2[Chave do objeto 2]
+  K1 -->|cifra| O1[(Objeto 1)]
+  K2 -->|cifra| O2[(Objeto 2)]
+```
+
 ### Regra de ouro
 
 Use bibliotecas de alto nível, como libsodium ou Tink. Se você precisa escolher modo, preenchimento e nonce, está em um nível baixo demais. Compare códigos de autenticação em **tempo constante**.
@@ -626,6 +646,18 @@ ata   = buscar_ata()                      origem: arquivo compartilhado
 email = extrair(ata, "e-mail do Bruno")   origem: ata, não confiável
 doc   = extrair(ata, "nome do documento") origem: ata, não confiável
 enviar(email, abrir(doc))                 política: este destinatário pode ler doc?
+```
+
+```mermaid
+%% Quem lê conteúdo externo não tem ferramentas, e quem planeja não lê conteúdo externo.
+flowchart TD
+  U([Pedido do usuário]) --> P[Modelo privilegiado: escreve o programa]
+  P --> I[Interpretador: anota a origem de cada valor]
+  I <-->|pede e recebe dados| Q[Modelo em quarentena: só extrai dados]
+  Q <--- X([Conteúdo externo])
+  I --> G{{Política permite?}}
+  G -->|sim| A[Ação]
+  G -->|não| N([Bloqueada])
 ```
 
 ### O que isso garante
@@ -776,6 +808,20 @@ def sacar(v):
         saldo = saldo - v
 ```
 
+```python saida
+sacar(70)
+print("depois de sacar 70:", saldo)
+sacar(70)
+print("segundo saque de 70:", saldo, "(recusado)")
+
+# A mesma disputa, passo a passo: as duas conferem antes de qualquer uma gravar
+saldo = 100
+a_pode, b_pode = saldo >= 70, saldo >= 70
+if a_pode: saldo -= 70
+if b_pode: saldo -= 70
+print("com as duas juntas:", saldo)
+```
+
 Uma **trava** torna o trecho exclusivo. Um **impasse** surge quando A tem a trava 1 e espera a 2, e B tem a 2 e espera a 1. A defesa mais simples: todos pegam as travas **na mesma ordem**. Nunca chame a rede segurando uma trava.
 
 ### Arquivos
@@ -797,6 +843,13 @@ def gravar_inteiro(caminho, dados):
         os.fsync(pasta)                          # torna a troca durável
     finally:
         os.close(pasta)
+```
+
+```python saida
+gravar_inteiro("config.json", b'{"versao": 1}')
+gravar_inteiro("config.json", b'{"versao": 2}')
+print(open("config.json").read())
+print("sobrou temporário?", os.path.exists("config.json.tmp"))
 ```
 
 Quem lê vê o velho ou o novo, nunca um pedaço. No macOS, o `fsync` comum não garante que o próprio disco esvaziou o cache; existe uma opção específica, `F_FULLFSYNC`. O laboratório 1 parte daqui.

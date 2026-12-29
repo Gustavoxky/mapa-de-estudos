@@ -107,12 +107,25 @@ Uma **região** reúne várias **zonas**, com energia e rede separadas. Usar dua
 | Versão reduzida funcionando | Minutos | Alto |
 | Duas ativas | Quase imediato | Dobro ou mais, com complexidade |
 
+```mermaid
+%% Uma região com duas zonas: se um prédio cai, o outro assume, porque aplicação e banco existem nos dois.
+flowchart TD
+  U([Usuários]) --> L[Balanceador da região]
+  L --> A1[Zona A: aplicação]
+  L --> A2[Zona B: aplicação]
+  A1 --> B1[(Zona A: banco principal)]
+  A2 --> B1
+  B1 -.->|réplica| B2[(Zona B: banco reserva)]
+```
+
 ### Rede, o mínimo
 
-```
-internet → [balanceador em sub-rede pública]
-              → [aplicação em sub-rede privada]
-                    → [banco em sub-rede isolada, sem rota de saída]
+```mermaid
+%% Três camadas de rede: cada uma só aceita tráfego da anterior, e o banco não tem saída.
+flowchart TD
+  I([Internet]) --> L[Sub-rede pública: balanceador]
+  L -->|só do grupo do balanceador| A[Sub-rede privada: aplicação]
+  A -->|só do grupo da aplicação| B[(Sub-rede isolada: banco)]
 ```
 
 - Só o balanceador recebe tráfego da internet.
@@ -201,6 +214,19 @@ Você declara o **estado desejado**: "quero 3 cópias desta versão". Controlado
 | ConfigMap e Secret | Configuração e segredos |
 | StatefulSet | Pods com identidade e disco próprios |
 | Job e CronJob | Tarefa única ou agendada |
+
+```mermaid
+%% O caminho de um pedido até os pods. O Deployment compara o desejado com o real e recria o que faltar.
+flowchart TD
+  U([Pedido externo]) --> I[Ingress ou Gateway]
+  I --> S[Service: endereço estável]
+  S --> P1[Pod 1]
+  S --> P2[Pod 2]
+  S --> P3[Pod 3]
+  P1 <-.- D[Deployment: quero 3 cópias]
+  P2 <-.- D
+  P3 <-.- D
+```
 
 ### Um exemplo com o que importa
 
@@ -329,9 +355,16 @@ Um módulo bom expressa uma decisão da empresa: "banco padrão, com cópia, cif
 
 ### O caminho completo
 
-```
-pedido de mudança → formatação e validação → regras de política → plano no pedido
-                  → revisão humana → aplicação pela CI, com papel temporário
+```mermaid
+%% Toda mudança passa pelo mesmo caminho, e só a CI tem permissão de aplicar.
+flowchart TD
+  A([Pedido de mudança]) --> B[Formatação e validação]
+  B --> C{{Regras de política}}
+  A <---|viola| C
+  C -->|passa| D[Plano publicado no pedido]
+  D --> E{{Revisão humana}}
+  A <---|ajustar| E
+  E -->|aprovado| F[CI aplica, com papel temporário]
 ```
 
 Regras de política barram o óbvio: armazenamento público, banco sem cifra, recurso sem etiqueta de dono. Ninguém aplica do próprio computador em produção.
@@ -478,6 +511,15 @@ Uma ligação dedicada única é um ponto único de falha. Use duas, em locais d
 
 Ligar cada par de redes exige `n × (n − 1) / 2` conexões: com 4 redes, 6; com 20, **190**. A partir de umas cinco, use um ponto central que roteie entre todas. Ele também é o lugar de aplicar regras, como "testes não fala com produção".
 
+```mermaid
+%% Com um ponto central, quatro redes pedem quatro ligações, e não as seis da malha. As regras ficam em um lugar só.
+flowchart TD
+  A[Produção] --- H{{Roteador central, com regras}}
+  B[Testes] --- H
+  H --- C[Escritório]
+  H --- D[Dados]
+```
+
 ### DNS: a parte que ninguém desenha
 
 O mesmo nome pode responder um endereço interno para quem está dentro e um externo para quem está fora. Quando a rede híbrida "não funciona", comece por aqui: o nome resolve, de onde, para qual endereço?
@@ -541,6 +583,21 @@ O usuário tenta entrar; seu sistema o manda ao provedor de identidade da empres
 
 Confira sempre: assinatura, emissor, destinatário, validade e se a resposta corresponde a um pedido seu.
 
+```mermaid
+%% Login único: a senha nunca passa pelo seu sistema, só a declaração assinada.
+sequenceDiagram
+  participant U as Usuário
+  participant S as Seu sistema
+  participant I as Provedor da empresa
+  U->>S: quero entrar
+  S-->>U: vá ao seu provedor
+  U->>I: senha e segundo fator
+  I-->>U: declaração assinada
+  U->>S: entrega a declaração
+  Note over S: confere assinatura e validade
+  S-->>U: sessão aberta
+```
+
 ### A chave do usuário
 
 Não use o **e-mail** para identificar a pessoa. Ele muda no casamento, é reaproveitado para outro funcionário e pode ser declarado por um provedor que não é dono do domínio. Use o par **emissor + identificador** que o provedor garante ser estável:
@@ -563,6 +620,15 @@ empresas = {"https://id.alfa.example": "alfa", "https://id.beta.example": "beta"
 a = entrar({"iss": "https://id.alfa.example", "sub": "17", "email": "ana@alfa.example"}, empresas)
 b = entrar({"iss": "https://id.beta.example", "sub": "17", "email": "ana@alfa.example"}, empresas)
 assert a is not b and b["empresa"] == "beta"         # mesmo e-mail, outra pessoa
+```
+
+```python saida
+for chave, u in usuarios.items():
+    print(chave, "->", u)
+try:
+    entrar({"iss": "https://falso.example", "sub": "17", "email": "ana@alfa.example"}, empresas)
+except PermissionError as e:
+    print("emissor falso ->", e)
 ```
 
 A empresa vem do **emissor**, nunca do domínio do e-mail.
@@ -643,6 +709,13 @@ Antes de propor a troca, descubra o que ele faz. O código é a única documenta
 
 Coloque uma camada de tradução na borda. Só ela sabe que `SIT = 'X'` significa cancelado. O resto do sistema novo fala a língua do negócio. Quando o legado sair, troca-se essa camada, e nada mais.
 
+```mermaid
+%% A camada de tradução é a única que conhece os códigos do legado.
+flowchart TD
+  N[Sistema novo] -->|pedido cancelado| T{{Camada de tradução}}
+  T -->|SIT igual a X| L[(Legado)]
+```
+
 ### Arquivos, sem sofrimento
 
 Arquivos ainda movem boa parte do dinheiro do mundo. Regras simples evitam quase todos os incidentes:
@@ -676,6 +749,15 @@ A **figueira estranguladora** cresce em volta da árvore antiga até substituí-
 5. Desligue a antiga e **apague**. Depois, a próxima.
 
 O passo 5 é o mais pulado. Sem ele, você terminou com dois legados.
+
+```mermaid
+%% A figueira estranguladora no meio do caminho: a fachada já desvia uma fatia, e o resto segue no legado.
+flowchart TD
+  U([Usuários]) --> F[Fachada]
+  F -->|consultas de pedido: já migrado| N[Sistema novo]
+  F -->|todo o resto| L[Legado]
+  N -.->|próxima fatia| P[Cadastro de clientes]
+```
 
 ### A cópia com o sistema em uso
 
@@ -837,6 +919,15 @@ Todo mês, restaure um sistema sorteado em ambiente isolado, automaticamente, e 
 
 Desenhe quem depende de quem. Identidade, DNS e rede vêm antes de tudo. Procure **ciclos**: o cofre de senhas precisa do login, que precisa de um certificado guardado no cofre. Quem descobre isso em um desastre fica preso. Guarde um roteiro mínimo fora dos sistemas, inclusive impresso, com telefones.
 
+```mermaid
+%% Um ciclo que só aparece no desastre: o cofre precisa do login, que precisa de um certificado guardado no cofre.
+flowchart TD
+  A[Sistema de pedidos] -->|precisa de| L[Login]
+  L -->|precisa do certificado| C[Cofre de senhas]
+  L <---|precisa entrar pelo| C
+  L -->|precisa de| D[DNS e rede]
+```
+
 ### Ensaiar
 
 - **Mesa**, a cada trimestre: duas horas, um cenário, e perguntas. "O provedor de identidade caiu. Quem avisa os clientes, por qual canal?"
@@ -898,13 +989,15 @@ problema                                 ≈ R$ 272 mil/mês
 
 **3. Desenho.**
 
-```
-[Cliente no celular] → [Portal] → [Banco do portal]
-                          │              │ pedidos aprovados
-                          │              ▼
-                          │        [Integrador] ⇄ arquivos ⇄ [Sistema de gestão]
-                          ▼              ▲ preços, saldo e situação, a cada 10 min
-                    [Login por código]   └── conciliação diária
+```mermaid
+%% O portal fica ao lado do sistema de gestão e conversa com ele por arquivos, pela importação que já existe.
+flowchart TD
+  C([Cliente no celular]) --> P[Portal]
+  P --> L[Login por código]
+  P --> B[(Banco do portal)]
+  B -->|pedidos aprovados| I[Integrador, com conciliação diária]
+  B <---|preços, saldo e situação, a cada 10 min| I
+  I <-->|arquivos| G[Sistema de gestão]
 ```
 
 **4. Alternativas.**
