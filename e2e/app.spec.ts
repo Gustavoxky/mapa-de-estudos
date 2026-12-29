@@ -267,3 +267,15 @@ test("mostra um resultado mesmo sem print, e o exemplo da aula traz a demonstra�
   await page.getByRole("button", { name: "Executar e editar" }).first().click();
   await expect(page.getByLabel("Resultado").first()).toContainText("Entrega urgente!'} -> outro", { timeout: 20_000 });
 });
+
+test("com rede lenta, digitar a busca não perde letras nem a página anterior", async ({ page }) => {
+  let pedidos = 0;
+  await page.route(/\/busca\/?(index\.txt)?\?/, async (r) => { pedidos++; await new Promise((ok) => setTimeout(ok, 400)); await r.continue(); });
+  await page.goto("/plano");
+  await page.getByRole("searchbox").pressSequentially("monolito modular", { delay: 20 });
+  await expect(page).toHaveURL(/\/busca\/?\?q=monolito%20modular$/);
+  await expect(page.locator(".item").first()).toContainText("Monólito modular na prática");
+  expect(pedidos).toBeLessThan(4);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/plano\/?$/);
+});

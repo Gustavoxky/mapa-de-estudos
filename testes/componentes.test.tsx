@@ -12,7 +12,7 @@ import { Resultados } from "@/componentes/Resultados";
 import { Revisao } from "@/componentes/Revisao";
 import { CHAVE } from "@/lib/usar-progresso";
 
-const nav = vi.hoisted(() => ({ caminho: "/", busca: "", push: vi.fn(), replace: vi.fn() }));
+const nav = vi.hoisted(() => ({ caminho: "/", busca: "", push: vi.fn() }));
 vi.mock("next/navigation", () => ({
   usePathname: () => nav.caminho,
   useRouter: () => nav,
@@ -29,7 +29,7 @@ const salvar = (done: string[]) =>
   localStorage.setItem(CHAVE, JSON.stringify({ done: Object.fromEntries(done.map((d) => [d, { v: true, t: 1 }])), cards: {} }));
 const botao = (name: string | RegExp) => screen.getByRole("button", { name });
 
-beforeEach(() => { nav.caminho = "/"; nav.busca = ""; nav.push.mockClear(); nav.replace.mockClear(); });
+beforeEach(() => { nav.caminho = "/"; nav.busca = ""; nav.push.mockClear(); });
 
 describe("BotaoConcluir", () => {
   it("alterna e grava", async () => {
@@ -135,7 +135,8 @@ describe("busca", () => {
     expect(nav.push).toHaveBeenCalledWith("/busca?q=fi");
     nav.caminho = "/busca"; nav.busca = "q=fi%26"; rerender(<CampoBusca />);
     await userEvent.type(campo, "l");
-    expect(nav.replace).toHaveBeenLastCalledWith("/busca?q=fi%26l");
+    expect(location.search).toBe("?q=fi%26l");
+    expect(nav.push).toHaveBeenCalledTimes(1);
   });
   it("limpa o campo ao sair da busca", async () => {
     nav.caminho = "/busca"; nav.busca = "q=filas";
@@ -145,10 +146,11 @@ describe("busca", () => {
     expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
   });
   it("cria uma só entrada no histórico, mesmo se a página demorar a trocar", async () => {
-    render(<CampoBusca />);
+    const { rerender } = render(<CampoBusca />);
     await userEvent.type(screen.getByRole("searchbox"), "filas");
     expect(nav.push).toHaveBeenCalledTimes(1);
-    expect(nav.replace).toHaveBeenLastCalledWith("/busca?q=filas");
+    nav.caminho = "/busca"; nav.busca = "q=fi"; rerender(<CampoBusca />);
+    expect(location.search).toBe("?q=filas"); // as letras digitadas durante a espera
   });
   it("recupera o texto ao voltar para a busca, sem atropelar quem digita", async () => {
     nav.caminho = "/aulas/a-1";

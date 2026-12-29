@@ -2,6 +2,10 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+const consultaDe = (texto: string) => `q=${encodeURIComponent(texto.trim())}`;
+/** Troca só o endereço, sem pedir a página de novo a cada letra. O Next.js atualiza useSearchParams. */
+const trocarConsulta = (texto: string) => history.replaceState(null, "", `${location.pathname}?${consultaDe(texto)}`);
+
 export function CampoBusca() {
   const caminho = usePathname(), rota = useRouter(), consulta = useSearchParams().get("q") ?? "";
   const naBusca = /^\/busca\/?$/.test(caminho);
@@ -11,20 +15,20 @@ export function CampoBusca() {
 
   // Ao trocar de página, o campo segue o endereço, a não ser que a pessoa ainda esteja digitando a busca.
   useEffect(() => {
+    const chegando = indoParaBusca.current;
     indoParaBusca.current = false;
     if (!naBusca) setValor("");
+    else if (chegando) trocarConsulta(campo.current!.value); // o que foi digitado enquanto a página abria
     else if (document.activeElement !== campo.current) setValor(consulta);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [caminho]);
 
   const digitar = (novo: string) => {
     setValor(novo);
-    const q = novo.trim();
-    const endereco = `/busca?q=${encodeURIComponent(q)}`;
-    if (naBusca || indoParaBusca.current) rota.replace(endereco);
-    else if (q.length > 1) {
+    if (naBusca) trocarConsulta(novo);
+    else if (!indoParaBusca.current && novo.trim().length > 1) {
       indoParaBusca.current = true;
-      rota.push(endereco);
+      rota.push(`/busca?${consultaDe(novo)}`);
     }
   };
   return (

@@ -13,7 +13,10 @@ touch out/.nojekyll
 origem=$(git remote get-url origin) nome=$(git config user.name) email=$(git config user.email) versao=$(git rev-parse --short HEAD)
 cd out
 git init -q -b gh-pages
+# Conhecer a publicação anterior, sem baixar os arquivos, faz o envio levar só o que mudou.
+git remote add origin "$origem"
+git fetch -q --depth 1 --filter=blob:none origin gh-pages || true
 git add -A
 git -c user.name="$nome" -c user.email="$email" commit -q -m "Publica $versao"
-git push --force "$origem" gh-pages
+git push --force origin gh-pages
 rm -rf .git
