@@ -4576,3 +4576,306 @@ ciclo([4, 9, 13])[1] → 76
 - Guarde cada bloco de m resultados e a posição em que ele começou.
 - O primeiro bloco repetido dá o começo e o período de uma vez.
 - O bloco inicial pode nunca voltar: há jogos com um trecho irregular antes do ciclo.
+
+## [conta-de-escala] O colapso cabe na energia?
+médio · Problemas matemáticos em aberto · problemas-abertos-11
+
+Um candidato a singularidade se concentra em fases. Com ℓ indo a zero, cada fase tem velocidade `ℓ^(-a)`, ocupa um cilindro de raio `ℓ^r` e altura `ℓ^h`, e dura `ℓ^b`.
+
+Escreva `cabe(a, r, h, b)`, que devolve três respostas:
+
+1. a velocidade vai ao infinito;
+2. a energia, velocidade ao quadrado vezes volume, fica limitada;
+3. a dissipação somada em todas as fases é finita, com ℓ caindo pela metade a cada fase.
+
+A dissipação de uma fase é o gradiente ao quadrado, vezes o volume, vezes a duração. O gradiente é a velocidade dividida pela **menor** das duas dimensões.
+
+```python inicio
+def cabe(a, r, h, b):
+    energia = 2 * r + h - 2 * a
+    dissipacao = energia - 2 * r + b
+    return a > 0, energia >= 0, dissipacao >= 0
+```
+```python solucao
+def cabe(a, r, h, b):
+    energia = 2 * r + h - 2 * a
+    dissipacao = energia - 2 * max(r, h) + b
+    return a > 0, energia >= 0, dissipacao > 0
+```
+```python testes
+cabe(1, 1, 1, 2) → (True, True, True)
+cabe(1, 1, 1, 1) → (True, True, False)
+cabe(2, 1, 1, 2) → (True, False, False)
+cabe(1.5, 1, 1, 2) → (True, True, False)
+cabe(1, 0.5, 1, 2) → (True, True, False)
+cabe(1, 0.5, 1, 3) → (True, True, True)
+cabe(1, 1, 0.5, 2) → (True, True, True)
+cabe(0, 1, 1, 2) → (False, True, True)
+```
+- Potência positiva de ℓ vai a zero, potência zero fica constante e negativa explode.
+- A menor dimensão é a de **maior** expoente, porque ℓ é menor que 1.
+- Uma soma infinita de parcelas constantes não é finita: ali o expoente precisa ser maior que zero.
+
+## [teste-de-tunnell] É área de triângulo racional?
+difícil · Problemas matemáticos em aberto · problemas-abertos-12
+
+Escreva `tunnell(n)`, que diz se o inteiro positivo n passa no teste de Tunnell. `False` prova que n não é área de triângulo retângulo racional. `True` depende da forma fraca de Birch e Swinnerton-Dyer.
+
+Antes, retire os fatores quadrados: 20 = 5 × 2² equivale a 5. Depois, conte as soluções inteiras, com sinais e zeros:
+
+- n ímpar: `x² + 2y² + 8z² = n` e `x² + 2y² + 32z² = n`;
+- n par: `x² + 4y² + 8z² = n/2` e `x² + 4y² + 32z² = n/2`.
+
+O teste passa quando a primeira contagem é o **dobro** da segunda.
+
+```python inicio
+def tunnell(n):
+    def conta(c):
+        total = 0
+        for x in range(n + 1):
+            for y in range(n + 1):
+                for z in range(n + 1):
+                    total += x * x + 2 * y * y + c * z * z == n
+        return total
+    return conta(8) == 2 * conta(32) if n < 50 else None
+```
+```python solucao
+from math import isqrt
+
+def tunnell(n):
+    d = 2
+    while d * d <= n:
+        while n % (d * d) == 0:
+            n //= d * d
+        d += 1
+    alvo, b = (n, 2) if n % 2 else (n // 2, 4)
+    def conta(c):
+        total = 0
+        for z in range(-isqrt(alvo // c), isqrt(alvo // c) + 1):
+            resto = alvo - c * z * z
+            for y in range(-isqrt(resto // b), isqrt(resto // b) + 1):
+                s = resto - b * y * y
+                x = isqrt(s)
+                if x * x == s:
+                    total += 2 if x else 1
+        return total
+    return conta(8) == 2 * conta(32)
+```
+```python testes
+[n for n in range(1, 40) if tunnell(n)] → [5, 6, 7, 13, 14, 15, 20, 21, 22, 23, 24, 28, 29, 30, 31, 34, 37, 38, 39]
+tunnell(41) → True
+tunnell(157) → True
+tunnell(2) → False
+tunnell(9) → False
+tunnell(45) → True
+tunnell(1009) → False
+tunnell(20005) → True
+```
+- Conte x negativo e positivo, mas conte o zero uma vez só.
+- Percorra z e y e descubra x pela raiz inteira. Três laços não terminam para n = 20005.
+- `0 = 2 × 0` também passa: é o caso de 5, 6 e 7.
+
+## [conferir-receita] Uma receita com menos multiplicações
+difícil · Problemas matemáticos em aberto · problemas-abertos-13
+
+Uma receita para multiplicar matrizes n × n com r multiplicações é dada por três listas, cada uma com r vetores de tamanho n². O produto k é
+
+`M_k = (soma de A[k][i] × a_i) × (soma de B[k][j] × b_j)`
+
+e a entrada p do resultado é a soma de `C[k][p] × M_k`. As entradas são numeradas linha a linha.
+
+Escreva `receita_valida(n, A, B, C)`, que diz se a receita está certa para **todas** as matrizes, inclusive de blocos, em que `a × b` pode ser diferente de `b × a`. Testar com matrizes de exemplo não prova: compare coeficiente por coeficiente.
+
+```python inicio
+def receita_valida(n, A, B, C):
+    a = b = [1 if i // n == i % n else 0 for i in range(n * n)]
+    M = [sum(x * y for x, y in zip(A[k], a)) * sum(x * y for x, y in zip(B[k], b))
+         for k in range(len(A))]
+    return [sum(C[k][p] * M[k] for k in range(len(A))) for p in range(n * n)] == a
+```
+```python solucao
+def receita_valida(n, A, B, C):
+    m = n * n
+    for i in range(m):
+        for j in range(m):
+            for p in range(m):
+                obtido = sum(A[k][i] * B[k][j] * C[k][p] for k in range(len(A)))
+                certo = i % n == j // n and p == (i // n) * n + j % n
+                if obtido != int(certo):
+                    return False
+    return True
+```
+```python testes
+SA = [(1,0,0,1),(0,0,1,1),(1,0,0,0),(0,0,0,1),(1,1,0,0),(-1,0,1,0),(0,1,0,-1)]
+SB = [(1,0,0,1),(1,0,0,0),(0,1,0,-1),(-1,0,1,0),(0,0,0,1),(1,1,0,0),(0,0,1,1)]
+SC = [(1,0,0,1),(0,0,1,-1),(0,1,0,1),(1,0,1,0),(-1,1,0,0),(0,0,0,1),(1,0,0,0)]
+def escola(n):
+    e = lambda i: tuple(int(i == j) for j in range(n * n))
+    t = [(i, j, k) for i in range(n) for j in range(n) for k in range(n)]
+    return [e(i*n+j) for i, j, k in t], [e(j*n+k) for i, j, k in t], [e(i*n+k) for i, j, k in t]
+receita_valida(2, SA, SB, SC) → True
+receita_valida(2, *escola(2)) → True
+receita_valida(3, *escola(3)) → True
+receita_valida(2, escola(2)[1], escola(2)[0], escola(2)[2]) → False
+receita_valida(2, SA[:6], SB[:6], SC[:6]) → False
+receita_valida(2, SA, SB, SC[:6] + [(1,0,0,1)]) → False
+receita_valida(2, SB, SA, SC) → False
+receita_valida(2, SA[:1] + [(0,0,1,-1)] + SA[2:], SB, SC) → False
+receita_valida(1, [(2,)], [(3,)], [(1,)]) → False
+```
+- O coeficiente de `a_i × b_j` na saída p é a soma, em k, de `A[k][i] × B[k][j] × C[k][p]`.
+- Ele deve ser 1 quando a coluna de `a_i` é a linha de `b_j` e p é a posição correspondente, e 0 no resto.
+- Strassen acerta com a identidade, mas receitas erradas também podem acertar.
+
+## [adversario-do-oraculo] Enganar qualquer algoritmo apressado
+médio · Problemas matemáticos em aberto · problemas-abertos-14
+
+Um algoritmo recebe `(oraculo, n)` e deve responder se **alguma** palavra entre 0 e `2ⁿ − 1` está no oráculo. Ele só pode perguntar `oraculo(palavra)` e é determinístico.
+
+Escreva `enganar(algoritmo, n)`, que devolve o conteúdo de um oráculo, como lista de palavras, em que o algoritmo responde **errado**. Se não houver, devolva `None`.
+
+O algoritmo pode parar cedo, perguntar fora de ordem, repetir perguntas ou responder sem perguntar nada.
+
+```python inicio
+def enganar(algoritmo, n):
+    vistas = []
+    def vazio(p):
+        vistas.append(p)
+        return False
+    algoritmo(vazio, n)
+    return [len(vistas)] if len(vistas) < 2**n else None
+```
+```python solucao
+def enganar(algoritmo, n):
+    vistas = set()
+    def vazio(p):
+        vistas.add(p)
+        return False
+    if algoritmo(vazio, n):
+        return []
+    for p in range(2**n):
+        if p not in vistas:
+            return [p]
+    return None
+```
+```python testes
+def ordem(o, n): return any(o(p) for p in range(n * n))
+def de_tras(o, n): return any(o(2**n - 1 - i) for i in range(n))
+def pares(o, n): return any(o(p) for p in range(0, 2**n, 2))
+def repete(o, n): return any([o(0) for _ in range(2**n)])
+def tudo(o, n): return any(o(p) for p in range(2**n))
+def otimista(o, n): return True
+def erra(alg, n):
+    c = enganar(alg, n)
+    return c is not None and bool(alg(lambda p: p in c, n)) != bool(c)
+erra(ordem, 8) → True
+erra(de_tras, 6) → True
+erra(pares, 5) → True
+erra(repete, 4) → True
+erra(otimista, 3) → True
+enganar(otimista, 3) → []
+enganar(tudo, 6) → None
+enganar(ordem, 2) → None
+```
+- Rode o algoritmo com o oráculo vazio e anote as palavras perguntadas.
+- Se ele disse "sim" com o oráculo vazio, já errou.
+- Ponha uma palavra que ele não perguntou. Ele recebe as mesmas respostas e repete o "não".
+
+## [conferir-contraexemplo] O jacobiano é mesmo constante?
+difícil · Problemas matemáticos em aberto · problemas-abertos-15
+
+Um polinômio em duas variáveis é um dicionário: `{(2, 1): 3}` é `3x²y`. Escreva `refuta(f, g, p, q)`, que diz se o mapa `(f, g)`, com os pontos p e q, refutaria a conjectura jacobiana em duas variáveis:
+
+- o jacobiano `f_x × g_y − f_y × g_x` é uma constante **diferente de zero**;
+- p e q são pontos diferentes;
+- os dois têm a mesma imagem.
+
+Ninguém conhece um caso com resposta `True`: essa versão está em aberto. Por isso, escreva também `jacobiano(f, g)`, que devolve o polinômio **sem termos nulos**. É nela que a maior parte dos testes se apoia.
+
+```python inicio
+def jacobiano(f, g):
+    return {(0, 0): 1}
+
+def valor(f, p):
+    return sum(c * p[0] ** i * p[1] ** j for (i, j), c in f.items())
+
+def refuta(f, g, p, q):
+    return valor(f, p) == valor(f, q) and valor(g, p) == valor(g, q)
+```
+```python solucao
+def deriva(f, v):
+    return {(i - (v == 0), j - (v == 1)): c * (i, j)[v]
+            for (i, j), c in f.items() if (i, j)[v]}
+
+def jacobiano(f, g):
+    r = {}
+    for a, b, s in ((deriva(f, 0), deriva(g, 1), 1), (deriva(f, 1), deriva(g, 0), -1)):
+        for (i, j), c in a.items():
+            for (k, l), d in b.items():
+                r[i + k, j + l] = r.get((i + k, j + l), 0) + s * c * d
+    return {m: c for m, c in r.items() if c}
+
+def valor(f, p):
+    return sum(c * p[0] ** i * p[1] ** j for (i, j), c in f.items())
+
+def refuta(f, g, p, q):
+    return (set(jacobiano(f, g)) == {(0, 0)} and tuple(p) != tuple(q)
+            and valor(f, p) == valor(f, q) and valor(g, p) == valor(g, q))
+```
+```python testes
+X, Y = {(1, 0): 1}, {(0, 1): 1}
+jacobiano(X, Y) → {(0, 0): 1}
+jacobiano({(2, 0): 1}, Y) → {(1, 0): 2}
+jacobiano({(1, 0): 1, (0, 2): 1}, Y) → {(0, 0): 1}
+jacobiano({(1, 0): 1, (0, 2): 1}, {(0, 1): 1, (2, 0): 1, (1, 2): 2, (0, 4): 1}) → {(0, 0): 1}
+jacobiano({(1, 1): 1}, {(1, 1): 2}) → {}
+jacobiano({(1, 0): 1, (2, 1): 1}, Y) → {(0, 0): 1, (1, 1): 2}
+refuta({(2, 0): 1}, Y, (1, 0), (-1, 0)) → False
+refuta(X, X, (0, 1), (0, 2)) → False
+refuta(X, Y, (1, 2), (1, 2)) → False
+```
+- Derivar `c × x^i × y^j` em x dá `i × c × x^(i−1) × y^j`. Descarte o termo quando i é 0.
+- Junte os termos de mesmo expoente antes de decidir quais são nulos.
+- Jacobiano zero é constante, mas não vale: o dicionário fica vazio.
+
+## [propagar-retirada] O que cai quando uma prova cai
+difícil · Problemas matemáticos em aberto · problemas-abertos-16
+
+`provas` diz, para cada resultado, as provas conhecidas. Cada prova é uma lista de resultados de que ela depende. Uma prova com lista vazia se sustenta sozinha. Um resultado sem nenhuma prova não está provado.
+
+Escreva `de_pe(provas, retiradas)`, que devolve em ordem alfabética os resultados que **continuam** provados. `retiradas` é um conjunto de pares `(resultado, i)`: a prova de índice i daquele resultado foi retirada.
+
+Um resultado resiste se **alguma** prova dele resiste. Mas dois resultados que só se apoiam um no outro não estão provados.
+
+```python inicio
+def de_pe(provas, retiradas):
+    caidos = {r for r, i in retiradas}
+    return sorted(r for r in provas
+                  if r not in caidos and not any(b in caidos for p in provas[r] for b in p))
+```
+```python solucao
+def de_pe(provas, retiradas):
+    firmes, mudou = set(), True
+    while mudou:
+        mudou = False
+        for r, lista in provas.items():
+            if r not in firmes and any((r, i) not in retiradas and set(p) <= firmes
+                                       for i, p in enumerate(lista)):
+                firmes.add(r)
+                mudou = True
+    return sorted(firmes)
+```
+```python testes
+H = {"weil": [[]], "kuga": [["weil"]], "k3": [["weil"]], "cm": [[]]}
+de_pe(H, set()) → ["cm", "k3", "kuga", "weil"]
+de_pe(H, {("weil", 0)}) → ["cm"]
+de_pe({"a": [[], []], "b": [["a"]]}, {("a", 0)}) → ["a", "b"]
+de_pe({"a": [[]], "b": [["a"], []]}, {("a", 0)}) → ["b"]
+de_pe({"a": [["b"], []], "b": [["a"]]}, set()) → ["a", "b"]
+de_pe({"a": [["b"], []], "b": [["a"]]}, {("a", 1)}) → []
+de_pe({"a": [[]], "b": [["a"]], "c": [["b"]], "d": [["c"]]}, {("a", 0)}) → []
+de_pe({"a": []}, set()) → []
+```
+- Construa de baixo para cima: comece sem nada provado e acrescente o que tem uma prova inteira apoiada.
+- Remover o que caiu parece igual, mas deixa de pé um círculo de resultados que só se apoiam entre si.
+- Repita até uma passagem inteira não acrescentar nada.

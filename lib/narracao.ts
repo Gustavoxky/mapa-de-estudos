@@ -37,7 +37,7 @@ const PRONUNCIA: Record<string, string> = {
 
 const GREGAS: Record<string, string> = {
   α: "alfa", β: "beta", γ: "gama", δ: "delta", Δ: "delta", ε: "épsilon", ζ: "zeta", η: "eta", θ: "teta", κ: "capa", λ: "lambda",
-  μ: "mi", π: "pi", σ: "sigma", φ: "fi", ω: "ômega", Λ: "lambda", Φ: "fi",
+  μ: "mi", ν: "ni", ℓ: "éle", π: "pi", σ: "sigma", φ: "fi", ω: "ômega", Λ: "lambda", Φ: "fi",
 };
 const SOBRE = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏˢᵖˣᵀᵃᵇⁱᵈ", SOBRE_BASE = "0123456789+-nkspxTabid";
 const SUB = "₀₁₂₃₄₅₆₇₈₉ₙₖₐᵢⱼ", SUB_BASE = "0123456789nkaij";
@@ -95,7 +95,7 @@ export function falar(markdown: string): string {
   s = potencias(s);
   for (const [simbolo, palavra] of SIMBOLOS) s = s.replace(simbolo, palavra);
   return s
-    .replace(/[α-ωΔΛΦ]/g, (c) => ` ${GREGAS[c] ?? c} `)
+    .replace(/[α-ωΔΛΦℓ]/g, (c) => ` ${GREGAS[c] ?? c} `)
     .replace(/\b([GMTK])b(?=\b)/g, (_, u: string) => ({ G: "gigabits", M: "megabits", T: "terabits", K: "quilobits" })[u]!)
     .replace(/\/s\b/g, " por segundo")
     .replace(/(\d|\b\p{L}|[)!]) ?\/ ?(?=[\d(]|\p{L}\b)/gu, "$1 sobre ").replace(/ ?\/ ?/g, " ")
