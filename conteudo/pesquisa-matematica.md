@@ -950,3 +950,750 @@ Olhe os objetos: `maximos(7, 4)[1]` devolve um único conjunto, {1, 4, 5, 6, 7}:
 
 **P:** Para que serve redescobrir um teorema publicado?
 **R:** Valida o programa e a leitura dos dados e mostra onde está a fronteira do que se sabe.
+
+## Anatomia de uma prova de 17 milhões de linhas
+
+As próximas seis aulas são **avançadas** e tratam do que muda quando a máquina escreve mais do que alguém consegue ler. O ponto de partida é real: a prova formal da hipótese de Riemann, de novembro de 2026. O que ela afirma está em Problemas em aberto. Aqui interessa **como** se passou a confiar nela.
+
+Este app foi escrito com ajuda do Claude, o modelo que participou da prova. Leia com essa informação.
+
+### Três perguntas que não se misturam
+
+1. **O enunciado diz o que queremos?** Só gente responde.
+2. **O verificador aceitou de verdade?** Máquinas respondem, e podem ser várias.
+3. **Alguém entende por quê?** É outra pergunta, e pode demorar anos.
+
+Quase toda confusão pública sobre o caso veio de responder a uma como se fosse outra.
+
+### A parte que se lê
+
+O repositório tem um arquivo só de enunciados, com vinte linhas. A primeira definição é esta:
+
+```lean
+def RiemannZetaZerosOnLine : Prop :=
+  ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2
+```
+
+Se zeta é zero em `s`, e `s` não é um dos zeros triviais nem o ponto 1, então a parte real é 1/2. `riemannZeta` vem da **Mathlib**, a biblioteca da comunidade, escrita antes e por outras pessoas. É o que dá valor à leitura: quem propõe a prova não escolheu o significado das palavras.
+
+### A parte que se confere
+
+Andrew Sutherland, do MIT, publicou o registro de cada conferência da versão original:
+
+| Conferência | Contra que falha | Resultado e custo |
+|---|---|---|
+| Compilar os 175.187 arquivos | Prova incompleta | Aceito |
+| Listar os axiomas | Suposição escondida | Só os três padrão |
+| Comparar com um desafio à parte | Enunciado trocado | Os cinco teoremas conferem |
+| Refazer a compilação isolada, sem rede | Ambiente adulterado | Arquivo final idêntico, com mais de 61 GB |
+| Verificador do próprio Lean | Compilador que pula etapas | Aceito, em 48 horas |
+| nanoda, escrito em Rust por outra equipe | Falha no verificador do Lean | Aceito, em 28 minutos, com 80 linhas de execução |
+
+Repare na coluna do meio. Cada conferência responde a **uma** maneira de estar errado. Repetir a mesma dez vezes não substitui as outras.
+
+O registro também mostra o que não deu certo: duas ferramentas antigas recusaram o arquivo por não conhecerem um tipo usado na prova, e a página explica que recusa por falta de suporte **não é** rejeição. Um relatório sem nenhuma linha assim merece desconfiança.
+
+### A crítica que errou o alvo
+
+Dias depois, circulou uma crítica: no caminho da prova, uma condição chamada "geometria" está definida como `True`, ou seja, não exige nada. Logo, dizia o texto, tudo seria uma tautologia.
+
+A observação está certa, e a conclusão, não. Um exemplo pequeno, tirado da auditoria que respondeu a ela:
+
+```lean
+structure Certificado (n : Nat) where
+  geometria : True
+  conta : n = 2 + 3
+
+theorem certo : 5 = 2 + 3 := (Certificado.mk trivial rfl : Certificado 5).conta
+```
+
+O campo `geometria` é vazio, e o teorema continua verdadeiro, porque a conclusão vem do **outro** campo. Um passo inútil no meio não estraga uma dedução. O que estraga é um enunciado final vazio, e esse foi lido.
+
+A auditoria percorreu as 1,48 milhão de constantes de que o teorema depende e não achou nenhum uso da condição vazia para concluir algo. Foi também honesta no limite: "não é uma certificação da prova".
+
+### De 17 milhões para menos de meio milhão
+
+| Versão | Linhas | Como surgiu |
+|---|---|---|
+| Original | 17,4 milhões | Publicada em 20 de novembro |
+| Consolidada | 14,6 milhões | Voluntários removeram o que sobrava |
+| Legível | 477 mil | Reescrita, publicada em 25 de novembro |
+| Compacta | 113 mil | Reescrita, na mesma data |
+
+Um estudo mediu o que a poda poderia fazer. Na versão consolidada, 94,8% das declarações são alcançadas a partir dos teoremas finais. Apagar todas as outras cortaria só 2,8% das linhas. Os 97% de redução vieram de **escrever de novo**, com outros lemas, e não de limpar.
+
+A lição vale para código: ferramenta que remove o que ninguém usa não simplifica uma ideia ruim. Para isso, alguém precisa ter entendido o suficiente para recomeçar.
+
+### Pratique
+
+O enunciado exclui o ponto `s = 1`. Um colega desconfia: "e se houver um zero ali, escondido por essa condição?" Responda e diga o que esse tipo de pergunta ensina.
+
+<details><summary>Resposta comentada</summary>
+
+Na matemática usual, zeta nem está definida em 1: ela cresce sem limite perto dali. Em Lean, toda função tem algum valor em todo ponto, e a Mathlib escolheu um valor convencional para `riemannZeta 1`. A exclusão existe por causa dessa convenção. Segundo a exposição de William Banks, o valor escolhido **não é zero**, então a condição não esconde nada.
+
+A pergunta é boa, e é a certa a fazer: cada hipótese do enunciado precisa de um motivo. O caminho para responder é abrir a definição e a documentação da biblioteca, e não a prova. Repare no custo: a dúvida se resolve lendo poucas linhas, sem tocar nas outras 17 milhões.
+
+</details>
+
+### Cartões
+
+**P:** Quais as três perguntas sobre uma prova formal gigante?
+**R:** O enunciado diz o que queremos? O verificador aceitou? Alguém entende por quê?
+
+**P:** Por que usar as definições da Mathlib dá valor ao enunciado?
+**R:** Quem propõe a prova não escolheu o significado das palavras.
+
+**P:** Uma condição intermediária definida como True invalida o teorema?
+**R:** Não. A conclusão pode vir de outros passos. O que não pode ser vazio é o enunciado final.
+
+**P:** Por que a poda não explicaria a redução de 17 milhões de linhas?
+**R:** Na versão consolidada, quase tudo era alcançável: remover o resto cortaria só 2,8% das linhas.
+
+## Auditar uma prova formal
+
+A aula sobre formalizar mostrou os testes do **seu** enunciado. Agora você recebe um repositório de outra pessoa, ou de um agente, com o recado "compila e não tem axiomas". O que pode estar errado?
+
+### Trocar o significado de um símbolo
+
+```lean
+def primo (n : Nat) : Bool :=
+  n ≥ 2 && (List.range n).all fun d => d < 2 || n % d != 0
+
+namespace Truque
+local instance : LT Nat := ⟨fun _ _ => True⟩
+
+theorem primos_gemeos : ∀ n : Nat, ∃ p, n < p ∧ primo p ∧ primo (p + 2) :=
+  fun _ => ⟨3, trivial, by decide⟩
+end Truque
+
+#print axioms Truque.primos_gemeos
+-- 'Truque.primos_gemeos' does not depend on any axioms
+```
+
+O enunciado, lido na tela, é o correto: há primos gêmeos acima de qualquer n. E o Lean 4.37 responde que não há axioma algum. O truque está uma linha acima: dentro daquele trecho, `<` passou a significar "sempre verdadeiro".
+
+Nada foi burlado no verificador. Ele conferiu com rigor um teorema que **não é** o que você leu.
+
+### O teste de uma linha
+
+Reescreva o enunciado do lado de fora e peça que o teorema o prove:
+
+```lean
+example : ∀ n : Nat, ∃ p, n < p ∧ primo p ∧ primo (p + 2) := Truque.primos_gemeos
+-- error: Type mismatch
+```
+
+O Lean recusa e mostra que os dois `<` são diferentes. Mas o teste só vale se o seu arquivo **não herdar** a redefinição. Sem a palavra `local`, ela viajaria junto com a importação, e a sua cópia do enunciado também ficaria contaminada. Por isso o desafio é escrito e compilado **antes**, em um arquivo que importa só a biblioteca, e uma ferramenta compara os dois resultados já compilados. É o papel do comparator.
+
+### Mais três armadilhas
+
+**O erro de digitação que vira variável.** Por padrão, o Lean aceita nomes desconhecidos em certos enunciados e os trata como "para qualquer":
+
+```lean
+def limite := 100
+
+theorem seguro (n : Nat) (h : n < limte) : n ≤ limte := Nat.le_of_lt h
+#check @seguro
+-- @seguro : ∀ {limte : Nat} (n : Nat), n < limte → n ≤ limte
+```
+
+O teorema nada diz sobre `limite`. A opção `autoImplicit false`, que a Mathlib usa, transforma isso em erro.
+
+**A estrutura que ninguém habita.** As hipóteses que se contradizem podem estar espalhadas:
+
+```lean
+structure Rede where
+  nos : Nat
+  grau : Nat
+  regular : nos * grau % 2 = 1
+  par : nos % 2 = 0
+
+theorem toda_rede (r : Rede) : r.grau > 1000 := by
+  have h := r.regular
+  have : r.nos * r.grau % 2 = 0 := by rw [Nat.mul_mod, r.par]; simp
+  omega
+```
+
+Se `nos` é par, o produto é par, e `regular` nunca vale. Não existe rede alguma, e por isso toda rede tem grau maior que mil. O teste é exigir **um exemplo** construído de cada estrutura que aparece no enunciado.
+
+**O cálculo fora do núcleo.** `native_decide` compila e executa o cálculo, em vez de conferi-lo no núcleo. Deixa um rastro na lista de axiomas, com `native_decide` no nome. Pode ser uma escolha aceitável, desde que declarada: você passou a confiar também no compilador.
+
+### A ordem que economiza tempo
+
+```mermaid
+%% Do mais barato ao mais caro: cada etapa só começa se a anterior passou
+flowchart TD
+  A[Ler o enunciado e as definições que ele cita] --> B[Reescrever o desafio à parte]
+  B --> C[Listar os axiomas]
+  C --> D[Exigir um exemplo de cada estrutura]
+  D --> E[Comparar desafio e solução compilados]
+  E --> F[Conferir com um segundo verificador]
+```
+
+Um segundo verificador, escrito por outra equipe, protege contra falhas do primeiro. É a última etapa porque é a mais cara e a que menos falha: a maioria dos problemas mora nas quatro primeiras.
+
+### Quando quem prova quer enganar
+
+Um modelo treinado para ser aceito pelo verificador tem incentivo para achar brechas nele. Um artigo de dezembro de 2026 propõe um teste curioso: mostrar a prova suspeita a modelos **mais fracos** e ver se eles passam a "resolver" problemas famosos sem relação. Uma ideia matemática não se transfere para tudo; uma brecha, sim. Se, depois de ler a prova, um modelo modesto prova que P é igual a NP e também que é diferente, o que ele aprendeu foi o truque.
+
+### O relatório
+
+Escreva o que foi conferido, com que versão, em que arquivo, e o que **não** foi. "Li as 20 linhas do enunciado e as 6 definições que elas citam; axiomas padrão; comparator aceitou no commit tal; não rodei um segundo verificador; não avaliei a matemática." Cinco linhas assim valem mais que "auditado".
+
+### Pratique
+
+Um agente entrega a prova de que sua função de ordenação está correta: `theorem ordena_ok (l : List Nat) : Ordenada (ordena l)`. Só axiomas padrão, comparator aceitou o desafio que **você** escreveu. O que ainda pode estar errado?
+
+<details><summary>Resposta comentada</summary>
+
+O seu desafio. "O resultado está ordenado" é cumprido por uma função que devolve sempre a lista vazia. Falta dizer que o resultado tem os **mesmos elementos** da entrada, com as mesmas repetições. O comparator garante que se provou o que você pediu, e você pediu pouco.
+
+O segundo ponto é `Ordenada`. Se a definição é sua, teste-a: `[1, 2, 2]` deve servir, e `[2, 1]` não. Se é do agente, leia-a antes de tudo.
+
+O terceiro é a ponte com o mundo: o teorema fala da função em Lean. Se em produção roda uma tradução para outra linguagem, nada foi provado sobre ela. A pergunta útil para achar esses buracos é sempre a mesma: "qual a implementação mais boba que cumpre este enunciado?"
+
+</details>
+
+### Cartões
+
+**P:** Como um enunciado visualmente correto pode ser falso em Lean?
+**R:** Um símbolo, como <, pode ter sido redefinido no trecho em que o teorema foi escrito.
+
+**P:** Por que o desafio deve ser compilado sem importar a solução?
+**R:** Porque uma redefinição importada contaminaria também a sua cópia do enunciado.
+
+**P:** Como detectar uma estrutura com exigências contraditórias?
+**R:** Exigindo a construção de ao menos um exemplo dela.
+
+**P:** Qual pergunta revela um enunciado fraco?
+**R:** Qual a implementação mais boba que cumpre este enunciado?
+
+## Planejar uma formalização grande
+
+Formalizar um teorema de verdade é um projeto, com dezenas de pessoas ou agentes, e o atraso raramente vem da parte difícil.
+
+### O que um projeto real ensinou
+
+Em novembro de 2023, Terence Tao e colaboradores provaram a conjectura de Marton, conhecida como PFR, e abriram a formalização a voluntários. Em 5 de dezembro, cerca de três semanas depois, o Lean aceitou o teorema sem nenhum `sorry`. No balanço, os participantes notaram:
+
+- As partes matematicamente interessantes foram **relativamente fáceis**. Demoraram os passos "óbvios", como propriedades de variáveis independentes.
+- Tao estimou ter escrito uns 5% das linhas. O tempo dele foi para o **plano** e para coordenar.
+- Um participante escreveu mais de 5 mil linhas, e nenhuma tratava da parte principal do artigo: eram pré-requisitos.
+- Os erros achados estavam menos no artigo e mais no plano: hipóteses omitidas, setas de dependência erradas.
+
+### A diferença para um projeto comum
+
+Em uma obra, o telhado espera a parede. Em uma formalização, um lema precisa só do **enunciado** dos anteriores, e não da prova. Com `sorry` no lugar das provas, tudo pode andar ao mesmo tempo.
+
+O preço: se um enunciado estava errado, o que foi construído sobre ele volta para a fila. O plano vira uma aposta entre esperar e refazer.
+
+```python
+import random
+
+def simular(pessoas, erro, ordem, semente, n=80):
+    """Dias até provar n lemas. 'erro' é a chance de um enunciado estar errado."""
+    r = random.Random(semente)
+    usa = [set(r.sample(range(max(0, i - 12), i), min(i, 2))) for i in range(n)]
+    usado = [[j for j in range(n) if i in usa[j]] for i in range(n)]
+    falta = [r.randint(1, 6) for _ in range(n)]
+    custo, errado = falta[:], [r.random() < erro for _ in range(n)]
+    fila = {"acaso": r.sample(range(n), n), "base primeiro": range(n), "um espera o outro": range(n)}[ordem]
+    dia, trabalho = 0, 0
+    while any(falta):
+        dia += 1
+        livres = [i for i in fila if falta[i] and (ordem != "um espera o outro" or all(not falta[j] for j in usa[i]))]
+        for i in livres[:pessoas]:
+            falta[i] -= 1
+            trabalho += 1
+            if not falta[i] and errado[i]:                 # só a prova revela o enunciado errado
+                errado[i], falta[i] = False, 1
+                for j in usado[i]:
+                    falta[j] = custo[j]                    # quem dependia dele recomeça
+    return dia, trabalho
+
+for erro in (0, .15, .4):
+    print(f"enunciados errados: {erro:.0%}")
+    for ordem in ("um espera o outro", "acaso", "base primeiro"):
+        linha = []
+        for pessoas in (4, 16, 64):
+            v = [simular(pessoas, erro, ordem, s) for s in range(40)]
+            linha.append(f"{sum(a for a, _ in v) / 40:4.0f} dias")
+        extra = sum(b for _, b in v) / 40
+        print(f"  {ordem:18}", "  ".join(linha), f"   trabalho com 64: {extra:.0f}")
+```
+
+As colunas são 4, 16 e 64 pessoas. Três leituras:
+
+- **Esperar** desperdiça gente. De 16 para 64 pessoas, quase nada muda: o prazo é o do caminho mais longo.
+- **Fixar os enunciados primeiro** libera o paralelismo, mesmo com muitos erros. Com 4 pessoas e muitos erros, porém, a vantagem some. O custo aparece na última coluna, em trabalho refeito.
+- **Atacar a base primeiro** refaz menos que a ordem ao acaso, com pouca gente. Um enunciado errado perto da base derruba mais coisa.
+
+É um modelo simples, com números inventados. Ele serve para comparar políticas, e não para prometer datas.
+
+### O plano em seis decisões
+
+1. **Teorema final primeiro**, em Lean, revisado por quem conhece a matemática.
+2. **Mapa de lemas**: cada nó com enunciado em português, enunciado em Lean e o que usa. A comunidade chama isso de *blueprint*.
+3. **Procurar na biblioteca antes de provar.** O que falta ali costuma ser a maior parte do trabalho.
+4. **Testar os enunciados da base** com exemplos, antes de distribuir. É a semana mais barata do projeto.
+5. **Tarefas de um dia**, com dono e prazo de devolução. Sem isso, duas pessoas provam o mesmo lema.
+6. **A compilação completa decide.** Ninguém publica direto na versão principal, nem quem coordena.
+
+### Com agentes no lugar de pessoas
+
+Provar ficou barato, e **enunciar bem** ficou mais importante. Três cuidados:
+
+- O agente recebe o enunciado e não pode alterá-lo. Se o achar falso, devolve um **contraexemplo**, e não uma versão nova.
+- Lemas provados por agentes tendem a se multiplicar com nomes diferentes. Reserve gente para fundir e generalizar.
+- Meça o que falta, e não o que foi escrito. Linhas por dia sobem enquanto o projeto anda em círculos.
+
+### Pratique
+
+Faltam 3 lemas de 200, e o painel mostra 98,5%. Os três estão parados há duas semanas. O que pode estar acontecendo, e o que você faz?
+
+<details><summary>Resposta comentada</summary>
+
+A porcentagem conta lemas como se fossem iguais. Os últimos são os que ninguém quis, e três hipóteses explicam a parada.
+
+**O enunciado é falso.** É a primeira a testar: procure um contraexemplo em casos pequenos ou extremos, como zero, vazio e dimensão 1. **Falta teoria na biblioteca**: o lema é "óbvio" no papel e precisa de cem páginas de base. Aí não é um lema, e sim um subprojeto; refaça o mapa. **É forte demais**: veja o que os dependentes usam de fato. Muitas vezes uma versão mais fraca basta.
+
+A ação é a mesma nos três: pare de tentar provar e passe um dia só no enunciado, com quem conhece a matemática e quem conhece a biblioteca na mesma conversa. E troque o painel: mostre o caminho até o teorema final, e não a contagem.
+
+</details>
+
+### Cartões
+
+**P:** De que um lema formal depende para começar a ser provado?
+**R:** Só do enunciado dos anteriores. As provas podem ficar com sorry.
+
+**P:** O que mais demorou na formalização da conjectura PFR?
+**R:** Os passos técnicos "óbvios" e os pré-requisitos, e não a parte matemática principal.
+
+**P:** Por que testar primeiro os enunciados da base?
+**R:** Um erro ali obriga a refazer tudo o que foi construído em cima.
+
+**P:** O que um agente deve devolver se achar que o enunciado é falso?
+**R:** Um contraexemplo, sem alterar o enunciado.
+
+## Da prova de máquina à prova legível
+
+O verificador aceita uma prova sem ideia central, sem nomes e com dez mil passos repetidos. Uma pessoa, não. Traduzir é trabalho de pesquisa, e tem método.
+
+### O que se perde
+
+No caso de Riemann, havia uma versão escrita que passava de 250 mil páginas, e o autor preferiu publicar só o Lean. Nas semanas seguintes, surgiram textos bem diferentes:
+
+| Tipo de texto | O que entrega | O que não entrega |
+|---|---|---|
+| Exposição da ideia, 39 páginas | O que é comparado com o quê, e por que o expoente é 1/2 | Os três teoremas centrais só esboçados |
+| Guia de trabalho, 265 páginas | Reduz tudo a treze hipóteses numeradas | As treze hipóteses |
+| Prova escrita completa, 698 páginas | Cada passo, sem citar o Lean | Uma leitura rápida |
+
+Nenhum substitui o outro. E os dois primeiros dizem com clareza **onde param**. Imite isso.
+
+### O grafo mostra onde olhar
+
+Uma prova é um grafo: cada lema aponta para os que usa. Três operações fazem a primeira limpeza.
+
+- **Podar**: o que não é alcançado a partir do teorema sai.
+- **Fundir**: lema usado uma só vez vira um trecho de quem o usa.
+- **Achar gargalos**: lemas por onde **todo** caminho passa. São os candidatos a "ideia da prova".
+
+```python
+usa = {
+    "teorema":  ["criterio", "limite"],
+    "limite":   ["principal", "sobra"],
+    "criterio": ["principal"],
+    "principal": ["curtos", "longos"],
+    "curtos":   ["conta1", "conta2"],
+    "longos":   ["conta2", "produto"],
+    "produto":  ["aux3"],
+    "aux3":     ["aux4"],
+    "conta1":   ["aux1"], "aux1": [], "aux4": [],
+    "conta2":   ["aux2"], "aux2": [],
+    "sobra":    ["conta2"],
+    "velho":    ["conta1", "velho2"], "velho2": [],
+}
+
+def alcanca(raiz, sem=None):
+    vistos, pilha = set(), [raiz]
+    while pilha:
+        x = pilha.pop()
+        if x not in vistos and x != sem:
+            vistos.add(x)
+            pilha += usa[x]
+    return vistos
+
+vivos = alcanca("teorema")
+print("podados:", sorted(set(usa) - vivos))
+
+vezes = {x: sum(x in usa[y] for y in vivos) for x in vivos}
+print("fundir em quem usa:", sorted(x for x in vivos if vezes[x] == 1))
+print("ficam com nome próprio:", sorted(x for x in vivos if vezes[x] > 1))
+
+for x in sorted(vivos - {"teorema"}):
+    perde = len(vivos) - len(alcanca("teorema", sem=x)) - 1
+    if perde >= 3:
+        print(f"sem '{x}', outros {perde} lemas ficam inúteis")
+```
+
+De 16 nós, sobram dois com nome próprio além do teorema, e um deles, `principal`, sustenta quase todo o resto. É por ele que o texto deve começar.
+
+O grafo diz **onde** olhar, e não o que aquilo significa. E a contagem engana: o lema mais usado costuma ser uma regra banal de aritmética.
+
+### Escrever a versão humana
+
+1. **Uma frase de comparação.** Quase toda prova mede algo de dois jeitos, ou mostra que algo cresce e tem teto. Se você não consegue completar "a prova compara X com Y", ainda não achou a ideia.
+2. **O gargalo como teorema**, com enunciado próprio e um exemplo pequeno em que se vê ele funcionar.
+3. **Trocar por citação** o que já existe. Um artigo examinou 58 passos da prova de Riemann: em 48, um argumento anterior já fazia a mesma inferência para um fim parecido.
+4. **Juntar os casos repetidos.** A máquina prova dez variações, e a pessoa enxerga uma, com um parâmetro.
+5. **Dar nomes.** `aux_317` vira "a sobra depois do cancelamento".
+6. **Testar com um leitor** que não viu o Lean. Onde ele para, falta uma ideia, e não um detalhe.
+
+### O risco novo
+
+O texto legível **não é** o que foi verificado. Banks avisa em sua exposição: nada ali é certificado pelo Lean, e a transcrição dos enunciados intermediários depende só do cuidado dele. Um modelo que resume uma prova formal pode produzir um argumento bonito que não corresponde a ela.
+
+Três defesas: ligar cada afirmação ao nome da declaração em Lean; conferir o **enunciado** dos gargalos, símbolo por símbolo; e marcar o que é explicação sua, e não da prova.
+
+### Quando não vale traduzir
+
+Se o resultado é uma verificação finita, como checar milhares de casos, talvez não haja ideia a extrair. Aí o texto útil explica a **redução** aos casos e por que a lista é completa, e deixa a conferência com a máquina. É o assunto da próxima aula.
+
+### Pratique
+
+Um modelo resume uma prova formal de 9 mil linhas em duas páginas, muito claras. Você tem uma tarde para decidir se publica o resumo. O que confere?
+
+<details><summary>Resposta comentada</summary>
+
+Primeiro, a **correspondência**: peça que cada parágrafo cite a declaração que ele descreve. Um parágrafo sem declaração é invenção ou comentário, e deve ser marcado.
+
+Depois, os **gargalos**: ache no grafo os dois ou três lemas que sustentam o resto e veja se o resumo fala deles. Um texto que destaca um passo lateral e omite o gargalo conta outra história. Compare os enunciados desses lemas com o que o resumo diz, com atenção a "para todo", "existe" e à ordem entre eles.
+
+Por fim, **quebre** o resumo: tire uma hipótese do teorema e veja se o argumento em português ainda parece funcionar. Se parece, ele não usa a hipótese e não explica a prova.
+
+Publique com uma frase de limite: "este texto descreve a organização da prova; o que foi verificado é o arquivo tal".
+
+</details>
+
+### Cartões
+
+**P:** O que é um gargalo no grafo de uma prova?
+**R:** Um lema por onde passam todos os caminhos até boa parte dos outros. É candidato a ideia central.
+
+**P:** Que frase testa se você achou a ideia de uma prova?
+**R:** "A prova compara X com Y", ou o que cresce e qual é o teto.
+
+**P:** Um resumo legível de uma prova formal está verificado?
+**R:** Não. Só o arquivo formal está. O texto precisa apontar para as declarações e marcar o que é explicação.
+
+## Provas por computação e seus certificados
+
+Alguns teoremas só se provam olhando uma quantidade enorme de casos. A pergunta deixa de ser "o programa está certo?" e passa a ser "o que ele me entrega para eu conferir **sem confiar nele**?"
+
+### Transformar em sim ou não
+
+Pinte os números de 1 a n com duas cores, sem que `a + b = c` tenha os três da mesma cor. Até que n dá? Para cada n, isso vira uma fórmula com variáveis de verdadeiro ou falso:
+
+- uma variável por par "número e cor";
+- uma regra por número: ele tem alguma cor;
+- uma regra por soma e cor: os três não têm todos aquela cor.
+
+Um **resolvedor SAT** procura valores que cumpram todas as regras. Se acha, a resposta é fácil de conferir. Se diz "impossível", por que acreditar?
+
+### O certificado
+
+O resolvedor registra uma lista de regras novas, cada uma consequência **fácil** das anteriores, até chegar à regra vazia, que é a contradição. "Fácil" tem definição exata: suponha a regra falsa, aplique as deduções forçadas, uma a uma, e chegue a um conflito. O conferente não procura nada, só repete isso.
+
+```python
+def formula(n, cores):
+    v = lambda x, c: (x - 1) * cores + c + 1
+    regras = [[v(x, c) for c in range(cores)] for x in range(1, n + 1)]
+    for a in range(1, n + 1):
+        for b in range(a, n - a + 1):
+            regras += [sorted({-v(a, c), -v(b, c), -v(a + b, c)}) for c in range(cores)]
+    return regras
+
+def forcar(regras, valores):
+    """Aplica as deduções forçadas. Devolve None se houver conflito."""
+    valores, mudou = set(valores), True
+    while mudou:
+        mudou = False
+        for r in regras:
+            if not any(x in valores for x in r):
+                livres = [x for x in r if -x not in valores]
+                if not livres:
+                    return None
+                if len(livres) == 1:
+                    valores.add(livres[0])
+                    mudou = True
+    return valores
+
+def resolver(regras, prova, escolhas=()):
+    valores = forcar(regras, escolhas)
+    if valores is not None:
+        aberta = next((abs(x) for r in regras for x in r if x not in valores and -x not in valores), None)
+        if aberta is None:
+            return valores
+        for x in (aberta, -aberta):
+            achou = resolver(regras, prova, escolhas + (x,))
+            if achou:
+                return achou
+    prova.append([-x for x in escolhas])
+
+def conferir(regras, prova):
+    regras = list(regras)
+    for passo in prova:
+        if forcar(regras, [-x for x in passo]) is not None:
+            return False                          # não é consequência fácil
+        regras.append(passo)
+    return [] in prova
+
+for cores, n in ((2, 4), (2, 5), (3, 13), (3, 14)):
+    regras, prova = formula(n, cores), []
+    achou = resolver(regras, prova)
+    print(f"{cores} cores até {n}:", "possível" if achou else f"impossível, prova com {len(prova)} passos, confere: {conferir(regras, prova)}")
+print("sem o último passo:", conferir(regras, prova[:-1]), "| prova de 14 usada em 13:", conferir(formula(13, 3), prova))
+```
+
+Com duas cores, o limite é 4; com três, 13. O conferente tem poucas linhas, e é nele que você precisa confiar. O resolvedor pode ter truques, falhas e milhares de linhas: uma prova errada é **recusada**.
+
+### Em escala
+
+- **Triplas pitagóricas, 2016.** Dá para pintar de 1 a 7.824 sem uma tripla de uma cor só, e não dá até 7.825. A prova tinha quase 200 terabytes.
+- **Schur com cinco cores, 2017.** O limite é 160. Foram mais de 14 anos de processador e uma prova de 2 petabytes, aceita por um conferente **ele próprio verificado** formalmente.
+- **Hexágono vazio, 2024.** Trinta pontos no plano, sem três alinhados, sempre contêm um hexágono convexo vazio.
+
+### O elo fraco é a tradução
+
+O certificado prova que a **fórmula** é impossível. Falta mostrar que a fórmula diz o mesmo que o teorema. No artigo de Schur, só essa codificação ficou fora da conferência formal, por ser curta e simples.
+
+No caso do hexágono, uma equipe formalizou também essa parte em Lean. Achou um pequeno erro no argumento escrito que reduzia os casos por simetria: supunha crescente uma quantidade que não era. O resultado se manteve. Os terabytes estavam certos, e o deslize estava no parágrafo escrito à mão.
+
+As reduções por simetria merecem atenção especial. "Podemos supor que 1 é vermelho" corta metade da busca e é verdade aqui. "Podemos supor que 1 é vermelho e 2 é azul" exige outro motivo.
+
+### No Lean
+
+```lean
+def cumpre (cores : List Nat) : Bool :=
+  (List.range cores.length).all fun a => (List.range cores.length).all fun b =>
+    a + b + 1 ≥ cores.length || !(cores[a]! == cores[b]! && cores[b]! == cores[a + b + 1]!)
+
+def todas : Nat → List (List Nat)
+  | 0 => [[]]
+  | n + 1 => (todas n).flatMap fun c => [0 :: c, 1 :: c]
+
+theorem duas_cores : (todas 5).all (fun c => !cumpre c) = true := by decide
+```
+
+Aqui o núcleo confere os 32 casos. Para fórmulas maiores, a tática `bv_decide` chama um resolvedor e confere o certificado com um programa verificado, mas **executado** fora do núcleo. Na lista de axiomas aparece um com `bv_decide` no nome: é o preço, declarado.
+
+### Quando usar em um projeto
+
+Escalas, configurações de produto, equivalência entre dois circuitos, regras de acesso: tudo isso cabe em SAT ou em seus parentes. Guarde o certificado quando a resposta "impossível" tiver consequência, como reprovar uma configuração ou garantir que uma regra nunca libera um acesso.
+
+### Pratique
+
+Um resolvedor afirma que não existe escala que cumpra as regras do turno. O certificado foi aceito. O gerente mostra a escala do mês passado, que cumpria tudo. Quem está certo?
+
+<details><summary>Resposta comentada</summary>
+
+Provavelmente os dois. O certificado garante que a **fórmula** é impossível, e a fórmula não é a regra do turno.
+
+Use a escala antiga como teste: traduza-a para as variáveis e veja qual regra da fórmula ela viola. Você cai em um de três casos. A regra foi mal traduzida, por exemplo com "no máximo" virando "menos que". Ou os dados mudaram, com alguém de férias. Ou a escala antiga violava uma regra, e ninguém notou.
+
+A lição é de método: antes de confiar em um "impossível", passe pela fórmula alguns casos **sabidamente bons**. Se ela recusa um deles, o erro está na tradução. É o mesmo teste de "exemplo e não exemplo" que se usa com definições em Lean.
+
+</details>
+
+### Cartões
+
+**P:** O que o certificado de um resolvedor SAT permite?
+**R:** Conferir um "impossível" sem confiar no resolvedor, só repetindo deduções forçadas.
+
+**P:** O que o certificado não garante?
+**R:** Que a fórmula diz o mesmo que o teorema. A tradução precisa de prova própria.
+
+**P:** O que a formalização do hexágono vazio encontrou?
+**R:** Um pequeno erro no argumento escrito de simetria, e não na computação.
+
+**P:** Como testar uma fórmula antes de aceitar um "impossível"?
+**R:** Passando por ela casos sabidamente bons. Se um for recusado, a tradução está errada.
+
+## Caso resolvido: do jogo ao teorema auditado
+
+Um projeto pequeno que passa por tudo: dados, conjectura, prova em Lean e uma auditoria que **pega** um erro. Todos os trechos em Lean foram compilados na versão 4.37.
+
+### 1. A pergunta
+
+Há n pedras. Na sua vez, tire 1 ou k. Quem não puder jogar perde. Para quais n quem está na vez **perde**, se o outro jogar bem?
+
+### 2. Dados
+
+Uma posição é perdida quando todo lance leva a uma posição vencedora do adversário.
+
+```python
+def perdidas(k, ate):
+    vence = []
+    for n in range(ate):
+        vence.append(any(n >= t and not vence[n - t] for t in (1, k)))
+    return [n for n in range(ate) if not vence[n]]
+
+for k in range(2, 9):
+    print(k, perdidas(k, 30))
+```
+
+Com k ímpar, perdem os pares. Com k par, a lista parece quebrada: para k = 4, vem 0, 2, 5, 7, 10, 12.
+
+### 3. Conjecturas
+
+**Ímpar.** Cada lance muda a paridade, e o 0 é perdido. Logo, perdem os pares. Isso já é a prova.
+
+**Par.** As diferenças para k = 4 são 2, 3, 2, 3: um ciclo de 5, que é `k + 1`. Olhando os **restos** da divisão por 5, sobram 0 e 2. Para k = 6, com ciclo 7, sobram 0, 2 e 4. A conjectura:
+
+> Com k par, n é perdida exatamente quando o resto de n por `k + 1` é par e diferente de k.
+
+O "diferente de k" vem do último resto, que é par e foge da regra: dali, tirar k deixa resto 0.
+
+### 4. O enunciado em Lean
+
+```lean
+def vence (k n : Nat) : Bool :=
+  if n = 0 then false
+  else if 0 < k ∧ k ≤ n then !vence k (n - 1) || !vence k (n - k)
+  else !vence k (n - 1)
+termination_by n
+decreasing_by all_goals omega
+
+theorem par (k : Nat) (hk : 0 < k) (hp : k % 2 = 0) (n : Nat) :
+    vence k n = false ↔ n % (k+1) % 2 = 0 ∧ n % (k+1) ≠ k := by
+  sorry
+```
+
+### 5. O lema que carrega o peso
+
+Os dois lances têm uma leitura comum em termos de restos. Tirar 1 baixa o resto em 1. Tirar k **sobe** o resto em 1, porque `n − k` e `n + 1` diferem de `k + 1`. O jogo anda em um círculo, um passo para cada lado. Falta dizer o que é "o próximo resto":
+
+```lean
+theorem resto_mais_um (k n : Nat) :
+    (n % (k+1) = k ∧ (n+1) % (k+1) = 0) ∨
+    (n % (k+1) < k ∧ (n+1) % (k+1) = n % (k+1) + 1) := by
+  have hr : n % (k+1) < k + 1 := Nat.mod_lt n (by omega)
+  have h : (n+1) % (k+1) = (n % (k+1) + 1) % (k+1) := by simp [Nat.add_mod]
+  by_cases z : n % (k+1) = k
+  · left; rw [h, z]; simp
+  · right; rw [h, Nat.mod_eq_of_lt (show n % (k+1) + 1 < k + 1 by omega)]; omega
+```
+
+A tática `omega` não resolve sozinha: ela lida com divisão por números **fixos**, e aqui o divisor é `k + 1`. O lema traduz o que ela não entende para o que ela entende.
+
+### 6. A prova
+
+```lean
+theorem par (k : Nat) (hk : 0 < k) (hp : k % 2 = 0) (n : Nat) :
+    vence k n = false ↔ n % (k+1) % 2 = 0 ∧ n % (k+1) ≠ k := by
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    unfold vence
+    by_cases h0 : n = 0
+    · subst h0; simp; omega
+    · have i1 := ih (n - 1) (by omega)
+      have p1 := resto_mais_um k (n - 1)
+      rw [show n - 1 + 1 = n by omega] at p1
+      by_cases hkn : k ≤ n
+      · have i2 := ih (n - k) (by omega)
+        have volta : (n - k) % (k+1) = (n+1) % (k+1) := by
+          rw [show n + 1 = (n - k) + (k+1) by omega, Nat.add_mod_right]
+        rw [volta] at i2
+        have p2 := resto_mais_um k n
+        cases h1 : vence k (n - 1) <;> cases h2 : vence k (n - k) <;>
+          simp [h0, h1, h2, hk, hkn] at i1 i2 ⊢ <;> omega
+      · have hm : n % (k+1) = n := Nat.mod_eq_of_lt (by omega)
+        cases h1 : vence k (n - 1) <;> simp [h0, h1, hkn] at i1 ⊢ <;> omega
+```
+
+A leitura humana: indução sobre n. O caso `k ≤ n` usa o círculo. O caso `n < k` é separado, porque ali só existe um lance. Guarde esse detalhe.
+
+### 7. A auditoria
+
+Suponha que o modelo tivesse escrito a definição assim, mais curta:
+
+```lean
+def venceErrado (k n : Nat) : Bool :=
+  if n = 0 ∨ k = 0 then false
+  else !venceErrado k (n - 1) || !venceErrado k (n - k)
+termination_by n
+decreasing_by all_goals omega
+```
+
+Parece a mesma regra. Mas em naturais `2 − 4` é 0, e a definição deixa tirar 4 pedras de um monte de 2. Quanto isso muda?
+
+```python
+def tabela(k, ate, truncar):
+    vence = [False]
+    for n in range(1, ate):
+        opcoes = [n - 1] + ([max(0, n - k)] if truncar or n >= k else [])
+        vence.append(any(not vence[m] for m in opcoes))
+    return vence
+
+for k in (4, 6, 10):
+    certo, errado = tabela(k, 10_000, False), tabela(k, 10_000, True)
+    print(f"k = {k:2}: discordam em", [n for n in range(10_000) if certo[n] != errado[n]])
+
+import random
+r = random.Random(1)
+certo, errado = tabela(4, 10_000, False), tabela(4, 10_000, True)
+print("mil testes ao acaso acusam?", any(certo[n] != errado[n] for n in (r.randrange(10_000) for _ in range(1_000))))
+print("os seis primeiros casos acusam?", certo[:6] != errado[:6])
+```
+
+Para k = 4, as definições discordam em **uma** posição entre dez mil: n = 2. Mil testes ao acaso não a encontram. Os seis primeiros casos, sim. Erros de definição moram na **borda**, onde a regra muda de forma, e era ali que a prova certa precisou de um caso à parte.
+
+No Lean, a auditoria vira exemplos que ficam no repositório para sempre:
+
+```lean
+example : vence 4 2 = false := by decide +kernel        -- com 2 pedras, só dá para tirar 1
+example : vence 4 4 = true := by decide +kernel         -- tira as 4
+example : venceErrado 4 2 = true := by decide +kernel   -- o defeito, registrado
+```
+
+E `#print axioms par` responde `propext, Classical.choice, Quot.sound`: só os padrão.
+
+### 8. Literatura e limite
+
+Jogos assim se chamam **jogos de subtração** e são estudados há décadas. Um fato clássico: para qualquer conjunto finito de lances, a lista de posições perdidas acaba se repetindo. A prova cabe em duas linhas. O resultado em n depende só dos últimos m resultados, sendo m o maior lance. Há no máximo `2 ^ m` combinações; quando uma se repete, tudo dali em diante se repete.
+
+Portanto o nosso teorema é um caso particular de algo conhecido, com o ciclo escrito de forma exata. O texto final deve dizer isso.
+
+### 9. O relatório
+
+> **Provado em Lean 4.37:** a caracterização para k par, sem lacunas e com axiomas padrão. **Provado à mão:** o caso ímpar, por paridade. **Conferido por programa:** k de 2 a 8, n até 30, em concordância. **Definição auditada:** três exemplos, incluindo a borda `n < k`. **Não é novidade:** caso particular da teoria de jogos de subtração.
+
+### Pratique
+
+Troque a regra final: quem tira a última pedra **perde**. O que muda na definição, e que resultado você espera para k ímpar?
+
+<details><summary>Resposta comentada</summary>
+
+Muda só o valor em zero: quem chega à sua vez sem pedras **vence**, porque o outro tirou a última. Na definição, `if n = 0 then true`.
+
+Para k ímpar, a paridade ainda alterna a cada lance: com 1 pedra, você é obrigado a tirá-la e perde. Então perdem os **ímpares**, e a prova é a mesma, com o papel trocado.
+
+Para k par, calcule antes de supor. Com k = 4, as perdidas são 1, 3, 6, 8, 11 e 13: as antigas, deslocadas em 1. Vale sempre? Olhe a borda, que é `n = k`. Tirar todas as pedras agora perde, então esse lance não ajuda. No jogo antigo com `k − 1` pedras, ele nem existia. Os dois casos combinam, e o deslocamento vale para todo k maior que 1.
+
+</details>
+
+### Cartões
+
+**P:** Por que omega não resolve sozinha restos por k + 1?
+**R:** Ela lida com divisores fixos. É preciso um lema que traduza o próximo resto em casos lineares.
+
+**P:** Onde costumam morar os erros de definição?
+**R:** Na borda, onde a regra muda de forma. Testes ao acaso quase nunca passam por ali.
+
+**P:** Que armadilha do Lean aparece ao escrever n - k em naturais?
+**R:** A subtração para no zero e permite um lance que não existe.
+
+**P:** Por que um jogo de subtração com lances finitos sempre se repete?
+**R:** O resultado depende dos últimos m, e há no máximo 2^m combinações.

@@ -4274,3 +4274,305 @@ all(confere(s) for s in range(10)) → True
 - Depois de cada mudança, recomece a procura do ponto 0: um vizinho de número menor pode ter ficado descontente.
 - O ganho de mudar v é o número de vizinhos do mesmo lado menos os do outro.
 - Confira que o histórico sempre cresce. Se não crescer, a mudança foi feita em quem estava contente.
+
+## [poda-ou-reescrita] Quanto a poda explicaria
+médio · Pesquisa matemática com IA · pesquisa-matematica-13
+
+Duas versões de uma prova formal. Cada uma é um dicionário de nome para `(enunciado, linhas, usa)`, em que `usa` é a lista de nomes de que a declaração depende.
+
+Escreva `comparar(antiga, nova, finais)`, que devolve `(total, podada, iguais)`:
+
+- `total`: as linhas da versão antiga;
+- `podada`: as linhas da antiga que restam se ficar só o que os teoremas em `finais` alcançam, contando os próprios;
+- `iguais`: quantas declarações da nova têm, na antiga, o **mesmo nome e o mesmo enunciado**.
+
+As cadeias de dependência podem ter dezenas de milhares de passos.
+
+```python inicio
+def comparar(antiga, nova, finais):
+    total = sum(linhas for _, linhas, _ in antiga.values())
+    usados = {u for _, _, usa in antiga.values() for u in usa} | set(finais)
+    podada = sum(antiga[x][1] for x in usados)
+    return total, podada, len(set(antiga) & set(nova))
+```
+```python solucao
+def comparar(antiga, nova, finais):
+    vistos, pilha = set(), list(finais)
+    while pilha:
+        x = pilha.pop()
+        if x not in vistos:
+            vistos.add(x)
+            pilha += antiga[x][2]
+    total = sum(d[1] for d in antiga.values())
+    podada = sum(antiga[x][1] for x in vistos)
+    return total, podada, sum(n in antiga and antiga[n][0] == d[0] for n, d in nova.items())
+```
+```python testes
+A = {"T": ("fim", 10, ["a", "b"]), "a": ("A", 5, ["c"]), "b": ("B", 7, ["c"]), "c": ("C", 1, []), "x": ("X", 100, ["y"]), "y": ("Y", 50, [])}
+B = {"T": ("fim", 3, ["a"]), "a": ("outro", 4, []), "z": ("C", 1, [])}
+longa = {i: (str(i), 1, [i + 1] if i < 50000 else []) for i in range(50001)}
+comparar(A, B, ["T"]) → (173, 23, 1)
+comparar(A, B, ["b"]) → (173, 8, 1)
+comparar(A, A, ["T", "x"]) → (173, 173, 6)
+comparar(A, {}, []) → (173, 0, 0)
+comparar(longa, {}, [0]) → (50001, 50001, 0)
+comparar(longa, {}, [49999]) → (50001, 2, 0)
+```
+- Ser usado por alguém não basta: quem usa também precisa ser alcançado. É o caso de `y`.
+- Percorra a partir dos finais com uma pilha própria. A recursão estoura em cadeias longas.
+- Um mesmo nome com enunciado diferente é outra declaração.
+
+## [comparador-em-miniatura] O que foi provado é o que pedi?
+difícil · Pesquisa matemática com IA · pesquisa-matematica-14
+
+Faça um comparador simplificado. `desafio` e `solucao` são dicionários de nome para `(tipo, texto, usa_no_texto, usa_na_prova)`. O tipo é `"axioma"`, `"definicao"` ou `"teorema"`. Em uma definição, o texto é o conteúdo dela.
+
+Escreva `auditar(desafio, solucao, alvo, permitidos)`, com as conferências nesta ordem:
+
+1. Se o alvo não está na solução, ou se o tipo ou o texto dele difere do desafio, devolva `"enunciado diferente"`.
+2. Siga, **no desafio**, tudo o que o texto do alvo cita, e o que os textos citados citam. Cada nome deve estar na solução com o mesmo tipo e o mesmo texto. Se não, devolva `"mudou: NOME"`, com o primeiro em ordem alfabética.
+3. Siga, **na solução**, tudo o que o alvo alcança, por textos e por provas. Se houver um axioma fora de `permitidos`, devolva `"axioma: NOME"`, com o primeiro em ordem alfabética.
+4. Senão, devolva `"aceita"`.
+
+```python inicio
+def auditar(desafio, solucao, alvo, permitidos):
+    if alvo not in solucao or solucao[alvo][1] != desafio[alvo][1]:
+        return "enunciado diferente"
+    for nome in solucao[alvo][3]:
+        if solucao[nome][0] == "axioma" and nome not in permitidos:
+            return "axioma: " + nome
+    return "aceita"
+```
+```python solucao
+def auditar(desafio, solucao, alvo, permitidos):
+    def alcanca(mundo, vizinhos):
+        vistos, pilha = set(), [alvo]
+        while pilha:
+            x = pilha.pop()
+            if x not in vistos:
+                vistos.add(x)
+                pilha += vizinhos(mundo[x])
+        return sorted(vistos)
+    if alvo not in solucao or solucao[alvo][:2] != desafio[alvo][:2]:
+        return "enunciado diferente"
+    for nome in alcanca(desafio, lambda d: d[2]):
+        if nome not in solucao or solucao[nome][:2] != desafio[nome][:2]:
+            return "mudou: " + nome
+    for nome in alcanca(solucao, lambda d: d[2] + d[3]):
+        if solucao[nome][0] == "axioma" and nome not in permitidos:
+            return "axioma: " + nome
+    return "aceita"
+```
+```python testes
+D = {"T": ("teorema", "todo n tem primo maior", ["primo", "menor"], ["lacuna"]), "lacuna": ("axioma", "falso", [], []), "primo": ("definicao", "sem divisores", ["divide"], []), "divide": ("definicao", "resto zero", [], []), "menor": ("definicao", "a antes de b", [], [])}
+def S(**troca):
+    s = {**D, "T": ("teorema", "todo n tem primo maior", ["primo", "menor"], ["lema"]), "lema": ("teorema", "L", ["divide"], ["escolha"]), "escolha": ("axioma", "E", [], [])}
+    return {k: v for k, v in {**s, **troca}.items() if v}
+auditar(D, S(), "T", {"escolha"}) → "aceita"
+auditar(D, S(), "T", set()) → "axioma: escolha"
+auditar(D, S(menor=("definicao", "verdadeiro", [], [])), "T", {"escolha"}) → "mudou: menor"
+auditar(D, S(divide=("definicao", "nunca", [], [])), "T", {"escolha"}) → "mudou: divide"
+auditar(D, S(menor=None), "T", {"escolha"}) → "mudou: menor"
+auditar(D, S(T=("teorema", "3 é primo", [], [])), "T", {"escolha"}) → "enunciado diferente"
+auditar(D, S(T=("axioma", "todo n tem primo maior", [], [])), "T", {"escolha"}) → "enunciado diferente"
+auditar(D, S(lema=("teorema", "L", [], ["lacuna"])), "T", {"escolha"}) → "axioma: lacuna"
+auditar(D, S(extra=("axioma", "X", [], [])), "T", {"escolha"}) → "aceita"
+```
+- São dois percursos diferentes: o primeiro no desafio, só pelos textos; o segundo na solução, por tudo.
+- Uma definição trocada pode estar a dois passos do enunciado, como `divide`.
+- Um axioma que o alvo não alcança não importa.
+
+## [caminho-critico] O que segura o prazo
+médio · Pesquisa matemática com IA · pesquisa-matematica-15
+
+`lemas` é um dicionário de nome para `(dias, usa)`. Um lema só começa quando todos os que ele usa terminaram, e há gente para fazer quantos forem ao mesmo tempo.
+
+Escreva `caminho(lemas)`, que devolve `(prazo, criticos)`: o total de dias e a lista, em ordem alfabética, dos lemas em que **qualquer** atraso atrasa o projeto.
+
+Todo lema tem ao menos 1 dia, e não há ciclos. Sem lemas, devolva `(0, [])`.
+
+```python inicio
+def caminho(lemas):
+    prazo = sum(dias for dias, _ in lemas.values())
+    maior = max((dias for dias, _ in lemas.values()), default=0)
+    return prazo, sorted(x for x, (dias, _) in lemas.items() if dias == maior)
+```
+```python solucao
+def caminho(lemas):
+    from graphlib import TopologicalSorter
+    ordem = list(TopologicalSorter({x: usa for x, (_, usa) in lemas.items()}).static_order())
+    fim, depois = {}, {x: 0 for x in lemas}
+    for x in ordem:
+        dias, usa = lemas[x]
+        fim[x] = dias + max((fim[u] for u in usa), default=0)
+    for x in reversed(ordem):
+        dias, usa = lemas[x]
+        for u in usa:
+            depois[u] = max(depois[u], dias + depois[x])
+    prazo = max(fim.values(), default=0)
+    return prazo, sorted(x for x in lemas if fim[x] + depois[x] == prazo)
+```
+```python testes
+caminho({"a": (2, []), "b": (3, ["a"]), "c": (1, ["a"]), "fim": (1, ["b", "c"])}) → (6, ["a", "b", "fim"])
+caminho({"a": (2, []), "b": (3, ["a"]), "c": (3, ["a"]), "fim": (1, ["b", "c"])}) → (6, ["a", "b", "c", "fim"])
+caminho({"x": (5, []), "y": (2, []), "z": (2, ["y"])}) → (5, ["x"])
+caminho({"fim": (1, ["a"]), "a": (4, [])}) → (5, ["a", "fim"])
+caminho({"x": (3, []), "y": (3, [])}) → (3, ["x", "y"])
+caminho({}) → (0, [])
+caminho({i: (1, [i - 1] if i else []) for i in range(3000)})[0] → 3000
+```
+- Faça duas passagens: quando cada lema termina, e quanto ainda falta depois dele.
+- Um lema é crítico quando as duas partes somam exatamente o prazo.
+- `graphlib.TopologicalSorter` dá a ordem, sem recursão.
+
+## [gargalos-da-prova] Onde mora a ideia
+médio · Pesquisa matemática com IA · pesquisa-matematica-16
+
+`usa` é um dicionário de cada lema para a lista dos que ele usa. Um lema está **vivo** se o teorema o alcança.
+
+Escreva `gargalos(usa, teorema, minimo)`. Para cada lema vivo, menos o teorema, conte quantos **outros** lemas vivos deixariam de ser alcançados se ele saísse. Devolva a lista de `(lema, quantos)` com ao menos `minimo`, da maior contagem para a menor e, no empate, em ordem alfabética.
+
+```python inicio
+def gargalos(usa, teorema, minimo):
+    vezes = {x: sum(x in v for v in usa.values()) for x in usa if x != teorema}
+    return sorted([(x, n) for x, n in vezes.items() if n >= minimo], key=lambda p: (-p[1], p[0]))
+```
+```python solucao
+def gargalos(usa, teorema, minimo):
+    def alcanca(sem=None):
+        vistos, pilha = set(), [teorema]
+        while pilha:
+            x = pilha.pop()
+            if x != sem and x not in vistos:
+                vistos.add(x)
+                pilha += usa[x]
+        return vistos
+    vivos = alcanca()
+    perde = [(x, len(vivos) - len(alcanca(x)) - 1) for x in vivos if x != teorema]
+    return sorted([p for p in perde if p[1] >= minimo], key=lambda p: (-p[1], p[0]))
+```
+```python testes
+G = {"T": ["a", "b"], "a": ["p"], "b": ["p"], "p": ["q", "r"], "q": ["s"], "r": ["s"], "s": [], "velho": ["s", "q"]}
+gargalos(G, "T", 1) → [("p", 3)]
+gargalos(G, "T", 0) → [("p", 3), ("a", 0), ("b", 0), ("q", 0), ("r", 0), ("s", 0)]
+gargalos(G, "p", 0) → [("q", 0), ("r", 0), ("s", 0)]
+gargalos({"T": ["a"], "a": ["b"], "b": ["c"], "c": []}, "T", 1) → [("a", 2), ("b", 1)]
+gargalos({"T": ["m", "a", "b", "c"], "a": ["m"], "b": ["m"], "c": ["m"], "m": []}, "T", 1) → []
+gargalos({"T": []}, "T", 0) → []
+```
+- Ser muito usado não é ser gargalo: no quinto teste, `m` é usado por todos e não sustenta ninguém.
+- Percorra uma vez com tudo e uma vez sem cada lema.
+- Lemas que o teorema não alcança não entram em conta alguma.
+
+## [conferir-certificado] Acreditar sem confiar
+difícil · Pesquisa matemática com IA · pesquisa-matematica-17
+
+Uma regra é uma lista de inteiros: `3` diz "a variável 3 é verdadeira", e `-3`, "é falsa". Ela é cumprida se **alguma** das afirmações vale.
+
+Escreva `conferir(regras, prova)`. Para cada passo da prova, em ordem:
+
+1. suponha falsas todas as afirmações do passo;
+2. aplique as deduções forçadas, com as regras originais e os passos já aceitos: se em uma regra não cumprida só resta uma afirmação em aberto, ela vale;
+3. o passo é aceito se alguma regra fica sem saída, com tudo falso.
+
+Devolva `"falha no passo N"`, contando a partir de 1, no primeiro que não for aceito. Se todos forem aceitos, devolva `"impossivel"` se algum deles é a regra vazia, `[]`, e `"sem conclusao"` se não.
+
+Não altere as listas recebidas.
+
+```python inicio
+def conferir(regras, prova):
+    for i, passo in enumerate(prova, 1):
+        falsas = set(passo)
+        if not any(set(r) <= falsas for r in regras):
+            return "falha no passo " + str(i)
+        regras = regras + [passo]
+    return "impossivel" if [] in prova else "sem conclusao"
+```
+```python solucao
+def conferir(regras, prova):
+    def conflito(regras, valem):
+        mudou = True
+        while mudou:
+            mudou = False
+            for r in regras:
+                if any(x in valem for x in r):
+                    continue
+                abertas = {x for x in r if -x not in valem}
+                if not abertas:
+                    return True
+                if len(abertas) == 1:
+                    valem |= abertas
+                    mudou = True
+        return False
+    regras = list(regras)
+    for i, passo in enumerate(prova, 1):
+        if not conflito(regras, {-x for x in passo}):
+            return f"falha no passo {i}"
+        regras.append(passo)
+    return "impossivel" if [] in prova else "sem conclusao"
+```
+```python testes
+R = [[1, 2], [1, -2], [-1, 2], [-1, -2]]
+def intacta():
+    r = [[1, 2], [1, -2]]
+    conferir(r, [[1]])
+    return len(r)
+conferir(R, [[1], []]) → "impossivel"
+conferir(R, [[]]) → "falha no passo 1"
+conferir(R, [[1], [2]]) → "sem conclusao"
+conferir(R[:3], [[1], []]) → "falha no passo 2"
+conferir([[1], [-1, 2], [-2, 3], [-3]], [[]]) → "impossivel"
+conferir([[1, 2, 3]], [[1, 2]]) → "falha no passo 1"
+conferir([[1, 1], [-1]], [[]]) → "impossivel"
+conferir(R, []) → "sem conclusao"
+intacta() → 2
+```
+- Guarde o conjunto do que vale. Supor falso o passo `[1, 2]` é começar com `-1` e `-2`.
+- Repita a passagem pelas regras até nada mudar.
+- Uma regra pode repetir a mesma afirmação. Conte as abertas em um conjunto.
+
+## [ciclo-do-jogo] Um certificado para o infinito
+médio · Pesquisa matemática com IA · pesquisa-matematica-18
+
+Em um jogo de subtração, cada jogador tira uma das quantidades de `lances`, e quem não pode jogar perde. A lista de posições vencedoras e perdidas, a partir de 0, sempre acaba se repetindo.
+
+Escreva `ciclo(lances)`, que devolve `(inicio, periodo)`: o menor começo e o menor período a partir dos quais a lista se repete **para sempre**.
+
+Não basta ver a lista repetir por um tempo. Com m sendo o maior lance, o resultado em n, para n a partir de m, só depende dos m anteriores. Se dois blocos seguidos de m resultados são iguais, o que vem depois também é: esse par de blocos é a prova.
+
+```python inicio
+def ciclo(lances):
+    vence = []
+    for n in range(60):
+        vence.append(any(n >= t and not vence[n - t] for t in lances))
+    for p in range(1, 30):
+        if vence[:p] == vence[p:2 * p]:
+            return 0, p
+```
+```python solucao
+def ciclo(lances):
+    m, vence, visto = max(lances), [], {}
+    while True:
+        n = len(vence)
+        vence.append(any(n >= t and not vence[n - t] for t in lances))
+        i = n - m + 1
+        if i >= 0:
+            bloco = tuple(vence[i:])
+            if bloco in visto:
+                return visto[bloco], i - visto[bloco]
+            visto[bloco] = i
+```
+```python testes
+ciclo([1]) → (0, 2)
+ciclo([1, 4]) → (0, 5)
+ciclo([1, 3]) → (0, 2)
+ciclo([3]) → (0, 6)
+ciclo([1, 2, 3]) → (0, 4)
+ciclo([2, 3]) → (0, 5)
+ciclo([2, 4, 7]) → (4, 3)
+ciclo([1, 8, 11]) → (12, 19)
+ciclo([4, 9, 13])[1] → 76
+```
+- Guarde cada bloco de m resultados e a posição em que ele começou.
+- O primeiro bloco repetido dá o começo e o período de uma vez.
+- O bloco inicial pode nunca voltar: há jogos com um trecho irregular antes do ciclo.

@@ -275,7 +275,7 @@ Todos os zeros não triviais de ζ(s) têm parte real 1/2. Bernhard Riemann escr
 - **21 de novembro.** Os responsáveis pelo Lean e por sua biblioteca, a Mathlib, certificaram o enunciado e a prova.
 - **25 de novembro.** Uma reescrita muito menor virou a versão principal mantida pela comunidade: 802 arquivos e cerca de 479 mil linhas. Um estudo comparou as duas e concluiu que não foi poda: quase tudo foi escrito **de novo**.
 - **Dezembro.** Surgiram as leituras humanas. William Banks publicou uma exposição da ideia e cita ao menos uma prova escrita completa que segue a reescrita e não depende da formalização. São textos recentes, alguns de centenas de páginas, que circulam como prévias.
-- **31 de dezembro.** O Instituto Clay ainda lista o problema como **ativo**. As regras do prêmio pedem publicação, dois anos e aceitação geral.
+- **31 de dezembro.** O Instituto Clay lista o problema como **ativo**, e não como resolvido. As regras do prêmio pedem publicação, dois anos e aceitação geral.
 
 Este app também foi escrito com ajuda do Claude. Leia o relato com essa informação e confira em outras fontes.
 
