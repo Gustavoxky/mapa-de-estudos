@@ -220,7 +220,9 @@ Um computador quântico grande o bastante quebraria RSA e curvas elípticas com 
 
 ### Prazos
 
-O NIST publicou a versão final do IR 8547 em outubro de 2026: algoritmos de chave pública vulneráveis ficam **obsoletos após 2030** e **proibidos após 2035** nos padrões do instituto. Para sistemas críticos do governo dos Estados Unidos, os prazos são menores. Fornecedores do mundo todo tendem a acompanhar.
+Em 30 de dezembro de 2026, o NIST publicou um calendário mais curto, que substitui o de 2030 e 2035. Curvas menores que 384 bits, como P-256 e Ed25519, estão **desaconselhadas já** e ficam **proibidas depois de 2027**. RSA e curvas maiores ficam desaconselhados depois de 2028, e está planejado proibi-los **depois de 2032**.
+
+O motivo não foi só o computador quântico. Laboratórios de IA acharam fraquezas, ainda não publicadas, em parte da criptografia atual. O caso está explicado na trilha Pesquisa e criação, da aula 11 em diante. Fornecedores do mundo todo tendem a acompanhar.
 
 ### A conta de Mosca
 
@@ -1117,6 +1119,8 @@ Na troca de chaves, a mudança já aconteceu em boa parte: no fim de outubro de 
 
 Nas assinaturas, o caminho é mais longo. Elas são grandes, os certificados públicos ainda dependem de padrões e de navegadores, e as raízes de confiança duram décadas.
 
+Em dezembro de 2026, esse caminho ganhou pressa. O Chrome anunciou que, a partir de **15 de março de 2027**, pretende mostrar um aviso de página inteira se a cadeia pública tiver uma autoridade com P-256. É a mesma data em que a validade cai para 100 dias. Confira os **intermediários**, e não só o seu certificado, e peça uma cadeia com P-384 ou RSA. A trilha Pesquisa e criação conta o que houve.
+
 Uma ordem que funciona:
 
 1. **Medir** no tráfego real: que versão de TLS e que grupo cada conexão negocia? Isso acha clientes que nenhum inventário conhece.
@@ -1294,9 +1298,9 @@ Antes de ler, marque ao lado de cada uma: tem data imposta por fora? O custo de 
 
 ### Três perguntas
 
-**Tem data externa?** A 2 já está **atrasada**: o aviso em 24 horas vale desde setembro de 2026. A 1 tem 15 de março de 2027. A 5 tem 2 de dezembro de 2027. A 3 tem 11 de dezembro de 2027.
+**Tem data externa?** A 2 já está **atrasada**: o aviso em 24 horas vale desde setembro de 2026. A 1 tem 15 de março de 2027, duas vezes: a validade menor e o fim, no Chrome, das autoridades com P-256. A 5 tem 2 de dezembro de 2027. A 3 tem 11 de dezembro de 2027.
 
-**O custo de adiar cresce?** A 4 não tem data, e é a que mais engana. Cada equipamento vendido sem ela sai de fábrica com um problema que dura 12 anos. Adiar custa **por unidade vendida**.
+**O custo de adiar cresce?** A 4 não tem data, e é a que mais engana. Cada equipamento vendido sem ela sai de fábrica com um problema que dura 12 anos, e o NIST acaba de encurtar a vida de P-256 para o fim de 2027. Adiar custa **por unidade vendida**.
 
 **Resolve uma dor medida?** 6, 7 e 8 são boas ideias, e ninguém trouxe um número. Vão para uma lista com condição de entrada, e não para o plano.
 

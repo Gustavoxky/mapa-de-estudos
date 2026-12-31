@@ -2996,3 +2996,295 @@ ultimos_inicios({}, 30) → {}
 - Comece por quem não tem ninguém esperando. O início dele limita o fim de quem vem antes.
 - Percorra a ordem topológica de trás para a frente. `graphlib` traz a ordenação pronta e avisa quando há ciclo.
 - O prazo pode ser o dia zero. Compare com `None`.
+
+## [encontro-no-meio] Metade do caminho de cada lado
+médio · Segurança · pesquisa-12
+
+Em um grupo de brinquedo, a chave pública é `h = g^x` módulo o primo `p`. Testar todos os `x` leva `p` passos. Dá para fazer com cerca de √p, gastando memória: escreva `x = i * m + j`, guarde todos os `g^j` e procure um `h / g^(i*m)` que esteja entre eles.
+
+Escreva `logaritmo(g, h, p)`, que devolve o **menor** `x >= 0` com `g^x % p == h`, ou `None` se não existir. `g` não é múltiplo de `p`. O último teste tem um primo perto de um bilhão, e percorrer tudo não termina a tempo.
+
+É por esse tipo de ataque que uma curva de 256 bits oferece só 128 de segurança.
+
+```python inicio
+def logaritmo(g, h, p):
+    # testa um por um; desiste cedo para não travar
+    for x in range(min(p, 100_000)):
+        if pow(g, x, p) == h:
+            return x
+```
+```python solucao
+from math import isqrt
+
+def logaritmo(g, h, p):
+    m = isqrt(p) + 1
+    pequenos, valor = {}, 1
+    for j in range(m):
+        pequenos.setdefault(valor, j)
+        valor = valor * g % p
+    salto, alvo = pow(g, -m, p), h % p
+    for i in range(m):
+        if alvo in pequenos:
+            return i * m + pequenos[alvo]
+        alvo = alvo * salto % p
+    return None
+```
+```python testes
+logaritmo(3, 13, 17) → 4
+logaritmo(3, 1, 17) → 0
+logaritmo(5, pow(5, 77, 101), 101) → 2
+logaritmo(2, 9, 23) → 5
+logaritmo(5, pow(5, 987654321, 1000000007), 1000000007) → 987654321
+logaritmo(2, 5, 23) → None
+```
+- Os passos pequenos são `g^0, g^1, ..., g^(m-1)`. Guarde em um dicionário o expoente de cada um.
+- Os passos grandes multiplicam `h` por `g^(-m)` a cada volta. `pow(g, -m, p)` calcula isso direto.
+- Se um valor se repete entre os passos pequenos, fique com o primeiro expoente, para devolver o menor `x`.
+
+## [log-em-pedacos] A ordem que entrega a chave
+difícil · Segurança · pesquisa-13
+
+Quando `p - 1` é produto de primos pequenos e **distintos**, o logaritmo discreto se parte em problemas minúsculos. Escreva `log_suave(g, h, p, primos)`, que devolve `x`, com `0 <= x < p - 1`, tal que `g^x % p == h`.
+
+`primos` é a lista de fatores de `p - 1`, sem repetição, e `g` gera o grupo inteiro. Para cada primo `q`:
+
+1. eleve `g` e `h` a `(p - 1) / q`. Sobram só `q` valores possíveis, e a posição de um no outro é `x` módulo `q`;
+2. junte os restos com o teorema chinês dos restos.
+
+O total de tentativas deve ser da ordem da **soma** dos primos. É por isso que padrões exigem um fator primo enorme.
+
+```python inicio
+def log_suave(g, h, p, primos):
+    # testa um por um; desiste cedo para não travar
+    for x in range(min(p - 1, 100_000)):
+        if pow(g, x, p) == h:
+            return x
+```
+```python solucao
+def log_suave(g, h, p, primos):
+    x, modulo = 0, 1
+    for q in primos:
+        gq, hq = pow(g, (p - 1) // q, p), pow(h, (p - 1) // q, p)
+        resto, valor = 0, 1
+        while valor != hq:
+            resto, valor = resto + 1, valor * gq % p
+        x += modulo * ((resto - x) * pow(modulo, -1, q) % q)
+        modulo *= q
+    return x
+```
+```python testes
+P, F = 340510171, [2, 3, 5, 7, 11, 13, 17, 23, 29]
+G = next(g for g in range(2, 100) if all(pow(g, (P - 1) // q, P) != 1 for q in F))
+log_suave(3, 6, 7, [2, 3]) → 3
+log_suave(3, 1, 7, [2, 3]) → 0
+log_suave(2, 7, 11, [2, 5]) → 7
+log_suave(2, 7, 11, [5, 2]) → 7
+log_suave(3, 30, 31, [2, 3, 5]) → 15
+log_suave(G, pow(G, 340510169, P), P, F) → 340510169
+log_suave(G, pow(G, 271828182, P), P, F) → 271828182
+```
+- `gq` só tem `q` potências diferentes. Percorra-as até achar `hq`: a contagem é `x` módulo `q`.
+- Para juntar restos, mantenha `x` e `modulo`. Some a `x` um múltiplo de `modulo` que acerte o resto novo.
+- Esse múltiplo é `(resto - x) * pow(modulo, -1, q) % q`. Os primos são distintos, então o inverso existe.
+
+## [sistema-sem-ruido] Sem ruído, não há segredo
+médio · Segurança · pesquisa-14
+
+Um esquema mal configurado publica `A` e `b = A * s` módulo o primo `q`, sem acrescentar ruído. Escreva `segredo(A, b, q)`, que devolve a lista `s`.
+
+`A` tem pelo menos tantas linhas quanto colunas, com inteiros entre `0` e `q - 1`. Devolva `None` se a solução **não for única** ou se **não existir**: com ruído, as linhas que sobram entram em contradição, e a sua função deve perceber isso.
+
+```python inicio
+def segredo(A, b, q):
+    return [v * pow(linha[0], -1, q) % q for linha, v in zip(A, b)][:len(A[0])]
+```
+```python solucao
+def segredo(A, b, q):
+    M = [[v % q for v in linha] + [y % q] for linha, y in zip(A, b)]
+    n = len(A[0])
+    for c in range(n):
+        pivo = next((i for i in range(c, len(M)) if M[i][c]), None)
+        if pivo is None:
+            return None
+        M[c], M[pivo] = M[pivo], M[c]
+        inverso = pow(M[c][c], -1, q)
+        M[c] = [v * inverso % q for v in M[c]]
+        for i in range(len(M)):
+            if i != c and M[i][c]:
+                f = M[i][c]
+                M[i] = [(x - f * y) % q for x, y in zip(M[i], M[c])]
+    if any(linha[n] for linha in M[n:]):
+        return None
+    return [linha[n] for linha in M[:n]]
+```
+```python testes
+import random
+def publica(n, linhas, q, ruido=0):
+    r = random.Random(n)
+    s = [r.randrange(q) for _ in range(n)]
+    A = [[r.randrange(q) for _ in range(n)] for _ in range(linhas)]
+    return s, A, [(sum(a * x for a, x in zip(l, s)) + ruido * (i % 2)) % q for i, l in enumerate(A)]
+S, A, B = publica(12, 20, 3329)
+_, C, D = publica(12, 20, 3329, ruido=1)
+segredo([[2]], [6], 17) → [3]
+segredo([[1, 1], [1, 2]], [5, 8], 17) → [2, 3]
+segredo([[0, 1], [1, 0]], [4, 9], 17) → [9, 4]
+segredo([[1, 2], [2, 4]], [3, 6], 17) → None
+segredo([[1, 0], [0, 1], [1, 1]], [2, 3, 5], 17) → [2, 3]
+segredo([[1, 0], [0, 1], [1, 1]], [2, 3, 6], 17) → None
+segredo(A, B, 3329) == S → True
+segredo(C, D, 3329) → None
+```
+- É a eliminação de Gauss que você conhece. Dividir vira multiplicar pelo inverso, `pow(v, -1, q)`.
+- Se o elemento da diagonal for zero, procure uma linha abaixo com valor diferente de zero naquela coluna.
+- Depois de eliminar, as linhas que sobraram são `0 = resto`. Qualquer resto diferente de zero é contradição.
+
+## [base-curta] O vetor mais curto, em duas dimensões
+médio · Segurança · pesquisa-14
+
+Um reticulado em duas dimensões é formado por todas as somas `a*u + b*v`, com `a` e `b` inteiros. Escreva `mais_curto(u, v)`, que devolve o **quadrado** do comprimento do menor vetor diferente de zero. `u` e `v` são pares de inteiros e não são paralelos.
+
+Os números têm até 40 dígitos: use só inteiros, porque `round(x / y)` perde precisão. Em centenas de dimensões, este problema sustenta o ML-KEM.
+
+```python inicio
+def mais_curto(u, v):
+    return min(x * x + y * y for x, y in (u, v))
+```
+```python solucao
+def mais_curto(u, v):
+    def escalar(a, b):
+        return a[0] * b[0] + a[1] * b[1]
+    while True:
+        if escalar(u, u) > escalar(v, v):
+            u, v = v, u
+        norma = escalar(u, u)
+        k = (2 * escalar(u, v) + norma) // (2 * norma)
+        novo = (v[0] - k * u[0], v[1] - k * u[1])
+        if escalar(novo, novo) >= norma:
+            return norma
+        v = novo
+```
+```python testes
+mais_curto((1, 0), (0, 1)) → 1
+mais_curto((4021, 1103), (6031, 1654)) → 2
+mais_curto((5, 0), (3, 4)) → 20
+mais_curto((3, 1), (1, 3)) → 8
+mais_curto((-3, 1), (7, 5)) → 10
+mais_curto((1, 10**20), (0, 10**20 + 1)) → 2
+mais_curto((10**39 + 7, 0), (10**39 + 8, 1)) → 2
+```
+- Como no algoritmo de Euclides: subtraia do vetor maior o múltiplo do menor que mais o encurta, e repita.
+- O melhor múltiplo é o inteiro mais próximo de `(u . v) / (u . u)`, em que o ponto é o produto escalar.
+- Para arredondar só com inteiros: `(2 * a + b) // (2 * b)` é o inteiro mais próximo de `a / b`.
+
+## [ordem-para-fator] O que sobra depois do quântico
+fácil · Segurança · pesquisa-15
+
+No algoritmo de Shor, a máquina quântica faz uma coisa só: descobrir a **ordem** de `a` módulo `n`, isto é, o menor `r > 0` com `a^r % n == 1`. O resto é conta comum. Escreva essa parte: `fator(n, a, r)`, que devolve o **menor** dos dois números de uma fatoração `n = p * q`, com `1 < p <= q`, ou `None` se esta tentativa não servir.
+
+1. Se `a` e `n` já têm um divisor comum maior que 1, use esse divisor. Neste caso, `r` vem como `None`.
+2. Se `r` é ímpar, não serve.
+3. Calcule `m = a^(r/2) % n`. Se `m` for `n - 1`, não serve.
+4. Senão, o divisor comum de `m - 1` e `n` é um fator.
+
+```python inicio
+from math import gcd
+
+def fator(n, a, r):
+    return gcd(a ** (r // 2) - 1, n)
+```
+```python solucao
+from math import gcd
+
+def fator(n, a, r):
+    d = gcd(a, n)
+    if d == 1:
+        if r % 2:
+            return None
+        m = pow(a, r // 2, n)
+        if m == n - 1:
+            return None
+        d = gcd(m - 1, n)
+    return min(d, n // d)
+```
+```python testes
+fator(15, 2, 4) → 3
+fator(15, 14, 2) → None
+fator(15, 6, None) → 3
+fator(15, 10, None) → 3
+fator(21, 4, 3) → None
+fator(3233, 3, 260) → 53
+fator(1022117, 2, 11592) → 1009
+fator((2**89 - 1) * (2**107 - 1), 2, 89 * 107) → None
+fator((2**61 - 1) * (2**31 - 1), 2, 61 * 31) → None
+fator((2**61 - 1) * (2**89 - 1), 2**61 - 1, None) → 2**61 - 1
+```
+- Trate o divisor comum antes de olhar `r`, que pode ser `None`.
+- Use `pow(a, r // 2, n)`. Calcular a potência inteira primeiro não termina quando os números são grandes.
+- Quando uma tentativa não serve, sorteia-se outro `a`. Cada uma funciona com chance de pelo menos metade.
+
+## [situacao-do-algoritmo] Ainda pode usar?
+médio · Segurança · pesquisa-16
+
+Um verificador de conformidade segue o calendário do NIST publicado em 30 de dezembro de 2026, de forma simplificada. Escreva `situacao(algoritmo, uso, dia, junto=None)`, que devolve `"aceito"`, `"desaconselhado"`, `"proibido"` ou `"so legado"`.
+
+`uso` é `"assinar"`, `"verificar"` ou `"trocar chaves"`, e `dia` é um `date`. As famílias:
+
+- `DSA`: `"proibido"`; para verificar, `"so legado"`.
+- `P-256` e `Ed25519`: `"desaconselhado"` até 31/12/2027; depois, `"proibido"`, ou `"so legado"` para verificar.
+- `RSA-2048`, `RSA-3072`, `P-384` e `P-521`: `"aceito"` até 31/12/2028; `"desaconselhado"` até 31/12/2032; depois, `"proibido"`, ou `"so legado"` para verificar.
+- `ML-KEM-768` e `ML-DSA-65`: `"aceito"`.
+
+Exceção: em `"trocar chaves"`, se `junto` for `"ML-KEM-768"`, o resultado é `"aceito"`, porque o híbrido se apoia no algoritmo aprovado. Algoritmo desconhecido deve causar `KeyError`, mesmo nesse caso: silêncio não é aprovação.
+
+É um exercício. Para uma decisão real, leia o calendário vigente.
+
+```python inicio
+from datetime import date
+
+def situacao(algoritmo, uso, dia, junto=None):
+    if algoritmo in ("P-256", "Ed25519"):
+        return "desaconselhado" if dia.year <= 2027 else "proibido"
+    return "aceito"
+```
+```python solucao
+from datetime import date
+
+NUNCA = date.max
+LIMITES = {                      # (último dia aceito, último dia desaconselhado)
+    "DSA": (date.min, date.min),
+    **dict.fromkeys(["P-256", "Ed25519"], (date.min, date(2027, 12, 31))),
+    **dict.fromkeys(["RSA-2048", "RSA-3072", "P-384", "P-521"], (date(2028, 12, 31), date(2032, 12, 31))),
+    **dict.fromkeys(["ML-KEM-768", "ML-DSA-65"], (NUNCA, NUNCA)),
+}
+
+def situacao(algoritmo, uso, dia, junto=None):
+    aceito, desaconselhado = LIMITES[algoritmo]
+    if dia <= aceito or (uso == "trocar chaves" and junto == "ML-KEM-768"):
+        return "aceito"
+    if dia <= desaconselhado:
+        return "desaconselhado"
+    return "so legado" if uso == "verificar" else "proibido"
+```
+```python testes
+def tenta(*a):
+    try:
+        return situacao(*a)
+    except KeyError:
+        return "erro"
+situacao("P-256", "assinar", date(2027, 12, 31)) → "desaconselhado"
+situacao("P-256", "assinar", date(2028, 1, 1)) → "proibido"
+situacao("Ed25519", "verificar", date(2028, 1, 1)) → "so legado"
+situacao("DSA", "assinar", date(2027, 1, 1)) → "proibido"
+situacao("DSA", "verificar", date(2027, 1, 1)) → "so legado"
+situacao("RSA-2048", "assinar", date(2028, 12, 31)) → "aceito"
+situacao("P-384", "trocar chaves", date(2029, 1, 1)) → "desaconselhado"
+situacao("RSA-3072", "trocar chaves", date(2033, 1, 1)) → "proibido"
+situacao("P-256", "trocar chaves", date(2030, 1, 1), "ML-KEM-768") → "aceito"
+situacao("P-256", "assinar", date(2030, 1, 1), "ML-KEM-768") → "proibido"
+situacao("ML-DSA-65", "assinar", date(2040, 1, 1)) → "aceito"
+tenta("curva-da-casa", "trocar chaves", date(2027, 1, 1), "ML-KEM-768") → "erro"
+```
+- Guarde o calendário como dados: para cada algoritmo, duas datas. O código fica com três perguntas.
+- Consulte a tabela antes de aplicar a exceção do híbrido. Assim, o algoritmo desconhecido causa erro sozinho.
+- `date.min` e `date.max` evitam casos especiais para "nunca" e "sempre".

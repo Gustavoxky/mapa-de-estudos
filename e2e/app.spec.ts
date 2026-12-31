@@ -89,7 +89,7 @@ test("as aulas ficam ao lado das trilhas no computador e abaixo no celular", asy
   else {
     expect(painel.x).toBeGreaterThan(tema.x + tema.width);
     await page.getByRole("button", { name: /^Pesquisa e criação/ }).click();
-    await expect(page.locator(".painel li")).toHaveCount(9);
+    await expect(page.locator(".painel li")).toHaveCount(17);
     await expect(page.locator(".painel")).toBeInViewport({ ratio: 0.99 });
     await page.keyboard.press("End");
     await expect.poll(async () => (await page.locator(".painel h3").boundingBox())!.y).toBeGreaterThan(64);

@@ -474,7 +474,7 @@ Sem saber nada, as probabilidades ficam próximas de 1/1000: a perda é ln(1000)
 
 ## Criptografia aplicada
 
-Os algoritmos modernos quase nunca são quebrados. O **uso** deles é. Esta aula trata dos erros de uso.
+Os algoritmos modernos quase nunca são quebrados. O **uso** deles é. Esta aula trata dos erros de uso. Para os algoritmos em si, e para o que mudou em dezembro de 2026, siga para a trilha Pesquisa e criação, da aula 11 em diante.
 
 ### Que propriedade você quer?
 
