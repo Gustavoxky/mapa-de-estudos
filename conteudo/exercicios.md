@@ -1011,3 +1011,1094 @@ correcoes_unicas(longa, {"conta"}, "outro") → []
 - Primeiro resolva outra pergunta: com estas falhas, o objetivo é alcançado? Aplique as falhas até nada mudar.
 - Depois repita a pergunta, ignorando uma falha de cada vez.
 - Se há dois caminhos independentes, nenhuma correção sozinha basta.
+
+## [origem-do-erro] Onde o plano começou a errar
+médio · Sistemas · engenharia-14
+
+Cada nó de um plano de execução é um dicionário com `nome`, `estimadas`, `reais` e `filhos` (uma lista de nós). O **fator** de um nó é o maior dos dois números dividido pelo menor, contando zero como 1.
+
+Escreva `origem_do_erro(plano, limite=10)`, que devolve o nome do nó com fator maior ou igual ao limite e **sem nenhum descendente** nessa condição: é ali que o erro nasceu. Se houver mais de um, devolva o de maior fator. Se não houver nenhum, `None`.
+
+```python inicio
+def origem_do_erro(plano, limite=10):
+    ...
+```
+```python solucao
+def origem_do_erro(plano, limite=10):
+    def origens(no):
+        abaixo = [o for filho in no["filhos"] for o in origens(filho)]
+        if abaixo:
+            return abaixo
+        a, b = max(no["estimadas"], 1), max(no["reais"], 1)
+        fator = max(a, b) / min(a, b)
+        return [(fator, no["nome"])] if fator >= limite else []
+    achadas = origens(plano)
+    return max(achadas, key=lambda o: o[0])[1] if achadas else None
+```
+```python testes
+def no(nome, estimadas, reais, *filhos): return {"nome": nome, "estimadas": estimadas, "reais": reais, "filhos": list(filhos)}
+origem_do_erro(no("junção", 1, 90_000, no("pedidos", 1, 48_000), no("clientes", 1, 1))) → "pedidos"
+origem_do_erro(no("ordenar", 100, 120, no("ler", 100, 120))) → None
+origem_do_erro(no("junção", 10, 5000, no("a", 100, 100), no("b", 50, 60))) → "junção"
+origem_do_erro(no("raiz", 1, 10**6, no("a", 1, 20), no("b", 900, 0))) → "b"
+origem_do_erro(no("raiz", 5, 5, no("meio", 1, 500, no("fundo", 1, 10)))) → "fundo"
+origem_do_erro(no("raiz", 1, 9), limite=9) → "raiz"
+```
+- Resolva primeiro os filhos. Se algum deles já tem uma origem, o nó atual só herdou o erro.
+- O erro pode ser para mais ou para menos: por isso o maior dividido pelo menor.
+- A função interna pode devolver uma lista de pares com o fator e o nome.
+
+## [pegar-tarefas] Duas tarefas por vez, sem disputa
+médio · SQL · engenharia-15
+
+A tabela `trabalhos` tem `id`, `situacao`, `dono` e `vence`. O trabalhador `w1` deve pegar as **duas** de menor `id` entre as disponíveis: as com situação `pendente` e as `fazendo` cujo prazo já venceu.
+
+Em um único comando, mude a situação para `fazendo`, o dono para `w1` e o prazo para daqui a 30 segundos. Outros trabalhadores rodam o mesmo comando ao mesmo tempo, então pule as linhas que eles já travaram.
+
+```sql inicio
+UPDATE trabalhos
+SET situacao = 'fazendo', dono = 'w1', vence = now() + interval '30 seconds'
+WHERE situacao = 'pendente';
+```
+```sql solucao
+WITH escolhidos AS (
+  SELECT id FROM trabalhos
+  WHERE situacao = 'pendente' OR (situacao = 'fazendo' AND vence < now())
+  ORDER BY id LIMIT 2
+  FOR UPDATE SKIP LOCKED
+)
+UPDATE trabalhos t
+SET situacao = 'fazendo', dono = 'w1', vence = now() + interval '30 seconds'
+FROM escolhidos e WHERE t.id = e.id;
+```
+```sql testes
+UPDATE trabalhos SET situacao = 'fazendo', dono = 'w7', vence = now() - interval '1 hour' WHERE id IN (3, 5);
+UPDATE trabalhos SET situacao = 'feito' WHERE id = 2;
+```
+```sql verificar
+SELECT id, situacao, dono, vence > now() AS no_prazo FROM trabalhos ORDER BY id;
+```
+- `UPDATE` não aceita `LIMIT`. Escolha as linhas em um `WITH` e atualize a partir dele.
+- São duas condições de disponibilidade, ligadas por `OR`. Cuidado com os parênteses.
+- `FOR UPDATE SKIP LOCKED` vai no fim do `SELECT`. A correção roda em uma conexão só e não percebe a falta dele, mas a produção percebe.
+
+## [quem-trava] A raiz do congestionamento
+difícil · SQL · engenharia-15
+
+A tabela `esperas` diz que `processo` está parado por causa de `espera_por`. Uma **raiz** bloqueia alguém e não espera ninguém. Para cada raiz, conte quantos processos ela afeta, direta ou indiretamente, sem repetir processo.
+
+Devolva `raiz` e `afetados`, da que mais afeta para a que menos afeta e, no empate, pelo número da raiz.
+
+```sql inicio
+SELECT espera_por AS raiz, count(*) AS afetados
+FROM esperas
+GROUP BY espera_por
+ORDER BY afetados DESC, raiz;
+```
+```sql solucao
+WITH RECURSIVE cadeia AS (
+  SELECT espera_por AS raiz, processo FROM esperas
+  WHERE espera_por NOT IN (SELECT processo FROM esperas)
+  UNION
+  SELECT c.raiz, e.processo FROM cadeia c JOIN esperas e ON e.espera_por = c.processo
+)
+SELECT raiz, count(*) AS afetados FROM cadeia
+GROUP BY raiz ORDER BY afetados DESC, raiz;
+```
+```sql testes
+INSERT INTO esperas VALUES (104, 103), (104, 102), (102, 200), (301, 300);
+```
+- Comece pelas raízes: aparecem em `espera_por` e nunca em `processo`.
+- `WITH RECURSIVE` anda pela cadeia: a cada passo, junte quem espera pelos processos já encontrados.
+- Um processo pode ser alcançado por dois caminhos. `UNION`, sem `ALL`, elimina as repetições.
+
+## [trava-vencida] O dono que voltou tarde demais
+médio · Sistemas · engenharia-15
+
+Escreva duas classes:
+
+- `Trava(prazo)`, com `pegar(quem, agora)`. Se a trava estiver livre ou vencida, entrega uma **ficha**: 1, 2, 3 e assim por diante. Se o próprio dono pedir antes de vencer, renova o prazo e devolve a **mesma** ficha. Se for de outro, devolve `None`. A trava vence quando `agora` chega a `inicio + prazo`.
+- `Destino()`, com `gravar(ficha, valor)`. Recusa, com `False`, uma ficha menor que a maior já vista. Senão, guarda em `valor` e devolve `True`.
+
+```python inicio
+class Trava:
+    def __init__(self, prazo):
+        ...
+
+    def pegar(self, quem, agora):
+        ...
+
+class Destino:
+    def __init__(self):
+        self.valor = None
+
+    def gravar(self, ficha, valor):
+        self.valor = valor
+        return True
+```
+```python solucao
+class Trava:
+    def __init__(self, prazo):
+        self.prazo, self.dono, self.vence, self.ficha = prazo, None, 0, 0
+
+    def pegar(self, quem, agora):
+        valida = self.dono is not None and agora < self.vence
+        if valida and self.dono != quem:
+            return None
+        if not valida:
+            self.dono, self.ficha = quem, self.ficha + 1
+        self.vence = agora + self.prazo
+        return self.ficha
+
+class Destino:
+    def __init__(self):
+        self.valor, self.maior = None, 0
+
+    def gravar(self, ficha, valor):
+        if ficha < self.maior:
+            return False
+        self.maior, self.valor = ficha, valor
+        return True
+```
+```python testes
+def pedir(prazo, *pedidos):
+    t = Trava(prazo)
+    return [t.pegar(q, a) for q, a in pedidos]
+def gravar(*passos):
+    d = Destino()
+    return [d.gravar(*p) for p in passos], d.valor
+pedir(30, ("a", 0), ("b", 10), ("b", 30)) → [1, None, 2]
+pedir(30, ("a", 0), ("a", 20), ("b", 40), ("b", 50)) → [1, 1, None, 2]
+pedir(30, ("a", 0), ("a", 30), ("a", 31)) → [1, 2, 2]
+gravar((1, "a"), (2, "b"), (1, "a de novo")) → ([True, True, False], "b")
+gravar((2, "b"), (2, "b2"), (1, "a")) → ([True, True, False], "b2")
+```
+- O mesmo dono que volta **depois** do vencimento recebe ficha nova: outro pode ter gravado nesse meio-tempo.
+- O destino não conhece prazos nem donos. Ele só compara números.
+
+## [menor-caso] A menor entrada que ainda falha
+difícil · Código do dia a dia · engenharia-16
+
+Escreva `encolher(itens, falha)`. `falha(lista)` diz se aquela lista provoca o erro, e a lista completa provoca. Devolva uma lista menor, na mesma ordem, que ainda falhe e da qual **não dê para tirar nenhum item** sem que o erro suma.
+
+Cada chamada a `falha` é cara: com 2.000 itens e poucos culpados, use no máximo 200 chamadas.
+
+```python inicio
+def encolher(itens, falha):
+    i = 0
+    while i < len(itens):
+        menor = itens[:i] + itens[i + 1:]
+        if falha(menor):
+            itens = menor
+        else:
+            i += 1
+    return itens
+```
+```python solucao
+def encolher(itens, falha):
+    itens, tamanho = list(itens), max(1, len(itens) // 2)
+    while True:
+        i, tirou = 0, False
+        while i < len(itens):
+            menor = itens[:i] + itens[i + tamanho:]
+            if falha(menor):
+                itens, tirou = menor, True
+            else:
+                i += tamanho
+        if tamanho > 1:
+            tamanho //= 2
+        elif not tirou:
+            return itens
+```
+```python testes
+def provar(itens, falha, limite=200):
+    chamadas = 0
+    def contar(lista):
+        nonlocal chamadas
+        chamadas += 1
+        if chamadas > limite: raise RuntimeError(f"passou de {limite} chamadas")
+        return falha(lista)
+    r = encolher(list(itens), contar)
+    minimo = falha(r) and not any(falha(r[:i] + r[i + 1:]) for i in range(len(r)))
+    return r if minimo else f"dá para tirar mais de {r}"
+provar(range(2000), lambda l: 1234 in l) → [1234]
+provar(range(2000), lambda l: 7 in l and 1900 in l) → [7, 1900]
+provar(range(2000), lambda l: {3, 4, 999} <= set(l)) → [3, 4, 999]
+provar([5, 1, 5, 2], lambda l: l.count(5) == 2) → [5, 5]
+provar("abcba", lambda l: len(l) >= 2 and l[0] == l[-1]) → ["a", "a"]
+provar([], lambda l: True) → []
+```
+- Tirar um item por vez funciona, mas gasta uma chamada por item. Tente tirar **metade** da lista de uma vez.
+- Se nenhuma metade pode sair, tente pedaços de um quarto, de um oitavo, até chegar a um item.
+- No tamanho 1, repita até uma passada inteira não tirar nada: um item pode ficar dispensável depois que outro saiu.
+
+## [historia-possivel] Esta história poderia ter acontecido?
+difícil · Sistemas · engenharia-16
+
+Vários clientes usaram um registro que guarda um valor. Cada operação é `(inicio, fim, tipo, valor)`, em que `tipo` é `"grava"` ou `"le"` e o `valor` da leitura é o que o cliente **viu**.
+
+Escreva `possivel(historia, inicial)`, que diz se existe uma ordem, uma operação por vez, que explique tudo: cada leitura vê a última gravação anterior, ou o valor inicial, e uma operação que terminou antes de outra começar vem antes dela. É a definição de **linearizável**.
+
+```python inicio
+def possivel(historia, inicial):
+    ...
+```
+```python solucao
+def possivel(historia, inicial):
+    if not historia:
+        return True
+    primeiro_fim = min(fim for _, fim, _, _ in historia)
+    for i, (inicio, _, tipo, valor) in enumerate(historia):
+        if inicio > primeiro_fim or (tipo == "le" and valor != inicial):
+            continue
+        if possivel(historia[:i] + historia[i + 1:], valor):
+            return True
+    return False
+```
+```python testes
+possivel([(0, 1, "grava", 5), (2, 3, "le", 5)], 0) → True
+possivel([(0, 1, "grava", 5), (2, 3, "le", 0)], 0) → False
+possivel([(0, 10, "grava", 5), (1, 2, "le", 0), (3, 4, "le", 5)], 0) → True
+possivel([(0, 10, "grava", 5), (1, 2, "le", 5), (3, 4, "le", 0)], 0) → False
+possivel([(0, 9, "grava", 1), (0, 9, "grava", 2), (10, 11, "le", 1)], 0) → True
+possivel([(0, 9, "grava", 1), (0, 9, "grava", 2), (10, 11, "le", 1), (12, 13, "le", 2)], 0) → False
+possivel([], 0) → True
+```
+- Pergunte qual operação pode ser a **primeira**: só as que começaram antes de qualquer outra ter terminado.
+- Escolhida a primeira, o problema é o mesmo, com uma operação a menos e outro valor inicial.
+- Se uma escolha não leva a uma ordem completa, volte e tente a próxima.
+
+## [latencia-honesta] Os pedidos que o teste não mandou
+médio · Sistemas · engenharia-17
+
+Um teste de carga devia mandar um pedido a cada `intervalo` milissegundos, mas esperava a resposta antes de mandar o próximo. Escreva `corrigir(tempos, intervalo)`, que acrescenta os pedidos que ficaram de fora.
+
+Para cada tempo `t`, inclua também `t - intervalo`, `t - 2 * intervalo` e assim por diante, enquanto o resultado for maior ou igual a `intervalo`. Devolva todos em ordem crescente.
+
+```python inicio
+def corrigir(tempos, intervalo):
+    return sorted(tempos)
+```
+```python solucao
+def corrigir(tempos, intervalo):
+    todos = []
+    for t in tempos:
+        todos.append(t)
+        while t - intervalo >= intervalo:
+            t -= intervalo
+            todos.append(t)
+    return sorted(todos)
+```
+```python testes
+corrigir([1, 1, 50], 10) → [1, 1, 10, 20, 30, 40, 50]
+corrigir([3, 2, 1], 10) → [1, 2, 3]
+corrigir([19], 10) → [19]
+corrigir([20], 10) → [10, 20]
+corrigir([35, 25], 10) → [15, 15, 25, 25, 35]
+corrigir([1] * 99 + [1000], 10)[100] → 20
+```
+- O tempo original sempre entra, mesmo que seja menor que o intervalo.
+- Em uma pausa de 50 ms com intervalo de 10, o pedido seguinte esperaria 40, o outro 30.
+- Confira a borda: com `t = 20` e intervalo 10, entra o 10; com 19, nada entra.
+
+## [catraca] O limite que só desce
+fácil · Código do dia a dia · engenharia-18
+
+A CI guarda quantos usos de uma função proibida existem por arquivo. Escreva `catraca(limites, contagem)`, que devolve um par:
+
+- os arquivos que **passaram** do limite, em ordem alfabética. Um arquivo sem limite registrado tem limite zero;
+- os limites novos: o menor valor entre o limite antigo e a contagem atual. Quem chegou a zero sai do dicionário.
+
+Um aumento nunca sobe o limite. Um arquivo apagado não aparece na contagem.
+
+```python inicio
+def catraca(limites, contagem):
+    ...
+```
+```python solucao
+def catraca(limites, contagem):
+    piores = sorted(a for a, n in contagem.items() if n > limites.get(a, 0))
+    novos = {a: min(n, contagem.get(a, 0)) for a, n in limites.items()}
+    return piores, {a: n for a, n in novos.items() if n}
+```
+```python testes
+catraca({"a.py": 5}, {"a.py": 3}) → ([], {"a.py": 3})
+catraca({"a.py": 5}, {"a.py": 6}) → (["a.py"], {"a.py": 5})
+catraca({"a.py": 5}, {"a.py": 5, "novo.py": 1}) → (["novo.py"], {"a.py": 5})
+catraca({"a.py": 5, "b.py": 2}, {"b.py": 0}) → ([], {})
+catraca({}, {"z.py": 1, "c.py": 2, "ok.py": 0}) → (["c.py", "z.py"], {})
+```
+- Percorra a contagem para achar os que pioraram e os limites para calcular os novos.
+- Um arquivo que não está na contagem tem zero usos.
+
+## [contador-por-regiao] Somar sem combinar antes
+médio · Sistemas · solucoes-12
+
+Duas ou mais regiões alteram o mesmo contador sem se falar e trocam cópias depois. Escreva a classe `Contador(regiao)`, com:
+
+- `somar(n)`, em que `n` pode ser negativo;
+- `valor()`, o total conhecido por esta cópia;
+- `juntar(outro)`, que incorpora o que a outra cópia sabe, sem alterá-la.
+
+Juntar em qualquer ordem, ou várias vezes a mesma cópia, tem de dar o mesmo total.
+
+```python inicio
+class Contador:
+    def __init__(self, regiao):
+        self.total = 0
+
+    def somar(self, n):
+        self.total += n
+
+    def valor(self):
+        return self.total
+
+    def juntar(self, outro):
+        self.total += outro.total
+```
+```python solucao
+class Contador:
+    def __init__(self, regiao):
+        self.regiao, self.mais, self.menos = regiao, {}, {}
+
+    def somar(self, n):
+        lado = self.mais if n >= 0 else self.menos
+        lado[self.regiao] = lado.get(self.regiao, 0) + abs(n)
+
+    def valor(self):
+        return sum(self.mais.values()) - sum(self.menos.values())
+
+    def juntar(self, outro):
+        for meu, dele in ((self.mais, outro.mais), (self.menos, outro.menos)):
+            for regiao, n in dele.items():
+                meu[regiao] = max(meu.get(regiao, 0), n)
+```
+```python testes
+def usar(*passos):
+    c = {r: Contador(r) for r in ("sp", "fra", "vir")}
+    for p in passos:
+        if isinstance(p[1], int): c[p[0]].somar(p[1])
+        else: c[p[0]].juntar(c[p[1]])
+    return [x.valor() for x in c.values()]
+usar(("sp", 3), ("fra", 4), ("sp", "fra"), ("fra", "sp")) → [7, 7, 0]
+usar(("sp", 3), ("fra", 4), ("sp", "fra"), ("sp", "fra"), ("sp", "fra")) → [7, 4, 0]
+usar(("sp", 10), ("fra", "sp"), ("fra", -4), ("sp", "fra"), ("sp", -1), ("fra", "sp")) → [5, 5, 0]
+usar(("sp", 5), ("fra", "sp"), ("sp", -5), ("sp", "fra")) → [0, 5, 0]
+usar(("sp", 1), ("fra", 2), ("vir", 4), ("fra", "sp"), ("vir", "fra"), ("sp", "vir")) → [7, 3, 7]
+```
+- Guarde uma parcela por região. Só a própria região altera a sua.
+- Se cada parcela só cresce, a versão mais nova é sempre a **maior**. Juntar é ficar com a maior de cada uma.
+- Com subtrações, a parcela pode diminuir e a regra falha. Guarde somas e subtrações em separado.
+
+## [quem-bloqueia] Quem negou o acesso?
+médio · Segurança · solucoes-13
+
+As políticas de uma organização são uma lista de níveis, da raiz até a conta: `(nome, permite, nega)`, com `permite` e `nega` em listas de padrões. Um padrão é uma ação exata, como `"banco:apagar"`, ou termina em `*`, como `"banco:*"` ou `"*"`.
+
+Escreva `quem_bloqueia(acao, niveis)`. Se algum nível **nega**, devolva o nome do primeiro que nega. Senão, se algum nível **não permite**, devolva o nome do primeiro. Se nada bloqueia, devolva `None`.
+
+```python inicio
+def quem_bloqueia(acao, niveis):
+    for nome, permite, nega in niveis:
+        if acao in nega or acao not in permite:
+            return nome
+```
+```python solucao
+def quem_bloqueia(acao, niveis):
+    def casa(padroes):
+        return any(acao.startswith(p[:-1]) if p.endswith("*") else acao == p for p in padroes)
+    for nome, _, nega in niveis:
+        if casa(nega):
+            return nome
+    for nome, permite, _ in niveis:
+        if not casa(permite):
+            return nome
+    return None
+```
+```python testes
+tudo = ("raiz", ["*"], ["auditoria:desligar"])
+quem_bloqueia("banco:criar", [tudo, ("conta", ["*"], [])]) → None
+quem_bloqueia("auditoria:desligar", [tudo, ("conta", ["*"], [])]) → "raiz"
+quem_bloqueia("banco:apagar", [tudo, ("produção", ["*"], ["banco:apagar"]), ("conta", ["*"], [])]) → "produção"
+quem_bloqueia("fila:criar", [tudo, ("produção", ["banco:*"], []), ("conta", ["*"], ["fila:*"])]) → "conta"
+quem_bloqueia("fila:criar", [tudo, ("produção", ["banco:*"], []), ("conta", ["*"], [])]) → "produção"
+quem_bloqueia("banco:apagar-tudo", [tudo, ("conta", ["*"], ["banco:apagar"])]) → None
+```
+- Uma negação em qualquer nível vence, mesmo que um nível acima dela deixe de permitir. São duas passagens.
+- Um padrão sem `*` no fim precisa ser igual, e não só um começo parecido.
+
+## [restaurar-um-cliente] Voltar no tempo só para um
+difícil · SQL · solucoes-14
+
+A tabela `pedidos_das_14h` é a cópia de `pedidos` feita às 14h, com as mesmas colunas. A empresa **8** pediu para restaurar os pedidos dela. As regras:
+
+- os que sumiram voltam;
+- os que mudaram voltam ao que eram;
+- os que hoje estão **pagos** (`pago = 1`) ficam como estão, porque o dinheiro já andou;
+- os criados depois da cópia ficam;
+- nada muda nas outras empresas.
+
+```sql inicio
+DELETE FROM pedidos;
+INSERT INTO pedidos SELECT * FROM pedidos_das_14h;
+```
+```sql solucao
+INSERT INTO pedidos
+SELECT * FROM pedidos_das_14h WHERE empresa_id = 8
+ON CONFLICT (id) DO UPDATE
+SET cliente_id = excluded.cliente_id, dia = excluded.dia, total = excluded.total,
+    pago = excluded.pago, criado_em = excluded.criado_em
+WHERE pedidos.pago = 0;
+```
+```sql testes
+INSERT INTO pedidos (id, empresa_id, cliente_id, total, pago) VALUES (20, 8, 2, 500, 0), (21, 7, 1, 600, 0);
+DELETE FROM pedidos WHERE id = 3;
+```
+```sql verificar
+SELECT id, empresa_id, cliente_id, total, pago FROM pedidos ORDER BY id;
+```
+- Um só comando dá conta: inserir os que faltam e, no conflito, atualizar.
+- Em `ON CONFLICT DO UPDATE`, a linha que vinha da cópia se chama `excluded`.
+- O `DO UPDATE` também aceita um `WHERE`, que olha para a linha que está hoje na tabela.
+
+## [melhor-compromisso] Quantas máquinas comprometer
+difícil · Algoritmos · solucoes-15
+
+`uso` traz quantas máquinas ficaram ligadas em cada hora. O preço cheio é 1 por máquina e por hora. Uma máquina comprometida custa `100 - desconto` por cento disso, mas se paga em **todas** as horas, usada ou não. O que passar do compromisso sai pelo preço cheio.
+
+Escreva `melhor_compromisso(uso, desconto)`, que devolve a quantidade de menor custo total. No empate, a menor. Um ano tem 8.760 horas, e o uso pode chegar a milhões: testar cada quantidade não cabe no tempo.
+
+```python inicio
+def melhor_compromisso(uso, desconto):
+    return max(uso)
+```
+```python solucao
+def melhor_compromisso(uso, desconto):
+    # a k-ésima máquina compensa se fica ligada em mais de (100 - desconto)% das horas
+    i = (100 - desconto) * len(uso) // 100
+    return sorted(uso, reverse=True)[i] if i < len(uso) else 0
+```
+```python testes
+semana = [100] * 60 + [30] * 108
+melhor_compromisso(semana, 40) → 30
+melhor_compromisso(semana, 70) → 100
+melhor_compromisso(semana, 0) → 0
+melhor_compromisso([10, 10, 0, 0], 50) → 0
+melhor_compromisso([10, 10, 5, 0], 40) → 5
+melhor_compromisso([7], 1) → 7
+melhor_compromisso([h * 1000 for h in range(8760)], 40) → 3_503_000
+```
+- Pense em uma máquina de cada vez: em quantas horas a de número 31 fica ligada?
+- Ela compensa se essa fração de horas for **maior** que o preço comprometido.
+- Com o uso em ordem decrescente, a resposta é um elemento da lista. Qual posição?
+
+## [minutos-fora] Quanto tempo ficou fora, pelo contrato
+médio · Código do dia a dia · solucoes-15
+
+Cada queda é um par `(inicio, fim)`, em minutos. As quedas podem se sobrepor, porque dois alarmes registraram a mesma falha. O contrato não conta o tempo dentro das janelas de `manutencao`, que também podem se sobrepor.
+
+Escreva `minutos_fora(quedas, manutencao)`, com o total de minutos fora do ar que contam. Os intervalos podem durar anos, em minutos, então não percorra minuto a minuto.
+
+```python inicio
+def minutos_fora(quedas, manutencao):
+    return sum(fim - inicio for inicio, fim in quedas)
+```
+```python solucao
+def minutos_fora(quedas, manutencao):
+    def tamanho(intervalos):
+        total, ate = 0, float("-inf")
+        for inicio, fim in sorted(intervalos):
+            total += max(0, fim - max(inicio, ate))
+            ate = max(ate, fim)
+        return total
+    # o que está fora ou em manutenção, menos o que está em manutenção
+    return tamanho([*quedas, *manutencao]) - tamanho(manutencao)
+```
+```python testes
+minutos_fora([(0, 10), (20, 25)], []) → 15
+minutos_fora([(0, 10), (5, 12), (6, 7)], []) → 12
+minutos_fora([(0, 10)], [(5, 20)]) → 5
+minutos_fora([(0, 100)], [(10, 20), (15, 30), (90, 200)]) → 70
+minutos_fora([(0, 10)], [(0, 5), (5, 10)]) → 0
+minutos_fora([], [(0, 50)]) → 0
+minutos_fora([(0, 10**12)], [(5, 10**12)]) → 5
+```
+- Primeiro resolva um problema menor: o tamanho total de vários intervalos, sem contar duas vezes o que se sobrepõe.
+- Ordene pelo início e guarde até onde já contou.
+- O que conta é o tamanho de tudo junto menos o tamanho da manutenção.
+
+## [quem-recebe] Até onde vai o documento
+médio · Segurança · solucoes-16
+
+`ligacoes` é uma lista de `(origem, destino, campos)`: cada sistema repassa só aqueles campos, e apenas se os **recebeu**. A `origem` inicial tem todos.
+
+Escreva `quem_recebe(ligacoes, inicio, campo)`, com os nomes dos sistemas a que o campo chega, em ordem alfabética, sem contar o inicial.
+
+```python inicio
+def quem_recebe(ligacoes, inicio, campo):
+    return sorted(destino for _, destino, campos in ligacoes if campo in campos)
+```
+```python solucao
+def quem_recebe(ligacoes, inicio, campo):
+    vistos, pilha = {inicio}, [inicio]
+    while pilha:
+        atual = pilha.pop()
+        for origem, destino, campos in ligacoes:
+            if origem == atual and campo in campos and destino not in vistos:
+                vistos.add(destino)
+                pilha.append(destino)
+    return sorted(vistos - {inicio})
+```
+```python testes
+mapa = [("app", "banco", {"cpf", "email"}), ("app", "avisos", {"email"}), ("avisos", "métricas", {"email", "cpf"}), ("banco", "cópias", {"cpf", "email"}), ("cópias", "banco", {"cpf"})]
+quem_recebe(mapa, "app", "cpf") → ["banco", "cópias"]
+quem_recebe(mapa, "app", "email") → ["avisos", "banco", "cópias", "métricas"]
+quem_recebe(mapa, "app", "salário") → []
+quem_recebe(mapa, "avisos", "cpf") → ["métricas"]
+quem_recebe([("a", "b", {"x"}), ("b", "a", {"x"})], "a", "x") → ["b"]
+```
+- Uma ligação que **poderia** levar o campo não leva nada se a origem nunca o recebeu.
+- É um percurso em grafo que só segue as ligações que carregam o campo.
+- Marque os visitados: pode haver ciclos.
+
+## [matriz-de-acesso] O que o papel não deveria poder
+médio · Segurança · pentest-20
+
+`regras` diz o que cada papel pode: `{(papel, metodo, rota): quais}`, em que `quais` é `"todos"` ou `"seus"`. O que não está nas regras é proibido.
+
+`observado` é uma lista de chamadas feitas no teste: `(papel, metodo, rota, e_dono, status)`. Escreva `violacoes(regras, observado)`, que devolve, na ordem, pares `(posicao, tipo)`:
+
+- `"vazou"`, se a chamada teve sucesso (status de 200 a 299) e não podia;
+- `"bloqueou"`, se podia e recebeu 401, 403 ou 404.
+
+Outros status, como 500, não dizem nada sobre acesso.
+
+```python inicio
+def violacoes(regras, observado):
+    ...
+```
+```python solucao
+def violacoes(regras, observado):
+    achados = []
+    for i, (papel, metodo, rota, e_dono, status) in enumerate(observado):
+        quais = regras.get((papel, metodo, rota))
+        pode = quais == "todos" or (quais == "seus" and e_dono)
+        if 200 <= status < 300 and not pode:
+            achados.append((i, "vazou"))
+        elif status in (401, 403, 404) and pode:
+            achados.append((i, "bloqueou"))
+    return achados
+```
+```python testes
+regras = {("cliente", "GET", "/pedidos/{id}"): "seus", ("suporte", "GET", "/pedidos/{id}"): "todos"}
+violacoes(regras, [("cliente", "GET", "/pedidos/{id}", True, 200), ("cliente", "GET", "/pedidos/{id}", False, 404)]) → []
+violacoes(regras, [("cliente", "GET", "/pedidos/{id}", False, 200)]) → [(0, "vazou")]
+violacoes(regras, [("suporte", "GET", "/pedidos/{id}", False, 403)]) → [(0, "bloqueou")]
+violacoes(regras, [("suporte", "DELETE", "/pedidos/{id}", True, 204)]) → [(0, "vazou")]
+violacoes(regras, [("cliente", "GET", "/pedidos/{id}", False, 500), ("cliente", "GET", "/pedidos/{id}", True, 500)]) → []
+violacoes(regras, [(None, "GET", "/pedidos/{id}", False, 401), (None, "GET", "/pedidos/{id}", False, 200)]) → [(1, "vazou")]
+```
+- Calcule primeiro se a chamada **podia**. Só depois olhe o status.
+- `regras.get(...)` devolve `None` para o que não está previsto, e isso já quer dizer proibido.
+
+## [custo-da-consulta] Recusar antes de executar
+difícil · Segurança · pentest-20
+
+Uma consulta aninhada é uma lista de campos. Cada campo é `(nome, limite, filhos)`: `limite` é quantos itens a lista pode trazer, ou `None` se for um valor simples ou um objeto único, que conta como 1.
+
+Escreva `custo(campos, padrao=50)`, com o total de valores que podem ser carregados: cada campo conta uma vez para **cada** item do pai. Um limite negativo ou maior que `padrao` vale `padrao`, porque é isso que o servidor aplica.
+
+Escreva também `aceitar(campos, teto, fundo=5)`: devolve `False` se o custo passar do teto ou se houver mais de `fundo` níveis.
+
+```python inicio
+def custo(campos, padrao=50):
+    return len(campos)
+
+def aceitar(campos, teto, fundo=5):
+    return custo(campos) <= teto
+```
+```python solucao
+def custo(campos, padrao=50):
+    total = 0
+    for _, limite, filhos in campos:
+        n = 1 if limite is None else limite if 0 <= limite <= padrao else padrao
+        total += n * (1 + custo(filhos, padrao))
+    return total
+
+def aceitar(campos, teto, fundo=5):
+    def niveis(campos):
+        return 1 + max(niveis(filhos) for _, _, filhos in campos) if campos else 0
+    return niveis(campos) <= fundo and custo(campos) <= teto
+```
+```python testes
+nome = ("nome", None, [])
+custo([nome, ("email", None, [])]) → 2
+custo([("pedidos", 10, [nome])]) → 20
+custo([("clientes", 50, [("pedidos", 50, [("itens", 50, [nome])])])]) → 252550
+custo([("pedidos", 10**9, [nome]), ("pedidos", -1, [nome])]) → 200
+custo([("pedidos", 0, [nome])]) → 0
+custo([("cliente", None, [("pedidos", 5, [nome])])]) → 11
+aceitar([("pedidos", 10, [nome])], 20) → True
+aceitar([("pedidos", 10, [nome, nome])], 20) → False
+aceitar([("a", None, [("b", None, [("c", None, [("d", None, [("e", None, [nome])])])])])], 1000) → False
+```
+- Um campo de lista com `n` itens custa `n`, mais `n` vezes o custo do que há dentro.
+- Trate o limite antes de multiplicar. O negativo é um truque real contra servidores que só conferem se passou do máximo.
+- A profundidade é outra função recursiva: 1 mais a maior profundidade entre os filhos.
+
+## [gargalos] Por onde todo caminho passa
+médio · Segurança · pentest-22
+
+`setas` é um conjunto de pares `(a, b)`: quem controla `a` passa a controlar `b`. Escreva `gargalos(setas, origens, alvo)`, com os nós, em ordem alfabética, que, protegidos **sozinhos**, impedem todas as origens de chegar ao alvo. Não inclua as origens nem o alvo.
+
+Se nenhuma origem chega ao alvo hoje, devolva uma lista vazia.
+
+```python inicio
+def gargalos(setas, origens, alvo):
+    ...
+```
+```python solucao
+def gargalos(setas, origens, alvo):
+    def chega(sem=None):
+        vistos = set(origens) - {sem}
+        pilha = list(vistos)
+        while pilha:
+            atual = pilha.pop()
+            for a, b in setas:
+                if a == atual and b != sem and b not in vistos:
+                    vistos.add(b)
+                    pilha.append(b)
+        return alvo in vistos
+    if not chega():
+        return []
+    nos = {n for seta in setas for n in seta} - set(origens) - {alvo}
+    return sorted(n for n in nos if not chega(n))
+```
+```python testes
+gargalos({("u", "a"), ("a", "topo")}, ["u"], "topo") → ["a"]
+gargalos({("u", "a"), ("u", "b"), ("a", "c"), ("b", "c"), ("c", "topo")}, ["u"], "topo") → ["c"]
+gargalos({("u", "a"), ("u", "b"), ("a", "topo"), ("b", "topo")}, ["u"], "topo") → []
+gargalos({("u", "a"), ("a", "topo"), ("v", "b"), ("b", "a")}, ["u", "v"], "topo") → ["a"]
+gargalos({("u", "a"), ("a", "u"), ("a", "b"), ("b", "topo"), ("a", "beco")}, ["u"], "topo") → ["a", "b"]
+gargalos({("topo", "a"), ("u", "b")}, ["u"], "topo") → []
+gargalos({("u", "topo")}, ["u"], "topo") → []
+```
+- Primeiro escreva a pergunta simples: alguma origem chega ao alvo?
+- Depois repita a pergunta ignorando um nó de cada vez.
+- Um nó fora de qualquer caminho nunca é gargalo, e a mesma conta já mostra isso.
+
+## [confianca-larga] Em quem este papel confia?
+médio · Segurança · pentest-23
+
+A nuvem aceita publicações cujo texto de identidade casa com um padrão. Um texto tem a forma `repo:DONO/NOME:CONTEXTO`. No padrão, `*` vale por qualquer sequência de caracteres, inclusive vazia, e **só ele** é especial.
+
+Escreva `avaliar(padrao, repositorio)`, para um `repositorio` como `"acme/loja"`. Devolva:
+
+- `"qualquer um"`, se casa com `repo:DONO-x/y:ref:refs/heads/main`, isto é, com uma organização alheia de nome parecido;
+- senão `"outros repositórios"`, se casa com `repo:DONO/outro-qualquer:ref:refs/heads/main`;
+- senão `"sem revisão"`, se casa com `repo:DONO/NOME:pull_request`;
+- senão `"restrito"`.
+
+```python inicio
+def avaliar(padrao, repositorio):
+    return "qualquer um" if padrao == "repo:*" else "restrito"
+```
+```python solucao
+import re
+
+def avaliar(padrao, repositorio):
+    dono = repositorio.split("/")[0]
+    expressao = ".*".join(re.escape(p) for p in padrao.split("*"))
+    casos = [("qualquer um", f"repo:{dono}-x/y:ref:refs/heads/main"),
+             ("outros repositórios", f"repo:{dono}/outro-qualquer:ref:refs/heads/main"),
+             ("sem revisão", f"repo:{repositorio}:pull_request")]
+    return next((nome for nome, texto in casos if re.fullmatch(expressao, texto)), "restrito")
+```
+```python testes
+avaliar("repo:*", "acme/loja") → "qualquer um"
+avaliar("repo:acme*", "acme/loja") → "qualquer um"
+avaliar("repo:acme/*", "acme/loja") → "outros repositórios"
+avaliar("repo:acme/loja:*", "acme/loja") → "sem revisão"
+avaliar("repo:acme/loja:ref:refs/heads/main", "acme/loja") → "restrito"
+avaliar("repo:acme/*:ref:refs/heads/main", "acme/loja") → "outros repositórios"
+avaliar("repo:acme/loja:pull_request", "acme/loja") → "sem revisão"
+avaliar("repo:a.me/*", "acme/loja") → "restrito"
+```
+- Transforme o padrão em uma expressão regular, protegendo tudo o que não é `*`.
+- `re.escape` protege os outros caracteres. `re.fullmatch` exige que o texto **inteiro** case.
+- Teste os casos do mais grave para o menos grave e pare no primeiro.
+
+## [muitas-contas] Uma senha, muitas contas
+médio · Segurança · pentest-24
+
+Quem tenta a mesma senha comum em centenas de contas nunca erra muitas vezes em **uma**, e por isso não aciona o bloqueio. O que aparece é uma origem falhando em contas **diferentes**.
+
+Cada evento é `(segundo, origem, conta, sucesso)`, em ordem de tempo. Escreva `suspeitas(eventos, contas=5, janela=600)`: as origens, em ordem alfabética, que falharam em pelo menos `contas` contas diferentes dentro de alguma janela. Duas falhas estão na mesma janela se a diferença entre elas for **menor** que `janela`.
+
+Para cada origem, devolva um par com o nome e a lista, em ordem alfabética, das contas em que ela **conseguiu** entrar, em qualquer momento. São as que precisam de atenção agora.
+
+```python inicio
+def suspeitas(eventos, contas=5, janela=600):
+    ...
+```
+```python solucao
+from collections import defaultdict, deque
+
+def suspeitas(eventos, contas=5, janela=600):
+    recentes, entrou, marcadas = defaultdict(deque), defaultdict(set), set()
+    for segundo, origem, conta, sucesso in eventos:
+        if sucesso:
+            entrou[origem].add(conta)
+            continue
+        fila = recentes[origem]
+        fila.append((segundo, conta))
+        while segundo - fila[0][0] >= janela:
+            fila.popleft()
+        if len({c for _, c in fila}) >= contas:
+            marcadas.add(origem)
+    return [(o, sorted(entrou[o])) for o in sorted(marcadas)]
+```
+```python testes
+suspeitas([(i, "x", f"c{i}", False) for i in range(5)]) → [("x", [])]
+suspeitas([(i, "x", "ana", False) for i in range(50)]) → []
+suspeitas([(i * 200, "x", f"c{i}", False) for i in range(5)]) → []
+suspeitas([(i * 149, "x", f"c{i}", False) for i in range(5)]) → [("x", [])]
+suspeitas([(i * 150, "x", f"c{i}", False) for i in range(5)]) → []
+suspeitas([(0, "x", "zeca", True)] + [(i + 1, "x", f"c{i}", False) for i in range(5)] + [(900, "x", "bia", True)]) → [("x", ["bia", "zeca"])]
+suspeitas([(i, "xy"[i % 2], f"c{i}", False) for i in range(8)]) → []
+suspeitas([(i, "xy"[i % 2], f"c{i}", False) for i in range(8)], contas=4) → [("x", []), ("y", [])]
+```
+- Guarde, para cada origem, só as falhas recentes. Ao chegar uma nova, jogue fora as que saíram da janela.
+- Conte contas **diferentes**, e não falhas. Errar a própria senha 50 vezes é outra história.
+- O sucesso pode vir antes ou depois das falhas. Guarde todos e só junte no fim.
+
+## [quantos-casos] O teste enxerga essa diferença?
+médio · IA · ia-13
+
+Duas versões respondem aos mesmos casos. `melhorou` é quantos só a nova acertou; `piorou`, quantos só a antiga acertou. Os outros empataram e não ajudam a decidir.
+
+Se as versões fossem iguais, cada discordância seria uma moeda honesta. Escreva `acaso(melhorou, piorou)`: a chance, arredondada em 4 casas, de as moedas darem um resultado **tão desigual quanto este ou mais**, para qualquer um dos lados.
+
+Escreva também `decidir(melhorou, piorou, limite=0.05)`: `"nova"`, `"antiga"` ou `"não dá para saber"`. Só há decisão se a chance for **menor** que o limite.
+
+```python inicio
+def acaso(melhorou, piorou):
+    ...
+
+def decidir(melhorou, piorou, limite=0.05):
+    return "nova" if melhorou > piorou else "antiga"
+```
+```python solucao
+from math import comb
+
+def acaso(melhorou, piorou):
+    n, maior = melhorou + piorou, max(melhorou, piorou)
+    cauda = sum(comb(n, k) for k in range(maior, n + 1)) / 2**n
+    return round(min(1.0, 2 * cauda), 4)
+
+def decidir(melhorou, piorou, limite=0.05):
+    if acaso(melhorou, piorou) >= limite:
+        return "não dá para saber"
+    return "nova" if melhorou > piorou else "antiga"
+```
+```python testes
+acaso(10, 6) → 0.4545
+acaso(14, 2) → 0.0042
+acaso(2, 14) → 0.0042
+acaso(5, 5) → 1.0
+acaso(0, 0) → 1.0
+decidir(10, 6) → "não dá para saber"
+decidir(14, 2) → "nova"
+decidir(0, 6) → "antiga"
+decidir(5, 0) → "não dá para saber"
+decidir(130, 90) → "nova"
+```
+- Com `n` moedas, há `2**n` sequências, e `comb(n, k)` delas têm exatamente `k` caras.
+- Some de `max(melhorou, piorou)` até `n` e dobre, porque o desequilíbrio poderia ser para o outro lado.
+- Com 5 a 5, dobrar passa de 1. Uma chance não passa de 1.
+
+## [taxa-real] O que o juiz esconde
+médio · IA · ia-13
+
+Um juiz automático foi comparado com pessoas. `calibracao` é uma lista de pares `(pessoa, juiz)`, com `True` para aprovado. Depois ele julgou sozinho muitas respostas, e `aprovadas` é a fração que aprovou.
+
+Escreva `taxa_real(calibracao, aprovadas)`, com a estimativa da fração realmente boa, arredondada em 3 casas e limitada entre 0 e 1.
+
+Devolva `None` se a calibração não permitir a conta: faltam exemplos bons ou ruins, ou o juiz não aprova os bons com frequência **pelo menos 0,2 maior** que os ruins.
+
+```python inicio
+def taxa_real(calibracao, aprovadas):
+    return aprovadas
+```
+```python solucao
+def taxa_real(calibracao, aprovadas):
+    bons = [juiz for pessoa, juiz in calibracao if pessoa]
+    ruins = [juiz for pessoa, juiz in calibracao if not pessoa]
+    if not bons or not ruins:
+        return None
+    aprova_bons, aprova_ruins = sum(bons) / len(bons), sum(ruins) / len(ruins)
+    distancia = aprova_bons - aprova_ruins
+    if distancia < 0.2 - 1e-9:
+        return None
+    return round(min(1.0, max(0.0, (aprovadas - aprova_ruins) / distancia)), 3)
+```
+```python testes
+B, R = [(True, True)], [(False, True)]
+b, r = [(True, False)], [(False, False)]
+taxa_real(B * 10 + r * 10, 0.8) → 0.8
+taxa_real(B * 19 + b * 1 + R * 6 + r * 14, 0.9) → 0.923
+taxa_real(B * 19 + b * 1 + R * 6 + r * 14, 0.8) → 0.769
+taxa_real(B * 19 + b * 1 + R * 6 + r * 14, 0.2) → 0.0
+taxa_real(B * 8 + b * 2 + r * 10, 0.9) → 1.0
+taxa_real(B * 90 + R * 10, 0.9) → None
+taxa_real(B * 50, 0.9) → None
+taxa_real(B * 9 + b * 1 + R * 7 + r * 3, 0.8) → 0.5
+taxa_real(b * 10 + R * 10, 0.5) → None
+```
+- Meça duas taxas: das boas, quantas o juiz aprova; das ruins, quantas ele também aprova.
+- A fração aprovada mistura as duas. Isole a verdadeira: `(aprovadas - aprova_ruins) / (aprova_bons - aprova_ruins)`.
+- Cuidado com a comparação no limite exato: `0.9 - 0.7` não dá exatamente `0.2` no computador. Aceite uma folga mínima.
+
+## [busca-que-respeita] Juntar, filtrar e não enganar
+difícil · IA · ia-14
+
+`listas` traz o resultado de várias buscas: cada uma é uma lista de identificadores, do melhor para o pior. `docs` dá os dados de cada documento: `{"grupos": {...}, "de": dia, "ate": dia ou None}`.
+
+Escreva `buscar(listas, docs, grupos, hoje, k)`, com os `k` melhores identificadores:
+
+- Só valem documentos em que a pessoa tem **algum** grupo em comum e que estão vigentes: `de <= hoje`, e `ate` é `None` ou `hoje < ate`.
+- Um identificador que não está em `docs` foi apagado na origem: ignore.
+- A nota é a soma, em cada lista, de `1 / (60 + posição)`. A posição começa em 1 e é contada **depois** de tirar os que não valem. Um documento repetido na mesma lista conta só na primeira vez.
+- Empate: ordem alfabética.
+
+```python inicio
+def buscar(listas, docs, grupos, hoje, k):
+    melhores = listas[0][:k]
+    return [d for d in melhores if docs[d]["grupos"] & set(grupos)]
+```
+```python solucao
+from collections import defaultdict
+from fractions import Fraction
+
+def buscar(listas, docs, grupos, hoje, k):
+    def vale(d):
+        doc = docs.get(d)
+        return (doc is not None and bool(doc["grupos"] & set(grupos))
+                and doc["de"] <= hoje and (doc["ate"] is None or hoje < doc["ate"]))
+    notas = defaultdict(Fraction)
+    for lista in listas:
+        validos = dict.fromkeys(d for d in lista if vale(d))
+        for posicao, d in enumerate(validos, 1):
+            notas[d] += Fraction(1, 60 + posicao)
+    return sorted(notas, key=lambda d: (-notas[d], d))[:k]
+```
+```python testes
+doc = lambda g, de=0, ate=None: {"grupos": set(g), "de": de, "ate": ate}
+D = {"a": doc("x"), "b": doc("y"), "c": doc("xy"), "velho": doc("x", 0, 10), "novo": doc("x", 10), "e": doc("x")}
+buscar([["b", "a", "c"]], D, ["x"], 5, 2) → ["a", "c"]
+buscar([["velho", "novo"]], D, ["x"], 10, 5) → ["novo"]
+buscar([["velho", "novo"]], D, ["x"], 9, 5) → ["velho"]
+buscar([["a", "c"], ["c", "e"]], D, ["x"], 5, 3) → ["c", "a", "e"]
+buscar([["a"], ["c"]], D, ["x"], 5, 2) → ["a", "c"]
+buscar([["apagado", "a"]], D, ["x"], 5, 2) → ["a"]
+buscar([["e", "e", "a"], ["a"]], D, ["x"], 5, 2) → ["a", "e"]
+buscar([["b", "b", "b", "e", "a"], ["a", "c", "e"]], D, ["x"], 5, 1) → ["a"]
+buscar([["a"]], D, [], 5, 2) → []
+buscar([["b"] * 100 + ["c"], ["e", "c"]], D, ["x"], 5, 1) → ["c"]
+```
+- Escreva primeiro uma função que diz se **um** documento vale para esta pessoa, hoje.
+- Filtre cada lista antes de numerar as posições. `dict.fromkeys` tira repetidos e mantém a ordem.
+- Corte em `k` só no fim, depois de somar tudo.
+
+## [retomar-agente] O que fazer depois da queda
+difícil · IA · ia-15
+
+O diário de um agente guarda eventos, na ordem:
+
+- `("decidiu", n, ferramenta)`: o modelo escolheu o passo `n`;
+- `("comecou", n)`: a chamada saiu;
+- `("terminou", n)`: o resultado foi gravado;
+- `("fim",)`: o modelo concluiu a tarefa.
+
+`tipos` diz como é cada ferramenta: `"leitura"`, `"repetivel"`, `"consultavel"` ou `"sem volta"`. Escreva `retomar(diario, tipos, limite)`, que devolve o que fazer ao religar:
+
+- `("pronto", None)` se já houve fim;
+- `("executar", n)` se o último passo foi decidido e não começou;
+- se começou e não terminou: `("repetir", n)` para leitura e repetível, `("consultar", n)` para consultável, e `("pessoa", n)` para sem volta **ou ferramenta desconhecida**;
+- `("repetir", n)` só vale se o passo começou menos de `limite` vezes; do contrário, `("pessoa", n)`;
+- `("decidir", None)` se tudo terminou, ou se o diário está vazio.
+
+```python inicio
+def retomar(diario, tipos, limite=3):
+    if not diario:
+        return ("decidir", None)
+    ultimo = diario[-1]
+    return ("repetir", ultimo[1]) if ultimo[0] == "comecou" else ("decidir", None)
+```
+```python solucao
+def retomar(diario, tipos, limite=3):
+    if any(e[0] == "fim" for e in diario):
+        return ("pronto", None)
+    decisoes = [e for e in diario if e[0] == "decidiu"]
+    if not decisoes:
+        return ("decidir", None)
+    _, n, ferramenta = decisoes[-1]
+    if ("terminou", n) in diario:
+        return ("decidir", None)
+    vezes = diario.count(("comecou", n))
+    if vezes == 0:
+        return ("executar", n)
+    tipo = tipos.get(ferramenta)
+    if tipo in ("leitura", "repetivel") and vezes < limite:
+        return ("repetir", n)
+    return ("consultar", n) if tipo == "consultavel" else ("pessoa", n)
+```
+```python testes
+T = {"ler": "leitura", "pagar": "repetivel", "comprar": "consultavel", "email": "sem volta"}
+retomar([], T) → ("decidir", None)
+retomar([("decidiu", 1, "pagar")], T) → ("executar", 1)
+retomar([("decidiu", 1, "pagar"), ("comecou", 1)], T) → ("repetir", 1)
+retomar([("decidiu", 1, "email"), ("comecou", 1)], T) → ("pessoa", 1)
+retomar([("decidiu", 1, "comprar"), ("comecou", 1)], T) → ("consultar", 1)
+retomar([("decidiu", 1, "outra"), ("comecou", 1)], T) → ("pessoa", 1)
+retomar([("decidiu", 1, "ler"), ("comecou", 1), ("comecou", 1), ("comecou", 1)], T) → ("pessoa", 1)
+retomar([("decidiu", 1, "email"), ("comecou", 1), ("terminou", 1)], T) → ("decidir", None)
+retomar([("decidiu", 1, "ler"), ("comecou", 1), ("terminou", 1), ("decidiu", 2, "email")], T) → ("executar", 2)
+retomar([("decidiu", 1, "ler"), ("comecou", 1), ("terminou", 1), ("fim",)], T) → ("pronto", None)
+```
+- Só o **último** passo decidido pode estar pela metade. Ache-o primeiro.
+- Conte quantas vezes ele começou e veja se terminou. Isso separa "nunca saiu" de "não sei o que houve".
+- Uma ferramenta que ninguém classificou deve cair no caso mais cuidadoso, e não no mais comum.
+
+## [conta-do-cache] Quanto do pedido foi de graça?
+difícil · IA · ia-16
+
+Cada pedido a um modelo é `(minuto, blocos)`, em ordem de tempo. Cada bloco é `(conteudo, tokens)`. O provedor reaproveita o **maior começo idêntico** ao de algum pedido anterior ainda guardado: blocos iguais, na mesma ordem, desde o primeiro.
+
+Um começo fica guardado por `duracao` minutos desde a última vez em que foi gravado **ou lido**, e vale se passaram no máximo `duracao`. Os preços, por token, são 0,1 para o que foi lido do cache e 1,25 para o resto, que é gravado.
+
+Escreva `custo(pedidos, duracao=5)`, com o total arredondado em 2 casas.
+
+```python inicio
+def custo(pedidos, duracao=5):
+    return round(sum(1.25 * t for _, blocos in pedidos for _, t in blocos), 2)
+```
+```python solucao
+def custo(pedidos, duracao=5):
+    visto, total = {}, 0          # começo -> minuto em que foi usado pela última vez
+    for minuto, blocos in pedidos:
+        comecos = [tuple(blocos[:i + 1]) for i in range(len(blocos))]
+        lendo = True
+        for comeco in comecos:
+            lendo = lendo and comeco in visto and minuto - visto[comeco] <= duracao
+            total += comeco[-1][1] * (0.1 if lendo else 1.25)
+        for comeco in comecos:
+            visto[comeco] = minuto
+    return round(total, 2)
+```
+```python testes
+I, F, a, b, c = ("instruções", 1000), ("ferramentas", 500), ("a", 100), ("b", 100), ("c", 100)
+custo([(0, [I, a])]) → 1375.0
+custo([(0, [I, a]), (1, [I, b])]) → 1600.0
+custo([(0, [I, a]), (6, [I, b])]) → 2750.0
+custo([(0, [I]), (5, [I]), (10, [I])]) → 1450.0
+custo([(0, [("hora 1", 5), I]), (1, [("hora 2", 5), I])]) → 2512.5
+custo([(0, [I, F]), (1, [F, I])]) → 3750.0
+custo([(0, [I, a]), (1, [I, a, b]), (2, [I, a, b, c])]) → 1855.0
+custo([(0, [I, a, b]), (1, [I, c, b])]) → 1850.0
+custo([]) → 0
+```
+- Um "começo" é a tupla dos primeiros blocos. Um pedido com três blocos tem três começos.
+- Guarde, para cada começo, o minuto do último uso. Ler também renova.
+- Assim que um começo não é achado, tudo dali em diante é gravado, mesmo que os blocos já tenham aparecido em outro lugar.
+
+## [disjuntor] Parar de insistir no provedor caído
+médio · IA · ia-17
+
+Há um provedor principal e um reserva. `eventos` é uma lista de `(segundo, principal_ok)`, em ordem: um pedido por item, e se o principal **funcionaria** naquele momento.
+
+Escreva `rotas(eventos, falhas=3, pausa=30)`, que devolve, para cada pedido, quem foi chamado:
+
+- `"principal"`: foi chamado e respondeu;
+- `"os dois"`: o principal foi chamado, falhou, e o reserva atendeu;
+- `"reserva"`: o principal nem foi tentado.
+
+Depois de `falhas` falhas **seguidas**, o disjuntor abre, e o principal não é tentado. Passados `pausa` segundos ou mais desde que abriu, o próximo pedido é um teste: se funcionar, volta ao normal, com a contagem zerada; se falhar, abre de novo a partir daquele momento.
+
+```python inicio
+def rotas(eventos, falhas=3, pausa=30):
+    return ["principal" if ok else "os dois" for _, ok in eventos]
+```
+```python solucao
+def rotas(eventos, falhas=3, pausa=30):
+    seguidas, aberto_desde, saida = 0, None, []
+    for segundo, ok in eventos:
+        if aberto_desde is not None and segundo - aberto_desde < pausa:
+            saida.append("reserva")
+        elif ok:
+            seguidas, aberto_desde = 0, None
+            saida.append("principal")
+        else:
+            seguidas += 1
+            if aberto_desde is not None or seguidas >= falhas:
+                aberto_desde = segundo
+            saida.append("os dois")
+    return saida
+```
+```python testes
+f = lambda *s: [(x, False) for x in s]
+v = lambda *s: [(x, True) for x in s]
+rotas(v(0, 1)) → ["principal", "principal"]
+rotas(f(0, 1, 2, 3)) → ["os dois", "os dois", "os dois", "reserva"]
+rotas(f(0, 1) + v(2) + f(3, 4) + v(5)) → ["os dois", "os dois", "principal", "os dois", "os dois", "principal"]
+rotas(f(0, 1, 2) + v(31, 32)) → ["os dois", "os dois", "os dois", "reserva", "principal"]
+rotas(f(0, 1, 2, 32) + v(33, 61, 62)) → ["os dois", "os dois", "os dois", "os dois", "reserva", "reserva", "principal"]
+rotas(f(0, 1, 2) + v(32) + f(33, 34) + v(35)) → ["os dois", "os dois", "os dois", "principal", "os dois", "os dois", "principal"]
+rotas(f(0) + v(1), falhas=1, pausa=1) → ["os dois", "principal"]
+rotas([]) → []
+```
+- Guarde duas coisas: quantas falhas seguidas e desde quando está aberto, ou `None`.
+- O teste depois da pausa é um pedido comum ao principal. A diferença é que **uma** falha basta para abrir de novo.
+- O sucesso zera a contagem, inclusive com o disjuntor fechado.
+
+## [mistura-ou-defeito] Por que a média caiu?
+médio · IA · ia-18
+
+`antes` e `depois` dão, por tipo de pergunta, `(quantidade, resolvidas)`. Escreva `separar(antes, depois)`, com uma tupla de dois números, em **pontos percentuais** e arredondados em 1 casa:
+
+- `mistura`: quanto a taxa total mudaria se cada tipo mantivesse a taxa de antes, com as quantidades de depois;
+- `desempenho`: o resto da mudança total.
+
+Um tipo que só existe em `depois` não tem taxa anterior. Use para ele a taxa **total** de antes. Um tipo que sumiu, ou com quantidade zero, não atrapalha.
+
+```python inicio
+def separar(antes, depois):
+    taxa = lambda d: sum(r for _, r in d.values()) / sum(n for n, _ in d.values())
+    return (0.0, round(100 * (taxa(depois) - taxa(antes)), 1))
+```
+```python solucao
+def separar(antes, depois):
+    def total(d):
+        return sum(r for _, r in d.values()) / sum(n for n, _ in d.values())
+    geral = total(antes)
+    def taxa_antiga(tipo):
+        n, r = antes.get(tipo, (0, 0))
+        return r / n if n else geral
+    volume = sum(n for n, _ in depois.values())
+    esperada = sum(n * taxa_antiga(t) for t, (n, _) in depois.items()) / volume
+    # somar 0.0 troca o "-0.0" do arredondamento por 0.0
+    return (round(100 * (esperada - geral), 1) + 0.0, round(100 * (total(depois) - esperada), 1) + 0.0)
+```
+```python testes
+nov = {"simples": (600, 480), "cobertura": (300, 180), "reembolso": (100, 50)}
+separar(nov, {"simples": (450, 360), "cobertura": (300, 126), "reembolso": (250, 125)}) → (-4.5, -5.4)
+separar(nov, nov) → (0.0, 0.0)
+separar(nov, {"simples": (100, 80), "cobertura": (100, 60), "reembolso": (800, 400)}) → (-17.0, 0.0)
+separar(nov, {"simples": (600, 420), "cobertura": (300, 150), "reembolso": (100, 40)}) → (0.0, -10.0)
+separar(nov, {"simples": (100, 80), "novo": (100, 20)}) → (4.5, -25.5)
+separar(nov, {"simples": (10, 8), "cobertura": (0, 0)}) → (9.0, 0.0)
+separar({"a": (100, 90), "b": (100, 10)}, {"a": (190, 152), "b": (10, 0)}) → (36.0, -10.0)
+```
+- Calcule três taxas: a total de antes, a total de depois e a **esperada**, com volumes novos e taxas antigas.
+- A mistura é a esperada menos a de antes. O desempenho é a de depois menos a esperada. As duas somam a mudança inteira.
+- No último teste a média **subiu**, embora os dois tipos tenham piorado. É esse engano que a separação revela.

@@ -17,7 +17,8 @@
  {
   "id": "engenharia",
   "nome": "Engenharia de software",
-  "projeto": "Pegue um projeto seu e deixe-o publicável: testes na CI, deploy automático e um painel com erros e latência. Depois leve uma mudança pequena até a produção pelas etapas do caso resolvido, no fim da trilha: pergunta de sucesso, regra pura, modo que decide sem agir e resultado medido."
+  "revisao": 5,
+  "projeto": "Pegue um projeto seu e deixe-o publicável: testes na CI, deploy automático e um painel com erros e latência. Depois leve uma mudança pequena até a produção pelas etapas do caso Do pedido à produção: pergunta de sucesso, regra pura, modo que decide sem agir e resultado medido. Para fechar no nível avançado, escolha a consulta que mais consome o seu banco, explique com números por que ela custa isso e só então corrija."
  },
  {
   "id": "arquitetura",
@@ -32,17 +33,19 @@
  {
   "id": "solucoes",
   "nome": "Arquitetura de soluções",
-  "projeto": "Escreva a proposta completa para um problema de uma empresa real, em duas páginas: descoberta, desenho, alternativas, custo, retorno com cenário ruim, riscos e uma primeira fase barata que teste a maior incerteza. Depois compare com a proposta resolvida, no fim da trilha."
+  "revisao": 4,
+  "projeto": "Escreva a proposta completa para um problema de uma empresa real, em duas páginas: descoberta, desenho, alternativas, custo, retorno com cenário ruim, riscos e uma primeira fase barata que teste a maior incerteza. Depois compare com a proposta do portal de pedidos. Para fechar no nível avançado, pegue o contrato do seu maior fornecedor e responda por escrito: o que ele paga se cair, quanto custa sair e em que países os dados dele passam."
  },
  {
   "id": "ia",
   "nome": "Engenharia e arquitetura de IA",
-  "projeto": "Construa um assistente sobre documentos que você conhece bem. Comece pelo laboratório 10, em Laboratórios de especialista, troque os dados pelos seus e meça a qualidade com 100 perguntas próprias antes de acrescentar o modelo de linguagem."
+  "revisao": 3,
+  "projeto": "Construa um assistente sobre documentos que você conhece bem. Comece pelo laboratório 10, em Laboratórios de especialista, troque os dados pelos seus e meça a qualidade com 100 perguntas próprias antes de acrescentar o modelo de linguagem. No nível avançado, escreva a regra de troca de modelo, meça o custo por tarefa resolvida e simule uma queda do provedor."
  },
  {
   "id": "pentest",
   "nome": "Pentest",
-  "projeto": "Faça um pentest completo em uma máquina de laboratório e entregue um relatório como se fosse para um cliente. Depois repita com IA ao lado, dentro do mesmo escopo, e compare: o que ela achou a mais, o que era falso e quanto tempo você gastou conferindo. Para fechar no nível avançado, vença o portal do laboratório 15 e escreva o achado da corrente."
+  "projeto": "Faça um pentest completo em uma máquina de laboratório e entregue um relatório como se fosse para um cliente. Depois repita com IA ao lado, dentro do mesmo escopo, e compare: o que ela achou a mais, o que era falso e quanto tempo você gastou conferindo. Para fechar no nível avançado, vença o portal do laboratório 15, escreva o achado da corrente e defenda o menor corte do laboratório 16."
  },
  {
   "id": "fundamentos",

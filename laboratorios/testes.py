@@ -5,6 +5,7 @@ import http.client, sqlite3, sys, tempfile, threading, time, tracemalloc, unitte
 from urllib.parse import urlencode
 
 import dados_lab10 as dados
+import dados_lab16 as empresa
 import matriz
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -12,7 +13,7 @@ NOMES = {"1": "lab1_wal", "2": "lab2_mvcc", "3": "lab3_raft",
          "4": "lab4_autograd", "5": "lab5_auditoria", "6": "lab6_desempenho",
          "7": "lab7_loja", "8": "lab8_bilheteria",
          "9": "lab9_transformer", "10": "lab10_rag", "11": "lab11_api", "12": "lab12_migracao", "13": "lab13_eventos",
-         "14": "lab14_defeitos", "15": "lab15_reembolso"}
+         "14": "lab14_defeitos", "15": "lab15_reembolso", "16": "lab16_caminhos"}
 M = None
 
 
@@ -1403,6 +1404,84 @@ class Lab15(unittest.TestCase):
     def test_mesmo_pedido_paga_uma_vez(self):
         p = self.novo(40)[1]; self.juntos([lambda: self.pagar(p)] * 4)
         self.assertEqual(self.e.recebido["ana"], 40)
+
+
+class Lab16(unittest.TestCase):
+    def chega(self, fatos, inicio):
+        """Escrito de outro jeito que a referencia: aplica as regras ate nada mudar."""
+        fatos, tem, antes = set(fatos), {inicio}, None
+        while tem != antes:
+            antes = set(tem)
+            for f in fatos:
+                t, a, b = (f + (None,))[:3]
+                if t == "sessao" and b in tem: tem.add(a)
+                if t in ("membro", "administra", "redefine", "escreve", "segredo") and a in tem: tem.add(b)
+                if t == "senha_fraca" and "todos" in tem: tem.add(a)
+                if t == "confia_ci" and any(
+                        x == b or (b[-1] == "*" and x.startswith(b[:-1])) for x in tem
+                        if any(g[0] == "escreve" and g[2] == x for g in fatos)): tem.add(a)
+                if t == "pode_assumir" and a in tem and ("confia", b, a) in fatos: tem.add(b)
+                if t == "entrega" and a in tem and ("executa", a) in fatos: tem.add(b)
+        return tem
+
+    def sorteado(self, r):
+        n = "abcde"
+        tipos = ["membro", "administra", "sessao", "redefine", "segredo", "pode_assumir", "confia", "entrega"]
+        fatos = {(r.choice(tipos), *r.sample(n, 2)) for _ in range(r.randint(3, 9))}
+        return fatos | {("executa", x) for x in n if r.random() < .4}
+
+    def test_cada_regra_tem_uma_direcao(self):
+        for f, de, para in [(("membro", "x", "y"), "x", "y"), (("administra", "x", "y"), "x", "y"), (("sessao", "x", "y"), "y", "x"),
+                            (("redefine", "x", "y"), "x", "y"), (("segredo", "x", "y"), "x", "y"), (("senha_fraca", "y"), "todos", "y")]:
+            self.assertEqual(M.controla({f}, de), {de, para}, f); self.assertEqual(M.controla({f}, para), {para}, f)
+
+    def test_ganhos_que_exigem_dois_fatos(self):
+        a, b = ("pode_assumir", "x", "p"), ("confia", "p", "x")
+        self.assertEqual([M.controla(f, "x") for f in ({a}, {b}, {a, b})], [{"x"}, {"x"}, {"x", "p"}])
+        self.assertEqual(M.controla({a, ("confia", "p", "outro")}, "x"), {"x"})
+        self.assertEqual(M.controla({("entrega", "x", "p"), ("executa", "y")}, "x"), {"x"})
+        self.assertEqual(M.controla({("entrega", "x", "p"), ("executa", "x")}, "x"), {"x", "p"})
+
+    def test_padrao_de_repositorio(self):
+        f = {("escreve", "x", "repo:empresa/site"), ("escreve", "y", "repo:empresa-falsa/site")}
+        for padrao, x, y in [("repo:empresa/site", 1, 0), ("repo:empresa/*", 1, 0), ("repo:empresa*", 1, 1), ("repo:empresa/si", 0, 0)]:
+            g = f | {("confia_ci", "p", padrao)}
+            self.assertEqual(("p" in M.controla(g, "x"), "p" in M.controla(g, "y")), (bool(x), bool(y)), padrao)
+
+    def test_igual_a_outra_implementacao(self):
+        for s in range(600):
+            f = self.sorteado(random.Random(s)); self.assertEqual(M.controla(f, "a"), self.chega(f, "a"), f"semente {s}")
+        for i in empresa.INICIOS:
+            self.assertEqual(M.controla(empresa.FATOS, i), self.chega(empresa.FATOS, i))
+
+    def test_explicacao_basta_e_nao_sobra_nada(self):
+        casos = [(self.sorteado(random.Random(s)), "a", "e") for s in range(300)]
+        casos += [(empresa.FATOS, i, a) for i in empresa.INICIOS for a in empresa.ALVOS]
+        for fatos, i, a in casos:
+            antes, e = set(fatos), M.explicar(fatos, i, a)
+            self.assertEqual(set(fatos), antes, "alterou os fatos recebidos")
+            self.assertEqual(e is not None, a in self.chega(fatos, i))
+            if e is not None:
+                self.assertLessEqual(set(e), set(fatos)); self.assertIn(a, self.chega(e, i))
+                for f in e: self.assertNotIn(a, self.chega(set(e) - {f}, i), f"{f} e dispensavel")
+        self.assertEqual(M.explicar(empresa.FATOS, "bia", "bia"), [])
+
+    def test_menor_correcao_contra_forca_bruta(self):
+        for s in range(250):
+            r = random.Random(s); f = self.sorteado(r); fixos = set(r.sample(sorted(f), len(f) // 3))
+            serve = lambda tirar: not any("e" in self.chega(f - set(tirar), i) for i in "ab")
+            certo = next((n for n in range(len(f) + 1) for t in itertools.combinations(sorted(f - fixos), n) if serve(t)), None)
+            c = M.menor_correcao(f, "ab", "e", fixos)
+            self.assertEqual(None if c is None else len(c), certo, f"semente {s}")
+            if c is not None: self.assertFalse(set(c) & fixos); self.assertTrue(serve(c))
+
+    def test_empresa_inteira(self):
+        inicio = time.perf_counter()
+        for alvo, tamanho in zip(empresa.ALVOS, (2, 3)):
+            c = M.menor_correcao(empresa.FATOS, empresa.INICIOS, alvo, empresa.INTOCAVEIS)
+            self.assertEqual(len(c), tamanho); self.assertFalse(set(c) & empresa.INTOCAVEIS)
+            for i in empresa.INICIOS: self.assertNotIn(alvo, self.chega(empresa.FATOS - set(c), i))
+        self.assertLess(time.perf_counter() - inicio, 10)
 
 
 if __name__ == "__main__":

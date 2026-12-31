@@ -22,7 +22,7 @@ const PRONUNCIA: Record<string, string> = {
   system: "sístem", lean: "lín", mathlib: "mét lib", arxiv: "arcáiv", webassembly: "uéb assêmbli", web: "uéb", bytes: "báites", byte: "báite", dynamo: "dáinamo",
   dynamodb: "dáinamo dê bê", script: "iscrípt", build: "bíld", fuzzing: "fâzin", root: "rút", webhook: "uéb rúk", webhooks: "uéb rúks",
   mock: "mók", mocks: "móks", raft: "réft", branch: "brêntch", timeout: "táim áut", timeouts: "táim áuts", feedback: "fídbéc",
-  framework: "frêimuork", deadlock: "dédlók", lock: "lók", locks: "lóks", exploit: "eksplóit", container: "contêiner",
+  framework: "frêimuork", deadlock: "dédlók", locked: "lókt", kerberos: "quérberos", krbtgt: "cá érri bê tê gê tê", vacuum: "véquium", haskell: "réscou", lock: "lók", locks: "lóks", exploit: "eksplóit", container: "contêiner",
   kubernetes: "cubernétis", docker: "dóquer", oauth: "ôu óf", pickle: "píkou", postgres: "póstgres", pipeline: "páip láin", rollback: "rôubéc", retry: "ritrái",
   passkeys: "pés quís", passkey: "pés quí", rust: "râst", security: "sequiúriti", online: "onláin", offline: "ófláin",
   sandbox: "séndbóks", prompt: "prómpt", prompts: "prómpts", softmax: "sóft méks", embeddings: "embédins", embedding: "embédin",

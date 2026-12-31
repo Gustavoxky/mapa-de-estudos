@@ -106,6 +106,16 @@ describe("conteúdo real", () => {
     expect(new Set(cartoes.map((c) => c.id)).size).toBe(cartoes.length);
   });
 
+  it("marca como revisão só parte das aulas, e as avançadas não", () => {
+    const t = trilhas.find((t) => t.id === "engenharia")!;
+    expect([t.revisao, t.aulas.length]).toEqual([5, 19]);
+    const s = trilhas.find((t) => t.id === "solucoes")!;
+    expect([s.revisao, s.aulas.length]).toEqual([4, 17]);
+    const ia = trilhas.find((t) => t.id === "ia")!;
+    expect([ia.revisao, ia.aulas.length]).toEqual([3, 18]);
+    expect(trilhas.every((t) => t.revisao < t.aulas.length)).toBe(true);
+  });
+
   it("tem cartões em toda aula, menos nos laboratórios", () => {
     const sem = trilhas.filter((t) => t.id !== "especialista").flatMap((t) => t.aulas).filter((a) => !a.cartoes.length);
     expect(sem.map((a) => a.id)).toEqual([]);

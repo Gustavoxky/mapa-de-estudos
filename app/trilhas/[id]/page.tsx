@@ -27,7 +27,7 @@ export default async function Pagina(props: Props) {
       <h1>{trilha.nome}</h1>
       {trilha.projeto && <div className="projeto"><b>Projeto da trilha</b><p>{trilha.projeto}</p></div>}
       <h2>Aulas</h2>
-      <ListaAulas aulas={trilha.aulas.map((a) => ({ id: a.id, nome: a.nome, cartoes: a.cartoes.length }))} />
+      <ListaAulas aulas={trilha.aulas.map((a, i) => ({ id: a.id, nome: a.nome, cartoes: a.cartoes.length, revisao: i < trilha.revisao }))} />
     </div>
   );
 }

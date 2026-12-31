@@ -1076,3 +1076,683 @@ Ela quer **previsibilidade**, e isso é legítimo. Preço fixo sobre escopo ince
 
 **P:** Como responder a um pedido de preço fixo com escopo incerto?
 **R:** Preço fixo na fase curta e conhecida, teto para o conjunto e novo preço ao fim de cada fase.
+
+## Várias regiões ativas
+
+Daqui até o fim da trilha, o nível é **avançado**. As aulas anteriores dizem que duas regiões custam caro. Estas começam no dia em que alguém tem um bom motivo para pagar.
+
+"Queremos ser ativos em duas regiões" costuma esconder três pedidos diferentes: sobreviver à perda de uma região, responder rápido a quem está longe ou manter dados em um território. Cada um pede um desenho, e só o segundo exige aceitar trabalho em todas ao mesmo tempo.
+
+### Quatro desenhos
+
+| Desenho | Volta em | Perde | Preço |
+|---|---|---|---|
+| Cópia dos dados em outra região | Horas ou dias | Desde a última cópia | Baixo |
+| Reserva reduzida, com réplica do banco | Dezenas de minutos | Segundos | Médio |
+| Uma ativa e outra pronta, do mesmo tamanho | Minutos | Segundos | Quase o dobro |
+| Todas ativas | Quase nada, se o desvio funcionar | Depende de onde se escreve | O dobro, mais a complexidade |
+
+A última linha não é a evolução natural das outras. Muita empresa vai melhor com uma região ativa bem ensaiada do que com duas ativas que ninguém entende.
+
+### A física não negocia
+
+A luz na fibra leva cerca de 5 ms por mil quilômetros, só de ida. Se a gravação precisa ser confirmada em mais de uma região, alguém espera a viagem. Com tempos de ida e volta aproximados:
+
+```python
+ida_e_volta = {("sao paulo", "virginia"): 115, ("sao paulo", "frankfurt"): 200, ("virginia", "frankfurt"): 90}
+regioes = ["sao paulo", "virginia", "frankfurt"]
+
+def rtt(a, b):
+    return 0 if a == b else ida_e_volta.get((a, b)) or ida_e_volta[(b, a)]
+
+def gravar(cliente, lider):
+    """O líder confirma quando a maioria tem o dado: ele e a mais próxima das outras duas."""
+    maioria = min(rtt(lider, r) for r in regioes if r != lider)
+    return rtt(cliente, lider) + maioria
+
+for lider in regioes:
+    print(f"líder em {lider}:", {c: gravar(c, lider) for c in regioes})
+```
+
+Colocar o líder em São Paulo parece lógico para clientes brasileiros: 115 ms por gravação. Mas quem está em Frankfurt paga 315. Com o líder na Virgínia, os dois ficam perto de 200, e o brasileiro **piora**. Não há configuração que agrade a todos: há uma escolha sobre quem espera.
+
+E são tempos por gravação. Uma tela que faz oito em sequência multiplica tudo por oito.
+
+### Quando dois lados aceitam escrita
+
+Para ninguém esperar, cada região grava localmente e avisa a outra depois. Aí aparece o conflito. A regra padrão de muitos bancos é que **a última gravação vence**, e ela não junta nada: joga uma das duas fora, em silêncio.
+
+```python
+def ultima_vence(a, b):
+    return max(a, b)                              # compara (horário, valor)
+
+# estoque em 10. Cada região vende algumas unidades antes de ouvir a outra.
+sp, fra = (101, 10 - 3), (102, 10 - 4)
+print("última vence:", ultima_vence(sp, fra)[1], "| o certo:", 10 - 3 - 4)
+
+# a mesma situação, guardando a venda de cada região em separado
+vendas_vistas_em_sp = {"sp": 3, "fra": 0}
+vendas_vistas_em_fra = {"sp": 0, "fra": 4}
+juntas = {r: max(vendas_vistas_em_sp[r], vendas_vistas_em_fra[r]) for r in ("sp", "fra")}
+print("por região:", 10 - sum(juntas.values()), juntas)
+```
+
+A segunda forma converge para o valor certo, em qualquer ordem e com mensagens repetidas. O que ela **não** faz é impedir a venda da unidade que já acabou: cada lado decidiu sem saber do outro. Contar certo e respeitar um limite são problemas diferentes. Para o limite, divida o estoque antes, com uma cota por região, ou pergunte a um dono só.
+
+### O desenho que quase sempre serve
+
+Dê a cada registro uma **região de casa**. O cliente da Europa grava na Europa; o do Brasil, no Brasil. As duas regiões estão ativas, mas cada dado tem um único lugar de escrita, e o conflito não existe.
+
+```mermaid
+%% As duas regiões trabalham, mas cada cliente tem uma só casa. A cópia cruzada serve para a queda, não para escrever.
+flowchart TD
+  U1([Clientes do Brasil]) --> A[Região São Paulo]
+  U2([Clientes da Europa]) --> B[Região Frankfurt]
+  A --> DA[(Dados do Brasil)]
+  B --> DB[(Dados da Europa)]
+  DA <-->|cópias de reserva| DB
+```
+
+Sobram poucos dados realmente globais: o cadastro que diz onde cada cliente mora, planos, configurações. Eles mudam pouco e são muito lidos: um lugar de escrita, com cópias em todas.
+
+### Não depender de decidir na hora
+
+O desvio para a outra região precisa funcionar no pior dia. Três regras:
+
+- **Capacidade já ligada.** Com duas regiões, cada uma aguenta tudo, e em dias normais usa menos da metade. Contar com máquinas novas durante o desastre é disputar com todos os que tiveram a mesma ideia.
+- **Sem depender do painel do provedor.** Em outubro de 2025, um defeito na automação de DNS de um banco de dados da AWS parou serviços na Virgínia por mais de meio dia. Criar máquinas ficou prejudicado por horas, e alguns acessos falharam até em **outras** regiões, porque passavam por lá. O desvio deve usar o que já existe, e não criar algo.
+- **Uso contínuo.** Uma região reserva que nunca recebe tráfego está quebrada, e você ainda não sabe. Desvie de verdade, todo mês.
+
+Decida também **quem** decide. Com réplica assíncrona, desviar perde os últimos segundos. Isso é uma escolha do negócio, e precisa estar escrita antes.
+
+### Pratique
+
+Um sistema de reservas de hotéis atende Brasil e Portugal, com o banco em São Paulo. Em Portugal, as telas levam 3 segundos. O time propõe um banco com escrita nas duas regiões. O que você pergunta e propõe?
+
+<details><summary>Resposta comentada</summary>
+
+**Pergunte** quantas viagens cada tela faz. Com 200 ms de ida e volta, 3 segundos são 15 viagens em sequência, e isso é defeito de desenho: juntar as chamadas pode levar a tela a 400 ms sem banco novo. **Depois**, separe leitura de escrita. Buscar hotéis é quase tudo, e aceita uma cópia de leitura em Portugal com segundos de atraso. **Reservar** é raro, e não aceita conflito: dois hóspedes no mesmo quarto. O dono natural do dado é o **hotel**, e não o hóspede: a reserva vai para a região de casa dele. Quem está no Brasil e reserva em Lisboa espera uma viagem, e ninguém nota 200 ms ao confirmar uma compra. A escrita nas duas regiões traria o conflito justamente para a operação que não o tolera.
+
+</details>
+
+### Cartões
+
+**P:** Que três pedidos diferentes se escondem em "queremos várias regiões"?
+**R:** Sobreviver à perda de uma região, responder rápido a quem está longe e manter dados em um território.
+
+**P:** O que acontece com duas gravações simultâneas quando a última vence?
+**R:** Uma delas é descartada em silêncio. Nada é somado nem combinado.
+
+**P:** O que é a região de casa de um registro?
+**R:** O único lugar onde ele é gravado. Todas as regiões ficam ativas sem haver conflito.
+
+**P:** Por que o desvio não deve criar máquinas na hora?
+**R:** O painel do provedor pode estar fora, e todos disputam a mesma capacidade. Use o que já está ligado.
+
+## Muitas contas de nuvem
+
+Uma empresa com uma conta de nuvem tem uma parede só: quem entra, está dentro de tudo. A conta é a fronteira mais forte que o provedor oferece, porque separa permissões, limites, faturas e estragos. Por isso, em vez de uma conta bem organizada, empresas maduras têm **dezenas**, criadas por programa.
+
+### O que separar
+
+Separe pelo que precisa de **controles diferentes**, e não pelo organograma, que muda a cada ano:
+
+- Produção e testes, sempre.
+- Sistemas com exigências próprias, como pagamentos ou dados de saúde.
+- Registros de auditoria, em uma conta em que quase ninguém entra e de onde nada se apaga.
+- Cópias de segurança, com outras credenciais.
+- Rede compartilhada e ferramentas de publicação.
+- Experimentos, com orçamento curto e limpeza automática.
+
+Uma conta por sistema e ambiente é um bom ponto de partida. O custo da centésima conta é quase zero, **se** a criação for automática. Se for manual, a décima já nasce diferente das outras.
+
+### Limites que ninguém local consegue tirar
+
+Dentro de cada conta, o time administra o que é seu. Por cima, a organização define o que **ninguém** pode fazer. Na AWS, são as políticas de controle de serviço, e outros provedores têm equivalentes. O erro mais comum é achar que elas concedem algo. Elas só limitam: a permissão efetiva exige que todos os níveis deixem e que alguém tenha concedido.
+
+```python
+def pode(acao, caminho, concedidas):
+    """caminho: as políticas da raiz até a conta. Cada nível tem o que permite e o que nega."""
+    casa = lambda padroes: any(p == "*" or p == acao or (p.endswith("*") and acao.startswith(p[:-1])) for p in padroes)
+    if any(casa(nivel["nega"]) for nivel in caminho):
+        return "negado: há uma proibição acima"
+    if not all(casa(nivel["permite"]) for nivel in caminho):
+        return "negado: um dos níveis não permite"
+    return "permitido" if casa(concedidas) else "negado: ninguém concedeu"
+
+raiz = {"permite": ["*"], "nega": ["auditoria:desligar"]}
+producao = {"permite": ["*"], "nega": ["banco:apagar"]}
+conta = {"permite": ["*"], "nega": []}
+administrador = ["*"]
+
+for acao in ("banco:criar", "banco:apagar", "auditoria:desligar"):
+    print(acao, "->", pode(acao, [raiz, producao, conta], administrador))
+print("banco:criar, sem concessão ->", pode("banco:criar", [raiz, producao, conta], ["fila:*"]))
+```
+
+O administrador da conta não consegue desligar a auditoria, nem por engano nem com a senha roubada. Dois furos a conhecer, na AWS: essas políticas **não valem** para a conta que administra a organização, e por isso nada deve rodar nela; e elas limitam quem é da casa, não quem é de fora. Para impedir que um recurso seja aberto a estranhos, há outra política, a de controle de recursos.
+
+### Poucas proibições, bem escolhidas
+
+Uma lista de 200 regras vira 200 chamados. As que pagam o próprio custo:
+
+1. Não desligar nem alterar a auditoria.
+2. Não usar regiões fora da lista. Isso também limita o estrago de uma credencial roubada.
+3. Não criar chaves de acesso permanentes para pessoas.
+4. Não tornar armazenamento público, salvo em contas feitas para isso.
+5. Não sair da organização.
+
+Todo o resto pode ser **detectado e avisado**, em vez de proibido. Proibir é para o que não tem volta.
+
+Antes de ligar uma proibição, rode-a em modo de observação: procure na auditoria dos últimos 90 dias quem ela **teria** barrado. Quase sempre aparece uma rotina de que ninguém lembrava.
+
+### Uma conta nova em uma hora
+
+O time pede por um formulário ou por um pedido de código. O programa cria a conta e entrega pronta: login único, rede com faixa reservada, registros enviados à conta central, orçamento com alerta, etiquetas, cópias e o caminho de publicação.
+
+```mermaid
+%% A conta nasce pronta. O time recebe autonomia por dentro e limites por fora.
+flowchart TD
+  P([Pedido do time]) --> F[Fábrica de contas]
+  F --> C[Conta nova]
+  L{{Limites da organização}} -->|valem sempre| C
+  C -->|registros| A[(Conta de auditoria)]
+  C -->|cópias| B[(Conta de cópias)]
+  C -->|rede| R[Conta de rede]
+```
+
+O mais difícil não é criar: é **atualizar** as 80 existentes quando o padrão muda. Trate a base como um produto com versões, aplique em ondas, começando pelas contas de teste, e meça quantas estão na versão atual.
+
+### Chegar lá com o que já existe
+
+A conta original, com tudo dentro, não vai ser dividida em um trimestre. A ordem que funciona:
+
+1. Crie a organização, com uma conta de administração **vazia**, e ponha a conta antiga dentro dela.
+2. Centralize a auditoria e o login. São ganhos imediatos, sem mover sistema.
+3. Tudo o que é **novo** nasce em conta própria.
+4. Mova primeiro o que tem mais risco ou menos dependências.
+5. A conta antiga encolhe. Talvez nunca chegue a zero, e tudo bem.
+
+### Pratique
+
+Uma empresa tem 60 contas. A segurança quer proibir, em todas, a criação de qualquer recurso sem a etiqueta de dono. O que pode dar errado, e como você faria?
+
+<details><summary>Resposta comentada</summary>
+
+A intenção é boa, e o meio é perigoso. Muitos recursos são criados por **serviços**, e não por pessoas: o ajuste automático de capacidade cria máquinas às 3 da manhã. Se a etiqueta não vier no pedido, a proibição impede o sistema de crescer em pleno pico, e a causa será difícil de achar. Além disso, nem toda ação aceita etiqueta no momento da criação. Faça assim: (1) meça, pela auditoria, quanto nasce sem etiqueta e quem cria; (2) ponha a etiqueta automaticamente nos modelos de infraestrutura, que resolvem a maioria; (3) avise o dono da **conta**, que já é conhecido, e mostre o custo sem etiqueta em um painel; (4) só então proíba, primeiro nas contas novas e só nos tipos de recurso que mais custam. Repare que a separação em contas já responde "de quem é isto" sem etiqueta nenhuma.
+
+</details>
+
+### Cartões
+
+**P:** Por que separar sistemas em contas de nuvem diferentes?
+**R:** A conta é a fronteira mais forte: separa permissões, limites, custos e o alcance de um erro ou invasão.
+
+**P:** Uma política de controle da organização concede permissão?
+**R:** Não. Ela só limita. Todos os níveis precisam permitir, nenhum pode negar, e alguém precisa ter concedido.
+
+**P:** O que deve rodar na conta que administra a organização, na AWS?
+**R:** Nada além da administração. As políticas de controle de serviço não valem para ela.
+
+**P:** Como testar uma proibição antes de ligá-la?
+**R:** Procurando na auditoria recente quem ela teria barrado.
+
+## Isolar clientes a sério
+
+Em Arquitetura de software, a aula Um sistema, muitos clientes mostra as formas de separar dados e a proteção por linha. Esta trata do que os clientes grandes pedem depois, e que o desenho inicial quase nunca previu: *restaure só os meus dados, mude-me de lugar, prove que apagou, deixe a chave comigo*.
+
+### Restaurar um só
+
+Um cliente apagou metade dos próprios pedidos às 15h. A cópia do banco inteiro existe, mas voltar tudo levaria os outros 799 clientes de volta às 14h também. Então restaure a cópia **ao lado** e compare, só com os dados dele:
+
+```sql
+CREATE TABLE copia_pedidos AS SELECT * FROM pedidos;           -- a cópia das 14h
+DELETE FROM pedidos WHERE id = 3;                              -- o acidente, na empresa 8
+UPDATE pedidos SET total = 1 WHERE id = 4;                     -- outro estrago na 8
+UPDATE pedidos SET total = 55 WHERE id = 2;                    -- mudança legítima na empresa 7
+INSERT INTO pedidos (id, empresa_id, total) VALUES (5, 8, 90); -- venda da 8 depois da cópia
+
+SELECT coalesce(a.id, c.id) AS id, c.total AS na_copia, a.total AS agora,
+  CASE WHEN a.id IS NULL THEN 'sumiu' WHEN c.id IS NULL THEN 'é novo' ELSE 'mudou' END AS situacao
+FROM (SELECT * FROM pedidos WHERE empresa_id = 8) a
+FULL JOIN (SELECT * FROM copia_pedidos WHERE empresa_id = 8) c ON c.id = a.id
+WHERE a IS DISTINCT FROM c
+ORDER BY 1;
+```
+
+A lista é o começo da conversa, e não o fim. O pedido 5 é uma venda real, feita depois do acidente: apagá-lo seria um segundo estrago. Quem decide é o **cliente**, com essa tela na frente.
+
+O que torna isso possível, ou não:
+
+- A empresa está em **toda** tabela, e não só na principal. Descobrir de quem é um item por três junções, no meio de um incidente, é receita de erro.
+- Identificadores únicos no sistema inteiro. Se dois clientes têm o pedido 42, juntar dados vira renumeração.
+- Arquivos, busca e filas também sabem de quem é cada coisa.
+
+Ensaie com um cliente fictício, uma vez por trimestre. É outra operação, diferente de restaurar o banco.
+
+### Mudar um cliente de lugar
+
+Com várias células, alguém vai precisar mudar: cresceu demais, comprou o plano isolado ou exigiu outro país. O roteiro é o de uma migração: copiar, acompanhar as mudanças, congelar por instantes, conferir e virar. O perigo é um servidor com o cadastro **velho** em memória, que continua gravando na casa antiga depois da virada. Quem protege é a própria célula, com um número de época:
+
+```python
+class Celula:
+    def __init__(self, nome):
+        self.nome, self.epoca, self.dados = nome, {}, []
+
+    def gravar(self, cliente, epoca, dado):
+        if self.epoca.get(cliente) != epoca:
+            return "recusado: consulte o cadastro de novo"
+        self.dados.append((cliente, dado))
+        return f"gravado em {self.nome}"
+
+a, b = Celula("A"), Celula("B")
+cadastro = {"acme": (a, 1)}
+a.epoca["acme"] = 1
+
+celula, epoca = cadastro["acme"]                 # um servidor guarda isto em memória
+print(celula.gravar("acme", epoca, "pedido 1"))
+
+del a.epoca["acme"]                              # 1. a casa antiga para de aceitar
+b.dados = [d for d in a.dados if d[0] == "acme"] # 2. copia o que falta e confere
+b.epoca["acme"] = 2                              # 3. a nova passa a aceitar
+cadastro["acme"] = (b, 2)                        # 4. o cadastro aponta para ela
+
+print(celula.gravar("acme", epoca, "pedido 2"))  # o servidor atrasado
+celula, epoca = cadastro["acme"]
+print(celula.gravar("acme", epoca, "pedido 2"), "|", b.dados)
+```
+
+Entre os passos 1 e 3, ninguém grava: é a parada, de segundos, e ela é proposital. A ordem importa. Se a nova aceitasse antes de a antiga recusar, haveria duas casas.
+
+### A chave do cliente
+
+Cifrar tudo com uma chave só protege contra o roubo do disco, e quase nada além disso. O desenho usual tem duas camadas: cada cliente tem uma **chave de dados**, e ela é guardada cifrada por uma **chave principal**, que fica no cofre e nunca sai dele. Trocar a principal exige recifrar as pequenas chaves, e não os terabytes.
+
+Com a principal no cofre **do cliente**, ele ganha o poder de cortar o acesso. Combine antes, por escrito:
+
+- Revogada a chave, o serviço dele **é interrompido**. Em quanto tempo? Depende de quanto a chave de dados vive em memória: 5 minutos é uma escolha comum, e é um compromisso entre desempenho e corte.
+- O que para junto: busca, relatórios, tarefas agendadas e suporte.
+- Se ele perder a chave, os dados **se foram**. Ninguém recupera, e é essa a garantia.
+- A queda do cofre dele derruba o serviço dele, e não conta contra a sua disponibilidade.
+
+### Provar que apagou
+
+No fim do contrato, o cliente pede a exclusão. Apagar do banco é fácil. E as cópias dos últimos 90 dias, que são imutáveis **de propósito**? Há duas respostas honestas: destruir a chave daquele cliente, o que torna ilegível tudo o que foi cifrado com ela, inclusive nas cópias; ou declarar o prazo em que as cópias expiram sozinhas.
+
+A primeira só funciona se a chave por cliente existia **desde o começo** e se nada escapou dela. O índice de busca, os registros e a planilha exportada para o suporte costumam escapar. Faça a lista dos lugares onde o dado mora antes de prometer.
+
+### Cobrar pelo que isola
+
+Cada degrau custa, e precisa aparecer no preço: tabelas compartilhadas, chave própria, célula exclusiva, região exclusiva. Ofereça **degraus prontos**, com nome e valor, e não uma negociação por cliente. O pior resultado é dar a célula exclusiva como cortesia para fechar a venda: ela vai custar todo mês, por anos.
+
+### Pratique
+
+Um cliente do plano compartilhado liga: "restaurem nossos dados de ontem ao meio-dia". São 40 tabelas. O suporte já ia começar. O que você pergunta antes?
+
+<details><summary>Resposta comentada</summary>
+
+Primeiro: **quem** pede, e tem autoridade para isso? Voltar dados no tempo é um ótimo jeito de esconder uma fraude interna; exija o pedido pelo canal do administrador da conta e registre. Segundo: o que aconteceu ao meio-dia? Talvez o problema seja uma importação errada, que dá para desfazer sozinha, sem tocar no resto. Terceiro: o que foi feito **depois**? Vendas, pagamentos e notas emitidas desde ontem existem no mundo, e não só no banco. Um pagamento que já saiu não volta com a restauração. Então restaure ao lado, gere a lista de diferenças por tabela e deixe o cliente escolher. E avise que sistemas ligados ao dele, por integração, não vão voltar no tempo junto.
+
+</details>
+
+### Cartões
+
+**P:** Como restaurar os dados de um só cliente em tabelas compartilhadas?
+**R:** Restaurando a cópia ao lado, comparando só as linhas dele e deixando que ele decida sobre o que mudou depois.
+
+**P:** Ao mudar um cliente de célula, o que impede gravações na casa antiga?
+**R:** A própria célula antiga recusa, porque a época informada não vale mais. Ela para antes de a nova começar.
+
+**P:** Por que usar uma chave de dados por cliente, cifrada por uma chave principal?
+**R:** Para trocar a principal sem recifrar tudo e poder tornar ilegíveis os dados de um único cliente.
+
+**P:** O que combinar por escrito quando a chave é do cliente?
+**R:** Em quanto tempo a revogação corta o serviço, o que para junto e que perder a chave é perder os dados.
+
+## Contratos que o arquiteto precisa ler
+
+O contrato define mais a arquitetura do que muitos diagramas: o que acontece quando o serviço cai, quanto custa sair e quem paga se o uso dobrar. O jurídico confere se é legal. Quem confere se é **possível de operar** é você.
+
+### O acordo de nível de serviço não é um seguro
+
+Um acordo de 99,9% promete que, se falhar, você recebe um **crédito**. Faça a conta com um serviço de R$ 20 mil por mês:
+
+```python
+def disponibilidade(minutos_fora, dias=30):
+    return 100 * (1 - minutos_fora / (dias * 24 * 60))
+
+def credito(disp, conta, faixas=((95, 1.00), (99, 0.25), (99.9, 0.10))):
+    """faixas: abaixo de tanto por cento, devolve esta fração da conta do mês."""
+    return next((conta * f for limite, f in faixas if disp < limite), 0)
+
+for horas in (0.5, 4, 10):
+    d = disponibilidade(horas * 60)
+    print(f"{horas} h fora: {d:.2f}% | crédito R$ {credito(d, 20_000):.0f} | prejuízo R$ {horas * 50_000:.0f}")
+```
+
+Quatro horas fora custam R$ 200 mil ao negócio e rendem R$ 2 mil. O crédito mede o que o fornecedor arrisca, e não o que você perde. Leia o acordo para saber:
+
+- **Como se mede.** Por mês ou por ano? Uma hora com 30% de erros conta como fora?
+- **O que não conta.** Manutenção avisada, recursos em teste, falhas em uma zona só.
+- **Quem pede.** Quase sempre o crédito precisa ser solicitado, com prova, em um prazo.
+
+E uma regra para o que **você** vende: não prometa mais do que recebe. Com três dependências obrigatórias de 99,9%, prometer 99,95% é apostar na sorte.
+
+### Quanto comprometer
+
+Descontos por compromisso trocam preço por flexibilidade. A pergunta certa não é "qual o desconto?", e sim "por quantas horas **cada** máquina fica ligada?". Com 40% de desconto, uma máquina comprometida só compensa se rodar mais de 60% do tempo:
+
+```python
+def custo(uso_por_hora, compromisso, preco_comprometido=0.6):
+    """O comprometido se paga sempre; o que passar dele sai pelo preço cheio, que é 1."""
+    return sum(compromisso * preco_comprometido + max(0, u - compromisso) for u in uso_por_hora)
+
+# 100 máquinas em horário comercial, cinco dias por semana; 30 no resto
+semana = [100 if dia < 5 and 8 <= hora < 20 else 30 for dia in range(7) for hora in range(24)]
+
+sem = custo(semana, 0)
+for c in (0, 30, 60, 100):
+    print(f"comprometer {c}: {custo(semana, c) / sem:.0%} do preço cheio")
+```
+
+Comprometer 30 reduz a conta para 78%. Comprometer 100, "porque é o que usamos", leva a **109%**: mais caro que não ter desconto algum. O compromisso cobre o **piso**, e não o pico.
+
+Antes de assinar por três anos, pergunte o que pode encolher o uso nesse prazo: uma migração, um cliente que sai, uma troca de tecnologia. Faça compras menores e escalonadas, para que uma parte vença a cada trimestre.
+
+### Sair
+
+O custo de saída se negocia na **entrada**, quando você ainda tem o que oferecer. Quatro perguntas:
+
+1. **Os dados** saem em que formato, em quanto tempo e a que preço? Peça para testar a exportação no piloto.
+2. **Quanto tempo** o serviço continua depois do aviso? Migrar leva meses; um contrato de 30 dias não basta.
+3. **O que não sai?** Relatórios, automações e permissões configuradas lá dentro raramente têm exportação.
+4. **O que muda se o fornecedor for vendido**, dobrar o preço ou encerrar o produto?
+
+Na União Europeia, o Regulamento de Dados trata do assunto para serviços de nuvem: aviso prévio de no máximo dois meses, transição de 30 dias em regra, ao menos 30 dias para buscar os dados e, a partir de 12 de janeiro de 2027, **nenhuma cobrança** pela troca de fornecedor, inclusive pela saída dos dados. Não vale automaticamente para contratos no Brasil, mas é um ótimo ponto de partida para pedir o mesmo.
+
+Preparar a saída não é evitar tudo o que é próprio do fornecedor. É saber o preço. Se sair de um banco gerenciado custaria quatro meses de duas pessoas, escreva isso no registro de decisão e siga em frente.
+
+### Negociar sem ser vendedor
+
+- **A alternativa manda.** Quem não tem outra opção não negocia. Leve duas propostas até o fim, inclusive a de não comprar nada.
+- **Troque, não peça.** Prazo maior, pagamento adiantado e caso de sucesso público valem dinheiro para o outro lado.
+- **O preço do segundo contrato.** Peça já um teto de reajuste na renovação. O desconto de 50% no primeiro ano é uma isca se o segundo não tem limite.
+- **A unidade de cobrança** pesa mais que o preço. Por usuário, por pedido ou por GB? Simule com o seu crescimento em três anos, e com o pior mês.
+- **O calendário.** Fornecedores têm metas por trimestre. Seu prazo não deve ser conhecido, e o deles costuma ser.
+
+Quem negocia é compras. Seu papel é dizer o que é indispensável, o que é moeda de troca e o que seria um desastre operacional.
+
+### Cláusulas que viram incidente
+
+| Cláusula | Pergunta de arquiteto |
+|---|---|
+| Limite de uso | Passando dele, para, fica lento ou cobra mais? |
+| Suporte | "Resposta em 1 hora" é de uma pessoa ou de um robô? |
+| Mudança de versão | Com quanto aviso uma API é desligada? |
+| Terceiros | Quem mais recebe os nossos dados, e como avisam quando muda? |
+| Incidente de segurança | Em quantas horas nos avisam? Cabe no **nosso** prazo legal? |
+
+A última costuma passar despercebida. Um fornecedor com 72 horas para avisar pode deixar você três dias respondendo a clientes sem saber de nada. E, depois do aviso, o seu prazo para comunicar à ANPD também é curto: três dias úteis, em regra.
+
+### Pratique
+
+Um fornecedor oferece 45% de desconto por três anos, com volume mínimo igual ao uso de hoje, "que só cresce". Vocês têm 14 dias para assinar. Responda.
+
+<details><summary>Resposta comentada</summary>
+
+Os 14 dias são do **fornecedor**: costumam coincidir com o fim do trimestre dele e voltam a existir no próximo. Sobre a proposta: o mínimo igual ao uso de hoje supõe que nada vai diminuir em três anos. Liste o que pode: a otimização que está no plano, o sistema que será aposentado, o cliente que representa 20% do volume. Calcule o ponto de equilíbrio: com 45% de desconto, você perde dinheiro se usar menos de 55% do mínimo, mas já perde **liberdade** antes disso, porque toda economia de uso deixa de aparecer na conta. Contraproposta: mínimo de 60% do uso atual, por um ano, com o mesmo preço para o excedente, direito de reduzir uma vez, uso transferível entre produtos do mesmo fornecedor e teto de reajuste na renovação. Se ele aceitar rápido demais, o desconto real era maior.
+
+</details>
+
+### Cartões
+
+**P:** O que o crédito de um acordo de nível de serviço cobre?
+**R:** Uma fração da conta do fornecedor. Não cobre o prejuízo do seu negócio.
+
+**P:** Com 40% de desconto, quando vale comprometer uma máquina?
+**R:** Quando ela fica ligada mais de 60% do tempo. O compromisso deve cobrir o piso do uso.
+
+**P:** Quando negociar as condições de saída?
+**R:** Na entrada, enquanto você ainda tem o que oferecer. E teste a exportação no piloto.
+
+**P:** Por que a unidade de cobrança pesa mais que o preço?
+**R:** Ela define como a conta cresce. Um preço baixo por usuário pode ficar caro se os usuários crescerem mais que a receita.
+
+## Dados que cruzam fronteiras
+
+"Os dados podem sair do país?" A pergunta parece jurídica, mas a resposta depende de algo que só a engenharia sabe: **para onde eles já vão**. Esta aula orienta a arquitetura e não substitui orientação jurídica.
+
+### Três exigências que se confundem
+
+- **Residência**: os dados ficam guardados em certo lugar. Costuma vir do contrato ou de regra do setor.
+- **Transferência**: os dados podem ir a outro país, desde que haja uma base legal para isso.
+- **Soberania**: quem controla o serviço não está sujeito à lei de outro país. Uma região europeia de uma empresa estrangeira atende à primeira e talvez não a esta.
+
+Pergunte qual das três, e **de onde vem** a exigência: lei, contrato, regulador ou preferência. Muita célula cara foi construída para atender a uma frase que ninguém conferiu.
+
+### O que a lei costuma pedir
+
+A LGPD não obriga a guardar dados no Brasil. Ela regula a **transferência internacional**, que precisa de um dos mecanismos previstos, como país reconhecido como adequado ou cláusulas-padrão da ANPD, da Resolução 19 de 2024, usadas sem alteração.
+
+Desde janeiro de 2026, Brasil e União Europeia se reconhecem mutuamente como adequados. Entre os dois, portanto, o fluxo ficou mais simples. Isso não dispensa o resto: finalidade, segurança, contrato com quem processa e transparência continuam obrigatórios. E não vale para um terceiro país que entre no caminho. Setores como o financeiro e o de saúde têm regras próprias, a conferir caso a caso.
+
+### Acesso também é transferência
+
+O banco está em Frankfurt. O suporte, em São Paulo, abre a tela e vê o cadastro de um cliente alemão. O dado foi transferido, ainda que nada tenha sido copiado. A mesma lógica vale para quem administra o banco, para a ferramenta de erros que recebe um trecho da requisição e para o modelo de IA chamado por uma API.
+
+Por isso, o desenho de residência precisa cobrir caminhos que não aparecem no diagrama principal:
+
+- registros, rastros e ferramentas de erro;
+- cópias de segurança e a região reserva;
+- e-mail, SMS e notificações;
+- análise de dados e treinamento de modelos;
+- acesso de suporte e de plantão;
+- fornecedores dos seus fornecedores.
+
+### Achar o caminho escondido
+
+Desenhe os fluxos como um grafo e pergunte até onde cada dado **chega**, e não só para onde você o envia:
+
+```python
+from collections import deque
+
+fluxos = {
+    "app (UE)": ["banco (UE)", "erros (EUA)", "fila (UE)"],
+    "fila (UE)": ["e-mail (UE)"],
+    "e-mail (UE)": ["métricas de entrega (Índia)"],
+    "banco (UE)": ["cópias (UE)"],
+}
+permitidos = {"UE", "Brasil"}
+
+def onde(sistema):
+    return sistema[sistema.index("(") + 1:-1]
+
+caminhos, fila = {"app (UE)": ["app (UE)"]}, deque(["app (UE)"])
+while fila:
+    atual = fila.popleft()
+    for proximo in fluxos.get(atual, []):
+        if proximo not in caminhos:
+            caminhos[proximo] = caminhos[atual] + [proximo]
+            fila.append(proximo)
+
+for sistema, caminho in caminhos.items():
+    if onde(sistema) not in permitidos:
+        print("fora da lista:", " -> ".join(caminho))
+```
+
+O segundo caso é o que ninguém vê: o fornecedor de e-mail está na Europa, mas o fornecedor **dele** não está. Peça a lista de subcontratados e o aviso de mudanças, e refaça o grafo quando ela mudar.
+
+O grafo se mantém vivo se for gerado: das regras de saída da rede, das integrações cadastradas e da configuração. Um desenho feito à mão para a auditoria envelhece em um mês.
+
+### Diminuir o problema
+
+Antes de construir em outro país, veja se o dado precisa ir:
+
+1. **Não colete** o que não usa.
+2. **Separe** o que identifica do resto. O pedido viaja com um código; o nome e o endereço ficam em casa, e a tela junta os dois no fim.
+3. **Agregue**. A matriz quer vendas por cidade, e não pessoas.
+4. **Limpe na borda**: remova campos pessoais antes de enviar registros e erros. Prefira uma lista do que **pode** ir; a lista do que não pode sempre esquece um campo.
+
+Trocar o nome por um código não torna o dado anônimo: quem tem a tabela de volta identifica a pessoa, e uma combinação de cidade, idade e profissão pode bastar sem tabela nenhuma. Continua sendo dado pessoal, só que com menos risco.
+
+```mermaid
+%% O que identifica fica no país. Para fora vai só o código, e a tela junta os dois no fim.
+flowchart TD
+  C([Pessoa]) --> A[Aplicação no país]
+  A --> P[(Nome, documento, endereço)]
+  A -->|código e valores| G[(Pedidos, em outra região)]
+  G -->|somas por cidade| M[Painel da matriz]
+```
+
+### Transformar em regra que se verifica
+
+"Dados europeus ficam na Europa" é uma frase. Uma regra é: *a conta europeia não cria recursos fora destas duas regiões; a saída de rede só alcança estes destinos; o acesso de fora exige aprovação, dura uma hora e fica gravado*. Cada parte tem um controle e uma **evidência** automática. Na auditoria, você mostra a configuração e o registro, e não um documento de intenções.
+
+### Pratique
+
+Um hospital quer que "nenhum dado de paciente saia do Brasil". Você usa uma região em São Paulo, uma ferramenta de erros nos Estados Unidos e um plantão que inclui uma pessoa em Portugal. O que muda?
+
+<details><summary>Resposta comentada</summary>
+
+Comece por **de onde vem** a frase: norma do setor, política do hospital ou cautela? Isso define se há espaço para conversa. Tomando-a ao pé da letra, (1) a ferramenta de erros precisa sair ou passar a receber só o que está em uma lista permitida, sem corpo de requisição. Confira o histórico: provavelmente já há dados de paciente lá, e isso é um assunto a tratar hoje, e não no fim do projeto. (2) O plantão em Portugal pode ver painéis e reiniciar serviços, mas não abrir dados. Se um incidente exigir, há acesso aprovado, com prazo e gravação, por alguém **no Brasil**. (3) Confirme as cópias, a região reserva e o suporte do provedor de nuvem. (4) Cuidado com o próprio texto do contrato: "nenhum dado" inclui o endereço de rede de quem acessa? Proponha uma definição, com lista de campos. Prometer o absoluto e descobrir a exceção depois é o pior dos resultados.
+
+</details>
+
+### Cartões
+
+**P:** Qual a diferença entre residência, transferência e soberania de dados?
+**R:** Onde ficam guardados; em que condições podem ir a outro país; e a lei de que país alcança quem os controla.
+
+**P:** Um suporte no Brasil que abre dados guardados na Europa transfere dados?
+**R:** Sim. O acesso a distância conta, mesmo sem copiar nada.
+
+**P:** Por que olhar os fornecedores dos fornecedores?
+**R:** O dado segue adiante por eles, e pode chegar a um país que ninguém aprovou.
+
+**P:** Trocar o nome por um código torna o dado anônimo?
+**R:** Não. Reduz o risco, mas quem tem a tabela, ou outros campos, ainda pode identificar a pessoa.
+
+## Proposta resolvida: o cliente do outro lado do oceano
+
+Uma decisão que junta regiões, contas, isolamento, contrato e fronteiras. Empresa e números são **fictícios**. Leia o pedido, escreva a sua recomendação em uma página e só então compare.
+
+### O pedido
+
+Uma empresa brasileira vende um sistema de folha e benefícios para 800 clientes, em tabelas compartilhadas, em São Paulo. Fatura R$ 15 milhões por ano. Um banco alemão, com 9 mil funcionários, quer contratar por R$ 2,4 milhões anuais. As exigências:
+
+1. Dados na União Europeia.
+2. Disponibilidade de 99,95%.
+3. Chave de cifra sob controle do banco.
+4. Plano de saída documentado.
+5. Começar em seis meses.
+
+O time comercial já prometeu "duas regiões ativas, com réplica completa".
+
+### O que a descoberta mostrou
+
+- A primeira exigência vem da **política interna** do banco, e não da lei: entre Brasil e União Europeia há reconhecimento mútuo. Não adianta discutir a lei; o comitê de risco não abre exceção.
+- 99,95% são 22 minutos por mês. O histórico em São Paulo é de 99,93%. As quedas foram três, **todas** por publicação ruim, e nenhuma por falha do provedor.
+- Ninguém no banco pediu duas regiões ativas. A frase nasceu em uma reunião de vendas.
+- O sistema nunca foi instalado do zero. A última pessoa que sabia fazer isso saiu em 2023.
+- O suporte e o plantão ficam todos no Brasil.
+
+A terceira e a quarta mudam a proposta: uma tira trabalho, e a outra acrescenta.
+
+### As opções
+
+| Opção | Implantação | Por mês | Atende? |
+|---|---|---|---|
+| A. Atender de São Paulo | R$ 150 mil | R$ 10 mil | Não: falha na exigência 1 |
+| B. Uma célula na Europa, só para o banco | R$ 900 mil | R$ 70 mil | Sim |
+| C. Duas regiões ativas, com réplica total | R$ 3,5 milhões | R$ 160 mil | Sim, e copia para a Europa dados de 800 clientes que não pediram isso |
+
+A opção C resolve um problema que ninguém tem e **cria** outro: dados de brasileiros em mais um país, sem finalidade.
+
+### A recomendação
+
+Uma célula na Europa, com o mesmo código e o mesmo calendário de publicação de São Paulo, em conta de nuvem separada.
+
+```mermaid
+%% Duas células iguais e independentes. Só o cadastro de clientes e o caminho de publicação são comuns.
+flowchart TD
+  D[Publicação única] --> S[Célula São Paulo]
+  D --> E[Célula Frankfurt]
+  R{{Cadastro de clientes}} --> S
+  R --> E
+  S --> BS[(800 clientes)]
+  E --> BE[(Banco alemão)]
+```
+
+Como cada exigência é atendida:
+
+- **Dados na Europa**: a conta só permite duas regiões europeias. A região reserva também fica lá.
+- **99,95%**: três zonas e, principalmente, publicação que começa pela **outra** célula e volta sozinha. É onde estavam as quedas.
+- **Chave**: camada dupla, com corte em até cinco minutos. O contrato diz que revogar para o serviço e não conta como indisponibilidade.
+- **Saída**: exportação completa em formato aberto, testada **antes** da assinatura, e seis meses de serviço após o aviso.
+- **Suporte**: acesso do Brasil só com aprovação, prazo e gravação. O banco precisa aceitar isso por escrito, ou a proposta muda de preço.
+
+### O dinheiro
+
+A receita é de R$ 200 mil por mês. O que decide não é o custo da célula, e sim **quando** o banco começa a pagar:
+
+```python
+def meses_para_pagar(implantacao, mensal, atraso=0, receita=200):
+    """Em milhares de reais. Durante o atraso, a célula já custa e ninguém paga."""
+    saldo, mes = -implantacao, 0
+    while saldo < 0:
+        mes += 1
+        saldo += (receita if mes > atraso else 0) - mensal
+        if mes > 120:
+            return None
+    return mes
+
+for nome, implantacao, mensal in (("B, célula", 900, 70), ("C, duas ativas", 3500, 160)):
+    print(nome, {f"atraso de {a} meses": meses_para_pagar(implantacao, mensal, a) for a in (0, 6, 12)})
+```
+
+A célula se paga em **7 meses**; com um ano de atraso, em 26. As duas regiões ativas levam **88 meses** sem atraso nenhum. Um contrato de três anos nunca as pagaria.
+
+O risco maior está fora da planilha: um só cliente sustenta a célula. Peça prazo mínimo de 24 meses. E a segunda venda na Europa custa quase nada, porque a célula já existe: é aí que o investimento deixa de ser um favor a um cliente e vira um **mercado**.
+
+### As fases
+
+1. **Fase 0, seis semanas, R$ 90 mil.** Criar uma célula completa do zero, por código, e apagá-la. Continuar se a segunda tentativa levar menos de um dia, sem passo manual. Em paralelo, o banco testa a exportação com dados fictícios.
+2. **Fase 1, três meses.** Célula na Europa, chave do cliente, publicação em ondas, acesso controlado do suporte.
+3. **Fase 2, seis semanas.** Migração dos dados, um fechamento de folha em paralelo, virada.
+
+A soma dá seis meses, **sem folga**. Diga isso agora, e proponha que o contrato comece pela fase 0, paga pelo banco, com o restante condicionado ao resultado dela.
+
+### O que dizer ao comercial
+
+A promessa das duas regiões ativas precisa ser desfeita antes da proposta, e não descoberta no meio. Não diga "não dá". Diga o que o cliente ganha: *vocês pediram dados na Europa e 99,95%; esta é a forma mais simples de garantir as duas coisas, e a mais simples é a que falha menos*.
+
+### O que levar
+
+- Cada exigência tem uma **origem**. A mais cara das cinco não estava na lista do cliente.
+- O histórico de quedas apontou para publicação, e não para região. O remédio seguiu a causa.
+- A fase 0 testa a maior incerteza, que não é a Alemanha: é ninguém saber instalar o próprio sistema.
+- A conta incluiu o atraso, e não só o custo.
+
+### Pratique
+
+Na última reunião, o banco pede: "queremos que a nossa célula fique uma versão atrás, para outros descobrirem os defeitos primeiro". Aceita?
+
+<details><summary>Resposta comentada</summary>
+
+O desejo é razoável, e a forma pedida é perigosa. "Uma versão atrás" para sempre quer dizer que correções de segurança também chegam atrasadas e que toda versão precisa conviver com a anterior por tempo indefinido. Descubra o que ele quer evitar: ser o primeiro a ver um defeito. Isso você **já oferece**: a publicação começa por São Paulo, com 800 clientes, e chega à célula dele depois de, digamos, 48 horas sem problemas. Ponha esse intervalo no contrato, com duas exceções: correção de segurança sai no mesmo dia, e nenhuma célula fica mais de duas semanas atrás. Se ele quiser escolher a data de cada atualização, a resposta é não, e com o motivo: em um ano haveria dois produtos, e o dele seria o que ninguém testa.
+
+</details>
+
+### Cartões
+
+**P:** Por que perguntar a origem de cada exigência do cliente?
+**R:** Lei, política interna e frase de reunião têm pesos diferentes. A mais cara pode não ter sido pedida por ninguém.
+
+**P:** O que a primeira fase deve provar ao abrir uma segunda célula?
+**R:** Que o sistema pode ser criado do zero, por código, em menos de um dia e sem passo manual.
+
+**P:** Que premissa financeira mais pesa em uma célula para um só cliente?
+**R:** A data em que ele começa a pagar. Durante o atraso, a célula já custa todo mês.
+
+**P:** O que responder a um cliente que quer ficar uma versão atrás?
+**R:** Oferecer um intervalo curto após a primeira célula, com exceção para segurança e um limite máximo de atraso.

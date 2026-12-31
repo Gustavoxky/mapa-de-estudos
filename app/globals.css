@@ -89,7 +89,7 @@ body > footer { padding: 0 16px 32px; text-align: center; color: var(--suave); f
 .estacoes li:only-child::before { display: none; }
 .estacoes li::after { content: ""; position: absolute; left: 0; top: calc(50% - 8px); width: 16px; height: 16px; border: 2px solid var(--cor); border-radius: 50%; background: var(--fundo); pointer-events: none; }
 .estacoes li.feita::after { background: var(--cor); }
-.estacoes a { display: flex; align-items: center; min-height: 44px; padding: 7px 12px 7px 32px; border-radius: 8px; color: var(--texto); line-height: 1.35; text-decoration: none; }
+.estacoes a { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; min-height: 44px; padding: 7px 12px 7px 32px; border-radius: 8px; color: var(--texto); line-height: 1.35; text-decoration: none; }
 .estacoes a:hover { background: var(--realce); }
 .estacoes .feita a { color: var(--suave); }
 
@@ -245,7 +245,7 @@ body:has(.tocador) { padding-bottom: 130px; }
 .trilho span { color: var(--suave); }
 .exercicio > .trilho:last-child { margin-top: 32px; }
 .exercicios h2 { margin: 36px 0 10px; }
-.exercicios small { color: var(--suave); font: 400 15px var(--f-leitura), sans-serif; }
+.exercicios small, .estacoes small { color: var(--suave); font: 400 15px var(--f-leitura), sans-serif; }
 .praticar { margin-top: 44px; }
 .praticar .exercicios h2, .praticar h2 { margin: 0 0 10px; font-size: 25px; }
 .feito { margin: 18px 0 0; padding: 12px 16px; border-left: 3px solid var(--cor); background: var(--painel); }
@@ -268,5 +268,4 @@ p .traducao::after { content: ")"; }
 .falar { display: flex; gap: 10px; }
 .falar button { margin: 14px 0 4px; padding: 6px 14px; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); font-size: 15.5px; }
 .falar button:hover { border-color: var(--cor); }
-.exercicios .estacoes a { flex-wrap: wrap; gap: 0 10px; }
 @media (max-width: 480px) { body > header nav { gap: 15px; font-size: 16px; } }

@@ -21,6 +21,8 @@ npm run build && npm run test:e2e   # navegador, contra o build; usa o Google Ch
 | `pesquisa/` | O experimento usado na trilha de Pesquisa e criação |
 | `laboratorios/` | Exercícios em Python, que rodam na sua máquina e não vão para o site |
 
+O campo `revisao`, em `conteudo/trilhas.json`, diz quantas das primeiras aulas aparecem como revisão opcional.
+
 **Aulas novas entram no fim do arquivo.** O progresso é salvo pela posição (`engenharia-3`), então inserir no meio troca o que já foi concluído.
 
 **Sandbox.** Todo bloco `python` ou `sql` ganha o botão "Executar e editar" e aparece na página `/sandbox`. Se ele não roda sozinho, escreva ` ```python trecho`. Se ele não mostra nada, ponha logo depois um bloco ` ```python saida` com as linhas que imprimem o resultado: elas só aparecem no sandbox. Python (Pyodide) e PostgreSQL (PGlite) executam no navegador, em um worker sem acesso à internet (a política em `app/layout.tsx` bloqueia); `sandbox/preparar.mjs` copia os motores para `public/` antes de `dev` e `build`. As tabelas dos exemplos ficam em `public/sandbox/base.sql`.

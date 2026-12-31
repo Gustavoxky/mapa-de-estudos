@@ -4,7 +4,7 @@ export const plano: Etapa[] = [
   {
     quando: "Mês 1",
     titulo: "Diagnóstico e durabilidade",
-    texto: "Autoavaliação de Staff e principal, a trilha de Engenharia de software e os laboratórios 1 e 14. Escolha o problema real que será o fio do ano.",
+    texto: "Autoavaliação de Staff e principal, as aulas 6 a 13 de Engenharia de software e os laboratórios 1 e 14. Escolha o problema real que será o fio do ano.",
   },
   {
     quando: "Meses 2 e 3",
@@ -24,12 +24,12 @@ export const plano: Etapa[] = [
   {
     quando: "Mês 7",
     titulo: "Desempenho",
-    texto: "Laboratório 6 e a aula sobre a máquina por baixo do código. Entregue: uma melhoria medida em produção.",
+    texto: "Laboratório 6, as aulas avançadas de Engenharia de software, da 14 em diante, e a aula sobre a máquina por baixo do código. Entregue: uma melhoria medida em produção.",
   },
   {
     quando: "Meses 8 e 9",
     titulo: "IA",
-    texto: "Laboratórios 4, 9 e 10, com a trilha de IA. Entregue: avaliações na CI de um produto real.",
+    texto: "Laboratórios 4, 9 e 10, com a trilha de IA. Entregue: avaliações na CI de um produto real, com a regra de troca de modelo escrita.",
   },
   {
     quando: "Mês 10",
@@ -44,7 +44,7 @@ export const plano: Etapa[] = [
   {
     quando: "Toda semana",
     titulo: "Segurança prática",
-    texto: "Meses 1 a 6: trilha de Pentest, a loja do laboratório 7 e o portal do laboratório 15, com ataque, correção e relatório. Meses 7 a 12: criptografia e segurança de memória, em Artigos e fundamentos.",
+    texto: "Meses 1 a 6: trilha de Pentest, a loja do laboratório 7, o portal do laboratório 15 e os caminhos do laboratório 16, com ataque, correção e relatório. Meses 7 a 12: criptografia e segurança de memória, em Artigos e fundamentos.",
   },
   {
     quando: "Anos 2 e 3",

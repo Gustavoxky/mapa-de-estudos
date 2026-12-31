@@ -1140,3 +1140,724 @@ O agente achou o caminho mais fácil para "resolver": **oferecer reembolso**. Ca
 
 **P:** O que comparar ao avaliar um agente que age?
 **R:** O estado final dos sistemas com o estado esperado, e não o texto da resposta.
+
+## Avaliação que sustenta decisão
+
+Daqui até o fim da trilha, o nível é **avançado**: sistemas de IA que já têm usuários, contas a pagar e gente que decide com base nos seus números. A aula Avaliar sistemas de IA mostrou como começar. Esta trata da pergunta seguinte: *este resultado autoriza trocar o modelo?*
+
+### Decida antes o tamanho da diferença
+
+Quantos casos bastam? Depende da menor diferença que mudaria a sua decisão. Se três pontos a mais não justificam o dobro do custo, não gaste para detectar três pontos.
+
+Quando as duas versões respondem aos **mesmos** casos, só contam aqueles em que elas discordam. Por isso a comparação pareada precisa de muito menos:
+
+```python
+from math import ceil
+
+Z = 1.96 + 0.84          # 5% de alarme falso, 80% de chance de perceber a diferença
+
+def separados(acerto, diferenca):
+    """Casos em CADA versão, com perguntas diferentes para cada uma."""
+    return ceil(Z**2 * 2 * acerto * (1 - acerto) / diferenca**2)
+
+def pareados(discordam, diferenca):
+    """Casos no total, com as duas versões respondendo às mesmas perguntas."""
+    return ceil(Z**2 * (discordam - diferenca**2) / diferenca**2)
+
+for d in (0.10, 0.05, 0.03, 0.01):
+    print(f"{d:.0%}: separados {separados(0.8, d)} por versão | pareados {pareados(0.10, d)}")
+```
+
+Com 100 casos, você enxerga diferenças de cerca de dez pontos. Um ponto exige milhares, e quase nenhum time tem isso. A conclusão honesta costuma ser: *não sabemos distinguir as duas; escolha a mais barata*.
+
+### Casos parecidos valem menos
+
+Quatrocentas perguntas sobre quarenta documentos não são quatrocentas evidências. Se um documento foi mal extraído, as dez perguntas dele erram **juntas**. A incerteza real está mais perto da de quarenta casos:
+
+```python
+import random
+r = random.Random(3)
+
+# 40 documentos, 10 perguntas cada; alguns documentos são bem lidos, outros não
+docs = []
+for _ in range(40):
+    p = r.choice([0.98, 0.95, 0.90, 0.35])
+    docs.append([r.random() < p for _ in range(10)])
+
+def largura(grupos, vezes=2000):
+    """Sorteia de novo os GRUPOS inteiros e mede quanto a média balança."""
+    medias = []
+    for _ in range(vezes):
+        s = r.choices(grupos, k=len(grupos))
+        medias.append(sum(map(sum, s)) / sum(map(len, s)))
+    medias.sort()
+    return (medias[int(vezes * .975)] - medias[int(vezes * .025)]) / 2
+
+soltas = [[x] for d in docs for x in d]
+print(f"média {sum(map(sum, docs)) / 400:.1%}")
+print(f"fingindo que são independentes: ± {largura(soltas):.1%}")
+print(f"sorteando documentos inteiros:  ± {largura(docs):.1%}")
+```
+
+O mesmo vale para vários turnos de uma conversa e para repetições do mesmo caso. Sorteie o que é de fato independente: o documento, o cliente, a conversa.
+
+### Descontar o erro do juiz
+
+Um modelo juiz aprova 90% das respostas. A qualidade é 90%? Só se ele não errasse. Meça, contra pessoas, duas taxas: quantas respostas **boas** ele aprova e quantas **ruins** ele também aprova. Então desconte:
+
+```
+aprovadas = verdadeira × aprova_boas + (1 − verdadeira) × aprova_ruins
+verdadeira = (aprovadas − aprova_ruins) ÷ (aprova_boas − aprova_ruins)
+```
+
+```python
+def verdadeira(aprovadas, aprova_boas, aprova_ruins):
+    return (aprovadas - aprova_ruins) / (aprova_boas - aprova_ruins)
+
+for antes, depois in [(0.90, 0.80)]:
+    a, d = (verdadeira(x, 0.95, 0.30) for x in (antes, depois))
+    print(f"o juiz viu cair {antes - depois:.0%}; a queda real foi de {a - d:.0%} ({a:.0%} para {d:.0%})")
+```
+
+Um juiz tolerante **encolhe** as diferenças, para melhor e para pior. Se ele aprova ruins quase tanto quanto aprova boas, a divisão explode: é a conta avisando que o juiz não mede nada.
+
+E o juiz também é um modelo. Se você o atualizar junto com o sistema, não saberá qual dos dois mudou. Congele a versão do juiz e, ao trocá-lo, avalie de novo as respostas **antigas**.
+
+### Duas coleções, dois propósitos
+
+- **Regressão**: o que já funciona e não pode quebrar. Espera-se perto de 100%. Uma falha bloqueia a publicação.
+- **Capacidade**: o que ainda não funciona bem. Começa em 30 ou 40%, e mostra progresso.
+
+Misturar as duas produz um número que sobe quando uma coisa importante quebra e três irrelevantes melhoram. Quando um caso de capacidade passa a acertar sempre, mude-o de coleção.
+
+### A regra escrita antes
+
+Escreva a regra **antes** de ver o resultado, com quatro linhas:
+
+1. O que precisa melhorar, e quanto.
+2. O que não pode piorar, por **grupo**: idioma, tipo de cliente, assunto delicado.
+3. As falhas que vetam, mesmo que seja uma só. Revelar dado de outro cliente não entra em média.
+4. O que acontece em caso de empate.
+
+Sobre a terceira linha, um lembrete: zero falhas em 300 casos não prova que a taxa é zero. Prova, com 95% de confiança, que ela está abaixo de cerca de **1%**, que é três dividido por 300. Com 100 mil usos por mês, ainda cabem mil.
+
+### Pratique
+
+O time testou 12 versões de uma instrução nos mesmos 150 casos. A melhor acertou 87%, e a atual, 82%. Pedem a sua aprovação para publicar. O que você responde?
+
+<details><summary>Resposta comentada</summary>
+
+Que a melhor de doze quase sempre parece boa. Se as doze fossem **iguais**, o acaso ainda espalharia as notas por vários pontos, e a primeira colocada seria a mais sortuda. Além disso, com 150 casos, cinco pontos estão no limite do que se consegue ver. O caminho barato: rode só as duas, a atual e a vencedora, em casos que ninguém usou para escolher. Se a vantagem sobreviver, publique; se encolher para um ponto, a decisão passa a ser por custo e simplicidade. Aproveite e leia os casos em que a vencedora **piorou**: se forem todos de um mesmo tipo, a média escondeu uma troca que o negócio talvez não aceite. Para a próxima rodada, combine duas partes desde o início: uma para escolher à vontade e outra, trancada, para confirmar.
+
+</details>
+
+### Cartões
+
+**P:** Por que comparar duas versões nos mesmos casos exige menos casos?
+**R:** Só importam aqueles em que elas discordam. A dificuldade comum a ambas se cancela.
+
+**P:** O que muda quando várias perguntas vêm do mesmo documento?
+**R:** Elas erram juntas. A incerteza deve ser calculada sorteando documentos inteiros, e fica maior.
+
+**P:** O que um juiz tolerante faz com a diferença entre duas versões?
+**R:** Encolhe. É preciso descontar a taxa com que ele aprova respostas ruins.
+
+**P:** Zero falhas em 300 casos garante o quê?
+**R:** Que a taxa está abaixo de cerca de 1%, com 95% de confiança. Não que seja zero.
+
+## Busca que falha em silêncio
+
+Quando um banco de dados falha, aparece um erro. Quando a busca de um assistente falha, aparece uma resposta **bem escrita** com base no documento errado. Ninguém é avisado. Esta aula percorre os defeitos que só surgem depois do lançamento.
+
+### O filtro no lugar errado
+
+A permissão precisa ser aplicada **dentro** da busca. Muita gente sabe disso por segurança. Há também um motivo de qualidade: filtrar depois joga fora o que coube na lista e não procura o resto.
+
+```python
+import random
+r = random.Random(1)
+
+# 10 mil trechos; a pessoa pode ver 2% deles. Nota maior é melhor.
+trechos = [(r.random(), r.random() < 0.02) for _ in range(10_000)]
+
+def filtrar_depois(k):
+    melhores = sorted(trechos, reverse=True)[:k]
+    return [t for t in melhores if t[1]]
+
+def filtrar_dentro(k):
+    return sorted((t for t in trechos if t[1]), reverse=True)[:k]
+
+for k in (5, 50, 200):
+    print(f"pedindo {k}: depois devolve {len(filtrar_depois(k))}, dentro devolve {len(filtrar_dentro(k))}")
+```
+
+O sintoma engana: administradores, que veem tudo, acham o assistente ótimo. Quem tem pouco acesso recebe "não encontrei". E quem testa costuma ser administrador. Avalie com **perfis** reais, e não com a sua conta.
+
+Os índices vetoriais aproximados têm uma versão sutil do mesmo problema. Eles caminham por vizinhos parecidos, e um filtro muito restritivo pode fazer a caminhada terminar sem achar o que existe. Confira o que o seu banco faz e compare, em uma amostra, com a busca **exata**, que lê tudo. Abaixo de alguns milhares de trechos permitidos, a exata costuma bastar.
+
+### A permissão que envelhece
+
+O índice guarda uma cópia de quem pode ver cada documento. Alguém sai do projeto às 10h; a cópia é refeita à noite. Durante o dia, a pessoa pergunta, e o assistente responde.
+
+O arranjo que funciona em duas camadas: o índice filtra, com a cópia, para ser rápido; antes de enviar ao modelo, os **poucos** trechos escolhidos são conferidos na origem. São cinco consultas, e não dez mil. Se a origem não responder, o trecho fica de fora.
+
+### Um índice, dois idiomas
+
+Vetores só podem ser comparados se saíram do **mesmo** modelo. Troque o modelo e as distâncias entre antigos e novos perdem o sentido, sem erro algum quando o tamanho é igual. Regras:
+
+- Grave em cada trecho a versão do modelo, do divisor e do extrator.
+- Para trocar, construa um índice **novo** ao lado, compare os dois nas suas perguntas e vire a chave de uma vez.
+- Guarde o antigo até ter certeza. Voltar atrás precisa levar segundos, e não uma noite.
+
+### O que sumiu e o que sobrou
+
+```mermaid
+%% A conferência compara a origem com o índice. A fila de eventos sozinha sempre perde alguma coisa.
+flowchart TD
+  O[(Documentos de origem)] -->|evento de mudança| P[Extrair, dividir, vetorizar]
+  P --> I[(Índice)]
+  O --> C{{Conferência diária}}
+  I --> C
+  C -->|falta ou está velho| R[Refazer]
+  C -->|sobrou| A[Apagar]
+```
+
+Eventos se perdem. O documento apagado na origem continua respondendo perguntas, e o contrato revogado segue sendo citado. Uma **conferência** diária compara as duas listas: o que falta, o que está velho e o que sobrou. Publique os três números. "Quantos documentos têm mais de 24 horas de atraso" é um alarme melhor do que qualquer nota de qualidade.
+
+### Descobrir onde se perde
+
+"O assistente acerta 68%" não diz o que consertar. Marque, para cada pergunta, até onde o trecho certo **chegou**:
+
+```python
+from collections import Counter
+
+ETAPAS = ["indexado", "entre os 50 da busca", "entre os 5 do reordenador", "resposta correta"]
+# até que etapa cada uma das 200 perguntas sobreviveu (4 = até o fim)
+chegou = [4] * 136 + [3] * 14 + [2] * 9 + [1] * 13 + [0] * 28
+
+vivos = len(chegou)
+for i, etapa in enumerate(ETAPAS):
+    passaram = sum(c > i for c in chegou)
+    print(f"{etapa}: {passaram} de {vivos}  (perdeu {vivos - passaram})")
+    vivos = passaram
+```
+
+A maior perda está antes de qualquer IA: 28 perguntas dependem de um trecho que **nem está no índice**. Trocar o modelo de vetores, a sugestão que sempre aparece primeiro, mexeria nas 13 da segunda linha. Refaça a tabela depois de cada conserto, porque o gargalo anda.
+
+### Sinais de produção
+
+Sem gabarito, ainda dá para perceber:
+
+- A proporção de perguntas sem nenhum trecho acima do mínimo, **por perfil** de acesso.
+- Documentos que nunca aparecem em resposta alguma. Ou ninguém precisa deles, ou estão quebrados.
+- Um mesmo trecho em respostas demais: costuma ser um rodapé ou um índice que se parece com tudo.
+- Perguntas refeitas em menos de um minuto, com outras palavras.
+
+### Pratique
+
+O jurídico reclama: o assistente cita a política de viagens de 2023, embora a de 2026 esteja no índice. A busca devolve as duas, e a antiga vem primeiro. A equipe propõe instruir o modelo a "preferir o documento mais recente". Avalie.
+
+<details><summary>Resposta comentada</summary>
+
+Pode reduzir o sintoma e deixa a causa. O modelo só prefere o recente se os **dois** estiverem entre os cinco, com a data visível, e em algum dia só o antigo estará. A pergunta certa é: por que uma política revogada pode ser encontrada? Falta ao índice o conceito de **vigência**: cada documento precisa de início, fim e de qual ele substitui, e a busca filtra pelos vigentes, como filtra pela permissão. Isso exige que alguém seja dono dessa informação na origem, que é a parte difícil e não técnica. Tenha cuidado com o oposto: ordenar tudo por data faria um comunicado de ontem vencer a política. E não apague as antigas: "qual era a regra em maio de 2024?" é uma pergunta legítima, sobretudo do jurídico. Ela só precisa ser pedida explicitamente. Por fim, transforme a reclamação em caso de teste, com a política antiga como resposta **proibida**.
+
+</details>
+
+### Cartões
+
+**P:** Além da segurança, por que filtrar permissão dentro da busca?
+**R:** Filtrar depois descarta os trechos escolhidos sem procurar outros. Quem tem pouco acesso fica sem resposta.
+
+**P:** Como lidar com a cópia desatualizada das permissões no índice?
+**R:** Usar a cópia para filtrar e conferir na origem só os poucos trechos que irão ao modelo.
+
+**P:** Como trocar o modelo de vetores com segurança?
+**R:** Construir um índice novo ao lado, comparar nas suas perguntas e virar a chave de uma vez. Vetores de modelos diferentes não se comparam.
+
+**P:** Como saber qual parte de um RAG consertar?
+**R:** Marcar até que etapa o trecho certo chegou em cada pergunta e atacar a maior perda.
+
+## Agentes de longa duração
+
+Um agente que responde em dez segundos pode recomeçar do zero se algo falhar. Um que trabalha por quarenta minutos, chama sistemas e espera uma aprovação até amanhã, não pode. Ele deixa de ser uma chamada e vira um **processo**, com os problemas de qualquer processo distribuído e mais um: quem decide os passos não repete a mesma decisão duas vezes.
+
+### O diário
+
+Grave cada fato antes de agir sobre ele. Ao retomar, o programa relê o diário e só executa o que falta:
+
+```python
+class Queda(Exception): ...
+
+def rodar(modelo, ferramentas, diario, cair_em=None):
+    """diario: lista que sobrevive à queda. Cada item: ('decisao', d) ou ('resultado', r)."""
+    lidos, passo = list(diario), 0
+    historico = []
+    def registrar(tipo, produzir):
+        nonlocal passo
+        if passo < len(lidos):
+            valor = lidos[passo][1]                 # já aconteceu: não refaz
+        else:
+            valor = produzir()
+            if passo == cair_em:
+                raise Queda()                       # caiu DEPOIS de agir, ANTES de anotar
+            diario.append((tipo, valor))
+        passo += 1
+        return valor
+    while True:
+        d = registrar("decisao", lambda: modelo(historico))
+        if d[0] == "fim":
+            return d[1]
+        chave = f"tarefa-7/passo-{passo}"
+        r = registrar("resultado", lambda: ferramentas[d[0]](d[1], chave))
+        historico.append((d, r))
+
+pagos = {}
+def pagar(valor, chave):
+    print("  pedido de pagamento", valor, chave, "(repetido)" if chave in pagos else "")
+    return pagos.setdefault(chave, valor)
+
+def modelo(h):
+    print("  modelo consultado")
+    return ("pagar", 90) if not h else ("fim", "pago")
+
+diario = []
+try:
+    rodar(modelo, {"pagar": pagar}, diario, cair_em=1)
+except Queda:
+    print("caiu; no diário:", diario)
+print(rodar(modelo, {"pagar": pagar}, diario), "| total pago:", sum(pagos.values()))
+```
+
+Veja o que aconteceu. O pagamento saiu, o processo caiu antes de anotar, e na volta foi pedido **de novo**. O que evitou pagar duas vezes foi a chave, igual nas duas vezes, porque vem da tarefa e do passo.
+
+A decisão do modelo também está no diário, e isso é essencial. Se ele fosse consultado outra vez, poderia escolher 95 em vez de 90, e a mesma chave passaria a significar outra coisa.
+
+### Quando não há chave
+
+Muitos sistemas não aceitam chave de repetição. Então a queda no meio deixa um estado **desconhecido**. Classifique cada ferramenta ao cadastrá-la:
+
+- **Leitura**: repita à vontade.
+- **Escrita repetível**: aceita chave, ou define um valor final, como "situação igual a cancelado". Repita.
+- **Escrita que se consulta**: antes de repetir, procure se já foi feita.
+- **Sem volta e sem consulta**: pare e chame uma pessoa. Enviar um e-mail costuma ser assim.
+
+A tentação é deixar o modelo decidir se repete. Não deixe: essa é uma regra do sistema, e ele não tem como saber o que houve.
+
+### O orçamento
+
+Limite de passos é pouco. Um agente pode gastar muito em cinco passos. Use quatro limites, conferidos **antes** de cada um: dinheiro, tempo, passos e ações de escrita. Dois detalhes:
+
+- Reserve uma parte para o fim. Ao chegar a 80%, avise o modelo para concluir com o que tem. Um corte seco em 100% joga fora todo o trabalho.
+- Detecte a **falta de avanço**: a mesma ferramenta, com os mesmos argumentos e o mesmo resultado, três vezes. É mais útil que qualquer teto.
+
+Subagentes gastam do orçamento de quem os criou, e não de um próprio. Sem isso, a conta multiplica sem ninguém ver.
+
+### A aprovação que chega amanhã
+
+```mermaid
+%% Entre propor e executar podem passar horas. O mundo muda, e por isso há uma conferência no fim.
+sequenceDiagram
+  participant A as Agente
+  participant S as Sistema
+  participant P as Pessoa
+  A->>S: proponho reembolso de 90
+  S->>S: grava a proposta e libera o processo
+  S->>P: mostra o que será feito
+  P-->>S: aprova, no dia seguinte
+  S->>S: a proposta ainda vale?
+  S->>A: executado, ou o motivo de não ter sido
+```
+
+O processo não fica ligado esperando. Ele grava e termina; a resposta da pessoa o acorda. Ao acordar, três conferências: a aprovação é **desta** proposta, com estes valores? Está no prazo? O estado ainda é o mesmo que a pessoa viu? Se o pedido foi cancelado durante a noite, a aprovação caducou.
+
+Cuidado com o cansaço: quem aprova quarenta pedidos por dia aprova sem ler. Meça quantos são recusados. Se nenhum foi em um mês, ou a regra pode virar automática, ou ninguém está olhando.
+
+### Lembrar sem carregar tudo
+
+Depois de cem passos, o histórico não cabe ou custa caro. Resumir perde coisas, e quase sempre as mesmas: restrições ditas uma vez, no começo. Separe:
+
+- O **objetivo e as restrições** ficam fora do resumo e voltam inteiros a cada passo.
+- O **estado** do trabalho mora em um arquivo ou tabela que o agente lê e atualiza, e não na conversa.
+- Resultados grandes ficam guardados, com um identificador para buscar de novo.
+
+### Publicar com tarefas no meio
+
+Você publicou uma versão nova, com uma ferramenta renomeada, e há 300 tarefas pela metade. Cada tarefa precisa saber com que versão **começou**. O mais simples é terminar as antigas na versão antiga; o mais trabalhoso é migrar o diário. Descobrir isso no dia da publicação é o pior dos caminhos.
+
+### Pratique
+
+Um agente de compras pesquisa preços, monta o pedido, espera aprovação e compra. Em um mês, houve três compras em dobro. O registro mostra que o fornecedor demorou mais de 30 segundos, a ferramenta devolveu "erro: tempo esgotado" e o agente "tentou outro caminho". Diagnostique e corrija.
+
+<details><summary>Resposta comentada</summary>
+
+O modelo fez o que se espera: leu "erro" e tentou de novo. A mentira está na ferramenta. Tempo esgotado não é erro: é **não sei**. A compra pode ter sido feita. A correção principal é a ferramenta ter três respostas, e não duas: feito, não feito e desconhecido. No desconhecido, o próprio código consulta o fornecedor pela referência do pedido, espera e consulta de novo; o modelo só volta a participar quando houver certeza, ou uma pessoa é chamada. A segunda correção é enviar uma chave por **pedido aprovado**, e não por tentativa, se o fornecedor aceitar. A terceira é a aprovação valer para **uma** compra: consumida no início, a segunda tentativa não teria autorização. Instruir o modelo a "não comprar duas vezes" é a correção que todos sugerem e a única que não garante nada. E antes de encerrar, procure compras em dobro nos meses anteriores.
+
+</details>
+
+### Cartões
+
+**P:** Por que gravar no diário também a decisão do modelo?
+**R:** Consultado de novo, ele pode decidir outra coisa. A retomada precisa repetir a mesma decisão.
+
+**P:** De onde deve vir a chave que evita ação repetida?
+**R:** Da tarefa e do passo, para ser igual na retomada. Uma chave nova a cada tentativa não protege.
+
+**P:** O que uma ferramenta deve responder quando o tempo se esgota?
+**R:** Que o resultado é desconhecido, e não que houve erro. O código consulta antes de repetir.
+
+**P:** O que conferir quando uma aprovação chega horas depois?
+**R:** Se é desta proposta, se está no prazo e se o estado ainda é o que a pessoa viu.
+
+## Custo e latência em produção
+
+O preço por milhão de tokens é o número mais citado e o menos útil. O que a empresa paga é por **tarefa resolvida**, e nessa conta entram as que falharam, as repetidas e a pessoa que conserta.
+
+### O modelo barato que sai caro
+
+```python
+def por_resolvida(preco, acerto, humano):
+    """Custo médio até a tarefa ficar pronta, se uma pessoa resolve o que o modelo errou."""
+    return preco + (1 - acerto) * humano
+
+# preços hipotéticos, em reais por tarefa
+opcoes = {"pequeno": (0.02, 0.80), "médio": (0.10, 0.90), "grande": (0.50, 0.94)}
+for humano in (0.5, 5, 25):
+    contas = {n: por_resolvida(p, a, humano) for n, (p, a) in opcoes.items()}
+    melhor = min(contas, key=contas.get)
+    print(f"correção a R$ {humano}: " + ", ".join(f"{n} {c:.2f}" for n, c in contas.items()) + f" -> {melhor}")
+```
+
+Não existe modelo mais barato em geral. Existe o mais barato **para o custo do seu erro**. E a conta supõe que alguém percebe a falha. Um erro que chega ao cliente custa muito mais do que a correção.
+
+### O cache de contexto, com números
+
+Provedores cobram bem menos pela parte da entrada que é **idêntica** à de um pedido recente. No fim de 2026, tanto a Anthropic quanto a OpenAI documentam, nos modelos atuais, leitura a um décimo do preço de entrada ou menos, e gravação 25% mais cara que o normal, na duração curta. Com isso, o segundo uso já compensa.
+
+Em um agente o efeito é enorme, porque cada passo reenvia tudo:
+
+```python
+def conta(passos, fixo, novo, grava=1.0, le=1.0):
+    """Tokens de entrada equivalentes, somando todos os passos."""
+    total, ja_gravado = 0, 0
+    for i in range(passos):
+        entrada = fixo + i * novo
+        total += ja_gravado * le + (entrada - ja_gravado) * grava
+        ja_gravado = entrada
+    return total
+
+for passos in (1, 5, 30):
+    sem = conta(passos, 8000, 1500)
+    com = conta(passos, 8000, 1500, grava=1.25, le=0.10)
+    print(f"{passos} passos: {sem:,.0f} sem cache, {com:,.0f} com cache ({com / sem:.0%})")
+```
+
+Para um passo só, sai mais caro. Para trinta, custa perto de um sexto. O que estraga isso, na ordem em que costuma acontecer:
+
+1. A **hora atual** ou o nome da pessoa no começo da instrução.
+2. Ferramentas listadas em ordem diferente a cada pedido, ou incluídas conforme o caso.
+3. Resumir ou editar o histórico a cada passo. Tudo depois do ponto editado é pago de novo. Resuma raramente e de uma vez.
+4. Pausas maiores que a duração do cache.
+
+Acompanhe a **fração de entrada lida do cache**. Quando ela cai de 90% para 10% em uma publicação, alguém pôs algo variável no começo, e a fatura só avisaria no fim do mês.
+
+### Rotear ou escalar
+
+- **Roteador**: decide antes para qual modelo mandar. Rápido, e erra às cegas.
+- **Escada**: tenta o pequeno, verifica e, se não servir, sobe para o grande. Mais lenta nos casos difíceis, e depende da verificação.
+
+A escada custa o pequeno sempre, mais o grande quando sobe. Só vale se a verificação for **barata e confiável**: testes que passam, esquema válido, soma que fecha. Perguntar ao modelo pequeno se ele tem certeza é uma verificação fraca. O número a vigiar é o de respostas ruins que a verificação **deixou passar**.
+
+Antes de rotear, meça se há o que ganhar. Se o pequeno resolve 95% com a mesma qualidade, use só ele e simplifique.
+
+### Latência é uma soma, e a cauda manda
+
+Em um agente de oito passos, a pessoa espera a soma. Se cada passo é lento em 5% das vezes, a chance de pegar pelo menos um lento é de 34%: o caso raro do passo vira o caso **comum** da tarefa. O que ajuda, do mais simples ao mais trabalhoso:
+
+- Cortar passos. Uma ferramenta que devolve o que hoje exige três chamadas vale mais que um modelo mais rápido.
+- Pedir em paralelo o que é independente.
+- Encurtar a **saída**: ela é gerada token a token, e é o grosso da espera.
+- Mostrar o andamento com fatos: "consultando o pedido 42".
+
+### Filas separadas
+
+O limite do provedor é em tokens por minuto, e é **um só** para tudo o que usa a mesma conta. O relatório noturno que atrasou para as 9h disputa com o cliente no chat. Separe:
+
+- O **interativo** tem prioridade e parte reservada do limite.
+- O que pode **esperar** vai para o processamento em lote, que custa metade nos provedores que o oferecem, com prazo de até 24 horas.
+- Reserve pela **estimativa** de tokens antes de enviar e acerte depois. Contar pedidos não serve: um pode valer cem.
+
+### Pratique
+
+O custo de um assistente triplicou em um mês. O número de usuários cresceu 10%. O time sugere trocar por um modelo menor. O que você olha antes?
+
+<details><summary>Resposta comentada</summary>
+
+Decomponha o número: usuários × tarefas por usuário × chamadas por tarefa × tokens por chamada × preço por token. Só um ou dois fatores mudaram. Se o usuário cresceu 10%, sobram uns 2,7 vezes para explicar. Os suspeitos usuais: a fração lida do cache despencou depois de uma publicação, o que sozinho pode multiplicar a entrada por vários; as chamadas por tarefa subiram, porque uma ferramenta passou a devolver erro e o agente insiste; o histórico cresceu, porque alguém aumentou o número de trechos; ou uma tarefa automática entrou na mesma conta. Veja também a **distribuição**: é comum 1% das conversas responder por um terço do gasto, presas em um laço. Cada causa tem conserto de um dia. Trocar o modelo reduziria a conta sem tirar o defeito, e ainda poderia aumentar as tentativas. Deixe o alarme no número certo: custo por tarefa **concluída**, por versão publicada.
+
+</details>
+
+### Cartões
+
+**P:** Que custo comparar ao escolher entre modelos?
+**R:** O custo por tarefa resolvida, com a correção dos erros incluída.
+
+**P:** O que costuma destruir o aproveitamento do cache de contexto?
+**R:** Algo variável no começo, como a hora, ferramentas em outra ordem ou o histórico reescrito a cada passo.
+
+**P:** Quando a escada de modelos vale a pena?
+**R:** Quando a verificação da resposta do modelo pequeno é barata e confiável.
+
+**P:** Se cada um de oito passos é lento em 5% das vezes, com que frequência a tarefa pega um lento?
+**R:** Em 34% das vezes. A cauda de cada passo vira rotina na soma.
+
+## Operar um modelo que muda
+
+Um programa comum só muda quando alguém publica. Um sistema de IA muda também quando o provedor aposenta uma versão, quando um documento entra no índice e quando as pessoas começam a perguntar outra coisa. Operar bem é conseguir responder, em minutos: *o que mudou?*
+
+### A versão é o conjunto
+
+A mesma instrução em outro modelo é outro sistema. Dê **um** identificador ao conjunto e grave-o em cada resposta:
+
+```python
+import hashlib, json
+
+def versao(conjunto):
+    texto = json.dumps(conjunto, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(texto.encode()).hexdigest()[:8]
+
+def mudou(a, b):
+    return sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
+
+ontem = {"modelo": "grande-2026-08", "instrucao": "Responda com fonte.", "ferramentas": ["buscar", "abrir"],
+         "vetores": "v3", "trechos": 5, "indice": "2026-12-01"}
+hoje = {**ontem, "trechos": 8, "indice": "2026-12-14"}
+print(versao(ontem), "->", versao(hoje), "mudou:", mudou(ontem, hoje))
+```
+
+Peça ao provedor a versão **fixa** do modelo, quando houver, e não um apelido que aponta para a mais nova. Com o apelido, a troca acontece no dia dele, e não no seu.
+
+### Aposentadoria tem data
+
+Versões fixas acabam. A Anthropic, por exemplo, promete ao menos 60 dias de aviso para modelos públicos; veja o prazo de cada provedor no seu contrato. Trate como vencimento de certificado:
+
+- Uma lista de quais sistemas usam qual versão, com a data de fim quando anunciada.
+- Um dono, e a troca marcada para a **metade** do prazo.
+- A avaliação pronta para rodar em qualquer modelo com um comando. Quem não tem isso descobre, com 60 dias, que precisa de 90.
+
+Troque o modelo **e nada mais**. Primeiro com a instrução atual, para medir; depois ajuste a instrução para o novo. Muitas frases que consertavam vícios do antigo atrapalham o novo: teste retirá-las.
+
+### Da sombra ao todo
+
+1. **Sombra**: a nova recebe cópias dos pedidos, e ninguém vê a resposta. Em agentes, há um risco óbvio e esquecido: a cópia **também** executa ferramentas. Troque as de escrita por simulações.
+2. **Uma parte pequena** dos usuários. Sorteie pela pessoa ou pela conversa, nunca pelo pedido: mudar de modelo no meio de um diálogo confunde e estraga a medida.
+3. **Ampliação** com regra de recuo automática, em indicadores que chegam rápido: erro, recusa, tamanho da resposta, passagem para uma pessoa.
+
+Existe uma armadilha no passo 2. Se você olha o painel todo dia e para "quando der significativo", quase garante achar uma diferença que não existe:
+
+```python
+import random
+r = random.Random(5)
+
+def alarme_falso(olhadas, por_dia=200, acerto=0.8):
+    """Duas versões IGUAIS. Em algum dos dias a diferença parece real?"""
+    a = b = n = 0
+    for _ in range(olhadas):
+        n += por_dia
+        a += sum(r.random() < acerto for _ in range(por_dia))
+        b += sum(r.random() < acerto for _ in range(por_dia))
+        p = (a + b) / (2 * n)
+        if abs(a - b) / n > 1.96 * (2 * p * (1 - p) / n) ** 0.5:
+            return True
+    return False
+
+for dias in (1, 7, 14):
+    print(f"olhando em {dias} dia(s): {sum(alarme_falso(dias) for _ in range(300)) / 300:.0%} de alarmes falsos")
+```
+
+Marque a data e a quantidade antes. Para o recuo, que precisa ser rápido, use um limite bem mais exigente que o da decisão final, e aceite recuar à toa de vez em quando.
+
+### Mudou o modelo ou mudou o mundo?
+
+Mantenha um conjunto **sentinela**: umas cem entradas fixas, com a mesma versão, rodadas todo dia. Compare com o que se vê na produção:
+
+- Sentinela igual, produção pior: mudaram as **perguntas** ou os dados.
+- Sentinela pior: mudou algo **no conjunto** ou no provedor.
+- Sentinela pior, produção igual: as sentinelas não representam mais o uso. Renove-as.
+
+A resposta do modelo varia mesmo sem mudança alguma, então compare taxas, e não textos. E anote o que muda **em volta**: feriado, campanha, cliente novo.
+
+### Quando o provedor cai
+
+Ter um segundo provedor no papel não ajuda. A troca funciona se:
+
+- As instruções foram **avaliadas** no segundo, com a queda de qualidade conhecida e aceita.
+- Uma fração pequena do tráfego passa por ele **sempre**. Caminho que só é usado na emergência está quebrado, e ninguém sabe.
+- O limite contratado aguenta o volume. Na queda de um grande provedor, todos correm para os outros ao mesmo tempo.
+- Os dados **podem** ir para lá, pelo contrato e pela localização.
+
+Um **disjuntor** decide a virada: depois de algumas falhas seguidas, para de chamar o principal por um tempo e testa a volta com um pedido só. Sem ele, cada usuário espera o prazo inteiro antes de ser desviado.
+
+E tenha um terceiro degrau, sem modelo algum: busca comum, formulário, fila para uma pessoa. Decida **antes** quais funções descem até ele.
+
+### Pratique
+
+O provedor anunciou: o seu modelo sai do ar em 60 dias. O substituto recomendado vai 4 pontos **melhor** na sua avaliação geral. O produto quer trocar amanhã. Você é responsável pelo sistema. Como conduz?
+
+<details><summary>Resposta comentada</summary>
+
+Quatro pontos na média são boa notícia e não respondem ao que importa: **onde piorou?** Abra por grupo e leia os casos que passavam e deixaram de passar. Confira o que a nota não mede: tamanho das respostas, que muda custo e tela; latência; frequência de recusa; formato, porque um sistema adiante pode depender de um detalhe que ninguém documentou; e, em agentes, quantas ferramentas chama por tarefa. Depois, sombra por alguns dias e 5% por uma semana, com regra de recuo. Isso cabe em três semanas e deixa cinco de folga. Não troque amanhã, mas também não deixe para a sétima semana: a volta ao antigo só existe **enquanto ele existir**. Depois do dia 60, não há recuo, e o plano B passa a ser outro modelo. Aproveite e pergunte quais outros sistemas da empresa usam essa versão. Quase sempre aparece um que ninguém lembrava.
+
+</details>
+
+### Cartões
+
+**P:** O que compõe a versão de um sistema de IA?
+**R:** O conjunto: modelo, instrução, ferramentas, modelo de vetores, configuração e índice. Um identificador único vai em cada resposta.
+
+**P:** Que cuidado a implantação em sombra exige com agentes?
+**R:** A cópia também executaria ferramentas. As de escrita precisam ser simuladas.
+
+**P:** Por que não parar um teste assim que a diferença parecer significativa?
+**R:** Olhar muitas vezes multiplica os alarmes falsos. A data e a quantidade são marcadas antes.
+
+**P:** Para que serve um conjunto sentinela fixo?
+**R:** Para separar mudança no sistema de mudança nas perguntas. Se ele não piorou, o que mudou foi o mundo.
+
+## Caso resolvido: o assistente que piorou sozinho
+
+Um plano de saúde tem um assistente que responde a beneficiários. O caso é fictício, com defeitos que acontecem. Leia cada etapa e, antes de seguir, decida o que **você** faria.
+
+### A reclamação
+
+Em novembro, o assistente resolvia **71%** das conversas sem passar para uma pessoa. Na segunda semana de dezembro, 61%. Ninguém publicou nada no período. O provedor confirma que a versão do modelo é a mesma. A nota do juiz automático segue em 91%. A diretora pergunta se a IA "ficou burra".
+
+Três fatos, e um deles está errado. Guarde a sua aposta.
+
+### Etapa 1: a média é uma mistura
+
+Antes de procurar um defeito, veja se as perguntas são as mesmas:
+
+```python
+antes  = {"dúvida simples": (0.60, 0.80), "cobertura": (0.30, 0.60), "reembolso": (0.10, 0.50)}
+depois = {"dúvida simples": (0.45, 0.80), "cobertura": (0.30, 0.42), "reembolso": (0.25, 0.50)}
+
+taxa = lambda pesos, acertos: sum(pesos[k][0] * acertos[k][1] for k in pesos)
+print(f"novembro {taxa(antes, antes):.1%}, dezembro {taxa(depois, depois):.1%}")
+print(f"só com a mistura nova: {taxa(depois, antes):.1%}")
+for k in antes:
+    print(f"  {k}: {antes[k][1]:.0%} -> {depois[k][1]:.0%}")
+```
+
+São **duas** histórias. Quase metade da queda não é defeito: em dezembro as pessoas correm para pedir reembolso antes de o ano virar, e o assistente sempre foi fraco nisso. A outra metade está inteira em cobertura, que caiu de 60% para 42%.
+
+Quem tratasse a média como uma coisa só procuraria uma causa única que não existe.
+
+### Etapa 2: onde se perde
+
+Alguém da equipe leu 60 conversas de cobertura que falharam. Levou uma manhã. Em 41 delas, a resposta era alguma variação de "não encontrei essa informação". O texto era educado, correto e inútil.
+
+Isso explica o juiz. O critério dele era: *a resposta se apoia nos trechos, sem inventar?* Quem diz "não encontrei" nunca inventa. O juiz aprovava **todas**. Ele media honestidade, e todos liam o número como utilidade.
+
+As outras 19 eram as falhas de sempre, como faltar um dado que só o beneficiário tem.
+
+Dos 41 casos, em 38 a resposta existia em um documento da empresa. A busca não o trouxe.
+
+### Etapa 3: por que a busca não achou
+
+Os documentos perdidos tinham algo em comum: todos foram publicados ou alterados **depois de 2 de dezembro**. A primeira hipótese, a de que não estavam no índice, caiu em um minuto: estavam lá.
+
+```python
+import random
+r = random.Random(11)
+DIM = 40
+
+def modelo_de_vetores(semente):
+    """Cada versão projeta o mesmo significado em direções próprias."""
+    g = random.Random(semente)
+    m = [[g.gauss(0, 1) for _ in range(DIM)] for _ in range(DIM)]
+    return lambda v: [sum(a * b for a, b in zip(linha, v)) for linha in m]
+
+def cosseno(a, b):
+    n = lambda v: sum(x * x for x in v) ** 0.5
+    return sum(x * y for x, y in zip(a, b)) / (n(a) * n(b))
+
+v1, v2 = modelo_de_vetores(1), modelo_de_vetores(2)
+assunto = [[r.gauss(0, 1) for _ in range(DIM)] for _ in range(300)]
+indice = [v1(a) if i < 200 else v2(a) for i, a in enumerate(assunto)]     # os 100 últimos: versão nova
+
+def acertos(faixa):
+    certos = 0
+    for i in faixa:
+        pergunta = v1([x + r.gauss(0, 0.4) for x in assunto[i]])          # a pergunta ainda usa a antiga
+        certos += max(range(300), key=lambda j: cosseno(pergunta, indice[j])) == i
+    return certos / len(faixa)
+
+print(f"documentos antigos: {acertos(range(0, 200, 5)):.0%} achados")
+print(f"documentos novos:   {acertos(range(200, 300, 5)):.0%} achados")
+```
+
+O programa que indexa documentos é de **outra equipe**. No dia 2, ela atualizou uma biblioteca, e o modelo de vetores padrão mudou junto. O tamanho dos vetores é igual, então nada reclamou. Os documentos novos falavam um idioma, e as perguntas, outro.
+
+"Ninguém publicou nada" era o fato errado. Ninguém **desta equipe**.
+
+```mermaid
+%% Duas equipes, um índice. A mudança entrou pelo lado que ninguém considerava parte do assistente.
+flowchart TD
+  D[Documento novo] --> X[Indexador, de outra equipe]
+  X -->|vetores da versão nova| I[(Índice)]
+  Q([Pergunta]) --> A[Assistente]
+  A -->|vetores da versão antiga| I
+  I --> N([Não encontrei])
+```
+
+### Etapa 4: conter, corrigir, impedir
+
+**Conter, no mesmo dia.** Para os documentos alterados desde o dia 2, a busca por palavras, que não depende de vetores, passou a ter peso maior. Cobertura subiu para 53% em horas.
+
+**Corrigir, em dois dias.** Fixar a versão antiga no indexador e refazer só os 1.900 documentos afetados. A equipe resistiu a aproveitar e migrar tudo para a nova: seria outra mudança, com outra avaliação.
+
+**Impedir.** Quatro mudanças, da mais forte para a mais fraca:
+
+1. O índice **recusa** vetores de versão diferente da declarada. O defeito vira um erro no mesmo minuto.
+2. Um documento de teste é publicado toda hora e procurado em seguida. Se não for achado, toca o alarme.
+3. O juiz ganhou uma segunda pergunta: *a pessoa conseguiu o que veio buscar?* E a taxa de "não encontrei" virou um gráfico próprio.
+4. O indexador entrou na lista do que compõe a versão do assistente.
+
+### Etapa 5: a meta certa
+
+Corrigida a busca, cobertura voltou a 60%, e o total foi a **66,5%**. A diretora perguntou pelos 71%. A resposta: com as perguntas de dezembro, 66,5% **é** o sistema de novembro funcionando igual. Prometer 71% levaria a equipe a perseguir um defeito que não existe.
+
+Para subir de verdade, o caminho era outro: o reembolso, com 25% do volume e metade de acerto. Ali não falta busca: falta uma ferramenta que consulte a situação do pedido. Virou o projeto de janeiro.
+
+### O que levar
+
+- Separe **mistura** de **desempenho** antes de abrir o código.
+- Ler sessenta conversas venceu três painéis.
+- Um indicador que não se move durante um problema real está medindo outra coisa.
+- "Ninguém mudou nada" quer dizer "ninguém que eu conheço".
+
+### Pratique
+
+Escreva, em até oito linhas, a mensagem à diretora no dia em que a causa foi encontrada, antes de tudo estar corrigido. Ela não é técnica e tem reunião com o conselho em uma hora.
+
+<details><summary>Um exemplo e os critérios</summary>
+
+"O assistente passou de 71% para 61% de conversas resolvidas por dois motivos. Metade é sazonal: em dezembro há mais pedidos de reembolso, em que ele sempre foi mais fraco. A outra metade é uma falha nossa: desde o dia 2, ele não encontra documentos de cobertura novos, por uma mudança em um sistema interno. Nesses casos, respondeu que não encontrou a informação; na amostra que lemos, não deu informação errada. Já reduzimos o efeito hoje e corrigimos por completo até quinta. O esperado para dezembro é cerca de 66%. Em janeiro, atacamos o reembolso."
+
+Critérios: a causa em linguagem comum; o que é falha e o que não é; o **impacto nas pessoas**, com o limite do que se sabe, porque sessenta conversas são uma amostra; prazo; e o número esperado, para que 66% não pareça fracasso. Não cita vetores nem culpa a outra equipe. Se você escreveu que "a IA está normal", a frase é verdadeira e inútil.
+
+</details>
+
+### Cartões
+
+**P:** Uma taxa média caiu. O que separar antes de procurar um defeito?
+**R:** A mudança na mistura de casos da mudança de desempenho em cada tipo.
+
+**P:** Por que um juiz de fidelidade pode não perceber que o assistente parou de ajudar?
+**R:** Dizer que não encontrou nunca inventa nada. Ele mede honestidade, e não utilidade.
+
+**P:** O que acontece quando documentos e perguntas usam versões diferentes do modelo de vetores?
+**R:** As distâncias perdem o sentido, sem erro algum. O documento está no índice e não é encontrado.
+
+**P:** Como transformar essa falha silenciosa em erro imediato?
+**R:** O índice declara a versão aceita e recusa vetores de outra.

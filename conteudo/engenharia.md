@@ -1434,3 +1434,929 @@ Um mês depois, pedem: "mandar também por SMS, com texto diferente para quem j�
 
 **P:** Por que manter um grupo sem a novidade por um tempo?
 **R:** Para saber quanto da melhora veio dela, e não de outras causas.
+
+## Quando o planejador erra
+
+Daqui até o fim da trilha, o nível é **avançado**, e as aulas supõem que você já opera um sistema com dados de verdade. Esta parte de onde a aula de índices parou: o índice existe, a consulta está bem escrita, e mesmo assim o banco escolhe mal.
+
+O planejador não mede: ele **estima**. Quase todo plano ruim é uma boa decisão tomada sobre um número errado de linhas.
+
+### Colunas que não são independentes
+
+O banco guarda estatísticas de cada coluna separada. Com duas condições, ele multiplica as chances, como se uma não dissesse nada sobre a outra. Cidade e estado desmentem isso:
+
+```sql
+CREATE TABLE entregas (id int PRIMARY KEY, cidade text, uf text);
+INSERT INTO entregas
+SELECT n, 'cidade ' || n % 200, 'uf ' || n % 200 % 20 FROM generate_series(1, 100000) AS n;
+CREATE INDEX entregas_cidade ON entregas (cidade);
+ANALYZE entregas;
+
+EXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF, BUFFERS OFF)
+SELECT * FROM entregas WHERE cidade = 'cidade 7' AND uf = 'uf 7';   -- estima umas 25; são 500
+
+CREATE STATISTICS entregas_lugar (dependencies) ON cidade, uf FROM entregas;
+ANALYZE entregas;
+
+EXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF, BUFFERS OFF)
+SELECT * FROM entregas WHERE cidade = 'cidade 7' AND uf = 'uf 7';   -- agora estima perto de 500
+```
+
+O erro foi de 20 vezes em uma tabela só. Em uma junção de cinco tabelas, os erros se **multiplicam**, e o banco escolhe um laço aninhado para "25 linhas" que são meio milhão.
+
+A correção tem limite. Peça `cidade 7` com `uf 8`, uma combinação que não existe, e a estimativa continua perto de 500: a dependência diz que a cidade determina o estado, e não quais pares são válidos. Para isso há o tipo MCV, que guarda as combinações mais comuns.
+
+### A armadilha do LIMIT
+
+Com `ORDER BY` e `LIMIT 10`, o banco pode percorrer o índice da ordenação e parar no décimo acerto. A aposta é que os acertos estão **espalhados**. Aqui a loja 42 é antiga e só tem vendas no começo:
+
+```sql
+CREATE TABLE vendas (id int PRIMARY KEY, loja int, criado_em timestamptz, total int);
+INSERT INTO vendas
+SELECT n, CASE WHEN n <= 5000 THEN 42 ELSE n % 40 END, timestamptz '2026-01-01' + n * interval '1 minute', n % 300
+FROM generate_series(1, 200000) AS n;
+CREATE INDEX vendas_data ON vendas (criado_em);
+ANALYZE vendas;
+
+EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, SUMMARY OFF)
+SELECT id, total FROM vendas WHERE loja = 7 ORDER BY criado_em DESC LIMIT 10;
+
+EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, SUMMARY OFF)
+SELECT id, total FROM vendas WHERE loja = 42 ORDER BY criado_em DESC LIMIT 10;
+
+CREATE INDEX vendas_loja_data ON vendas (loja, criado_em DESC);
+
+EXPLAIN (ANALYZE, BUFFERS, TIMING OFF, SUMMARY OFF)
+SELECT id, total FROM vendas WHERE loja = 42 ORDER BY criado_em DESC LIMIT 10;
+```
+
+As duas primeiras têm o mesmo plano e quase o mesmo custo estimado. A primeira descarta 384 linhas; a segunda descarta **195.000** e lê cerca de 3 mil blocos. Com o índice certo, são 4 blocos.
+
+O sintoma em produção é conhecido: "a tela é rápida para todos, menos para um cliente". E, curiosamente, `LIMIT 10` pode ser mais lento que `LIMIT 1000`, porque o limite pequeno torna a aposta atraente.
+
+### Um plano para todos os valores
+
+Uma consulta preparada pode ser planejada para **cada** valor ou uma vez para **qualquer** valor. O PostgreSQL faz as cinco primeiras execuções do primeiro modo e depois passa ao plano genérico, se o custo médio não parecer pior.
+
+```sql
+CREATE TABLE remessas (id int PRIMARY KEY, situacao text);
+INSERT INTO remessas
+SELECT n, CASE WHEN n % 1000 = 0 THEN 'parada' ELSE 'entregue' END FROM generate_series(1, 100000) AS n;
+CREATE INDEX remessas_situacao ON remessas (situacao);
+ANALYZE remessas;
+PREPARE contar(text) AS SELECT count(id) FROM remessas WHERE situacao = $1;
+
+SET plan_cache_mode = force_custom_plan;
+EXPLAIN EXECUTE contar('parada');       -- poucas linhas: usa o índice
+EXPLAIN EXECUTE contar('entregue');     -- quase todas: lê a tabela
+SET plan_cache_mode = force_generic_plan;
+EXPLAIN EXECUTE contar('parada');       -- "metade da tabela": não serve bem a ninguém
+```
+
+Com dois valores distintos, o plano genérico supõe 50.000 linhas para qualquer um: o verdadeiro é 100 ou 99.900. É a explicação de "no meu terminal é rápido, na aplicação é lento": no terminal você escreveu o valor, e a aplicação usa parâmetro. Para reproduzir, prepare a consulta e force o modo genérico.
+
+### Que consulta atacar
+
+A mais lenta raramente é a mais cara. O que pesa no banco é **chamadas × tempo médio**, e a extensão `pg_stat_statements` guarda os dois:
+
+| Consulta | Chamadas por segundo | Média | Tempo de banco por segundo |
+|---|---|---|---|
+| Relatório mensal | 0,001 | 40 s | 0,04 s |
+| Buscar sessão | 3.000 | 0,8 ms | **2,4 s** |
+| Listar pedidos | 50 | 12 ms | 0,6 s |
+
+A segunda mantém mais de dois núcleos ocupados e nunca apareceria em um registro de "consultas acima de 1 segundo". Ela talvez nem precise ficar mais rápida: precisa ser **chamada menos**.
+
+Compare **diferenças** entre dois instantes, e não os totais desde o último reinício, que escondem o que mudou hoje.
+
+### Por que um plano muda sozinho
+
+Ninguém publicou nada, e a consulta passou de 5 milissegundos para 5 segundos. As causas usuais:
+
+- A tabela cresceu e cruzou o ponto em que outra estratégia **parece** mais barata.
+- As estatísticas foram refeitas com outra amostra ou, ao contrário, estão velhas: depois de uma carga grande, rode `ANALYZE` na própria rotina.
+- Valores novos. Um filtro por "hoje" pede datas maiores que o máximo conhecido nas estatísticas.
+- O banco mudou de versão, ou a consulta passou ao plano genérico.
+
+Guarde os planos lentos automaticamente, com `auto_explain`. Sem o plano **ruim** em mãos, você chega depois, roda a consulta, vê 5 ms e não aprende nada.
+
+### O método
+
+1. Pegue o plano real, com os valores que doem.
+2. Leia de **dentro para fora** e ache o primeiro nó em que o estimado difere do real por dez vezes ou mais. Os erros acima dele são consequência.
+3. Pergunte por que ele errou: colunas ligadas, valor raro, função na coluna, estatística velha.
+4. Corrija a **informação** ou ofereça um índice melhor. Forçar o plano é o último recurso, porque ele congela uma decisão que os dados vão desmentir.
+
+### Pratique
+
+Neste trecho de um plano, onde estão os 2,4 segundos, e qual foi o erro?
+
+```
+Nested Loop  (rows=1) (actual rows=48000 loops=1)
+  ->  Index Scan on pedidos  (rows=1) (actual rows=48000 loops=1)
+  ->  Index Scan on clientes (rows=1) (actual time=0.040..0.050 rows=1 loops=48000)
+```
+
+<details><summary>Resposta comentada</summary>
+
+O tempo e as linhas são **por volta**. O nó de baixo parece inocente, com 0,05 ms, mas rodou 48 mil vezes: 48.000 × 0,05 ms dá 2,4 segundos. O erro, porém, não está nele, que estimou 1 e recebeu 1. Está na leitura de `pedidos`, em que se esperava 1 linha e vieram 48 mil. Com a estimativa certa, o banco faria uma junção por hash: leria `clientes` uma vez só. Então a pergunta é por que o filtro de `pedidos` pareceu tão raro. Procure duas condições ligadas entre si, como situação e data de envio. Criar mais um índice em `clientes` não ajudaria: ele já é usado, 48 mil vezes.
+
+</details>
+
+### Cartões
+
+**P:** Por que o banco subestima duas condições ligadas, como cidade e estado?
+**R:** Ele multiplica as chances como se fossem independentes. Estatísticas estendidas informam a ligação.
+
+**P:** Quando ORDER BY com LIMIT pequeno pode ser muito lento?
+**R:** Quando o banco percorre o índice da ordenação e os acertos não estão espalhados, mas concentrados no fim do caminho.
+
+**P:** Por que uma consulta é rápida no terminal e lenta na aplicação?
+**R:** A aplicação pode usar um plano genérico, feito para qualquer valor. Reproduza forçando esse modo.
+
+**P:** Em um plano com laço aninhado, como achar o tempo total de um nó?
+**R:** Multiplicando o tempo por volta pelo número de voltas.
+
+**P:** Que consulta otimizar primeiro?
+**R:** A de maior produto entre chamadas e tempo médio, e não a mais lenta.
+
+## Versões, travas e filas no banco
+
+"O banco está travado" pode ser três coisas: alguém segura uma trava, as versões antigas não estão sendo limpas ou duas tarefas brigam pela mesma linha. Os sintomas se parecem; os remédios, não.
+
+### Atualizar é escrever de novo
+
+No PostgreSQL, um `UPDATE` não altera a linha. Ele grava outra **versão** e marca a antiga. Assim, quem está lendo não bloqueia quem grava. O endereço físico, `ctid`, mostra isso:
+
+```sql
+SELECT ctid, id, total FROM pedidos ORDER BY id;
+UPDATE pedidos SET total = 101 WHERE id = 1;
+SELECT ctid, id, total FROM pedidos ORDER BY id;
+
+CREATE TABLE contadores (id int PRIMARY KEY, n int NOT NULL);
+INSERT INTO contadores SELECT n, 0 FROM generate_series(1, 10000) AS n;
+SELECT pg_relation_size('contadores') / 8192 AS blocos;
+UPDATE contadores SET n = 1;
+UPDATE contadores SET n = 2;
+UPDATE contadores SET n = 3;
+SELECT pg_relation_size('contadores') / 8192 AS blocos_depois_de_3_atualizacoes;
+VACUUM contadores;
+SELECT pg_relation_size('contadores') / 8192 AS blocos_depois_da_faxina;
+```
+
+As mesmas 10 mil linhas ocupam cerca de quatro vezes mais. A faxina, `VACUUM`, não encolhe o arquivo: ela libera o espaço para **reuso**. Por isso o tamanho deve estabilizar, e não voltar ao mínimo.
+
+### A transação que ninguém vê
+
+A faxina só remove versões que **nenhuma** transação aberta possa precisar. Basta uma, esquecida desde a manhã, para que nada morto depois dela seja removido, em **nenhuma** tabela do banco. Ela pode não travar nem gastar CPU, e não aparece entre as lentas.
+
+Nem toda transação aberta faz isso. No isolamento padrão, a que só leu e está parada não segura a faxina. Seguram a que está com um comando em andamento, a que já **gravou** algo e a que pediu uma fotografia única dos dados, com `REPEATABLE READ`.
+
+```sql trecho
+SELECT pid, application_name, state, now() - xact_start AS idade, left(query, 60)
+FROM pg_stat_activity
+WHERE backend_xmin IS NOT NULL OR backend_xid IS NOT NULL
+ORDER BY greatest(age(backend_xmin), age(backend_xid)) DESC LIMIT 5;
+```
+
+As fontes comuns: relatório longo, conexão que gravou algo e foi chamar uma API antes de confirmar, terminal de alguém que saiu para almoçar, réplica que avisa a principal do que ainda lê e posição de replicação abandonada. As duas últimas têm visões próprias; olhe-as quando a lista acima vier vazia.
+
+Alerte pela **idade** da transação mais antiga. Configure `idle_in_transaction_session_timeout` e, a partir da versão 17, `transaction_timeout`.
+
+### Ler, calcular, gravar
+
+No isolamento padrão, um `UPDATE` que espera por outro **relê** a linha quando a trava se solta e confere o `WHERE` de novo. Então isto é seguro: `SET n = n - 1 WHERE n >= 1`. E isto não é: ler `n` na aplicação, calcular e gravar o resultado. As saídas:
+
+| Situação | Solução |
+|---|---|
+| A conta cabe em um comando | Um `UPDATE` com a condição |
+| A regra precisa de código, com pouca disputa | Coluna de versão: grave só se ela não mudou, ou refaça |
+| A regra precisa de código, com muita disputa | `SELECT ... FOR UPDATE`, com transação curta |
+| A regra envolve linhas que ainda não existem | Isolamento serializável, com repetição, ou uma restrição no banco |
+
+A última linha é a que mais escapa: não há como travar o que não existe. "No máximo três reservas por sala" não se resolve com `FOR UPDATE` nas reservas; trave a linha da **sala**.
+
+### Achar quem trava
+
+```sql trecho
+SELECT pid, pg_blocking_pids(pid) AS esperando_por, wait_event_type, left(query, 60)
+FROM pg_stat_activity
+WHERE cardinality(pg_blocking_pids(pid)) > 0;
+```
+
+Cinquenta processos esperam uns pelos outros em cadeia. Encerrar os que esperam não resolve: ache a **raiz**, quem bloqueia e não espera ninguém. Muitas vezes ela está parada, no meio de uma transação, sem executar nada.
+
+```mermaid
+%% Cem consultas esperam, mas a raiz é uma só: a transação parada no topo.
+flowchart TD
+  R[Transação parada, sem executar nada] -->|bloqueia| A[Alteração de tabela]
+  A -->|bloqueia| C1[Consulta da API]
+  A -->|bloqueia| C2[Consulta do painel]
+  A -->|bloqueia| C3[Mais 98 consultas]
+```
+
+### Uma fila em uma tabela
+
+Uma fila no próprio banco evita um componente a mais e entra na **mesma transação** do pedido. O que a torna viável é `SKIP LOCKED`: cada trabalhador pula o que outro já pegou, em vez de esperar.
+
+```sql
+CREATE TABLE envios (
+  id int PRIMARY KEY, situacao text NOT NULL DEFAULT 'pendente',
+  dono text, vence timestamptz, tentativas int NOT NULL DEFAULT 0);
+INSERT INTO envios (id) SELECT generate_series(1, 5);
+UPDATE envios SET situacao = 'fazendo', dono = 'w8', vence = now() + interval '1 minute', tentativas = 1 WHERE id = 1;
+UPDATE envios SET situacao = 'fazendo', dono = 'w9', vence = now() - interval '1 minute', tentativas = 1 WHERE id = 2;
+
+WITH escolhidos AS (
+  SELECT id FROM envios
+  WHERE situacao = 'pendente' OR (situacao = 'fazendo' AND vence < now())
+  ORDER BY id LIMIT 2
+  FOR UPDATE SKIP LOCKED
+)
+UPDATE envios e
+SET situacao = 'fazendo', dono = 'w1', vence = now() + interval '30 seconds', tentativas = tentativas + 1
+FROM escolhidos WHERE e.id = escolhidos.id
+RETURNING e.id, e.dono, e.tentativas;
+```
+
+O envio 2 voltou: `w9` caiu, e o prazo venceu. A transação é curta, e o trabalho acontece **fora** dela. Segurar a trava durante o envio também funcionaria, mas criaria transações longas, o problema da seção anterior.
+
+Três cuidados: um limite de tentativas, para a tarefa que sempre derruba quem a pega; um índice parcial só dos que ainda não terminaram; e faxina mais agressiva nessa tabela, que muda o tempo todo.
+
+### Quando a trava vence
+
+Todo prazo cria uma dúvida: `w9` caiu ou só está **lento**? Se estava lento, volta e grava por cima de quem o substituiu. Ele não tem como saber: a pausa pode ocorrer entre conferir o prazo e gravar. Quem precisa recusar é o **destino**, com um número que só cresce:
+
+```python
+class Trava:
+    def __init__(self, prazo):
+        self.prazo, self.vence, self.ficha = prazo, 0, 0
+
+    def pegar(self, agora):
+        if agora < self.vence:
+            return None
+        self.vence, self.ficha = agora + self.prazo, self.ficha + 1
+        return self.ficha
+
+class Destino:
+    def __init__(self):
+        self.maior, self.valor = 0, None
+
+    def gravar(self, ficha, valor):
+        if ficha < self.maior:
+            return False                      # quem chega com ficha velha perdeu a vez
+        self.maior, self.valor = ficha, valor
+        return True
+
+trava, destino = Trava(prazo=30), Destino()
+a = trava.pegar(agora=0)                      # A pega e congela por 40 segundos
+b = trava.pegar(agora=35)                     # venceu: B pega
+print("B grava:", destino.gravar(b, "de B"))
+print("A volta e tenta:", destino.gravar(a, "de A"), "| ficou", destino.valor)
+```
+
+A ficha só protege se o destino a confere. Ao chamar uma API de terceiros que não aceita ficha, use chave de idempotência; se também não houver, admita que o prazo reduz a chance de duplicar, e não a elimina.
+
+### Pratique
+
+Duas rotinas atualizam saldos em lote, `UPDATE contas SET ... WHERE id IN (...)`, com 500 contas cada. Uma vez por semana, uma delas morre com "deadlock detected". Todas as listas são ordenadas na aplicação. Por que ainda acontece?
+
+<details><summary>Resposta comentada</summary>
+
+Porque a ordem da lista no `IN` não define a ordem em que o banco **trava** as linhas. Ela depende do plano, que pode ler a tabela em sequência em uma rotina e pelo índice na outra. Trave antes, em ordem explícita: `SELECT id FROM contas WHERE id IN (...) ORDER BY id FOR UPDATE`, e só então atualize, na mesma transação. Procure também travas indiretas: gatilhos e chaves estrangeiras tocam outras tabelas. E trate o erro como **normal**: o banco desfez uma das transações para salvar a outra, e a resposta correta é repetir a transação inteira, com uma pequena espera. Lotes menores reduzem a frequência. Aumentar o tempo de detecção só faz as duas esperarem mais.
+
+</details>
+
+### Cartões
+
+**P:** Por que uma transação aberta há horas prejudica o banco, mesmo sem travar nada?
+**R:** Se já gravou ou usa uma fotografia única, ela impede a faxina de remover o que morreu depois do seu início, em todas as tabelas.
+
+**P:** O que VACUUM faz com o espaço das versões mortas?
+**R:** Libera para reuso dentro da tabela. Em geral, o arquivo não encolhe.
+
+**P:** Para que serve SKIP LOCKED em uma fila?
+**R:** Para cada trabalhador pular as tarefas já tomadas, sem esperar por elas.
+
+**P:** Como impedir que um dono de trava vencida grave por cima do novo?
+**R:** Com uma ficha crescente, que o destino confere e recusa se for menor que a maior já vista.
+
+**P:** Em uma cadeia de esperas, qual processo importa?
+**R:** A raiz: o que bloqueia outros e não espera por ninguém.
+
+## Testes que inventam os casos
+
+A aula de testes mostrou propriedades de uma função. Os defeitos caros, porém, moram em **sequências**: gravar, regravar e só então ler. Ninguém escreve à mão o quarto passo que revela a falha. Dá para fazer a máquina escrever.
+
+### Comparar com um modelo
+
+A receita para qualquer coisa com estado:
+
+1. Escreva um **modelo**: a mesma regra, lenta e óbvia.
+2. Sorteie sequências de operações.
+3. Aplique cada uma aos dois e compare as respostas.
+
+O cache abaixo parece correto e passaria em uma revisão apressada:
+
+```python
+import random
+from collections import OrderedDict
+
+class Cache:
+    """Guarda os `limite` valores usados por último."""
+    def __init__(self, limite):
+        self.limite, self.dados = limite, OrderedDict()
+
+    def ler(self, k):
+        if k in self.dados:
+            self.dados.move_to_end(k)
+        return self.dados.get(k)
+
+    def gravar(self, k, v):
+        if len(self.dados) >= self.limite:
+            self.dados.popitem(last=False)
+        self.dados[k] = v
+
+class Modelo:
+    """Uma lista, do mais antigo ao mais recente."""
+    def __init__(self, limite):
+        self.limite, self.lista = limite, []
+
+    def ler(self, k):
+        for par in self.lista:
+            if par[0] == k:
+                self.lista.remove(par)
+                self.lista.append(par)
+                return par[1]
+
+    def gravar(self, k, v):
+        self.lista = [p for p in self.lista if p[0] != k] + [(k, v)]
+        self.lista = self.lista[-self.limite:]
+
+def falha(ops):
+    a, b = Cache(2), Modelo(2)
+    return any(getattr(a, nome)(*args) != getattr(b, nome)(*args) for nome, *args in ops)
+
+def sortear(r):
+    return [("ler", r.choice("abc")) if r.random() < .5 else ("gravar", r.choice("abc"), r.randint(0, 9))
+            for _ in range(40)]
+
+def encolher(ops):
+    i = 0
+    while i < len(ops):
+        menor = ops[:i] + ops[i + 1:]
+        if falha(menor):
+            ops, i = menor, 0
+        else:
+            i += 1
+    return ops
+
+semente = next(s for s in range(1000) if falha(sortear(random.Random(s))))
+ops = sortear(random.Random(semente))
+print("semente", semente, "com", len(ops), "operações")
+print(*encolher(ops), sep="\n")
+```
+
+Quarenta operações viram **quatro**: grava `c`, grava `b`, grava `b` de novo e lê `c`. Regravar uma chave que já existe expulsa outra sem necessidade. Repare nas escolhas: só três chaves e limite 2. Chaves demais nunca colidem, e é na colisão que o defeito aparece.
+
+### Encolher é metade do valor
+
+Uma falha com 40 passos vai para o fim da lista de tarefas. Com 4, é corrigida no mesmo dia. Bibliotecas como a Hypothesis, em Python, encolhem sozinhas; a ideia vem do QuickCheck, do Haskell. O mesmo princípio serve fora dos testes: reduzir uma consulta, um arquivo de entrada ou uma lista de commits que provoca um erro.
+
+Quando achar uma falha, guarde o caso **encolhido** como teste comum. A semente deixa de servir assim que o gerador muda.
+
+### Explorar a ordem
+
+Em concorrência, a entrada que varia é a **ordem**. Em vez de rodar mil vezes torcendo pela disputa, faça o programa ceder a vez em pontos marcados e percorra todas as ordens:
+
+```python
+def historias(passos):
+    """Todas as ordens possíveis; passos diz quantos trechos cada tarefa tem."""
+    if not any(passos):
+        yield ()
+    for i, n in enumerate(passos):
+        if n:
+            for resto in historias(passos[:i] + (n - 1,) + passos[i + 1:]):
+                yield (i,) + resto
+
+def sacar(conta, valor):              # em cada yield, outra tarefa pode entrar
+    saldo = conta["saldo"]
+    yield
+    if saldo >= valor:
+        conta["saldo"] = saldo - valor
+        conta["pago"] += valor
+    yield
+
+def rodar(ordem):
+    conta = {"saldo": 100, "pago": 0}
+    tarefas = [sacar(conta, 80), sacar(conta, 80)]
+    for i in ordem:
+        next(tarefas[i])
+    return conta
+
+ordens = list(historias((2, 2)))
+ruins = [o for o in ordens if rodar(o)["pago"] > 100]
+print(len(ordens), "ordens;", len(ruins), "pagam mais do que havia")
+print(ruins[0], rodar(ruins[0]))
+```
+
+Quatro das seis ordens pagam R$ 160 com R$ 100 em conta. O teste não é instável: ou existe uma ordem ruim, ou não existe.
+
+O número de ordens explode. Duas tarefas de 10 passos têm 184.756. Por isso, marque só os pontos que importam, em geral cada acesso a dado compartilhado, e use poucas tarefas: muitas disputas aparecem com duas ou três.
+
+### Simular o mundo inteiro
+
+Leve a ideia adiante: relógio, rede, disco e sorteio passam por interfaces suas, e no teste todos obedecem a **uma semente**. Uma hora de prazos e quedas roda em milissegundos, e qualquer falha se repete exatamente. O FoundationDB ficou conhecido por ser construído assim, desde o começo.
+
+O preço é a disciplina: um único `time.now()` direto, ou uma biblioteca com threads próprias, quebra a repetição. Em um sistema existente, comece pela parte que decide, como a máquina de estados de pagamentos, e deixe a borda de fora.
+
+### Sem saber a resposta certa
+
+Como testar uma busca, um relatório ou um modelo, se ninguém sabe a saída correta? Teste **relações** entre saídas:
+
+- Acrescentar um filtro nunca aumenta o número de resultados.
+- O total do ano é a soma dos meses.
+- Trocar a ordem das linhas de entrada não muda o relatório.
+- Converter o fuso de todos os horários, juntos, não muda as durações.
+- A versão nova e a antiga concordam, salvo nas diferenças que você listou.
+
+São os **testes metamórficos**. Cada relação violada é um defeito em algum lugar, mesmo sem saber em qual das duas saídas.
+
+### Conferir uma história
+
+Para dados replicados, a pergunta é outra: a sequência de respostas que os clientes viram **poderia** ter vindo de uma cópia só? Registre o início, o fim e o resultado de cada operação e procure uma ordem que explique tudo, em que cada operação aconteça em algum instante entre seu início e seu fim. Se não existir, o sistema não é linearizável. É o que ferramentas como a Jepsen fazem, provocando falhas de rede enquanto gravam a história. Um dos exercícios desta aula pede esse verificador.
+
+### Onde vale a pena
+
+| Código | Técnica |
+|---|---|
+| Interpretar formato, cálculo com regras | Propriedades e entradas sorteadas |
+| Cache, carrinho, máquina de estados | Modelo com sequências |
+| Trava, fila, saldo | Exploração de ordens |
+| Consenso, replicação | Simulação e conferência da história |
+| Tela que só repassa dados | Nenhuma destas: um teste de exemplo basta |
+
+Na CI, rode pouco a cada mudança, com semente **fixa**, para ninguém ser bloqueado por um defeito que não criou. À noite, rode muito, com sementes novas, e abra uma tarefa a cada falha.
+
+### Pratique
+
+Um carrinho aceita adicionar, remover, aplicar cupom e finalizar. Escreva três propriedades que valham para **qualquer** sequência, e diga que operação você acrescentaria ao sorteio.
+
+<details><summary>Resposta comentada</summary>
+
+(1) O total nunca é negativo, nem com cupom maior que a compra. (2) Adicionar e remover o mesmo item, em seguida, devolve o total anterior, **inclusive o desconto**; muitos carrinhos falham aqui, porque o cupom exigia um valor mínimo e não é reavaliado. (3) Depois de finalizar, nenhuma operação muda o valor cobrado. Repare que nenhuma repete a fórmula do total: uma propriedade que copia a implementação copia os defeitos. Ao sorteio, acrescente o que o usuário não faz, mas o mundo faz: o preço do produto muda, o cupom vence, o estoque acaba e a **mesma** requisição chega duas vezes. É nelas que o carrinho quebra.
+
+</details>
+
+### Cartões
+
+**P:** Como testar algo com estado sem escrever as sequências à mão?
+**R:** Sorteando operações e comparando as respostas com um modelo lento e óbvio da mesma regra.
+
+**P:** Por que sortear poucas chaves diferentes?
+**R:** Para que as operações colidam. Os defeitos aparecem quando duas delas tocam o mesmo dado.
+
+**P:** Por que explorar as ordens é melhor que repetir o teste mil vezes?
+**R:** O resultado não depende de sorte: ou existe uma ordem ruim, e ela é mostrada, ou não existe.
+
+**P:** O que é um teste metamórfico?
+**R:** O que verifica relações entre saídas, quando não se sabe a resposta certa de cada uma.
+
+**P:** Que semente usar na CI de cada mudança?
+**R:** Uma fixa. As novas rodam à noite, para não bloquear quem não criou o defeito.
+
+## Latência sob carga
+
+Todo serviço é rápido quando está vazio. As decisões importantes aparecem perto do limite, e é lá que a intuição e as ferramentas mais enganam. O método para achar o recurso saturado está na aula de desempenho, em Artigos e fundamentos; aqui, o assunto é **medir e projetar** para a carga.
+
+### A medição que mente
+
+Muitos testes de carga mandam um pedido, esperam a resposta e só então mandam o próximo. Se o servidor congela por 2 segundos, o testador **também para**, e registra um único pedido lento. Os usuários de verdade continuariam chegando.
+
+```python
+def percentil(valores, p):
+    v = sorted(valores)
+    return v[min(len(v) - 1, int(len(v) * p))]
+
+def servico(inicio):
+    """1 ms por pedido, mas o servidor congela entre 10 s e 12 s."""
+    pronto = inicio + 1
+    return max(pronto, 12_001) if 10_000 <= inicio < 12_000 else pronto
+
+def medir(ingenuo, total=20_000, intervalo=10):
+    tempos, livre = [], 0
+    for previsto in range(0, total, intervalo):
+        envio = max(previsto, livre)
+        fim = servico(envio)
+        tempos.append(fim - (envio if ingenuo else previsto))   # desde quando se conta?
+        livre = fim
+    return tempos
+
+for nome, ingenuo in (("desde o envio", True), ("desde a hora prevista", False)):
+    t = medir(ingenuo)
+    print(f"{nome}: p50 {percentil(t, .5)} ms, p99 {percentil(t, .99)} ms, acima de 100 ms: {sum(x > 100 for x in t)}")
+```
+
+O mesmo servidor, a mesma pausa: p99 de **1 ms** ou de **1.830 ms**. A diferença se chama **omissão coordenada**. Antes de acreditar em um resultado, pergunte: a ferramenta mantém a taxa de chegada quando o servidor atrasa? O tempo é contado desde a hora em que o pedido **deveria** ter saído?
+
+### A curva que ninguém desenha
+
+Quando as chegadas são irregulares, a espera na fila não cresce em linha reta com o uso. Para um atendente e serviço de 10 ms:
+
+| Uso | Espera média, serviço variável | Espera média, serviço sempre igual |
+|---|---|---|
+| 50% | 10 ms | 5 ms |
+| 80% | 40 ms | 20 ms |
+| 90% | 90 ms | 45 ms |
+| 95% | 190 ms | 95 ms |
+
+Duas leituras. De 80% para 95%, a carga cresce menos de 20% e a espera quase **quintuplica**. E, com o mesmo uso, tirar a variação do serviço corta a espera pela metade: separar os pedidos pesados dos leves melhora a fila sem comprar nada.
+
+```python
+import random
+
+def espera_media(uso, constante, n=100_000):
+    r, relogio, livre, soma = random.Random(1), 0.0, 0.0, 0.0
+    for _ in range(n):
+        relogio += r.expovariate(uso / 10)
+        soma += max(0, livre - relogio)
+        livre = max(livre, relogio) + (10 if constante else r.expovariate(1 / 10))
+    return soma / n
+
+for uso in (.5, .7, .8, .9):
+    print(f"uso {uso:.0%}: variável {espera_media(uso, False):.0f} ms, constante {espera_media(uso, True):.0f} ms")
+```
+
+Com muitos atendentes em **uma** fila, a curva fica plana por mais tempo e sobe de repente. Por isso uma fila única para dez trabalhadores é melhor que dez filas, e um serviço grande parece ótimo até o minuto em que não está.
+
+### Trabalho que ninguém mais quer
+
+Um pico de dez segundos enche a fila. Atendendo em ordem, cada pedido sai com mais de um segundo de atraso, e o cliente já desistiu. O servidor trabalha a 100% e entrega quase nada:
+
+```python
+from collections import deque
+
+def simular(politica, segundos=60):
+    """Capacidade de 100 por segundo. Chegam 90; entre 10 s e 20 s, 150. O cliente espera 1 s."""
+    fila, uteis = deque(), 0
+    for t in range(segundos * 100):                    # um passo = 10 ms = um atendimento
+        chegam = 1.5 if 1000 <= t < 2000 else 0.9
+        for _ in range(int((t + 1) * chegam) - int(t * chegam)):
+            fila.append(t)
+        if politica == "descartar vencidos":
+            while fila and t - fila[0] >= 100:
+                fila.popleft()
+        if fila:
+            nasceu = fila.pop() if politica == "mais novo primeiro" else fila.popleft()
+            uteis += t - nasceu < 100
+    return uteis
+
+for politica in ("em ordem", "descartar vencidos", "mais novo primeiro"):
+    print(f"{politica}: {simular(politica)} de 6000 respondidos a tempo")
+```
+
+Em ordem, só 1.199 de 6.000 servem para alguém, e **40 segundos depois do pico** ainda não se recuperou. Descartando os vencidos, são 5.599. É a mesma máquina.
+
+Então toda fila precisa de tamanho máximo, de prazo e de uma decisão sobre o que descartar. Atender o mais novo primeiro parece injusto, mas em sobrecarga a fila justa é justa com quem já foi embora.
+
+### O prazo viaja junto
+
+Se a tela espera 2 segundos, não faz sentido que o terceiro serviço da cadeia tenha 5. Passe adiante o **tempo que resta**, e não um limite fixo por chamada:
+
+- Cada serviço recebe o prazo, desconta o que gastou e repassa o restante.
+- Antes de começar algo caro, confira se ainda há tempo. Se não houver, falhe já.
+- Quem cancela avisa os de baixo. A consulta no banco também precisa parar: `statement_timeout`.
+- Repetir só se couber no prazo, e em **um** nível da cadeia. Três níveis com três tentativas cada produzem 27 chamadas.
+
+### Atacar a cauda
+
+Uma página que consulta 100 servidores espera pelo mais lento. Se cada um demora 1% das vezes, 63% das páginas demoram. Melhorar a média não ajuda. Uma saída é mandar um **segundo pedido**, a outra cópia, quando o primeiro passa do tempo usual, e ficar com a resposta que chegar antes:
+
+```python
+import random
+
+def resposta(r):
+    return r.uniform(5, 15) if r.random() < .98 else r.uniform(200, 1000)
+
+def percentil(valores, p):
+    v = sorted(valores)
+    return v[int(len(v) * p)]
+
+r, n, extras = random.Random(2), 50_000, 0
+simples = [resposta(r) for _ in range(n)]
+duplo = []
+for _ in range(n):
+    t = resposta(r)
+    if t > 20:                                # demorou mais que o normal: pede a outra cópia
+        extras += 1
+        t = min(t, 20 + resposta(r))
+    duplo.append(t)
+
+for nome, t in (("um pedido", simples), ("com reforço", duplo)):
+    print(f"{nome}: p50 {percentil(t, .5):.0f} ms, p99 {percentil(t, .99):.0f} ms")
+print(f"pedidos a mais: {extras / n:.1%}")
+```
+
+O p99 cai de cerca de 600 ms para 30 ms, com 2% de pedidos a mais. As condições são estritas: a operação pode ser repetida sem dano, a lentidão é de **uma** cópia, e há um teto para os extras. Se todos estão lentos por excesso de carga, o reforço dobra a carga e derruba o que restava.
+
+### Quanto comprar
+
+1. Meça a capacidade de **uma** cópia, com carga realista e taxa fixa, até a latência passar do aceitável. Esse é o limite útil, e não o ponto em que ela cai.
+2. Divida o pico previsto por esse limite.
+3. Some a folga para perder uma zona inteira. Com três zonas, cada uma deve aguentar metade do total: em dias normais, elas não passam de 67% do limite.
+4. Repita a cada trimestre. O código muda, e a capacidade muda junto.
+
+Escalar automaticamente não substitui a folga: máquina nova leva minutos, e o pico leva segundos.
+
+### Pratique
+
+Um serviço usa 60% de CPU, tem p99 de 80 ms e acaba de receber um cliente que aumentará a carga em 50%. O time diz: "vai a 90%, ainda sobra 10%". Responda.
+
+<details><summary>Resposta comentada</summary>
+
+A CPU irá a cerca de 90%, mas a **latência** não cresce na mesma proporção. Pela conta de um atendente, a espera é o uso dividido pela folga: em 60%, 1,5 vez o tempo de serviço; em 90%, 9 vezes, ou seis vezes mais. Com muitos núcleos, a subida vem mais tarde e é mais brusca, então a fórmula serve de alerta, e não de previsão. Há mais dois problemas. Os 60% são uma **média**, talvez de um minuto, e escondem segundos a 95%. E, com 90%, perder uma cópia de cinco leva as outras a 112%: o serviço cai inteiro. Proponha um teste com taxa fixa a 150% do tráfego atual, em uma cópia, e decida pelo p99. Se a resposta tiver de sair hoje, acrescente cópias antes de o cliente entrar.
+
+</details>
+
+### Cartões
+
+**P:** O que é omissão coordenada?
+**R:** O testador espera a resposta antes de enviar o próximo pedido e deixa de registrar os que chegariam durante a pausa.
+
+**P:** Por que atender a fila em ordem pode ser péssimo em sobrecarga?
+**R:** Os pedidos atendidos já venceram. O servidor trabalha no limite e não entrega nada útil.
+
+**P:** O que passar adiante em uma cadeia de serviços: limite fixo ou tempo restante?
+**R:** O tempo restante, descontado o que cada um já gastou.
+
+**P:** Quando mandar um segundo pedido a outra cópia piora tudo?
+**R:** Quando todas estão lentas por excesso de carga: o reforço aumenta a carga.
+
+**P:** Com três zonas, até que uso cada uma pode ir em dias normais?
+**R:** Até cerca de 67% do limite útil, para que duas absorvam a perda da terceira.
+
+## Mudanças em larga escala
+
+Trocar uma função usada em 3 lugares é refatoração. Trocá-la em 3 mil é um **projeto**, com outra técnica: a mudança não cabe em uma revisão, o código continua mudando enquanto você trabalha, e o risco é parar em 80% para sempre.
+
+Onde mexer primeiro e como trocar um sistema aos poucos estão em Medir a arquitetura que existe e em Integrar com legado. Aqui, o assunto é a execução.
+
+### Abrir uma costura
+
+Código sem testes não se deixa testar, e sem testes ninguém ousa mudá-lo. A saída é a **costura**: o menor ponto em que dá para trocar um comportamento sem editar o resto. Uma função que chama `datetime.now()` ganha um parâmetro com esse valor padrão. Quem já a usa não percebe, e o teste escolhe a data.
+
+Se nem isso for seguro, não altere o bloco: escreva a regra nova em uma função **separada**, testada, e acrescente só a chamada. O arquivo de 4 mil linhas ganha uma linha, e a parte nova nasce limpa.
+
+### Deixar o programa editar
+
+Buscar e substituir confunde `enviar(` com `reenviar(` e se perde em chamadas de várias linhas. Trabalhe sobre a **árvore sintática**, e altere só os trechos necessários, para manter comentários e formatação:
+
+```python
+import ast
+
+fonte = '''
+enviar(aviso, True, False)      # cobrança
+reenviar(aviso, True)
+enviar(
+    "olá, José", False,
+    True,
+)
+enviar(*argumentos)
+'''
+PARAMETROS = ["msg", "urgente", "silencioso"]
+
+linhas = [l.encode() for l in fonte.split("\n")]      # as colunas da árvore contam bytes, e não letras
+trocas, revisar = [], []
+for no in ast.walk(ast.parse(fonte)):
+    if isinstance(no, ast.Call) and getattr(no.func, "id", None) == "enviar":
+        if any(isinstance(a, ast.Starred) for a in no.args):
+            revisar.append(no.lineno)                 # não dá para saber: fica para uma pessoa
+            continue
+        for nome, arg in list(zip(PARAMETROS, no.args))[1:]:
+            trocas.append((arg.lineno - 1, arg.col_offset, nome))
+
+for linha, coluna, nome in sorted(trocas, reverse=True):      # de trás para a frente
+    linhas[linha] = linhas[linha][:coluna] + f"{nome}=".encode() + linhas[linha][coluna:]
+print(b"\n".join(linhas).decode())
+print("revisar à mão, linhas:", revisar)
+```
+
+O programa não precisa resolver tudo. Se resolve 95% com certeza e **lista** o resto, 3 mil casos viram 150. O erro grave é o oposto: adivinhar em silêncio.
+
+Publique o programa junto com a mudança. Quem revisa lê o programa e uma amostra do resultado; e, quando aparecer conflito, você **roda de novo** em vez de resolver à mão. Um pedido por dono ou por pasta, cada um válido sozinho.
+
+### Impedir que volte
+
+Enquanto você remove cem usos, os colegas criam vinte. Antes de começar, instale uma **catraca**: um arquivo com a contagem atual por pasta, e uma verificação na CI que recusa aumento e **abaixa o limite** quando o número cai. A regra só anda em um sentido, e o gráfico da contagem vira o acompanhamento do projeto.
+
+A mensagem da catraca precisa dizer o que usar no lugar. Um erro que só proíbe ensina a contornar.
+
+### Comparar com o antigo, a sério
+
+Rodar as duas versões e comparar parece simples até chegarem 40 mil diferenças por dia. O trabalho é **classificar**:
+
+```python
+from collections import Counter
+
+def classificar(antigo, novo):
+    if antigo == novo:
+        return "igual"
+    if antigo is None or novo is None:
+        return "só um respondeu"
+    if {**antigo, "itens": sorted(antigo["itens"])} == {**novo, "itens": sorted(novo["itens"])}:
+        return "ordem dos itens"
+    if antigo["itens"] == novo["itens"] and abs(antigo["centavos"] - novo["centavos"]) == 1:
+        return "arredondamento"
+    return "INVESTIGAR"
+
+pares = [
+    ({"centavos": 1000, "itens": [1, 2]}, {"centavos": 1000, "itens": [1, 2]}),
+    ({"centavos": 1000, "itens": [1, 2]}, {"centavos": 1000, "itens": [2, 1]}),
+    ({"centavos": 3333, "itens": [3]}, {"centavos": 3334, "itens": [3]}),
+    ({"centavos": 9000, "itens": [4]}, {"centavos": 8100, "itens": [4]}),
+    ({"centavos": 500, "itens": [5]}, None),
+]
+print(*Counter(classificar(a, n) for a, n in pares).items(), sep="\n")
+```
+
+Cada classe recebe uma decisão escrita: corrigir o novo, aceitar com o aval do negócio ou **reproduzir** o defeito antigo. A meta não é zero diferença, e sim zero diferença **sem explicação**.
+
+Três armadilhas:
+
+- **Efeitos**: a versão em teste não pode cobrar, enviar nem gravar. Troque as saídas por registros.
+- **Tempo**: se as duas leem o banco em instantes diferentes, parte das diferenças é ruído. Dê às duas os **mesmos** dados de entrada.
+- **Amostra**: uma semana de março não contém o fechamento do ano nem a nota de devolução. Conte quantos casos de cada tipo raro já passaram.
+
+### Reescrever do zero?
+
+A reescrita completa seduz porque o sistema antigo é visível em seus defeitos, e o novo, só em suas promessas. Ela tende a dar certo quando o sistema é pequeno, tem comportamento bem conhecido e pode ficar congelado. Fora disso, por meses você paga dois sistemas, corre atrás de um alvo que se move e não entrega valor. Prefira fatias que **entram em uso** sozinhas.
+
+Um teste honesto: se o projeto for cancelado na metade, o que sobra é melhor do que o que havia? Se a resposta é não, a ordem das fatias está errada.
+
+### Terminar
+
+A última parte é a mais difícil e a mais adiada: o cliente que não atualiza, o relatório de 2014, o módulo sem dono. Planeje desde o começo:
+
+1. **Defina "pronto" como "apagado"**, e não como "o novo funciona".
+2. Faça primeiro uma fatia **até o fim**, com remoção. Ela revela os casos feios enquanto ainda há energia.
+3. Desligue por algumas horas, com aviso, antes de remover. Quem depende e não respondeu vai aparecer, e basta religar.
+4. Faça você a mudança nos casos dos outros. Pedir a 40 times que migrem custa mais que migrar 40 times.
+
+### Pratique
+
+Uma biblioteca interna de datas precisa sair, porque ignora fuso horário. Há 1.400 usos em 30 repositórios, de 12 times. Monte o plano.
+
+<details><summary>Resposta comentada</summary>
+
+(1) **Pare o crescimento**: catraca nos 30 repositórios, com mensagem apontando a substituta. (2) **Classifique os usos** por programa. É provável que 80% sejam três funções de formatação, em que a troca não muda resultado. (3) O resto é a parte séria: trocar pode **mudar valores**, porque o defeito de fuso já está nos dados gravados. Para esses, rode as duas e classifique as diferenças; talvez a função nova precise de um modo que reproduza o erro, com nome feio, como `ler_data_legada`, para isolar o passado. (4) Leve um repositório pequeno e um difícil até o fim, inclusive removendo a dependência. (5) Gere as mudanças mecânicas você mesmo, um pedido por repositório, e deixe aos times só a revisão. (6) Acompanhe pela contagem, por repositório. O aviso "migrem até junho" por e-mail, sozinho, costuma resultar em 70% e duas bibliotecas para sempre.
+
+</details>
+
+### Cartões
+
+**P:** O que é uma costura em código legado?
+**R:** O menor ponto em que se troca um comportamento sem editar o resto, como um parâmetro com valor padrão.
+
+**P:** Por que editar pela árvore sintática, e não por busca de texto?
+**R:** Ela distingue nomes parecidos e chamadas de várias linhas, e permite listar os casos que o programa não sabe resolver.
+
+**P:** O que faz uma catraca na CI?
+**R:** Recusa aumento do que se quer eliminar e abaixa o limite sempre que o número cai.
+
+**P:** Qual a meta ao comparar a versão antiga com a nova?
+**R:** Nenhuma diferença sem explicação. Algumas são aceitas ou reproduzidas de propósito.
+
+**P:** Como definir que uma migração terminou?
+**R:** O antigo foi apagado. "O novo funciona" é só o meio.
+
+## Caso resolvido: a lentidão sem culpado
+
+Um incidente de ponta a ponta, em que nenhuma equipe mudou o sistema que caiu. A empresa e os números são **fictícios**; o mecanismo é real, e você pode reproduzi-lo no fim. Antes de cada seção, pare e diga o que faria.
+
+### 14h05: o alerta
+
+O p99 de fechar pedido passou de 180 ms para 2,4 segundos, e 3% das tentativas estouram o prazo. Não houve publicação hoje. O tráfego é o de uma terça comum, perto do pico das 14h.
+
+| Medida | Ontem, 14h | Agora |
+|---|---|---|
+| Pedidos por segundo | 310 | 305 |
+| CPU da aplicação | 40% | 38% |
+| CPU do banco, 12 núcleos | 35% | **95%** |
+| Conexões em uso, de 100 | 30 | **100** |
+
+A aplicação está esperando, e o banco está ocupado. Não há versão para voltar.
+
+### 14h12: aliviar antes de entender
+
+O time desliga por chave as recomendações e o painel interno, que usam o mesmo banco. A CPU cai para 88%, e os erros, para 0,5%. Ainda está ruim, mas ganharam tempo. Alguém propõe aumentar as conexões de 100 para 300. **Recusado**: o banco já está sem CPU, e mais conexões só trariam mais disputa.
+
+### 14h20: três hipóteses
+
+- **Uma trava.** Descartada em um minuto: ninguém bloqueia ninguém.
+- **Um plano que mudou.** É preciso saber qual consulta. Eles comparam dois instantes de `pg_stat_statements`, com um minuto entre eles, e a primeira da lista não é de pedidos. É a que **pega tarefas** na fila de notificações: 200 chamadas por segundo, a 36 ms. Ontem eram 0,3 ms.
+- **Mais tráfego.** Descartada: o número de chamadas é o mesmo.
+
+A conta fecha: 200 chamadas de 0,036 segundo, a cada segundo, ocupam **7,2 núcleos**. Somados aos 4,2 de um dia normal, são 11,4 de 12, ou 95%.
+
+### 14h31: o mesmo plano, outro custo
+
+O plano é idêntico ao de ontem: mesmo índice parcial, as mesmas poucas tarefas devolvidas. Então por que cem vezes mais lento? A resposta está nos **blocos lidos**: de 3 para milhares. O índice está cheio de entradas de tarefas já concluídas, que a consulta visita e descarta, uma por uma.
+
+A faxina devia removê-las. Ela **rodou**, há cinco minutos, e o registro diz: 260 mil versões mortas, nenhuma removida, ainda podem ser necessárias.
+
+### 14h36: quem precisa delas?
+
+A consulta das transações mais antigas devolve uma linha que ninguém esperava:
+
+| Aplicação | Aberta desde | Estado |
+|---|---|---|
+| `exportador-financeiro` | 05h02 | parada, no meio de uma transação |
+
+Nove horas. O exportador não toca na fila, não trava nada e não usa CPU. Mas, enquanto a transação dele existir, nenhuma versão morta depois das 5h02 pode sair, de **nenhuma** tabela. A fila processa só 4 tarefas por segundo. Em nove horas, são 130 mil, com duas versões mortas cada: 260 mil.
+
+```mermaid
+%% A cadeia, de cima para baixo. Cada parte funcionava como projetada.
+flowchart TD
+  E[Exportação aberta desde as 5h] --> F[Faxina não remove versões mortas]
+  F --> I[Índice da fila cheio de tarefas concluídas]
+  I --> C[Pegar uma tarefa custa cem vezes mais]
+  C --> B[CPU do banco no limite]
+  B --> P[Conexões presas por mais tempo]
+  P --> U([Fechar pedido estoura o prazo])
+```
+
+### 14h40: agir
+
+Encerrar a transação perde nove horas de exportação. Eles falam com o financeiro, que confirma: pode refazer à noite. Encerram **aquela** sessão e rodam a faxina na fila. Em dois minutos, pegar uma tarefa volta a 0,3 ms, e o p99, a 180 ms. Às 14h50, religam o que foi desligado, uma coisa por vez.
+
+### Por que hoje, e por que às 14h?
+
+A mudança existiu, em **outro repositório**, na véspera. O exportador lia tudo em uma transação `REPEATABLE READ`, para ter uma fotografia coerente, e levava 40 minutos. Ontem passou a enviar cada lote ao fornecedor **dentro** da mesma transação, e o fornecedor é lento.
+
+E o custo de pegar tarefas subiu cerca de 4 ms por hora, desde as 5h. Às 9h já estava 50 vezes acima do normal, sem ninguém sentir. O problema só apareceu quando o crescimento encontrou o pico do dia, na parte íngreme da curva de espera. O gatilho visível, às 14h, não tinha relação com a causa.
+
+### Reproduzir
+
+Uma transação aberta tem o mesmo efeito sobre as próprias alterações: enquanto ela não termina, nada pode ser limpo.
+
+```sql
+CREATE TABLE fila (id int PRIMARY KEY, situacao text NOT NULL, corpo text);
+CREATE INDEX fila_pendentes ON fila (id) WHERE situacao = 'pendente';
+INSERT INTO fila SELECT n, 'pendente', repeat('x', 100) FROM generate_series(1, 30000) AS n;
+VACUUM ANALYZE fila;
+
+EXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)
+SELECT id FROM fila WHERE situacao = 'pendente' ORDER BY id LIMIT 10;      -- 3 blocos
+
+BEGIN;
+UPDATE fila SET situacao = 'feita' WHERE id <= 29000;
+EXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)
+SELECT id FROM fila WHERE situacao = 'pendente' ORDER BY id LIMIT 10;      -- centenas, para as mesmas 10 linhas
+COMMIT;
+
+VACUUM fila;
+EXPLAIN (ANALYZE, BUFFERS, COSTS OFF, TIMING OFF, SUMMARY OFF)
+SELECT id FROM fila WHERE situacao = 'pendente' ORDER BY id LIMIT 10;      -- 3 de novo
+```
+
+O plano é o mesmo nas três vezes. Só `BUFFERS` conta a história.
+
+### O que mudou depois
+
+1. O exportador grava tudo em um arquivo e só depois envia ao fornecedor. Resolve **esta** causa.
+2. Um alerta avisa quando uma transação passa de 30 minutos aberta. Pega **qualquer** causa com este mecanismo.
+3. Cada usuário do banco tem um limite de duração de transação, maior só para quem justificar. Assim, ninguém depende de alguém ver o alerta.
+4. O trabalhador que não acha tarefa espera cada vez mais antes de perguntar de novo. Não fazia sentido haver 200 perguntas por segundo para 4 tarefas.
+
+A primeira ação sozinha seria a resposta fraca: conserta o exportador, e no mês que vem outra transação longa repete o dia. Mover o exportador para uma réplica foi discutido. Ajuda, mas com `hot_standby_feedback` ligado, a réplica **também** segura a faxina da principal.
+
+### O que levar
+
+- "Nada foi publicado" quer dizer "nada **neste** repositório". Um banco compartilhado liga times que não se conhecem.
+- Aliviar veio antes de entender, e recusar a solução intuitiva evitou piorar.
+- O plano igual não encerrou a investigação: a pergunta seguinte foi **quanto** ele lia.
+- A conta de 7,2 núcleos confirmou a causa. Uma explicação que não fecha em números é só uma história.
+
+### Pratique
+
+Na reunião, alguém conclui: "a causa raiz foi o erro de quem mudou o exportador". Outro propõe trocar a fila por um serviço de mensagens. Responda aos dois.
+
+<details><summary>Resposta comentada</summary>
+
+**Ao primeiro**: a mudança foi revisada e aprovada, e nada no repositório avisava que uma transação longa derruba o fechamento de pedidos. Se uma pessoa atenta podia cometer o erro, o sistema permitia o erro. Pergunte por que era possível manter uma transação aberta por nove horas e por que ninguém soube nas primeiras oito. Essas respostas geram ações; a culpa gera silêncio no próximo incidente. **Ao segundo**: a fila foi onde a dor apareceu, mas qualquer tabela muito alterada, como sessões ou estoque, sofreria igual. Trocar a fila custa meses, perde a gravação na mesma transação do pedido e deixa o mecanismo intacto. Pode ser uma boa ideia por outros motivos, com outra análise. Um incidente recente é um péssimo argumento para um projeto que já se queria fazer.
+
+</details>
+
+### Cartões
+
+**P:** O plano é o mesmo, mas a consulta ficou cem vezes mais lenta. O que olhar?
+**R:** Os blocos lidos. O índice pode estar cheio de versões mortas, visitadas e descartadas.
+
+**P:** Como uma transação parada em um sistema derruba outro?
+**R:** Ela impede a faxina em todo o banco. Versões mortas se acumulam nas tabelas mais alteradas de todos.
+
+**P:** Por que não aumentar as conexões quando o banco está sem CPU?
+**R:** O recurso escasso é a CPU. Mais conexões só aumentam a disputa por ela.
+
+**P:** Como confirmar que a causa encontrada explica o incidente?
+**R:** Fazendo a conta: chamadas vezes duração deve dar a carga observada.

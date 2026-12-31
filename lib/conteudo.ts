@@ -9,7 +9,7 @@ export type Cor = "ambar" | "menta" | "lilas" | "azul" | "rosa";
 /** Nestas trilhas, *itálico* é sempre inglês: ganha marcação de idioma e voz própria. */
 export const EM_INGLES = new Set(["ingles"]);
 export type Aula = { id: string; nome: string; html: string; secoes: Secao[]; texto: string; cartoes: Cartao[] };
-export type Trilha = { id: string; nome: string; projeto: string; grupo: string; cor: Cor; aulas: Aula[] };
+export type Trilha = { id: string; nome: string; projeto: string; /** Quantas das primeiras aulas são só revisão para quem já tem experiência. */ revisao: number; grupo: string; cor: Cor; aulas: Aula[] };
 
 const GRUPOS: [string, Cor, string[]][] = [
   ["Temas que você pediu", "ambar", ["engenharia", "arquitetura", "system-design", "solucoes", "ia", "pentest"]],
@@ -49,7 +49,7 @@ export function lerAulas(trilha: string, markdown: string): Aula[] {
 function carregar(id: string, grupo: string, cor: Cor): Trilha {
   const dados = catalogo.find((t) => t.id === id);
   const markdown = readFileSync(join(process.cwd(), "conteudo", `${id}.md`), "utf8");
-  return { id, grupo, cor, nome: dados?.nome ?? id, projeto: dados?.projeto ?? "", aulas: lerAulas(id, markdown) };
+  return { id, grupo, cor, nome: dados?.nome ?? id, projeto: dados?.projeto ?? "", revisao: dados?.revisao ?? 0, aulas: lerAulas(id, markdown) };
 }
 
 export const trilhas: Trilha[] = GRUPOS.flatMap(([grupo, cor, ids]) => ids.map((id) => carregar(id, grupo, cor)));
