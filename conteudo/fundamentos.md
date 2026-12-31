@@ -970,3 +970,735 @@ Pela lei de Little, as conexões ocupadas são 230 × 0,04 = **9,2** de 10, um u
 
 **P:** Se uma função usa 45% do tempo, qual o ganho máximo ao otimizá-la?
 **R:** Cerca de 1,8 vez, pela lei de Amdahl.
+
+## Ler um artigo de sistemas em três passadas
+
+Daqui até o fim da trilha, o nível é **avançado**: as aulas partem de artigos originais e refazem parte da conta. Esta mostra o método, com um artigo de 2014 lido do começo ao fim.
+
+O método é de S. Keshav, em *How to Read a Paper*: três passadas, cada uma com um objetivo, e a permissão de parar depois de qualquer uma.
+
+| Passada | Tempo | Você sai sabendo |
+|---|---|---|
+| 1. Voo de pássaro | 5 a 10 minutos | Se vale continuar |
+| 2. Conteúdo | até 1 hora | Explicar a ideia e as evidências a alguém |
+| 3. Reconstrução | 1 hora, com experiência; 4 ou 5, sem | O que os autores supuseram sem dizer |
+
+### Primeira passada: cinco perguntas
+
+O artigo é *Logical Physical Clocks*, de Kulkarni e outros. Leia título, resumo, introdução, títulos das seções, conclusão e referências, e responda:
+
+1. **Categoria.** Um algoritmo, com prova e medição.
+2. **Contexto.** Fica entre os relógios lógicos de Lamport e o TrueTime do Spanner.
+3. **Correção.** As suposições parecem razoáveis? Ele supõe relógios sincronizados dentro de um limite ε. Anote: é daí que virá o problema.
+4. **Contribuição.** Um carimbo que respeita causa e efeito, fica perto da hora real e cabe em 64 bits.
+5. **Clareza.** Boa: há um contraexemplo antes da solução.
+
+### Segunda passada: a ideia
+
+Queremos um número `l` tal que, se um evento influenciou outro, o carimbo do segundo é maior. E queremos `l` perto da hora física `pt`.
+
+A tentativa ingênua soma 1 a cada evento e nunca fica atrás do relógio físico: `l = max(l + 1, pt)`. O artigo mostra que ela **dispara**: um grupo de máquinas trocando mensagens depressa soma mais rápido do que o tempo passa, e nada a traz de volta.
+
+A solução separa duas informações que estavam no mesmo número: `l` guarda a maior hora física de que se ouviu falar, e um contador `c` desempata. Quando a hora física alcança `l`, o contador volta a zero.
+
+### Terceira passada: refazer
+
+Keshav resume a terceira passada como *reimplementar virtualmente* o artigo. Aqui dá para fazer de verdade. Três máquinas em roda, e a primeira mensagem vem de uma com o relógio adiantado em 10:
+
+```python
+def ingenuo(l, c, pt, msg=None):
+    return max(l + 1, pt, msg[0] + 1 if msg else 0), 0
+
+def hibrido(l, c, pt, msg=None):
+    ml, mc = msg or (-1, -1)
+    novo = max(l, ml, pt)
+    if novo == l == ml:
+        return novo, max(c, mc) + 1
+    if novo == l:
+        return novo, c + 1
+    if novo == ml:
+        return novo, mc + 1
+    return novo, 0                                # a hora física alcançou: zera
+
+def girar(regra, voltas):
+    pt, relogio, msg, maior_c = [0] * 3, [(0, 0)] * 3, (10, 0), 0
+    for passo in range(voltas * 3):
+        n = passo % 3
+        for chegada in (msg, None):               # recebe e depois envia
+            pt[n] += 1
+            relogio[n] = regra(*relogio[n], pt[n], chegada)
+            maior_c = max(maior_c, relogio[n][1])
+        msg = relogio[n]
+    return relogio[n][0] - pt[n], maior_c
+
+for voltas in (1, 10, 100, 1000):
+    print(f"{voltas:4} voltas: ingênuo {girar(ingenuo, voltas)[0]:4} à frente; híbrido {girar(hibrido, voltas)}")
+```
+
+O ingênuo se afasta 4 unidades por volta, para sempre. O híbrido volta a zero, e o contador nunca passa de 30.
+
+### O que a terceira passada encontra
+
+**A garantia depende de um número que o artigo não mede.** A prova diz que `l` nunca se afasta de `pt` mais do que ε, o maior desvio entre relógios. Os experimentos informam o desvio **médio**. Com média de 9 ms em oito máquinas, o maior afastamento foi de **107,9 ms**; com média de 16 ms em dezesseis, 90,5 ms. A média não prevê o pior caso. Quem configurar o limite do banco por ela vai recusar mensagens legítimas.
+
+**O limite do contador supõe que o relógio anda.** A prova exige que a hora física avance ao menos uma unidade entre dois eventos da mesma máquina. Com unidade grossa e máquina rápida, isso falha. O algoritmo continua ordenando certo; o que se perde é o tamanho garantido do contador.
+
+**A carga do teste é a pior, e isso é bom.** As máquinas mandam mensagens sem parar. Em regiões distantes, o contador ficou em zero em cerca de 95% dos casos, porque a mensagem demora mais que o desvio.
+
+Nenhum desses pontos derruba o artigo. Eles dizem **onde** usá-lo.
+
+### A ficha de uma página
+
+Depois da leitura, escreva só isto:
+
+- **Alega:** uma frase.
+- **Supõe:** cada condição de que a prova ou o teste depende.
+- **Mostra:** o número principal, com a carga em que foi medido.
+- **Não mostra:** o que você esperava ver e não viu.
+- **Para nós:** qual suposição nosso sistema quebra.
+
+A quarta linha é a mais valiosa e a que ninguém escreve.
+
+### Pratique
+
+O artigo propõe caber em 64 bits: 48 para `l` e 16 para `c`. O formato NTP usa 32 bits para os segundos, e os 32 restantes para a fração. O texto diz que 48 bits ainda dão "granularidade de microssegundos". Confira.
+
+<details><summary>Resposta comentada</summary>
+
+De 48 bits, 32 são os segundos, e sobram **16** para a fração: `1 / 65.536` de segundo, ou cerca de **15 µs**. É da ordem de microssegundos, mas não é um microssegundo. Para relógios com desvio de milissegundos, não faz diferença, que é o argumento dos autores. Faz para quem ler a frase e supuser que dois eventos a 5 µs de distância terão `l` diferente: em geral não terão, e quem desempata é o contador. O hábito é este: quando um número do texto puder ser refeito em uma linha, refaça.
+
+</details>
+
+### Cartões
+
+**P:** Qual o objetivo da terceira passada em um artigo?
+**R:** Refazer o trabalho com as mesmas suposições, para achar as que não foram ditas.
+
+**P:** Por que o relógio híbrido separa `l` e `c`?
+**R:** Para distinguir hora física ouvida de contagem de eventos, e poder zerar a contagem sem perder a ordem.
+
+**P:** O que escrever em "não mostra" na ficha de um artigo?
+**R:** A medição ou condição que você esperava encontrar e não encontrou.
+
+## Árvores B e árvores LSM: medir a troca
+
+A aula sobre o log apresentou as três amplificações. Esta mede as três, na mesma carga, para as duas estruturas que sustentam quase todo banco de dados.
+
+### Dois jeitos de não perder uma escrita
+
+**Árvore B.** Cada chave tem um lugar. Alterar é achar a página, mudar e regravar a **página inteira**. Se as chaves são aleatórias, cada alteração suja uma página diferente: 100 bytes alterados custam milhares gravados.
+
+**Árvore LSM.** Nada é alterado no lugar. As escritas se juntam na memória; quando ela enche, vira um arquivo ordenado, que nunca mais muda. De tempos em tempos, arquivos são intercalados em outros maiores, e as versões antigas somem.
+
+O artigo de 1996, de O'Neil e outros, parte de uma conta. Um sistema faz 1.000 transações por segundo, e cada uma insere uma linha no histórico. Manter um índice por conta em árvore B exige ler e gravar uma página aleatória por transação: 2.000 operações de disco a mais, o que **dobrava** o número de discos.
+
+### Duas formas de intercalar
+
+```mermaid
+%% A mesma escrita desce por arquivos cada vez maiores. O que muda é quantos arquivos cada nível aceita.
+flowchart TD
+  E([Escritas]) --> M[Memória]
+  M -->|enche| A[Arquivo ordenado]
+  A --> N{Quantos por nível?}
+  N -->|Um só| L[Nivelada: intercala a cada chegada]
+  N -->|Vários| C[Em camadas: espera juntar e intercala de uma vez]
+  L --> R1[Lê pouco, regrava muito]
+  C --> R2[Regrava pouco, lê e ocupa mais]
+```
+
+### Medir
+
+```python
+import random
+
+def lsm(politica, chaves, escritas=200_000, memoria=1_000, fator=5):
+    r, niveis, gravadas, buffer = random.Random(1), [], 0, set()
+    for _ in range(escritas):
+        buffer.add(r.randrange(chaves))
+        if len(buffer) < memoria:
+            continue
+        nova, i, buffer = buffer, 0, set()
+        while True:                                       # desce até um nível em que caiba
+            if i == len(niveis):
+                niveis.append([])
+            if politica == "nivelada":
+                nova = nova.union(*niveis[i])
+                cabe = len(nova) <= memoria * fator ** (i + 1)
+                niveis[i] = [nova] if cabe else []
+            else:
+                niveis[i].append(nova)
+                cabe = len(niveis[i]) < fator
+            gravadas += len(nova)
+            if cabe:
+                break
+            if politica == "em camadas":
+                nova, niveis[i] = set().union(*niveis[i]), []
+            i += 1
+    arquivos = [a for n in niveis for a in n]
+    vivas = len(set().union(*arquivos))
+    return gravadas / escritas, len(arquivos), sum(map(len, arquivos)) / vivas
+
+def arvore_b(chaves, escritas=200_000, memoria=1_000, por_pagina=100):
+    r, gravadas = random.Random(1), 0
+    for _ in range(escritas // memoria):                  # a cada mil escritas, grava as páginas sujas
+        gravadas += por_pagina * len({r.randrange(chaves) // por_pagina for _ in range(memoria)})
+    return gravadas / escritas, 1, 1.0
+
+print("chaves     estrutura    escrita  arquivos  espaço")
+for chaves in (50_000, 1_000_000):
+    for nome, (e, a, s) in {"árvore B": arvore_b(chaves), "nivelada": lsm("nivelada", chaves),
+                            "em camadas": lsm("em camadas", chaves)}.items():
+        print(f"{chaves:<10} {nome:<11} {e:7.1f}x {a:9} {s:6.2f}x")
+```
+
+Com um milhão de chaves, a árvore B grava 95 vezes o que recebeu; a nivelada, 9; a em camadas, 3. Em troca, uma busca pode ter de olhar 1, 4 ou 11 arquivos. Com poucas chaves e muita repetição, a em camadas guarda mais de duas cópias de cada dado.
+
+O modelo simplifica. Ele não conta o log de recuperação, que as duas estruturas têm, nem o espaço vazio das páginas da árvore B. E intercala níveis inteiros, enquanto bancos reais intercalam pedaços.
+
+### Por que onze arquivos não custam onze leituras
+
+Cada arquivo leva um **filtro de Bloom**, um resumo em memória que responde "com certeza não está" ou "talvez esteja". O guia do RocksDB usa 10 bits por chave, com cerca de 1% de alarmes falsos. Procurar uma chave que não existe em 11 arquivos custa, em média, 0,11 leitura.
+
+O filtro não ajuda em **intervalos**. "Pedidos entre 1º e 5 de março" precisa abrir todos os arquivos e intercalar. É aí que a árvore B continua imbatível.
+
+### Apagar também é escrever
+
+Na LSM, apagar grava uma **lápide**: "esta chave morreu". O dado antigo segue em um arquivo de baixo até a intercalação alcançá-lo. Três consequências que aparecem em produção:
+
+- **Apagar não libera espaço agora**, e pode até aumentar o uso.
+- **A lápide só some no último nível.** Descartada antes, a versão antiga lá embaixo volta à vida.
+- **Filas em tabela ficam lentas.** Quem lê do começo atravessa todas as lápides dos itens consumidos até achar um vivo.
+
+### A conjectura e a decisão
+
+Em 2016, Athanassoulis e outros enunciaram a **conjectura RUM**: limitar dois dos custos de leitura, atualização e memória impõe um piso ao terceiro. É uma conjectura, e os autores a apresentam assim. Como guia, funciona:
+
+| Sua carga | Tende a |
+|---|---|
+| Muitas escritas em chaves espalhadas, buscas por chave | LSM nivelada |
+| Ingestão pesada, leitura rara ou recente | LSM em camadas |
+| Leituras por intervalo, transações, latência estável | Árvore B |
+| Dados apagados por idade | Partições por data, descartadas inteiras |
+
+A última linha evita a escolha: jogar fora um arquivo custa quase nada em qualquer estrutura.
+
+### O que vigiar em uma LSM
+
+A intercalação roda por trás e disputa disco com você. Se as escritas chegam mais rápido do que ela trabalha, os arquivos se acumulam, as leituras pioram, e o banco por fim **freia as escritas**. O teste de carga de dez minutos não mostra isso. Rode por horas, até a amplificação de escrita se estabilizar, e vigie a **dívida de intercalação**.
+
+### Pratique
+
+Um time troca árvore B por LSM nivelada em uma tabela de sessões: 20 mil atualizações por segundo, 5 milhões de sessões, leitura por chave, e cada sessão expira em 30 minutos. O disco melhora, mas o espaço usado cresce por dias. O que acontece e o que você faria?
+
+<details><summary>Resposta comentada</summary>
+
+As sessões expiradas viram lápides, ou ficam lá se ninguém as apaga, e o nível de baixo é intercalado raramente. Como chaves de sessão são novas a cada vez, quase nada é **sobrescrito**: as versões mortas só somem quando a intercalação chega ao último nível.
+
+Há três saídas, da melhor para a pior. **Particionar por hora de criação** e descartar partições inteiras: expiração sem lápide, mas a chave precisa levar a hora. **Expiração por tempo no próprio banco**, que descarta durante a intercalação, com um prazo máximo para que todo arquivo passe por ela. **Intercalar à mão** de madrugada, que resolve hoje e volta amanhã. E pergunte antes se isso precisa de disco: 5 milhões de sessões de 1 KB são 5 GB, e cabem em memória com réplica.
+
+</details>
+
+### Cartões
+
+**P:** Por que a árvore B tem amplificação de escrita alta com chaves aleatórias?
+**R:** Cada alteração suja uma página diferente, e a página inteira é regravada.
+
+**P:** O que muda entre LSM nivelada e em camadas?
+**R:** A nivelada mantém um arquivo por nível e regrava mais; a em camadas junta vários e lê e ocupa mais.
+
+**P:** Quando uma lápide pode ser descartada?
+**R:** Só ao intercalar o último nível, quando não há versão mais antiga embaixo.
+
+**P:** Em que consulta o filtro de Bloom não ajuda?
+**R:** Em intervalos: ele só responde sobre uma chave exata.
+
+## O otimizador e o erro que se multiplica
+
+A aula "Quando o planejador erra", em Engenharia, corrige colunas dependentes dentro de **uma** tabela. O caso difícil é a dependência entre tabelas, para a qual essa correção não existe.
+
+### O que o artigo mediu
+
+Em *How Good Are Query Optimizers, Really?*, de 2015, Leis e outros rodaram 113 consultas sobre uma base real de filmes, com 3 a 16 junções cada, em cinco bancos. O truque do experimento é separar as peças: eles **injetam** no PostgreSQL as contagens verdadeiras e veem quanto o plano melhora.
+
+- **O erro cresce com as junções.** No PostgreSQL, 16% das estimativas erram por 10 vezes ou mais com uma junção; com duas, 32%; com três, **52%**.
+- **O erro tem lado.** Todos os bancos tendem a estimar de **menos**.
+- **A contagem importa mais que o custo.** Com as contagens verdadeiras, uma fórmula que só soma linhas deu consultas 34% mais rápidas que a do PostgreSQL. É um ganho real, e pequeno perto do que se perde com contagem errada.
+- **Corrigir um erro pode piorar.** Com o número exato de valores distintos, as estimativas ficaram ainda mais baixas. Um erro escondia o outro.
+
+### Ver acontecer
+
+Filmes musicais são feitos na Índia e premiados em Mumbai. Nenhuma tabela sozinha sabe disso:
+
+```sql
+CREATE TABLE filmes (id int PRIMARY KEY, genero text);
+CREATE TABLE produtoras (filme int, pais text);
+CREATE TABLE premios (filme int, festival text);
+INSERT INTO filmes     SELECT n, CASE WHEN n % 50 = 0 THEN 'musical' ELSE 'outro' END FROM generate_series(1, 50000) AS n;
+INSERT INTO produtoras SELECT n, CASE WHEN n % 50 = 0 THEN 'India' ELSE 'pais ' || n % 40 END FROM generate_series(1, 50000) AS n;
+INSERT INTO premios    SELECT n, CASE WHEN n % 50 = 0 THEN 'Mumbai' ELSE 'festival ' || n % 45 END FROM generate_series(1, 50000) AS n;
+CREATE INDEX ON produtoras (filme);
+CREATE INDEX ON premios (filme);
+ANALYZE;
+
+EXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF, BUFFERS OFF)       -- uma tabela: estima perto de 1.000
+SELECT * FROM filmes WHERE genero = 'musical';
+
+EXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF, BUFFERS OFF)       -- duas: estima umas 20
+SELECT * FROM filmes f JOIN produtoras p ON p.filme = f.id
+WHERE f.genero = 'musical' AND p.pais = 'India';
+
+EXPLAIN (ANALYZE, TIMING OFF, SUMMARY OFF, BUFFERS OFF)       -- três: estima 1
+SELECT * FROM filmes f JOIN produtoras p ON p.filme = f.id JOIN premios r ON r.filme = f.id
+WHERE f.genero = 'musical' AND p.pais = 'India' AND r.festival = 'Mumbai';
+```
+
+As três devolvem **1.000 linhas**. Sozinha, cada tabela é estimada quase com perfeição. A junção de duas erra 50 vezes, e a de três, mil. O banco não está com estatística velha: ele supõe independência, e ela é falsa.
+
+Repare no último plano: com "1 linha" prevista, entra um **laço aninhado**. Aqui, ele repete mil buscas baratas. Se cada volta relesse uma tabela, seriam mil leituras completas.
+
+### Risco sem prêmio
+
+Este é o argumento mais útil do artigo. Compare três algoritmos de junção quando a previsão é de 1 linha:
+
+```python
+from math import log2
+
+M = 50_000                                                   # linhas da tabela de dentro
+planos = {
+    "laço sem índice": lambda n: n * M,                      # relê a tabela a cada linha
+    "laço com índice": lambda n: n * 4 * log2(M),            # uma busca por linha
+    "tabela de espalhamento": lambda n: n + M,               # lê uma vez e guarda
+}
+print(f"{'vezes pior que o melhor':24} {'n = 1':>9} {'n = 1.000':>10} {'n = 50.000':>11}")
+for nome, custo in planos.items():
+    vezes = [custo(n) / min(p(n) for p in planos.values()) for n in (1, 1_000, 50_000)]
+    print(f"{nome:24} {vezes[0]:9.1f} {vezes[1]:10.1f} {vezes[2]:11.1f}")
+```
+
+Com 1 linha, o laço **sem** índice empata com o espalhamento: o prêmio é nenhum. Com 50 mil, ele é 25 mil vezes pior. Quem escolhe só pelo custo previsto aceita esse risco por uma diferença de centavos. Já o laço **com** índice tem prêmio de verdade: com 1 linha, ganha por centenas de vezes.
+
+Os autores desligaram o laço sem índice e deixaram a tabela de espalhamento crescer durante a execução, o que o PostgreSQL faz desde a versão 9.5. Com as **mesmas estimativas ruins**, menos de 4% das consultas ficaram mais de 2 vezes piores que com as contagens verdadeiras.
+
+Há uma condição, fácil de perder na leitura: isso foi só com índices de chave primária. Com índices também nas chaves estrangeiras, **40%** das consultas voltaram a passar de 2 vezes. O sistema fica mais rápido no geral, mas cada índice é mais um caminho em que errar.
+
+A lição vale fora de bancos: quando a previsão é ruim, prefira a opção cujo **pior caso** é aceitável, e só arrisque quando houver prêmio.
+
+### O que fazer com a sua consulta
+
+Em ordem:
+
+1. **Ache a primeira junção errada.** No `EXPLAIN ANALYZE`, leia de dentro para fora e compare `rows` previsto e real. Os erros de cima são herança.
+2. **Dê ao banco um fato, e não uma ordem.** Grave o resultado da parte correlacionada em uma tabela temporária e rode `ANALYZE` nela. Dali em diante, ele parte do número certo.
+3. **Leve a correlação para uma tabela só.** Uma coluna copiada no lugar certo devolve o caso à estatística estendida, ao preço de mantê-la em dia.
+4. **Tire o risco, na sessão.** `SET LOCAL enable_nestloop = off` dentro da transação serve para confirmar o diagnóstico. No servidor inteiro, pune também os laços que têm prêmio.
+5. **Guarde o plano bom e alerte na mudança.**
+
+### Onde o artigo deixa de valer
+
+A base inteira cabia em memória, os dados não mudavam e as consultas eram analíticas. Com disco lento, a fórmula de custo volta a pesar. E faz mais de dez anos: confira na **sua** versão antes de citar os números em uma discussão.
+
+### Pratique
+
+Depois de um `ANALYZE` com amostra maior, uma consulta de 2 segundos passou a levar 4 minutos. As estimativas de cada tabela **melhoraram**. Explique e diga o que fazer agora e depois.
+
+<details><summary>Resposta comentada</summary>
+
+Dois erros se cancelavam. A contagem antiga de valores distintos era baixa, o que inflava a estimativa da junção e, por acaso, a aproximava da verdade. Corrigida a contagem, sobrou só o erro da independência, que puxa para baixo; o banco passou a prever poucas linhas e escolheu um laço. É o caso que o artigo descreve.
+
+**Agora:** confirme com `SET LOCAL enable_nestloop = off`. Se voltar aos 2 segundos, materialize a parte correlacionada ou, como paliativo com data para sair, volte a amostra daquela coluna. **Depois:** não desista de estatísticas melhores. Trate mudança de estatística como mudança de código, com as consultas importantes comparadas antes e depois, e o plano anterior guardado.
+
+</details>
+
+### Cartões
+
+**P:** Por que as estimativas pioram a cada junção?
+**R:** O banco supõe independência entre as condições; se há correlação, os erros se multiplicam.
+
+**P:** Estatística estendida corrige correlação entre tabelas?
+**R:** Não. Ela vale para colunas da mesma tabela.
+
+**P:** Por que evitar laço aninhado sem índice, mesmo com 1 linha prevista?
+**R:** O ganho é quase nulo se a previsão estiver certa, e o custo explode se estiver errada.
+
+**P:** Como dar ao banco a contagem certa de uma parte correlacionada?
+**R:** Gravar essa parte em tabela temporária e rodar ANALYZE nela.
+
+## Relógios: o que um carimbo prova
+
+A primeira aula desta parte refez o relógio híbrido. Agora, a pergunta de quem projeta: dado um par de carimbos, o que posso **concluir**?
+
+### Lamport, 1978
+
+A relação "aconteceu antes" tem três regras: a ordem dentro de um processo, o envio antes do recebimento e a transitividade. Dois eventos sem caminho entre si são **simultâneos**, por mais distantes que estejam no relógio da parede.
+
+A condição do relógio diz: se `a` aconteceu antes de `b`, então `C(a) < C(b)`. A volta **não vale**, e Lamport avisa no próprio artigo. Ver `C(a) < C(b)` permite concluir apenas que `b` não veio antes de `a`.
+
+| Carimbo | Custo | Se `a` influenciou `b` | Detecta simultaneidade? | Perto da hora? |
+|---|---|---|---|---|
+| Hora local | 1 número | Nada garante | Não | Sim |
+| Lamport | 1 número | `a < b` | Não | Não |
+| Vetorial | 1 por participante | `a < b` | **Sim** | Não |
+| Híbrido | 2 números | `a < b` | Não | Sim |
+| Intervalo, com espera | espera por escrita | `a < b` | Não | Sim |
+
+### A correção que some
+
+"A última escrita vence" é a regra de muitos bancos e caches. Com a hora local, ela perde dados mesmo sem disputa. Beto lê o que Ana gravou e corrige, mas o relógio da máquina de Beto está atrasado:
+
+```python
+class Relogio:
+    def __init__(self, limite=None):
+        self.l, self.c, self.limite = 0, 0, limite
+
+    def marcar(self, pt, msg=(-1, -1)):
+        if self.limite is not None and msg[0] - pt > self.limite:
+            raise ValueError(f"mensagem {msg[0] - pt} ms no futuro: recusada")
+        l = max(self.l, msg[0], pt)
+        iguais = [c for a, c in ((self.l, self.c), msg) if a == l]
+        self.l, self.c = l, max(iguais) + 1 if iguais else 0
+        return self.l, self.c
+
+ana = Relogio().marcar(1_000)
+beto = Relogio().marcar(965, ana)                 # 5 ms depois, com o relógio 40 ms atrasado
+vence = lambda *escritas: max(escritas)[1]
+
+print("hora local:       ", vence((1_000, "errado"), (965, "corrigido")))
+print("híbrido:          ", vence((ana, "errado"), (beto, "corrigido")))
+
+por_telefone = Relogio().marcar(965)              # Beto soube por fora: nenhum carimbo chegou
+print("aviso por telefone:", vence((ana, "errado"), (por_telefone, "corrigido")))
+
+doente = Relogio().marcar(1_000 + 3_600_000)      # um relógio uma hora adiantado
+sao = Relogio()
+sao.marcar(1_000, doente)
+for ms in range(1_000):
+    sao.marcar(1_001 + ms)
+print(f"contaminado: {sao.l - 2_000} ms à frente, contador em {sao.c}")
+try:
+    Relogio(limite=500).marcar(1_000, doente)
+except ValueError as e:
+    print(e)
+```
+
+O híbrido salva a correção, desde que o carimbo **viaje junto** com o dado. As duas outras saídas são os limites dele.
+
+### Limite 1: o que passa por fora
+
+É o "comportamento anômalo" do artigo de 1978: alguém faz um pedido em um computador, **telefona** para um amigo em outra cidade, e o pedido do amigo recebe carimbo menor. O sistema não viu o telefonema.
+
+Hoje o telefonema é um webhook, uma aba do navegador, um arquivo no armazenamento ou uma mensagem de chat. Há duas saídas: fazer o carimbo atravessar também esse caminho, ou usar relógios com erro garantido e **esperar** a incerteza passar, como o Spanner.
+
+### Limite 2: um relógio doente contamina todos
+
+O híbrido adota a maior hora de que ouviu falar. Um servidor uma hora adiantado puxa todos os que falarem com ele, e os que falarem com esses. Enquanto a hora real não alcança, o contador só cresce. Com os 16 bits do formato compacto, ele estoura em 65.536 eventos: a mil por segundo, pouco mais de um minuto.
+
+Por isso o artigo manda **recusar** mensagens fora de um limite e avisar alguém. O limite vira uma decisão de operação: pequeno demais, recusa máquinas sãs; grande demais, aceita a doente.
+
+### O que se ganha: uma fotografia sem combinar
+
+Ler todas as máquinas "no instante `t`" com a hora local pode mostrar o efeito sem a causa. Com o híbrido, a leitura em `t` é sempre um corte consistente, e corresponde a um momento real entre `t − ε` e `t`. Três cuidados:
+
+- Cada máquina precisa ter **passado** de `t` antes de responder, ou uma escrita atrasada entra na foto já tirada.
+- As versões antigas precisam existir: o prazo de retenção é o quanto se pode voltar.
+- "Consistente" não é "mais recente". Se o cliente acabou de gravar, leve o carimbo dele e leia dali em diante.
+
+### Escolher
+
+- **Só ordenar eventos que se influenciam:** Lamport basta.
+- **Descobrir conflitos** para fundir ou perguntar: vetorial. Nenhum dos outros sabe que houve disputa; eles escolhem um vencedor em silêncio.
+- **Fotografia, retenção e depuração por hora:** híbrido.
+- **Respeitar o que o mundo de fora viu:** intervalo com espera, ou um único ponto que ordene tudo.
+
+A última opção é subestimada. Um líder que numera as escritas resolve a ordem sem relógio nenhum, até virar o gargalo.
+
+### Pratique
+
+Um cache é preenchido a partir do banco, e cada entrada leva o carimbo híbrido de quem a gravou no cache. A regra é "maior carimbo vence". Às vezes, um valor antigo substitui o novo e fica. Os relógios estão ótimos. Onde está o erro?
+
+<details><summary>Resposta comentada</summary>
+
+O carimbo é do evento errado. O leitor A lê a versão 1 do banco e trava por um instante. Alguém grava a versão 2, e o leitor B a põe no cache. A volta e grava a versão 1 com carimbo **de agora**, maior que o de B. O carimbo diz corretamente que a gravação de A veio depois; ele não diz que o **dado** é mais novo.
+
+Use a versão do dado: o número da linha, a posição no log do banco ou o carimbo da transação que o criou. O cache recusa versão menor que a atual. O princípio: carimbe o **fato**, e não a entrega. É o mesmo erro de ordenar eventos pela hora em que chegaram.
+
+</details>
+
+### Cartões
+
+**P:** O que se conclui de C(a) < C(b) em um relógio de Lamport?
+**R:** Só que b não aconteceu antes de a. Podem ser simultâneos.
+
+**P:** Qual carimbo detecta que duas escritas foram simultâneas?
+**R:** O vetorial. Os de um ou dois números escolhem um vencedor em silêncio.
+
+**P:** O que é o comportamento anômalo descrito por Lamport?
+**R:** A ordem do sistema contradiz a do mundo, porque a influência passou por fora dele.
+
+**P:** Por que recusar mensagens com carimbo muito no futuro?
+**R:** Um relógio adiantado contamina todos os que ouvem dele, e o contador cresce até estourar.
+
+## Latência de cauda: quando o remédio derruba
+
+A aula "Latência sob carga", em Engenharia, mostra o pedido de reforço cortando o p99. Ele também derruba serviços. Aqui está a fronteira.
+
+### A conta da largura
+
+Em *The Tail at Scale*, de 2013, Dean e Barroso partem deste fato: se um servidor em cada chamada demora 1% das vezes e a página espera por 100, 63% das páginas demoram. Vire a conta: que folha você precisa para a **página** ter um p99 bom?
+
+```
+folha ≥ 0,99^(1/100) = 0,9999
+```
+
+O p99 da página é o **p99,99** da folha. Um painel que mostra o p99 de cada serviço esconde exatamente o que decide.
+
+O artigo traz a medição de um serviço real do Google, vista da raiz:
+
+| Quando termina | p50 | p95 | p99 |
+|---|---|---|---|
+| Uma folha qualquer | 1 ms | 5 ms | 10 ms |
+| 95% das folhas | 12 ms | 32 ms | 70 ms |
+| Todas as folhas | 40 ms | 87 ms | 140 ms |
+
+Compare as duas últimas linhas: esperar os 5% finais custa **metade** do p99. Se a resposta puder sair incompleta, essa é a otimização mais barata que existe. O Google a usa na busca, com o cuidado de mantê-la rara.
+
+### A suposição escondida
+
+Os 63% supõem lentidões **independentes**. Se todas as folhas ficam lentas juntas, por uma pausa no banco comum ou uma tarefa agendada no mesmo minuto, a conta muda:
+
+```python
+import random
+
+r, paginas, folhas = random.Random(1), 20_000, 100
+separadas = sum(any(r.random() < .01 for _ in range(folhas)) for _ in range(paginas))
+juntas = sum(r.random() < .01 for _ in range(paginas))
+print(f"cada folha lenta por conta própria: {separadas / paginas:.0%} das páginas lentas")
+print(f"todas lentas ao mesmo tempo:        {juntas / paginas:.0%} das páginas lentas")
+```
+
+Daí sai um conselho estranho do ponto de vista de um só servidor: **sincronize** as tarefas de fundo. Um tranco curto e simultâneo estraga poucas páginas; trancos espalhados estragam quase todas. E sai um diagnóstico: se a lentidão é conjunta, o reforço não ajuda, porque a outra cópia está lenta também.
+
+### O reforço sob carga
+
+No artigo, reforçar depois de 10 ms uma leitura de mil chaves em 100 servidores baixou o p99,9 de **1.800 ms para 74 ms**, com 2% de pedidos a mais. A simulação abaixo muda a causa da lentidão: aqui ela é **fila**.
+
+```python
+import heapq, random
+
+def simular(uso, espera=None, teto=1.0, servidores=20, pedidos=40_000):
+    r, t, eventos = random.Random(1), 0, []
+    for i in range(pedidos):
+        t += r.expovariate(uso * servidores)
+        eventos.append((t, i, None))
+    livre, inicio, fim, extras = [0.0] * servidores, {}, {}, 0
+    while eventos:                                       # em ordem de tempo
+        t, i, primeiro = heapq.heappop(eventos)
+        reforco = primeiro is not None
+        if reforco and (fim[i] <= t or extras >= teto * (i + 1)):
+            continue                                     # já respondeu, ou o teto acabou
+        s = r.choice([x for x in range(servidores) if x != primeiro])
+        livre[s] = max(livre[s], t) + r.expovariate(1)   # entra na fila; ninguém cancela
+        if reforco:
+            extras += 1
+            fim[i] = min(fim[i], livre[s])
+        else:
+            inicio[i], fim[i] = t, livre[s]
+            if espera:
+                heapq.heappush(eventos, (t + espera, i, s))
+    v = sorted(fim[i] - inicio[i] for i in fim)
+    return v[int(len(v) * .99)], extras / pedidos
+
+print("uso   sem reforço   com reforço           com teto de 2%")
+for uso in (.3, .5, .6, .7):
+    a, b, c = simular(uso), simular(uso, 3), simular(uso, 3, .02)
+    print(f"{uso:.0%}   p99 {a[0]:5.1f}     p99 {b[0]:7.1f} (+{b[1]:3.0%})     p99 {c[0]:5.1f} (+{c[1]:.0%})")
+```
+
+Leia a coluna do meio de cima para baixo. A 30% de uso, o reforço melhora o p99. A 50%, já piora. A 60%, **o sistema não volta mais**: a fila faz os pedidos demorarem, a demora dispara reforços, e os reforços fazem fila. Sem reforço, a mesma carga era tranquila.
+
+O teto não produz milagre. Ele troca a queda por um ganho pequeno ou nenhum, e é por isso que ele é **obrigatório**, e não um ajuste fino.
+
+### As regras
+
+1. **Descubra a causa antes.** Tranco de uma máquina: reforço ajuda. Fila por excesso de uso: reforço é combustível.
+2. **Espere o p95** daquela classe de pedido. O artigo aponta que isso limita os extras a cerca de 5%.
+3. **Ponha teto por orçamento**, e não só por tempo. Quando tudo fica lento, todos os pedidos passam do p95 antigo.
+4. **Cancele.** No artigo, os pedidos *amarrados* vão a dois servidores, e o primeiro a começar avisa o outro.
+5. **Só para o que pode repetir** sem dano.
+6. **Mande antes a um só.** Um pedido que derruba a folha, enviado a mil delas, derruba mil. O artigo o chama de *canário*.
+
+```mermaid
+%% Antes de ligar o reforço: de onde vem a cauda e quem paga pelos pedidos a mais.
+flowchart TD
+  C([p99 alto]) --> F{Há fila nas folhas?}
+  F -->|Sim| U[Reduza o uso]
+  F -->|Não| J{Lentas juntas?}
+  J -->|Sim| D[Ataque a causa comum]
+  J -->|Não| P{Pode repetir?}
+  P -->|Não| I[Torne idempotente]
+  P -->|Sim| R[Reforço com teto]
+```
+
+### Pratique
+
+Uma página chama 40 serviços e tem meta de p99 de 300 ms. Todos os times cumprem a própria meta: p99 de 250 ms. A página tem p99 de 900 ms. O diretor quer saber qual time está falhando. O que você responde e o que propõe?
+
+<details><summary>Resposta comentada</summary>
+
+**Nenhum.** Se as lentidões forem independentes, 1 − 0,99^40 = 33% das páginas têm ao menos uma chamada acima de 250 ms. A meta por time não implica a meta da página; ela exigiria cerca de p99,975 em cada um.
+
+Subir 40 times a esse nível é caro e lento. Antes, mexa na página. **Classifique:** quais das 40 são indispensáveis? Se forem 6, as outras 34 ganham um prazo de 200 ms e um valor padrão. **Junte** chamadas ao mesmo serviço. **Meça a correlação:** se os 40 dependem do mesmo banco, o problema é um só. Só então peça p99,9 aos seis indispensáveis, com prazo repassado e reforço com teto onde a lentidão for de uma máquina. E troque a meta dos times: cada um responde pela sua contribuição na página, medida no rastro, e não por um percentil isolado.
+
+</details>
+
+### Cartões
+
+**P:** Que percentil da folha decide o p99 de uma página com 100 chamadas?
+**R:** O p99,99, porque 0,99^(1/100) é 0,9999.
+
+**P:** Quando o pedido de reforço piora o sistema?
+**R:** Quando a lentidão é fila: os extras aumentam a carga, que aumenta a fila e os extras.
+
+**P:** Por que sincronizar tarefas de fundo em um serviço com muitas folhas?
+**R:** Trancos simultâneos estragam poucas páginas; espalhados, estragam quase todas.
+
+**P:** Por que o reforço precisa de teto, além de tempo de espera?
+**R:** Quando tudo fica lento, todos os pedidos passam da espera e a carga dobra.
+
+## Caso resolvido: reproduzir um artigo e achar onde ele quebra
+
+Um colega propõe trocar o balanceador: "sorteie dois servidores e mande para o de fila menor. Há um artigo que prova melhora **exponencial**". Você tem uma tarde para dizer sim ou não.
+
+### 1. A alegação, sem adjetivo
+
+O artigo é *The Power of Two Choices in Randomized Load Balancing*, de Michael Mitzenmacher, publicado em 2001. O modelo: `n` filas; chegadas ao acaso, com carga λ por servidor; cada cliente olha `d` filas sorteadas e entra na menor; atendimento exponencial de média 1.
+
+"Exponencial" aqui tem sentido preciso, e estreito: quando λ se aproxima de 1, o tempo com duas escolhas cresce como o **logaritmo** do tempo com uma. Não quer dizer "muito mais rápido" em qualquer carga. O tempo previsto, com muitas filas, é
+
+```
+T(λ) = soma, para i = 1, 2, 3…, de λ elevado a (d^i − d) / (d − 1)
+```
+
+Com `d = 1`, o tempo é o clássico `1 / (1 − λ)`. E de duas para três escolhas o ganho é só um fator constante.
+
+### 2. Reproduzir o número publicado
+
+Antes de confiar no **seu** simulador, faça-o acertar uma linha da tabela dos autores. Para 100 filas, a 90% de carga, a tabela 1 traz 2,6454 na simulação e 2,6141 na fórmula com duas escolhas; com três, 2,0614 e 2,0279.
+
+```python
+import random
+
+def previsto(carga, d):
+    if d == 1:
+        return 1 / (1 - carga)
+    return sum(carga ** ((d ** i - d) // (d - 1)) for i in range(1, 12))
+
+def simular(carga, d, n=100, ate=2_000, atraso=0):
+    r, fila, t, soma, medido, total, foto = random.Random(1), [0] * n, 0, 0, 0, 0, 0
+    visto = fila if not atraso else fila[:]
+    while t < ate:
+        dt = r.expovariate(n * (carga + 1))
+        if t > ate / 10:                                  # descarta o começo, com filas vazias
+            soma, medido = soma + total * dt, medido + dt
+        t += dt
+        if atraso and t >= foto:                          # o balanceador só atualiza de vez em quando
+            visto, foto = fila[:], t + atraso
+        if r.random() < carga / (1 + carga):
+            s = min(r.sample(range(n), d), key=visto.__getitem__)
+            fila[s] += 1
+            total += 1
+        else:
+            s = r.randrange(n)
+            if fila[s]:
+                fila[s] -= 1
+                total -= 1
+    return soma / medido / (carga * n)                    # lei de Little: tempo = quantos / chegada
+
+for d in (1, 2, 3):
+    print(f"d = {d}: fórmula {previsto(.9, d):7.4f}   simulação {simular(.9, d):6.3f}")
+
+print("\natraso   d = 1   d = 2   d = 3   a menor de todas")
+for atraso in (0, 1, 5, 20):
+    print(f"{atraso:6}", *(f"{simular(.9, d, ate=700, atraso=atraso):7.1f}" for d in (1, 2, 3, 100)))
+```
+
+A fórmula bate com a publicada nas quatro casas. A simulação fica a poucos por cento, com uma execução curta; o artigo usa a média de dez, com 100 mil unidades de tempo cada. **Reproduzido.** De 10 para 2,6: o colega leu direito.
+
+### 3. Listar as suposições
+
+Agora a parte que decide. O modelo supõe:
+
+| Suposição | No nosso sistema |
+|---|---|
+| Quem escolhe vê a fila **de agora** | O balanceador recebe contagens a cada poucos segundos |
+| Servidores iguais | Há duas gerações de máquina |
+| Atendimento exponencial | Alguns relatórios levam 100 vezes mais |
+| Qualquer servidor atende qualquer pedido | Há cache por cliente |
+
+A primeira é a mais suspeita, e a mais barata de testar.
+
+### 4. Quebrar uma por vez
+
+A segunda tabela do programa usa a mesma carga, mas o balanceador vê uma **foto** das filas, tirada a cada `atraso`. A unidade é o tempo médio de um atendimento:
+
+```
+atraso   d = 1   d = 2   d = 3   a menor de todas
+     0     9.2     2.5     2.1     1.1
+     1     9.2     2.9     2.6     4.2
+     5     9.2     3.9     4.4    12.2
+    20     9.2     6.8    10.1    66.1
+```
+
+A última coluna é a surpresa. Com informação perfeita, olhar **todas** as filas é o melhor possível. Com um atraso de 5 atendimentos, é pior do que sortear: todos veem a mesma fila curta, e todos correm para ela. É o **efeito manada**.
+
+A ordem também se inverte entre duas e três escolhas. Mais informação velha não é melhor que menos. Duas escolhas resistem porque o sorteio espalha as pessoas, e a comparação só evita os piores casos.
+
+Isto **não** está no artigo de 2001, que supõe a fila de agora. É um resultado nosso, de uma simulação com 100 servidores iguais. Mitzenmacher tratou do tema em outro trabalho, sobre o valor de informação antiga; leia-o antes de generalizar.
+
+### 5. Trazer para a nossa escala
+
+Nosso atendimento médio é de 50 ms, e as contagens chegam a cada 2 segundos. O atraso é de `2.000 / 50 = 40` atendimentos, fora da tabela, no lado ruim. Nessa condição, a simulação dá cerca de 11 para duas escolhas e 10 para o sorteio puro: **o ganho some**.
+
+O problema não é a ideia. É de onde vem o número. O balanceador já sabe, sem atraso nenhum, quantos pedidos **ele mesmo** mandou e ainda não voltaram.
+
+### 6. A resposta
+
+> **Sim, com a contagem local.** Duas escolhas, comparando os pedidos em andamento de cada balanceador, e não a métrica central. Reproduzimos o resultado do artigo; com a nossa métrica de 2 segundos, ele desaparece.
+>
+> **Ainda não sabemos:** com 12 balanceadores, cada um vê só a própria parte. Também não testamos relatórios longos nem as duas gerações de máquina.
+>
+> **Teste:** 5% do tráfego por uma semana. Seguimos se o p99 cair 20% ou mais a 70% de uso. Voltamos se a taxa de acerto do cache por cliente cair mais de 3 pontos.
+
+Repare no que a resposta contém: uma decisão, a condição que a sustenta, o que falta saber e um critério para desistir. O artigo ocupa meia linha.
+
+### O que levar
+
+1. **Traduza os adjetivos** da alegação em uma fórmula ou um número.
+2. **Reproduza uma linha publicada** antes de usar o seu programa para discordar.
+3. **Quebre uma suposição por vez**, começando pela que o seu sistema com certeza viola.
+4. **Separe na escrita** o que o artigo mostra do que você mostrou.
+
+### Pratique
+
+Outra proposta chega: "o artigo mostra que três escolhas são melhores que duas; vamos usar cinco". Responda com os dados desta aula e diga qual custo a tabela não mostra.
+
+<details><summary>Resposta comentada</summary>
+
+O artigo diz outra coisa. De uma para duas, a melhora é exponencial; de duas em diante, é um fator constante. A 90% de carga, com fila de agora: 10, depois 2,6, depois 2,0. O primeiro passo tira 7,4 unidades; o segundo, 0,6.
+
+E esse 0,6 supõe informação perfeita. Com atraso de 5 atendimentos, três já perdem de duas; quanto mais escolhas, mais perto da manada. O custo ausente é o de **perguntar**: se cada escolha exige consultar um servidor, cinco escolhas são cinco mensagens por pedido, e a mais lenta delas atrasa a decisão. Fique em duas, e gaste o esforço em melhorar a informação.
+
+</details>
+
+### Cartões
+
+**P:** O que "melhora exponencial" quer dizer no artigo das duas escolhas?
+**R:** Perto da carga máxima, o tempo com duas escolhas cresce como o logaritmo do tempo com uma.
+
+**P:** Por que escolher a menor fila pode ser pior que sortear?
+**R:** Com informação atrasada, todos veem a mesma fila curta e correm para ela.
+
+**P:** O que fazer antes de usar o seu simulador contra um artigo?
+**R:** Reproduzir com ele um número publicado.
+
+**P:** Que contagem um balanceador tem sem atraso?
+**R:** A dos pedidos que ele mesmo enviou e ainda não voltaram.

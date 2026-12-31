@@ -3288,3 +3288,322 @@ tenta("curva-da-casa", "trocar chaves", date(2027, 1, 1), "ML-KEM-768") → "err
 - Guarde o calendário como dados: para cada algoritmo, duas datas. O código fica com três perguntas.
 - Consulte a tabela antes de aplicar a exceção do híbrido. Assim, o algoritmo desconhecido causa erro sozinho.
 - `date.min` e `date.max` evitam casos especiais para "nunca" e "sempre".
+
+## [relogio-hibrido] O carimbo que não dispara
+médio · Sistemas · fundamentos-14
+
+Escreva as duas operações do relógio lógico híbrido. O estado e o carimbo são pares `(l, c)`, e `pt` é a hora física da máquina.
+
+- `enviar(estado, pt)` vale para eventos locais e envios. O novo `l` é o maior entre o `l` atual e `pt`. Se `l` não mudou, soma 1 ao contador; se mudou, o contador volta a zero.
+- `receber(estado, pt, msg)`, em que `msg` é o carimbo recebido. O novo `l` é o maior entre o atual, o da mensagem e `pt`. O contador é 1 a mais que o maior contador **entre os carimbos, do estado e da mensagem, cujo `l` é igual ao novo**; se nenhum for igual, é zero.
+
+As duas devolvem o novo par.
+
+```python inicio
+def enviar(estado, pt):
+    l, c = estado
+    return max(l + 1, pt), 0
+
+def receber(estado, pt, msg):
+    return max(estado[0] + 1, msg[0] + 1, pt), 0
+```
+```python solucao
+def receber(estado, pt, msg=(-1, -1)):
+    l = max(estado[0], msg[0], pt)
+    iguais = [c for a, c in (estado, msg) if a == l]
+    return l, max(iguais) + 1 if iguais else 0
+
+def enviar(estado, pt):
+    return receber(estado, pt)
+```
+```python testes
+def sequencia():
+    e = (0, 0)
+    saida = []
+    for pt in (5, 5, 5, 9):
+        e = enviar(e, pt)
+        saida.append(e)
+    return saida
+enviar((10, 0), 12) → (12, 0)
+enviar((10, 3), 10) → (10, 4)
+enviar((10, 3), 7) → (10, 4)
+receber((10, 2), 8, (10, 5)) → (10, 6)
+receber((10, 5), 8, (10, 2)) → (10, 6)
+receber((10, 5), 8, (9, 20)) → (10, 6)
+receber((9, 20), 8, (10, 5)) → (10, 6)
+receber((9, 20), 11, (10, 5)) → (11, 0)
+receber((9, 20), 10, (10, 5)) → (10, 6)
+sequencia() → [(5, 0), (5, 1), (5, 2), (9, 0)]
+```
+- `enviar` é `receber` sem mensagem.
+- Calcule o novo `l` primeiro. Depois, veja quais carimbos têm esse mesmo `l`.
+- Um contador grande com `l` antigo não interessa: `(9, 20)` perde de `(10, 0)`.
+
+## [intercalar-arquivos] O que pode sumir na intercalação
+médio · Bancos de dados · fundamentos-15
+
+Uma árvore LSM guarda arquivos imutáveis. Escreva `intercalar(arquivos, fotos, ultimo)`, que junta vários em um.
+
+- Cada arquivo é uma lista de `(chave, versao, valor)`. Versões maiores são mais novas e nunca se repetem. `valor` igual a `None` é uma lápide: a chave foi apagada.
+- `fotos` é a lista de versões em que ainda há leitores. Um leitor na foto `f` enxerga, de cada chave, a maior versão menor ou igual a `f`. Leitores novos enxergam a maior de todas.
+- Fique só com as versões que **alguém** ainda enxerga.
+- Se `ultimo` for verdadeiro, não há nada embaixo. Então descarte também a lápide que for a versão **mais antiga** entre as que ficaram da chave.
+
+Devolva uma lista ordenada por chave e, em cada chave, da versão mais nova para a mais antiga.
+
+```python inicio
+def intercalar(arquivos, fotos, ultimo):
+    novo = {}
+    for arquivo in arquivos:
+        for chave, versao, valor in arquivo:
+            novo[chave] = (chave, versao, valor)
+    return sorted(v for v in novo.values() if v[2] is not None)
+```
+```python solucao
+def intercalar(arquivos, fotos, ultimo):
+    por_chave = {}
+    for arquivo in arquivos:
+        for chave, versao, valor in arquivo:
+            por_chave.setdefault(chave, {})[versao] = valor
+    saida = []
+    for chave, versoes in sorted(por_chave.items()):
+        vistas = {max(versoes)}
+        for foto in fotos:
+            vistas.add(max((v for v in versoes if v <= foto), default=max(versoes)))
+        fica = sorted(vistas, reverse=True)
+        if ultimo and versoes[fica[-1]] is None:
+            fica.pop()
+        saida += [(chave, v, versoes[v]) for v in fica]
+    return saida
+```
+```python testes
+velho = [("a", 1, "x"), ("b", 2, "y")]
+novo = [("a", 5, "z"), ("b", 6, None)]
+intercalar([velho, novo], [], False) → [("a", 5, "z"), ("b", 6, None)]
+intercalar([novo, velho], [], False) → [("a", 5, "z"), ("b", 6, None)]
+intercalar([velho, novo], [], True) → [("a", 5, "z")]
+intercalar([velho, novo], [3], True) → [("a", 5, "z"), ("a", 1, "x"), ("b", 6, None), ("b", 2, "y")]
+intercalar([velho, novo], [1], True) → [("a", 5, "z"), ("a", 1, "x")]
+intercalar([[("a", 1, "x"), ("a", 2, "w"), ("a", 3, "z")]], [1], False) → [("a", 3, "z"), ("a", 1, "x")]
+intercalar([[("a", 1, None), ("a", 4, "z")]], [2], True) → [("a", 4, "z")]
+intercalar([[("a", 1, None), ("a", 4, "z")]], [2], False) → [("a", 4, "z"), ("a", 1, None)]
+intercalar([[("a", 7, "x")]], [7, 7, 9], True) → [("a", 7, "x")]
+intercalar([], [3], True) → []
+```
+- Agrupe por chave antes de decidir. A ordem dos arquivos não importa, só a versão.
+- Para cada foto, ache a única versão que ela enxerga. Junte essas à maior de todas em um conjunto.
+- Uma lápide com versão antiga embaixo ainda trabalha: sem ela, o leitor novo veria o dado apagado.
+
+## [plano-robusto] O plano que não dá vexame
+médio · Bancos de dados · fundamentos-16
+
+O banco estimou `n` linhas, mas costuma errar. Escreva `escolher(planos, estimativa, fatores)`.
+
+- `planos` é um dicionário de nome para uma função que recebe as linhas e devolve o custo.
+- Os cenários são `estimativa * f`, para cada `f` em `fatores`.
+- O **arrependimento** de um plano em um cenário é o custo dele dividido pelo do melhor plano naquele cenário.
+- Escolha o plano cujo **maior** arrependimento é o menor. No empate, o mais barato na estimativa; se ainda empatar, o primeiro nome em ordem alfabética.
+
+Devolva `(nome, maior arrependimento)`, com o número arredondado em duas casas.
+
+```python inicio
+def escolher(planos, estimativa, fatores):
+    nome = min(planos, key=lambda p: planos[p](estimativa))
+    return nome, 1.0
+```
+```python solucao
+def escolher(planos, estimativa, fatores):
+    cenarios = [estimativa * f for f in fatores]
+    melhor = {n: min(custo(n) for custo in planos.values()) for n in cenarios}
+    pior = {nome: max(custo(n) / melhor[n] for n in cenarios) for nome, custo in planos.items()}
+    nome = min(planos, key=lambda p: (pior[p], planos[p](estimativa), p))
+    return nome, round(pior[nome], 2)
+```
+```python testes
+laco = lambda n: n * 1000
+espalha = lambda n: n + 1000
+indice = lambda n: 10 * n
+planos = {"laco": laco, "espalha": espalha, "indice": indice}
+escolher({"laco": laco, "espalha": espalha}, 1, [1]) → ("laco", 1.0)
+escolher({"laco": laco, "espalha": espalha}, 1, [1, 100]) → ("espalha", 1.0)
+escolher(planos, 1, [1, 10]) → ("indice", 1.0)
+escolher(planos, 10, [1, 1000]) → ("indice", 9.09)
+escolher(planos, 100, [1, 1000]) → ("espalha", 1.1)
+escolher({"b": indice, "a": indice}, 5, [1, 10]) → ("a", 1.0)
+escolher({"a": lambda n: n + 6, "b": lambda n: 2 * n}, 4, [1, 3]) → ("a", 1.25)
+escolher({"a": lambda n: 2 if n == 1 else 4, "b": lambda n: 1 if n == 1 else 8}, 1, [1, 2]) → ("b", 2.0)
+```
+- Calcule primeiro o custo do melhor plano em cada cenário.
+- O arrependimento é uma razão. Uma diferença grande em um cenário caro pode importar pouco.
+- Use uma tupla como chave do `min` para resolver os empates.
+
+## [quem-influenciou] Antes, depois ou ao mesmo tempo
+médio · Sistemas · fundamentos-17
+
+Um registro traz os eventos de vários processos. Escreva `relacao(eventos, a, b)`, que devolve `"antes"` se `a` pode ter influenciado `b`, `"depois"` se foi o contrário, e `"simultaneos"` nos demais casos.
+
+Cada evento é `(id, processo, causa)`. Os eventos do **mesmo processo** aparecem na ordem em que ocorreram; entre processos diferentes, a ordem da lista não quer dizer nada, e um recebimento pode aparecer antes do envio. `causa` é o id do envio que este evento recebeu, ou `None`.
+
+`a` e `b` são sempre diferentes. O registro pode ter dezenas de milhares de eventos, então evite recursão.
+
+```python inicio
+def relacao(eventos, a, b):
+    ordem = [e[0] for e in eventos]
+    return "antes" if ordem.index(a) < ordem.index(b) else "depois"
+```
+```python solucao
+def relacao(eventos, a, b):
+    anteriores, ultimo = {}, {}
+    for id_, processo, causa in eventos:
+        anteriores[id_] = [x for x in (ultimo.get(processo), causa) if x is not None]
+        ultimo[processo] = id_
+
+    def veio_antes(x, y):
+        pilha, vistos = [y], set()
+        while pilha:
+            for p in anteriores[pilha.pop()]:
+                if p == x:
+                    return True
+                if p not in vistos:
+                    vistos.add(p)
+                    pilha.append(p)
+        return False
+
+    if veio_antes(a, b):
+        return "antes"
+    return "depois" if veio_antes(b, a) else "simultaneos"
+```
+```python testes
+reg = [("r2", "Q", "e1"), ("p0", "P", None), ("e1", "P", None), ("p2", "P", None), ("q3", "Q", None), ("s1", "R", None), ("s2", "R", "q3")]
+longo = [(i, i % 2, i - 1 if i else None) for i in range(30000)]
+relacao(reg, "p0", "e1") → "antes"
+relacao(reg, "e1", "r2") → "antes"
+relacao(reg, "r2", "e1") → "depois"
+relacao(reg, "p0", "s2") → "antes"
+relacao(reg, "p2", "q3") → "simultaneos"
+relacao(reg, "p2", "s2") → "simultaneos"
+relacao(reg, "s1", "r2") → "simultaneos"
+relacao(reg, "s2", "s1") → "depois"
+relacao(longo, 0, 29999) → "antes"
+relacao(longo, 29999, 1) → "depois"
+```
+- Monte, para cada evento, a lista dos imediatamente anteriores: o último do mesmo processo e a causa.
+- "Aconteceu antes" é existir um caminho. Parta de `b` e ande para trás procurando `a`.
+- Guarde os já visitados. Sem isso, um registro com muitos caminhos demora para sempre.
+
+## [reforco-com-teto] Quanto esperar antes de reforçar
+médio · Sistemas · fundamentos-18
+
+Você tem pares medidos: quanto a primeira cópia demorou e quanto a segunda demoraria. Escreva `melhor_espera(pares, esperas, teto, p)`.
+
+- Com espera `e`, um pedido cuja primeira cópia passa de `e` ganha um reforço. A resposta sai em `min(primeira, e + segunda)`. Quem termina em até `e` não gera reforço.
+- `teto` é a fração máxima de pedidos com reforço.
+- O percentil `p` de uma lista ordenada de tamanho `n` é o elemento de posição `ceil(p * n) - 1`.
+
+Entre as esperas que respeitam o teto, devolva `(espera, percentil)` com o menor percentil; no empate, a **maior** espera, que gera menos reforços. Se nenhuma respeita o teto, devolva `None`.
+
+```python inicio
+from math import ceil
+
+def melhor_espera(pares, esperas, teto, p):
+    def percentil(e):
+        v = sorted(min(a, e + b) for a, b in pares)
+        return v[ceil(p * len(v)) - 1]
+    e = min(esperas)
+    return e, percentil(e)
+```
+```python solucao
+from math import ceil
+
+def melhor_espera(pares, esperas, teto, p):
+    opcoes = []
+    for e in esperas:
+        extras = sum(a > e for a, _ in pares)
+        if extras > teto * len(pares):
+            continue
+        v = sorted(a if a <= e else min(a, e + b) for a, b in pares)
+        opcoes.append((v[ceil(p * len(v)) - 1], -e))
+    if not opcoes:
+        return None
+    valor, e = min(opcoes)
+    return -e, valor
+```
+```python testes
+pares = [(10, 10)] * 90 + [(30, 10)] * 6 + [(900, 12)] * 4
+melhor_espera(pares, [5, 15, 40], 1.0, 0.99) → (5, 17)
+melhor_espera(pares, [5, 15, 40], 0.10, 0.99) → (15, 27)
+melhor_espera(pares, [5, 15, 40], 0.05, 0.99) → (40, 52)
+melhor_espera(pares, [5, 15, 40], 0.01, 0.99) → None
+melhor_espera(pares, [15, 40], 0.10, 0.90) → (40, 10)
+melhor_espera(pares, [10], 0.10, 0.99) → (10, 22)
+melhor_espera([(500, 500)] * 10, [20, 50], 1.0, 0.5) → (50, 500)
+melhor_espera([(8, 1)], [8, 3], 1.0, 0.99) → (3, 4)
+```
+- Primeiro elimine as esperas que estouram o teto. Só depois compare os percentis.
+- O reforço só existe quando a primeira cópia passa **estritamente** da espera.
+- Quando as duas cópias são lentas juntas, o reforço não muda nada, e o empate escolhe a maior espera.
+
+## [duas-escolhas] A fórmula do artigo ao contrário
+difícil · Sistemas · fundamentos-19
+
+O artigo das duas escolhas prevê o tempo médio com muitas filas, carga `x` por servidor e `d` opções sorteadas:
+
+`T(x) = soma, para i = 1, 2, 3…, de x ** ((d**i - d) / (d - 1))`, com `d` maior que 1, e `1 / (1 - x)` com `d` igual a 1.
+
+Escreva `tempo(x, d)` e `carga_maxima(alvo, d)`: a maior carga em que o tempo não passa de `alvo`. Devolva a carga com erro menor que 0,000001; se `alvo` for menor que 1, devolva `None`, porque ninguém sai antes do próprio atendimento. A carga vai de 0 até quase 1, e os testes usam cargas de até 0,9999.
+
+Pare a soma quando a parcela for menor que `1e-12`. O expoente é sempre inteiro: use `//`.
+
+```python inicio
+def tempo(x, d):
+    return 1 / (1 - x)
+
+def carga_maxima(alvo, d):
+    return 1 - 1 / alvo
+```
+```python solucao
+def tempo(x, d):
+    if d == 1:
+        return 1 / (1 - x)
+    total, i = 0.0, 1
+    while True:
+        parcela = float(x) ** ((d ** i - d) // (d - 1))
+        if parcela < 1e-12:
+            return total
+        total += parcela
+        i += 1
+
+def carga_maxima(alvo, d):
+    if alvo < 1:
+        return None
+    baixo, alto = 0.0, 1 - 1e-9
+    for _ in range(60):
+        meio = (baixo + alto) / 2
+        if tempo(meio, d) <= alvo:
+            baixo = meio
+        else:
+            alto = meio
+    return baixo
+```
+```python testes
+def ida_e_volta(x, d):
+    return abs(carga_maxima(tempo(x, d), d) - x) < 1e-5
+def carga(alvo, d):
+    c = carga_maxima(alvo, d)
+    return c if c is None else round(c, 4)
+round(tempo(0.9, 1), 4) → 10.0
+round(tempo(0.9, 2), 4) → 2.6141
+round(tempo(0.99, 2), 4) → 5.432
+round(tempo(0.9, 3), 4) → 2.0279
+round(tempo(0.95, 5), 4) → 1.9888
+tempo(0, 2) → 1.0
+carga(2, 1) → 0.5
+ida_e_volta(0.99, 2) → True
+ida_e_volta(0.3, 3) → True
+ida_e_volta(0.9999, 2) → True
+carga(0.5, 2) → None
+carga_maxima(3, 2) > carga_maxima(3, 1) → True
+```
+- Os valores de `tempo` são os da tabela publicada. Comece por eles.
+- A primeira parcela tem expoente zero e vale 1: é o próprio atendimento.
+- `tempo` cresce com a carga. Isso basta para procurar por bissecção.
