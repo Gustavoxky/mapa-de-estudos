@@ -52,7 +52,7 @@ const SIMBOLOS: [RegExp, string][] = [
 ];
 
 const trocar = (s: string, de: string, para: string) => [...s].map((c) => para[[...de].indexOf(c)] ?? c).join("");
-const ehMatematica = (s: string) => /[×÷−≤≥≠≈→√²∇∂∫Σ∀∃·±‖≡°α-ωΔ₀-₉ⁿᵏᵀ⁰¹³-⁹ₙₖ]/.test(s) || /^[\w ,.()/=+<>^-]*$/.test(s) && /^.?$|(^|[ (/])[a-zA-Z]([ )/=]|$)/.test(s);
+const ehMatematica = (s: string) => /[×÷−≤≥≠≈→√²∇∂∫Σ∀∃·±‖≡°α-ωΔ₀-₉ⁿᵏᵀ⁰¹³-⁹ₙₖ]/.test(s) || /^[\w ,.()/=+<>^-]*$/.test(s) && /^.?$|(^|[ (/])[a-zA-Z]([ )/=^]|$)/.test(s);
 
 function potencias(s: string): string {
   return s
@@ -67,6 +67,7 @@ function potencias(s: string): string {
 }
 
 function formula(s: string): string {
+  s = s.replace(/(?<=\S) ?\^ ?(?=\S)/g, " elevado a ");
   return potencias(s.replace(/→/g, " leva a ").replace(/ℝ/g, "érri ").replace(/\bd([A-Z])\b/g, "d $1").replace(/\bE\[/g, "E de [").replace(/\|/g, " dado ").replace(/ ?\/ ?/g, " sobre "))
     .replace(/(^|[ (=,])-(?=[\w(])/g, "$1 menos ").replace(/ - /g, " menos ")
     .replace(/(?<=[\wα-ω])\(/g, " de ").replace(/[()]/g, " ");

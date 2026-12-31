@@ -3607,3 +3607,349 @@ carga_maxima(3, 2) > carga_maxima(3, 1) → True
 - Os valores de `tempo` são os da tabela publicada. Comece por eles.
 - A primeira parcela tem expoente zero e vale 1: é o próprio atendimento.
 - `tempo` cresce com a carga. Isso basta para procurar por bissecção.
+
+## [soma-no-log] Somar sem estourar
+médio · Matemática para IA · matematica-ia-9
+
+Escreva duas funções que trabalham com logaritmos do começo ao fim.
+
+- `log_soma(xs)` devolve o log da soma das exponenciais de `xs`. Deve funcionar com valores como 1000 e -1000, e com `-inf`, que representa probabilidade zero. Se todos forem `-inf`, ou a lista for vazia, devolva `-inf`.
+- `perda(logits, certa)` devolve menos o log da probabilidade que o softmax dá à posição `certa`. Se o logit dela for `-inf`, a perda é `inf`. Nenhum resultado pode ser `nan`.
+
+Em cada teste há ao menos um logit finito.
+
+```python inicio
+from math import exp, log, inf
+
+def log_soma(xs):
+    return log(sum(exp(x) for x in xs))
+
+def perda(logits, certa):
+    return -log(exp(logits[certa]) / sum(exp(z) for z in logits))
+```
+```python solucao
+from math import exp, log, inf
+
+def log_soma(xs):
+    maior = max(xs, default=-inf)
+    if maior == -inf:
+        return -inf
+    return maior + log(sum(exp(x - maior) for x in xs))
+
+def perda(logits, certa):
+    return log_soma(logits) - logits[certa]
+```
+```python testes
+def tenta(f, *a):
+    try:
+        return round(f(*a), 6)
+    except (OverflowError, ValueError, ZeroDivisionError) as e:
+        return type(e).__name__
+tenta(log_soma, [0, 0]) → 0.693147
+tenta(log_soma, [1000, 1000]) → 1000.693147
+tenta(log_soma, [-1000, -1000]) → -999.306853
+tenta(log_soma, [3, -inf]) → 3.0
+tenta(log_soma, [-inf, -inf]) → -inf
+tenta(log_soma, []) → -inf
+tenta(perda, [2, 2, 2, 2], 1) → 1.386294
+tenta(perda, [1000, 0], 1) → 1000.0
+tenta(perda, [1000, 0], 0) → 0.0
+tenta(perda, [5, -inf], 1) → inf
+tenta(perda, [-5000, -5001], 0) → 0.313262
+```
+- Tire o maior valor de dentro da soma e devolva-o do lado de fora.
+- `-inf - (-inf)` é `nan`. Trate esse caso antes de subtrair.
+- A perda é uma diferença entre dois logaritmos. Não é preciso calcular probabilidade nenhuma.
+
+## [dimensoes-extremas] Quantas ficam de fora
+médio · Matemática para IA · matematica-ia-10
+
+Uma matriz será quantizada com **uma escala só**, mas algumas colunas podem ficar em precisão cheia, sem erro. Escreva `separar(colunas, bits, limite)`.
+
+- `colunas` é uma lista de colunas, cada uma uma lista de números.
+- As colunas saem por ordem de maior valor absoluto; no empate, sai primeiro a de menor índice.
+- Com as que ficam, `topo = 2 ** (bits - 1) - 1` e `passo = maior valor absoluto / topo`. Cada valor vira `round(v / passo) * passo`. Se tudo for zero, não há erro.
+- O erro é a soma dos quadrados das diferenças, dividida pela soma dos quadrados das colunas **que ficam**. Se essa soma for zero, o erro é zero.
+
+Devolva a lista **ordenada** dos índices que precisam sair, com o menor número de saídas em que o erro não passa de `limite`. Tirar todas sempre serve.
+
+```python inicio
+def separar(colunas, bits, limite):
+    topo = 2 ** (bits - 1) - 1
+    maior = max(abs(v) for c in colunas for v in c)
+    return [i for i, c in enumerate(colunas) if max(map(abs, c)) > maior / topo * 10]
+```
+```python solucao
+def separar(colunas, bits, limite):
+    topo = 2 ** (bits - 1) - 1
+    maiores = [max(map(abs, c)) for c in colunas]
+    ordem = sorted(range(len(colunas)), key=lambda i: -maiores[i])
+    for fora in range(len(ordem) + 1):
+        ficam = ordem[fora:]
+        valores = [v for i in ficam for v in colunas[i]]
+        energia = sum(v * v for v in valores)
+        if energia == 0:
+            return sorted(ordem[:fora])
+        passo = maiores[ficam[0]] / topo
+        erro = sum((v - round(v / passo) * passo) ** 2 for v in valores)
+        if erro / energia <= limite:
+            return sorted(ordem[:fora])
+```
+```python testes
+comuns = [[1.0, -0.6], [0.3, 0.9], [-0.7, 0.2]]
+separar(comuns, 8, 0.001) → []
+separar(comuns + [[500.0, 480.0]], 8, 0.001) → []
+separar(comuns + [[500.0, 0.0]], 4, 0.000001) → [0, 1, 3]
+separar([[90.0, 0.4]] + comuns, 4, 0.01) → []
+separar([[90.0, 40.0]] + comuns, 4, 0.0001) → [0, 1, 2]
+separar([[90.0, 40.0]] + comuns, 8, 0.00002) → [0]
+separar([[8.0, 3.3], [1.0, 0.5], [8.0, 3.3]], 3, 0.015) → []
+separar([[8.0, 3.3], [1.0, 0.5], [8.0, 3.3]], 3, 0.01) → [0, 1, 2]
+separar([[8.0, 3.3], [8.0, 0.0]], 3, 0.001) → [0]
+separar([[0.0, 0.0]], 4, 0.0) → []
+separar([[0.0], [5.0]], 4, 0.0) → []
+```
+- Teste primeiro sem tirar nenhuma, depois tirando uma, depois duas.
+- A escala muda a cada saída: ela depende do maior valor entre as que ficaram.
+- `sorted` mantém a ordem original nos empates, e isso resolve o desempate por índice.
+
+## [sinal-previsto] O tamanho do sinal no fim
+médio · Matemática para IA · matematica-ia-11
+
+Preveja o tamanho do sinal em uma rede sorteada, sem sortear nada. Escreva `prever(camadas, q=1.0)`, em que `q` é a média dos quadrados do sinal de entrada. Devolva o valor na saída.
+
+Cada camada é uma tupla:
+
+- `("densa", g)`: pesos de variância `g / n`. Multiplica `q` por `g`.
+- `("relu",)`: zera metade. Divide `q` por 2.
+- `("norma",)`: leva `q` a 1. Se `q` for zero, continua zero.
+- `("residual", escala, bloco)`: `bloco` é outra lista de camadas. A saída é a entrada mais `escala` vezes a saída do bloco. Como os pesos têm média zero, os quadrados se somam: `q + escala**2 * bloco(q)`.
+- `("repete", vezes, bloco)`: aplica o bloco `vezes` vezes seguidas.
+
+Os blocos podem conter outros blocos. Nome desconhecido deve causar `ValueError`.
+
+```python inicio
+def prever(camadas, q=1.0):
+    for camada in camadas:
+        if camada[0] == "densa":
+            q *= camada[1]
+        elif camada[0] == "relu":
+            q /= 2
+        elif camada[0] == "norma":
+            q = 1.0
+    return q
+```
+```python solucao
+def prever(camadas, q=1.0):
+    for nome, *a in camadas:
+        if nome == "densa":
+            q *= a[0]
+        elif nome == "relu":
+            q /= 2
+        elif nome == "norma":
+            q = 1.0 if q else 0.0
+        elif nome == "residual":
+            q += a[0] ** 2 * prever(a[1], q)
+        elif nome == "repete":
+            for _ in range(a[0]):
+                q = prever(a[1], q)
+        else:
+            raise ValueError(nome)
+    return q
+```
+```python testes
+he, xavier = [("densa", 2), ("relu",)], [("densa", 1), ("relu",)]
+def tenta(c):
+    try:
+        return prever(c)
+    except ValueError:
+        return "erro"
+prever([]) → 1.0
+prever([("repete", 30, he)]) → 1.0
+prever([("repete", 30, xavier)]) == 2 ** -30 → True
+prever([("repete", 10, [("residual", 1, he)])]) → 1024.0
+round(prever([("repete", 100, [("residual", 0.1, he)])]), 3) → 2.705
+prever([("repete", 50, [("residual", 1, [("norma",)] + he)])]) → 51.0
+prever([("norma",)], 0.0) → 0.0
+prever([("residual", 1, [("residual", 1, he)])], 3.0) → 9.0
+prever([("repete", 0, xavier)], 7.0) → 7.0
+tenta([("residual", 1, [("gelu",)])]) → "erro"
+```
+- `residual` e `repete` contêm listas de camadas: chame a própria função para elas.
+- No residual, o bloco recebe o `q` da entrada, e o caminho direto soma esse mesmo `q`.
+- Compare as respostas com a tabela da aula: a raiz de 51 é cerca de 7.
+
+## [orcamento-de-treino] O melhor tamanho para o orçamento
+difícil · Matemática para IA · matematica-ia-12
+
+A perda segue `L = E + A / N**a + B / D**b`, com `N` parâmetros e `D` fichas. O orçamento é `C = 6 * N * D`, mas os dados acabam: `D` não pode passar de `dados`.
+
+Escreva `planejar(lei, C, dados)`, em que `lei` é `(E, A, a, B, b)`. Devolva `(N, D, L)` com a menor perda que **cabe** no orçamento.
+
+Gastar todo o orçamento em `N` é permitido mesmo quando os dados acabam, e mais parâmetros nunca aumentam a perda neste modelo. Substitua `D = C / (6 * N)`, derive e iguale a zero para achar o melhor `N` sem o limite de dados. Os testes comparam com tolerância de 0,01%.
+
+```python inicio
+def planejar(lei, C, dados):
+    E, A, a, B, b = lei
+    N = (C / 6 / 20) ** 0.5
+    D = 20 * N
+    return N, D, E + A / N ** a + B / D ** b
+```
+```python solucao
+def planejar(lei, C, dados):
+    E, A, a, B, b = lei
+    N = (a * A / (b * B) * (C / 6) ** b) ** (1 / (a + b))
+    D = min(C / (6 * N), dados)
+    N = C / (6 * D)
+    return N, D, E + A / N ** a + B / D ** b
+```
+```python testes
+replica = (1.8172, 482.01, 0.3478, 2085.43, 0.3658)
+artigo = (1.69, 406.4, 0.34, 410.7, 0.28)
+simples = (0.0, 1.0, 0.5, 1.0, 0.5)
+def perto(x, y):
+    return abs(x / y - 1) < 1e-4
+def razao(lei, C, dados=1e30):
+    N, D, L = planejar(lei, C, dados)
+    return round(D / N)
+def ninguem_ganha(lei, C, dados):
+    N, D, L = planejar(lei, C, dados)
+    outros = [N * 1.01 ** k for k in range(-300, 301)]
+    f = lambda n, d: lei[0] + lei[1] / n ** lei[2] + lei[3] / d ** lei[4]
+    return perto(L, f(N, D)) and all(L <= f(n, min(C / 6 / n, dados)) + 1e-9 for n in outros)
+razao(replica, 1e23) → 19
+razao(artigo, 1e23) → 78
+razao(simples, 6e20) → 1
+perto(planejar(simples, 6e20, 1e30)[0], 1e10) → True
+planejar(simples, 6e20, 1e9)[1] → 1000000000.0
+perto(planejar(simples, 6e20, 1e9)[0], 1e11) → True
+ninguem_ganha(replica, 1e24, 1e30) → True
+ninguem_ganha(artigo, 1e22, 1e30) → True
+perto(planejar(replica, 1e24, 1e11)[1], 1e11) → True
+```
+- Com `K = C / 6`, a perda vira `A * N**-a + B * K**-b * N**b`. Derive em `N`.
+- O ponto ótimo sai de `N**(a + b) = a * A * K**b / (b * B)`.
+- Se o `D` ótimo passar do que existe, use todos os dados e gaste o resto em `N`.
+
+## [vantagem-sem-vies] A média das outras
+médio · Matemática para IA · matematica-ia-13
+
+Para cada pergunta foram sorteadas várias respostas, com nota. Escreva `gradiente(logits, grupos)`.
+
+- A política é o softmax de `logits`, a mesma para todas as perguntas. Cada resposta é o índice de uma opção.
+- `grupos` é uma lista de perguntas; cada pergunta é uma lista de `(opcao, nota)`.
+- A **vantagem** de uma resposta é a nota menos a média das **outras** do mesmo grupo. Grupos com uma só resposta não têm linha de base: ignore-os.
+- Cada resposta contribui com `vantagem * (1 se j for a opcao, senão 0, menos p[j])` na posição `j`.
+- O resultado é a média das contribuições **dentro** de cada grupo e, depois, a média entre os grupos usados. Sem grupos usáveis, devolva zeros.
+
+Arredonde cada posição em 6 casas.
+
+```python inicio
+def gradiente(logits, grupos):
+    n = len(logits)
+    p = [1 / n] * n
+    g = [0.0] * n
+    todas = [x for grupo in grupos for x in grupo]
+    media = sum(nota for _, nota in todas) / len(todas)
+    for opcao, nota in todas:
+        for j in range(n):
+            g[j] += (nota - media) * ((j == opcao) - p[j]) / len(todas)
+    return [round(x, 6) for x in g]
+```
+```python solucao
+from math import exp
+
+def gradiente(logits, grupos):
+    maior = max(logits)
+    e = [exp(z - maior) for z in logits]
+    p = [x / sum(e) for x in e]
+    usados = [g for g in grupos if len(g) > 1]
+    total = [0.0] * len(p)
+    for grupo in usados:
+        k, soma = len(grupo), sum(nota for _, nota in grupo)
+        for opcao, nota in grupo:
+            vantagem = nota - (soma - nota) / (k - 1)
+            for j in range(len(p)):
+                total[j] += vantagem * ((j == opcao) - p[j]) / k / len(usados)
+    return [round(x, 6) + 0.0 for x in total]
+```
+```python testes
+from math import log
+gradiente([0, 0], [[(0, 1), (1, 0)]]) → [0.5, -0.5]
+gradiente([0, 0], [[(0, 101), (1, 100)]]) → [0.5, -0.5]
+gradiente([0, 0, 0], [[(0, 5), (1, 5), (2, 5)]]) → [0.0, 0.0, 0.0]
+gradiente([0, 0], [[(0, 1), (1, 0)], [(0, 9)]]) → [0.5, -0.5]
+gradiente([0, 0], [[(0, 9)]]) → [0.0, 0.0]
+gradiente([0, 0], [[(0, 2), (1, 0)], [(0, 50), (1, 50), (1, 50), (0, 50)]]) → [0.5, -0.5]
+gradiente([log(3), 0], [[(0, 1), (0, 0), (1, 2)]]) → [-0.5, 0.5]
+gradiente([1000, 1000], [[(0, 0), (1, 1)]]) → [-0.5, 0.5]
+```
+- A média das outras é `(soma - nota) / (k - 1)`.
+- As vantagens de um grupo sempre somam zero. Use isso para conferir.
+- Divida pelo tamanho do grupo e pelo número de grupos usados, e não pelo total de respostas.
+
+## [ganho-ou-sorteio] Quais avaliações melhoraram
+difícil · Matemática para IA · matematica-ia-14
+
+Dois modelos responderam às mesmas perguntas em várias avaliações. Escreva `melhoras(avaliacoes, alfa=0.05)`.
+
+`avaliacoes` é um dicionário de nome para uma lista de pares `(atual, novo)`, com 1 para acerto e 0 para erro. Em cada uma:
+
+- Conte só as discordâncias: `g`, em que o novo acertou e o atual errou, e `p`, o contrário.
+- A chance sob empate é `2 * P(X >= max(g, p))`, com `X` binomial de `g + p` lances e chance 1/2, limitada a 1. Sem discordâncias, é 1.
+
+Aplique a correção de **Holm** a **todas** as avaliações, inclusive às que pioraram: ordene as chances; a menor precisa ser no máximo `alfa / m`, a seguinte `alfa / (m - 1)`, e assim por diante. Pare na primeira que falhar.
+
+Devolva dois conjuntos: `(melhoraram, pioraram)`, com os nomes aprovados na correção.
+
+```python inicio
+from math import comb
+
+def melhoras(avaliacoes, alfa=0.05):
+    melhor, pior = set(), set()
+    for nome, pares in avaliacoes.items():
+        ganho = sum(n - a for a, n in pares) / len(pares)
+        if ganho > alfa:
+            melhor.add(nome)
+        elif ganho < -alfa:
+            pior.add(nome)
+    return melhor, pior
+```
+```python solucao
+from math import comb
+
+def melhoras(avaliacoes, alfa=0.05):
+    chances = []
+    for nome, pares in avaliacoes.items():
+        g = sum(n > a for a, n in pares)
+        p = sum(n < a for a, n in pares)
+        n, k = g + p, max(g, p)
+        chance = min(1, 2 * sum(comb(n, i) for i in range(k, n + 1)) / 2 ** n)
+        chances.append((chance, nome, g > p))
+    melhor, pior = set(), set()
+    for i, (chance, nome, subiu) in enumerate(sorted(chances)):
+        if chance > alfa / (len(chances) - i):
+            break
+        (melhor if subiu else pior).add(nome)
+    return melhor, pior
+```
+```python testes
+def caso(g, p, iguais=100):
+    return [(0, 1)] * g + [(1, 0)] * p + [(1, 1)] * iguais
+melhoras({"a": caso(62, 50, 888)}) → (set(), set())
+melhoras({"a": caso(20, 5)}) → ({"a"}, set())
+melhoras({"a": caso(5, 20)}) → (set(), {"a"})
+melhoras({"a": caso(9, 3, 10)}) → (set(), set())
+melhoras({"a": caso(20, 5, 1000)}) → ({"a"}, set())
+melhoras({"a": caso(0, 0)}) → (set(), set())
+melhoras({"a": caso(8, 1)}) → ({"a"}, set())
+melhoras({"a": caso(8, 1), "b": caso(3, 3)}) → (set(), set())
+melhoras({"a": caso(8, 1), "b": caso(30, 5)}) → ({"a", "b"}, set())
+melhoras({"a": caso(8, 1), "b": caso(5, 30)}) → ({"a"}, {"b"})
+melhoras({"a": caso(5, 0), "b": caso(9, 0), "c": caso(4, 4)}) → ({"b"}, set())
+melhoras({"a": caso(20, 5, 100000)}) → ({"a"}, set())
+melhoras({}) → (set(), set())
+```
+- As perguntas em que os dois empatam não entram na conta, por mais numerosas que sejam.
+- Guarde o sentido da mudança junto da chance: a correção não olha para ele.
+- Na ordem, a primeira que falha encerra tudo, mesmo que uma seguinte pareça passar.

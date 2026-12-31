@@ -67,7 +67,7 @@
  {
   "id": "matematica-ia",
   "nome": "Matemática para IA",
-  "projeto": "Treine uma rede pequena só com NumPy: derive os gradientes no papel, confira-os numericamente, meça a curvatura durante o treino e compare a margem de erro do teste com a prevista por Hoeffding."
+  "projeto": "Treine uma rede pequena só com NumPy: derive os gradientes no papel, confira-os numericamente, meça a curvatura durante o treino e compare a margem de erro do teste com a prevista por Hoeffding. Depois quantize-a em 8 e 4 bits e decida, com um teste pareado, se a perda é real."
  },
  {
   "id": "problemas-abertos",

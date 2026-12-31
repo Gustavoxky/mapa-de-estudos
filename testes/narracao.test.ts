@@ -16,6 +16,7 @@ describe("falar", () => {
     ["`θ > 0`", "teta maior que 0"],
     ["`WHERE nome LIKE '%silva'`", "o trecho na tela"],
     ["chance de `1/n`", "chance de 1 sobre n"],
+    ["cresce como `C^0,73`", "cresce como C elevado a 0,73"],
     ["um cache", "um quéchi"],
   ])("%s", (escrito, falado) => expect(falar(escrito)).toBe(falado));
 });

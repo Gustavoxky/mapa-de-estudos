@@ -547,3 +547,680 @@ Não dá para afirmar. O limite com M = 200, n = 500 e δ = 0,05 dá `ε = √(l
 
 **P:** Que experimento mostra que a capacidade da classe não explica a generalização das redes?
 **R:** Redes que generalizam com rótulos reais também decoram rótulos sorteados.
+
+## Por que o treino vira NaN
+
+Daqui até o fim da trilha, o nível é **avançado**: cada aula parte de uma decisão de projeto e chega à conta que a sustenta. A primeira trata de fórmulas certas no papel que falham no processador.
+
+### O que cabe em cada formato
+
+| Formato | Maior valor | Menor valor acima de zero | Próximo número depois de 1 |
+|---|---|---|---|
+| fp32 | cerca de 3 × 10³⁸ | cerca de 10⁻⁴⁵ | 1 + 10⁻⁷ |
+| fp16 | **65.504** | 6 × 10⁻⁸ | 1 + 0,001 |
+| bf16 | cerca de 3 × 10³⁸ | cerca de 10⁻⁴⁰ | 1 + **0,008** |
+
+O fp16 perde nos extremos. O bf16 tem o alcance do fp32 e perde na precisão. Cada um quebra de um jeito, e o `NaN` quase sempre é o **segundo** defeito: antes dele houve um infinito, ou um zero onde não devia.
+
+### Quatro quebras em vinte linhas
+
+```python
+import numpy as np
+np.seterr(all="ignore")
+meia = np.float16
+
+def ingenuo(z):
+    e = np.exp(z)
+    return e / e.sum()
+
+def log_softmax(z):
+    z = z - z.max()                          # não muda o resultado; o maior expoente vira zero
+    return z - np.log(np.exp(z).sum())
+
+z = np.array([12, 10, -8], dtype=meia)
+print("softmax ingênuo:      ", ingenuo(z))
+print("log depois do softmax:", np.log(ingenuo(z - z.max())))
+print("log_softmax direto:   ", log_softmax(z))
+
+print("1e-8 em fp16:", meia(1e-8), "  0 / (0 + 1e-8):", meia(0) / (meia(0) + meia(1e-8)))
+
+peso = meia(1)
+for _ in range(1_000):
+    peso = peso + meia(0.0004)
+print("1 mais mil passos de 0,0004:", peso)
+
+x = np.random.default_rng(0).normal(10_000, 1, 100_000).astype(np.float32)
+print("variância por E[x²] − E[x]²:", (x * x).mean() - x.mean() ** 2, "  pela diferença:", ((x - x.mean()) ** 2).mean())
+```
+
+1. **Estouro.** `e¹²` passa de 65.504 e vira infinito; infinito dividido por infinito é `NaN`. Um logit de 12 é comum.
+2. **Sumiço.** A probabilidade pequena vira zero, e o log dela, menos infinito. Basta essa classe ser a certa para a perda ser infinita.
+3. **Proteção que não protege.** O `1e-8` do Adam **é zero** em fp16. A divisão que ele deveria salvar vira `NaN`.
+4. **Passo engolido.** Cada soma arredonda de volta para 1. Depois de mil passos, o peso não andou, e nada avisa.
+
+A variância em fp32 mostra a quinta, o **cancelamento**: subtrair dois números enormes e quase iguais apaga os dígitos que interessavam. Saiu até negativa, e a raiz disso é `NaN`.
+
+### A regra do deslocamento
+
+Para qualquer constante `m`:
+
+```
+log Σ e^(zᵢ) = m + log Σ e^(zᵢ − m)
+```
+
+Com `m` igual ao maior `z`, todo expoente fica em zero ou abaixo, e a soma fica entre 1 e n. Não há estouro possível. Blanchard e Higham analisaram o arredondamento: a versão deslocada é tão exata quanto a original. E mostram um detalhe útil: para obter o **softmax**, dividir pela soma deslocada costuma ser mais exato que calcular `exp(z − logsoma)`.
+
+O princípio vale além dela: **fique no logaritmo até o fim**. Funções que recebem logits existem por isso. Aplicar softmax e depois log é jogar fora a informação e pedi-la de volta.
+
+### Escalar a perda
+
+Gradientes pequenos somem em fp16: abaixo de 2⁻²⁴, viram zero. Como o gradiente é linear na perda, multiplique a perda por S, calcule, e divida o gradiente por S **já em fp32**. O artigo *Mixed Precision Training* mostra um detector de objetos que diverge sem isso e treina com S = 8.
+
+A receita tem três peças, cada uma para uma quebra:
+
+- Contas da rede em meia precisão.
+- Pesos e somas do otimizador em fp32, contra o passo engolido.
+- Escala da perda, contra o sumiço. A versão dinâmica dobra S de tempos em tempos e, ao ver infinito, pula o passo e divide S por dois.
+
+Com bf16, a terceira é quase sempre dispensável. A segunda, **não**: com degraus de 0,008 perto de 1, ele engole passos ainda maiores.
+
+### Cortar o gradiente não cura
+
+Cortar pela norma limita um gradiente grande. Se um valor já é infinito, a norma é infinita, e o corte produz `inf / inf`. Todos os pesos viram `NaN` de uma vez. Verifique se a norma é finita **antes** de cortar.
+
+### Achar a primeira quebra
+
+1. Guarde a semente, o lote e os pesos do passo anterior. Sem reproduzir, não há diagnóstico.
+2. Rode só esse passo em fp32. Se passar, é representação; se falhar, é a conta ou o dado.
+3. Procure o primeiro tensor não finito **na ida**. Se a ida estiver limpa, procure na volta.
+4. Suspeite de `log`, `sqrt`, `exp`, divisão e de máscaras com linha inteira vazia: o softmax de só menos infinitos é `0/0`.
+5. Olhe a semana anterior: a maior ativação e a escala S costumam mudar horas antes.
+
+### Pratique
+
+Para evitar a raiz de negativos, alguém escreve `onde(x > 0, raiz(x), 0)`. A saída está sempre certa, mas o gradiente vira `NaN` quando algum `x` é zero. Por quê, e como corrigir?
+
+<details><summary>Resposta comentada</summary>
+
+A derivação automática percorre **os dois ramos**. Em `x = 0`, a derivada da raiz é infinita, e a máscara multiplica esse ramo por zero: `0 × ∞ = NaN`. O valor escolhido na ida não apaga a conta da volta.
+
+A correção é tornar a **entrada** segura antes da função: `seguro = onde(x > 0, x, 1)` e depois `onde(x > 0, raiz(seguro), 0)`. Agora o ramo descartado tem derivada finita, e zero vezes finito é zero. Somar um épsilon dentro da raiz também evita o `NaN`, mas muda o resultado de todos os valores pequenos, e perto de zero produz um gradiente enorme, em vez de nenhum.
+
+</details>
+
+### Cartões
+
+**P:** Por que subtrair o maior logit antes do softmax?
+**R:** O resultado não muda, e todo expoente fica em zero ou abaixo, sem estouro.
+
+**P:** O que acontece com o épsilon de 1e-8 em fp16?
+**R:** Vira zero, e deixa de proteger a divisão.
+
+**P:** Por que manter os pesos em fp32 mesmo usando bf16?
+**R:** Passos pequenos somem no arredondamento da soma, e o peso para de andar sem aviso.
+
+**P:** Por que cortar o gradiente pela norma não resolve infinitos?
+**R:** A norma também é infinita, e a divisão espalha NaN por todos os pesos.
+
+## Quantizar: quanto custa cada bit
+
+Guardar pesos em 4 bits em vez de 16 divide a memória por quatro. A pergunta não é se há erro, e sim **onde** ele cai.
+
+### O erro de arredondar
+
+Com degraus de tamanho Δ, o erro de cada valor se espalha por igual entre `−Δ/2` e `Δ/2`. A média do quadrado é
+
+```
+erro² = Δ² / 12
+```
+
+Um bit a mais corta Δ pela metade e divide o erro quadrático por **quatro**. E Δ depende do **maior** valor, não do típico. Toda a dificuldade está nessa segunda frase.
+
+```python
+import numpy as np
+r = np.random.default_rng(0)
+
+def arredondar(w, bits, maior):
+    topo = 2 ** (bits - 1) - 1
+    return np.clip(np.round(w / maior * topo), -topo, topo) / topo * maior
+
+erro = lambda w, q: ((w - q) ** 2).sum() / (w ** 2).sum()
+
+W = r.normal(size=(256, 256))
+for bits in (8, 6, 4, 3, 2):
+    print(f"{bits} bits: erro relativo {erro(W, arredondar(W, bits, abs(W).max())):.2%}")
+
+X = r.normal(size=(1000, 256))
+X[:, 7] *= 60                                   # uma dimensão muito maior que as outras
+resto = np.arange(256) != 7
+for nome, maior in (("uma escala só", abs(X).max()), ("uma por dimensão", abs(X).max(axis=0))):
+    q = arredondar(X, 8, maior)[:, resto]
+    print(f"{nome}: erro {erro(X[:, resto], q):.3%} nas outras 255; a dimensão 0 usa {len(np.unique(q[:, 0]))} valores")
+```
+
+Uma dimensão entre 256 estraga todas as outras: 8 bits oferecem 255 valores, e as dimensões comuns usam **meia dúzia**. Você pagou por 8 bits e recebeu menos de 3.
+
+### Os valores extremos existem mesmo
+
+Em *LLM.int8()*, Dettmers e outros acharam nos modelos de linguagem dimensões que são enormes sempre, em quase todas as camadas, a partir de uns 6,7 bilhões de parâmetros. São cerca de 0,1% das dimensões, e não são lixo: zerá-las piora a perplexidade em 600 a 1.000%. Zerar a mesma quantidade ao acaso piora 0,1%.
+
+Daí as três saídas, que são a mesma ideia em lugares diferentes:
+
+- **Separar**: as poucas dimensões extremas ficam em 16 bits, o resto em 8. É a do *LLM.int8()*.
+- **Uma escala por canal ou por grupo**: nos **pesos** é barato, porque eles não mudam.
+- **Mudar a dificuldade de lugar**: dividir a ativação por `s` e multiplicar a coluna do peso por `s` não altera o produto. O *SmoothQuant* escolhe `s` para que as ativações, difíceis, fiquem mais iguais, à custa dos pesos, fáceis.
+
+### O erro que importa é o da saída
+
+Ninguém usa os pesos; usa-se `X·w`. Com δ sendo o erro nos pesos:
+
+```
+erro da saída = ‖X δ‖² = δᵀ (XᵀX) δ
+```
+
+Errar em uma direção que as entradas quase não usam é de graça. O *GPTQ* explora isso: arredonda um peso por vez e deixa os que faltam **absorverem** o erro. A versão abaixo refaz a conta inteira a cada passo; o artigo chega ao mesmo lugar com muito menos trabalho.
+
+```python
+import numpy as np
+r, d = np.random.default_rng(0), 48
+mistura = r.normal(size=(d, d)) * np.logspace(0, -1.5, d)     # entradas correlacionadas
+X = r.normal(size=(2_000, d)) @ mistura.T
+w = r.normal(size=d)
+alvo = X @ w
+
+def quantizar(bits, compensar):
+    q, topo = w.copy(), 2 ** (bits - 1) - 1
+    passo = abs(w).max() / topo
+    for i in range(d):
+        q[i] = np.clip(np.round(q[i] / passo), -topo, topo) * passo
+        if compensar and i + 1 < d:                          # os que faltam se ajustam ao que sobrou
+            falta = alvo - X[:, :i + 1] @ q[:i + 1]
+            q[i + 1:] = np.linalg.lstsq(X[:, i + 1:], falta, rcond=None)[0]
+    return q
+
+print("bits  método      erro nos pesos  erro na saída")
+for bits in (4, 3):
+    for nome, c in (("arredondar", False), ("compensar", True)):
+        q = quantizar(bits, c)
+        print(f"{bits:4}  {nome:11} {((q - w) ** 2).sum() / (w ** 2).sum():13.1%} {((X @ q - alvo) ** 2).sum() / (alvo ** 2).sum():14.2%}")
+```
+
+Leia as duas colunas. Compensar deixa os **pesos** quatro vezes mais errados e a **saída** três a seis vezes mais certa. Medir a distância entre pesos aprovaria o método pior.
+
+No artigo, o efeito em escala real: com 3 bits, arredondar o BLOOM de 176 bilhões leva a perplexidade de 8,11 para **571**; compensando, vai a 8,64.
+
+### Antes de adotar
+
+1. **Meça na sua tarefa.** Perplexidade média esconde perdas em idiomas raros, código e contas longas, onde um erro se acumula.
+2. **A amostra de calibração decide** o que conta como direção importante. Calibrar em inglês e servir em português é quantizar para outro modelo.
+3. **Pesos e ativações são decisões separadas.** Pesos em 4 bits economizam memória; velocidade depende de o processador fazer a conta naquele formato.
+4. **O contexto guardado também ocupa.** Em conversas longas, as chaves e os valores da atenção podem passar dos pesos, e têm os próprios extremos.
+
+### Pratique
+
+Um modelo em 8 bits perde 0,3 ponto na avaliação geral, dentro do ruído. Uma semana depois, chegam queixas só de respostas longas em um idioma. Que duas hipóteses você testa primeiro, e como as separa?
+
+<details><summary>Resposta comentada</summary>
+
+**Calibração:** as ativações daquele idioma passam do máximo visto na amostra e são cortadas. **Acúmulo:** o erro por ficha é pequeno, mas cada ficha gerada vira entrada, e em textos longos o desvio cresce.
+
+Para separar, compare o modelo quantizado e o original com o **mesmo texto forçado**, ficha a ficha, sem gerar. Se a distância entre as distribuições já for alta nesse idioma desde o começo, é calibração; confirme contando valores cortados por camada, e recalibre com aquele idioma. Se ela for baixa e igual à dos outros, e só a geração livre degradar com o tamanho, é acúmulo; então dê mais precisão às camadas que mais mudam a saída. Nos dois casos, a avaliação geral falhou por não ter fatia por idioma e tamanho, e isso também precisa de conserto.
+
+</details>
+
+### Cartões
+
+**P:** Quanto o erro quadrático cai com um bit a mais?
+**R:** Quatro vezes, porque o degrau cai pela metade.
+
+**P:** Por que uma dimensão extrema estraga as outras na quantização?
+**R:** O degrau é definido pelo maior valor; as dimensões comuns ficam com poucos níveis.
+
+**P:** Por que compensar pode aumentar o erro nos pesos e ainda ser melhor?
+**R:** O que importa é o erro na saída, e há direções que as entradas quase não usam.
+
+**P:** O que o SmoothQuant move de um lugar para outro?
+**R:** A variação de escala, das ativações para os pesos, sem mudar o produto.
+
+## O sinal que atravessa cem camadas
+
+Inicialização, normalização e conexão residual parecem três truques. São três respostas à mesma conta.
+
+### A conta
+
+Uma camada faz `y = W·x`, com n entradas e pesos independentes de média zero e variância `v`. O tamanho médio ao quadrado da saída é
+
+```
+q_saída = n · v · q_entrada
+```
+
+Uma ReLU zera metade e corta `q` pela metade. Depois de L camadas:
+
+```
+q_L = (n · v / 2)^L · q_0
+```
+
+É uma potência de L. Só há um valor que não explode nem some: `v = 2/n`. É a inicialização de **He**. A de Xavier considera a rede linear e usa `1/n`: o sinal cai por `√2` a cada camada. No artigo, com 22 camadas ainda dava para treinar; com 30, ela **trava** e a de He converge.
+
+Na volta a conta é a mesma, com a matriz transposta. Sinal e gradiente morrem juntos.
+
+### Medir
+
+```python
+import numpy as np
+
+def rede(camadas, ganho, passo=None, norma=False, n=256):
+    r = np.random.default_rng(0)
+    x, J = r.normal(size=n), np.eye(n)[:, :32]              # J: como 32 direções da entrada chegam ao fim
+    for _ in range(camadas):
+        W, V = r.normal(size=(2, n, n)) / np.sqrt(n)
+        e, de = x, J
+        if norma:                                            # normaliza só a entrada do bloco
+            t = np.sqrt((x ** 2).mean())
+            e, de = x / t, J / t - np.outer(x, x @ J) / (n * t ** 3)
+        h = np.sqrt(ganho) * W @ e
+        y, dy = np.maximum(h, 0), (h > 0)[:, None] * (np.sqrt(ganho) * W @ de)
+        x, J = (y, dy) if passo is None else (x + passo * V @ y, J + passo * V @ dy)
+    return np.sqrt((x ** 2).mean()), np.sqrt((J ** 2).sum() / 32)
+
+L = 50
+print(f"{L} camadas          sinal  gradiente")
+for nome, c in {
+    "variância 1/n": dict(ganho=1),
+    "variância 2/n": dict(ganho=2),
+    "variância 3/n": dict(ganho=3),
+    "residual": dict(ganho=2, passo=1),
+    "residual × 1/√L": dict(ganho=2, passo=L ** -.5),
+    "residual + norma": dict(ganho=2, passo=1, norma=True),
+}.items():
+    s, g = rede(L, **c)
+    print(f"{nome:17} {s:9.2g} {g:10.2g}")
+```
+
+Com `1/n`, sobram 10⁻⁸ do sinal e do gradiente. Com `3/n`, um valor só 50% maior que o certo, tudo cresce 14 mil vezes. O residual puro explode para dezenas de milhões. As duas últimas linhas são as que se usam: tamanho 1,6 com o passo encolhido e cerca de 7, que é `√50`, com a norma.
+
+### Por que o residual ajuda, e o que ele cobra
+
+Com `x ← x + F(x)`, a derivada é `I + F'`. Mesmo que `F'` seja minúscula, o `I` deixa o gradiente passar. Some a morte do sinal.
+
+Aparece o outro problema. Cada bloco **soma** uma parcela do tamanho de `x`, e `q` dobra a cada um: `2^L`. Duas correções:
+
+- **Encolher o bloco.** Com passo `1/√L`, o total é `(1 + 1/L)^L`, que nunca passa de e ≈ 2,72. O tamanho deixa de depender da profundidade.
+- **Normalizar a entrada do bloco.** Cada parcela passa a ter tamanho fixo, seja qual for `x`. O crescimento vira **soma**, em vez de produto: `q` cresce como L.
+
+### Normalizar antes ou depois
+
+O Transformer original normaliza **depois** da soma, no próprio caminho residual. Isso põe um obstáculo no `I`. Xiong e outros provaram que, na inicialização, essa versão tem gradientes grandes perto da saída, qualquer que seja a profundidade; com a norma **dentro** do bloco, eles diminuem com `√L`. É por isso que a primeira precisa de aquecimento, e a segunda, no experimento deles, pôde dispensá-lo.
+
+A consequência pouco lembrada: com a norma dentro, cada bloco soma o mesmo tamanho a um `x` que só cresce. As últimas camadas mudam proporcionalmente **menos**. É estável, e é também um dos motivos para as camadas finais parecerem dispensáveis em estudos de poda.
+
+### O que a conta não vê
+
+- **Ela vale no começo.** Depois do primeiro passo, os pesos não são mais independentes.
+- **Ela é uma média.** Com largura finita, o sinal de uma rede sorteada flutua, e a flutuação cresce com L/n. Rede estreita e funda pode nascer ruim com a variância certa.
+- **Tamanho não é informação.** O sinal pode ter norma perfeita e duas entradas diferentes chegarem **iguais** ao fim. Meça também o ângulo entre elas.
+
+### Pratique
+
+Você junta um ramo novo a uma rede já treinada, com soma residual. No primeiro passo, a perda salta e leva dias para voltar. Explique pela conta e dê a correção de uma linha.
+
+<details><summary>Resposta comentada</summary>
+
+O ramo foi iniciado com variância correta, isto é, com saída do **mesmo tamanho** que o caminho principal. Ele soma ruído de tamanho 1 a um sinal de tamanho 1, em todas as camadas ao mesmo tempo. A rede treinada nunca viu essa entrada.
+
+Inicie em **zero** a última matriz do ramo. No primeiro passo, a rede é idêntica à original, e a perda não salta. O gradiente dessa matriz não é zero, porque depende da entrada dela, que tem sinal; ela anda, e o resto do ramo começa a aprender no passo seguinte. Zerar **as duas** matrizes não funciona: uma anula o gradiente da outra, e o ramo nunca sai do lugar. É o mesmo motivo de o LoRA iniciar só uma das partes em zero.
+
+</details>
+
+### Cartões
+
+**P:** De onde vem o 2 na inicialização de He?
+**R:** A ReLU corta pela metade o tamanho ao quadrado do sinal; o 2 compensa.
+
+**P:** Que problema o residual resolve, e qual cria?
+**R:** O gradiente sempre passa pela identidade; em troca, sem correção, o quadrado do sinal dobra a cada bloco.
+
+**P:** Por que multiplicar cada bloco por 1/√L?
+**R:** O crescimento total vira (1 + 1/L)^L, limitado por e, em qualquer profundidade.
+
+**P:** Por que iniciar em zero só a última matriz de um ramo novo?
+**R:** A rede começa idêntica à original, e essa matriz ainda recebe gradiente. Zerar as duas trava o ramo.
+
+## Leis de escala: ajustar, duvidar, extrapolar
+
+Uma lei de escala promete dizer, com treinos baratos, o que um caro vai render. É uma extrapolação, e esta aula mostra quanto confiar nela.
+
+### A forma
+
+```
+L(N, D) = E + A / N^α + B / D^β
+```
+
+N é o número de parâmetros, D o de fichas de treino, e E o piso que nenhum tamanho atravessa. O custo de treinar é cerca de `C = 6·N·D` operações. Fixado C, crescer N obriga a cortar D. O melhor N cresce como `C^(β / (α + β))`.
+
+### Dois artigos, duas decisões
+
+Em 2020, Kaplan e outros concluíram que o melhor tamanho cresce como `C^0,73`: ao ganhar orçamento, aumente sobretudo o **modelo**. Em 2022, Hoffmann e outros, no artigo do *Chinchilla*, acharam perto de `C^0,5`: aumente **os dois por igual**. Eles treinaram um modelo de 70 bilhões com o mesmo orçamento de um de 280, e o menor venceu.
+
+A causa apontada por eles é instrutiva. Os treinos de 2020 usavam o **mesmo** calendário de passo para qualquer duração. Medir no meio de um calendário longo faz o treino curto parecer pior do que seria com o calendário certo. O ajuste da curva era ótimo; os pontos é que não mediam o que se pensava.
+
+### O terceiro dígito
+
+Em 2024, um grupo da Epoch AI tentou refazer o ajuste do *Chinchilla* a partir de um gráfico do artigo. Compare os três conjuntos de números:
+
+```python
+import numpy as np
+
+ajustes = {                       # E, A, α, B, β
+    "artigo, no texto": (1.69, 406.4, .34, 410.7, .28),
+    "artigo, no fonte": (1.6934, 406.4, .3392, 410.7, .2849),
+    "replicação":       (1.8172, 482.01, .3478, 2085.43, .3658),
+}
+N = np.logspace(8, 14, 60_001)
+print("melhor número de fichas por parâmetro")
+print("orçamento            1e21   1e23   1e25   expoente de N")
+for nome, (E, A, a, B, b) in ajustes.items():
+    razoes = []
+    for C in (1e21, 1e23, 1e25):
+        D = C / (6 * N)
+        i = np.argmin(E + A / N ** a + B / D ** b)
+        razoes.append(D[i] / N[i])
+    print(f"{nome:18}", *(f"{x:6.0f}" for x in razoes), f"{b / (a + b):12.3f}")
+```
+
+O artigo publicou `β = 0,28`. O valor no código-fonte do texto era 0,2849. Só esse arredondamento muda a recomendação, no orçamento do meio, de 51 para **78** fichas por parâmetro. A replicação dá 19, perto das 20 que os outros dois métodos do próprio artigo indicavam.
+
+O grupo achou mais: o otimizador do ajuste parou antes de convergir, e os intervalos de confiança publicados eram tão estreitos que exigiriam mais de **600 mil** treinos, quando houve menos de 500. A conclusão principal, crescer por igual, sobreviveu. O número que as pessoas copiavam, não.
+
+### Quanto a faixa se abre
+
+```python
+import numpy as np
+r = np.random.default_rng(0)
+N = np.logspace(6, 8, 9)                                       # o que coube no orçamento
+verdade = lambda n: 1.8 + 40 * n ** -.25
+perda = verdade(N) * np.exp(r.normal(0, .005, N.size))         # 0,5% de ruído entre treinos
+
+def ajustar(y, com_piso=True):
+    melhor = None
+    for alfa in np.arange(.02, .8, .005):                      # dado o expoente, o resto é linear
+        M = np.column_stack([N ** -alfa, np.ones_like(N)][:1 + com_piso])
+        c = np.linalg.lstsq(M, y, rcond=None)[0]
+        e = ((M @ c - y) ** 2).sum()
+        if c.min() >= 0 and (melhor is None or e < melhor[0]):
+            melhor = e, alfa, c[0], c[1] if com_piso else 0
+    return melhor
+
+prever = lambda a, n: a[3] + a[2] * n ** -a[1]
+centro, reto = ajustar(perda), ajustar(perda, com_piso=False)
+sobra = (perda - prever(centro, N)) * np.sqrt(9 / 6)            # 9 pontos, 3 parâmetros
+refeitos = [ajustar(prever(centro, N) + r.choice(sobra, N.size)) for _ in range(300)]
+faixa = lambda v: "{:.2f} a {:.2f}".format(*np.percentile(v, [2.5, 97.5]))
+
+print("expoente:", faixa([a[1] for a in refeitos]), "  piso:", faixa([a[3] for a in refeitos]))
+print("erro médio no que foi medido: com piso {:.1%}, sem piso {:.1%}".format(*(np.sqrt(a[0] / 9) / perda.mean() for a in (centro, reto))))
+for n in (1e8, 1e9, 1e10, 1e12):
+    print(f"N = {n:.0e}: com piso {faixa([prever(a, n) for a in refeitos])}   sem piso {prever(reto, n):.2f}   verdade {verdade(n):.2f}")
+```
+
+A faixa com piso contém a verdade em todos os casos, e fica mais larga quanto mais longe. A reta sem piso parece aceitável no que foi medido, com 1,3% de erro contra 0,3%, e promete 1,07 onde a verdade é 1,84. Nenhuma faixa calculada **dentro** dela avisaria: a incerteza de um ajuste supõe que a forma está certa.
+
+O sinal existia. O ruído entre treinos era de 0,5%, e um erro de 1,3% é mais do que ele explica. Olhe as sobras: se elas formam uma curva, e não uma nuvem, a forma está errada.
+
+### Usar sem se enganar
+
+1. **Extrapole pouco.** Uma ordem de grandeza além do maior treino é razoável; três é aposta.
+2. **Guarde um ponto.** Ajuste sem o maior treino e tente prevê-lo. Se errar, não há por que acertar o seguinte.
+3. **Publique a faixa e todos os dígitos.** Expoente é multiplicado por logaritmo de número enorme: 0,005 em β vira 13% em `D^β` com cem bilhões de fichas.
+4. **Pergunte o que ficou fixo.** Dados, otimizador e duração do ajuste do passo fazem parte da lei.
+5. **Perda não é tarefa.** Uma perda prevista com perfeição não diz qual avaliação sobe.
+6. **O melhor no treino pode não ser o melhor no uso.** Se o modelo será muito usado, um menor e treinado além do ótimo sai mais barato no total.
+
+### Pratique
+
+Um fornecedor ajustou a curva em quatro modelos, de 1 a 8 bilhões, e promete que o de 400 bilhões fará a perda cair de 2,10 para 1,85. O gráfico em escala logarítmica é uma reta perfeita. Quais três perguntas você faz antes de assinar?
+
+<details><summary>Resposta comentada</summary>
+
+**Há piso no ajuste?** Reta em log-log supõe que a perda cai para sempre. Quatro pontos em menos de uma ordem de grandeza não distinguem reta de curva que achata, e a promessa está quase duas ordens adiante. Peça as duas versões e a faixa de cada uma.
+
+**O quarto ponto foi previsto pelos três primeiros?** Se não testaram, peça agora; custa nada.
+
+**O que muda entre 8 e 400?** Se os dados se repetem ou perdem qualidade ao crescer, a lei ajustada era de outro treino. E, por baixo das três, a que decide o contrato: quanto valem 0,25 de perda na **nossa** tarefa? Peça o resultado dos quatro modelos nela. Se a sua métrica não acompanha a perda de 1 a 8 bilhões, a extrapolação é irrelevante, mesmo se estiver certa.
+
+</details>
+
+### Cartões
+
+**P:** Na lei de escala, como o melhor N cresce com o orçamento C?
+**R:** Como C^(β/(α+β)). Expoentes iguais dão raiz: modelo e dados crescem juntos.
+
+**P:** Por que arredondar um expoente é perigoso?
+**R:** Ele eleva números enormes; uma diferença de 0,005 vira mais de 10% no termo.
+
+**P:** O que o ajuste sem piso esconde?
+**R:** Ele encaixa bem no que foi medido e prevê quedas que não virão fora dali.
+
+**P:** Como testar uma lei de escala antes de usá-la?
+**R:** Ajustar sem o maior treino e tentar prevê-lo.
+
+## Aprender com recompensa: a variância manda
+
+Treinar com exemplos dá o gradiente certo de graça. Com recompensa, o gradiente é **estimado** por sorteio, e quase tudo nesse campo existe para sortear menos.
+
+### O truque do logaritmo
+
+Queremos aumentar a recompensa média `J = E[r(y)]`, com `y` sorteado da política `p`. Não dá para derivar através do sorteio, mas `∇p = p·∇log p`, e então
+
+```
+∇J = E[ r(y) · ∇log p(y) ]
+```
+
+Sorteie respostas, dê nota e empurre cada uma na proporção da nota. É o **REINFORCE**. Ele é exato na média e, sozinho, quase inútil: se todas as notas ficam entre 7 e 9, **toda** resposta sorteada é empurrada para cima, e a diferença que importa some no ruído.
+
+### Subtrair não enviesa
+
+Como `E[∇log p] = 0`, subtrair qualquer `b` que **não dependa da resposta** mantém a média. Um bom `b` é a nota esperada. Sem uma rede para estimá-la, use as outras respostas sorteadas para a mesma pergunta:
+
+```python
+import numpy as np
+r = np.random.default_rng(0)
+nota = np.array([7.0, 7.5, 8.0, 9.0])
+p = np.full(4, .25)                                   # a política ainda não prefere nenhuma
+exato = p * (nota - p @ nota)
+
+def estimar(k, base):
+    a = r.choice(4, k, p=p)
+    g = nota[a] + r.normal(0, 1, k)                   # o juiz é ruidoso
+    if base == "média das outras":
+        g = g - (g.sum() - g) / (k - 1)
+    if base == "média de todas":
+        g = g - g.mean()
+    return (g[:, None] * (np.eye(4)[a] - p)).mean(axis=0)
+
+print("4 respostas por vez   gradiente médio                    variância")
+for base in ("nada", "média das outras", "média de todas"):
+    v = np.array([estimar(4, base) for _ in range(20_000)])
+    print(f"{base:20}", " ".join(f"{x:+.3f}" for x in v.mean(axis=0)), f"{v.var(axis=0).sum():12.2f}")
+print(f"{'exato':20}", " ".join(f"{x:+.3f}" for x in exato))
+```
+
+A média das outras corta a variância mais de **30 vezes** sem mexer na média. Dito de outro modo, vale por 30 vezes mais sorteios.
+
+A média de **todas** inclui a própria resposta, e por isso depende dela: o gradiente encolhe por `1 − 1/k`. Com 4 respostas, 25% menor. Só o tamanho muda, e não a direção; o passo de aprendizado absorve. Já dividir pelo desvio do grupo, como faz o *GRPO*, muda o peso **entre** perguntas: aquela em que as notas quase não variam é amplificada, mesmo que a variação seja ruído do juiz.
+
+### O mais simples pode bastar
+
+Em *Back to Basics*, Ahmadian e outros argumentam que o PPO foi feito para um problema que aqui quase não existe. Um modelo já treinado começa perto do bom; não é preciso trocar viés por variância passo a passo. Nos testes deles, o REINFORCE com resposta inteira venceu o PPO, e a versão com a média das outras venceu o PPO e o DPO. São modelos de cerca de 7 bilhões e notas de preferência; meça antes de levar a conclusão para tarefas longas com ferramentas.
+
+### Preferência sem sorteio
+
+Se só há pares "esta é melhor que aquela", existe um atalho. A política que maximiza a nota, pagando β por se afastar da original, tem forma fechada:
+
+```
+π*(y) = π_ref(y) · exp(r(y) / β) / Z
+```
+
+Isole a nota: `r(y) = β·log(π*(y) / π_ref(y)) + β·log Z`. Na **diferença** entre duas respostas à mesma pergunta, o `Z` impossível de calcular cancela. Ponha isso no modelo de Bradley e Terry, em que a chance de preferir é a sigmoide da diferença, e sobra uma perda comum:
+
+```
+perda = −log σ( β·[log π(boa)/π_ref(boa) − log π(ruim)/π_ref(ruim)] )
+```
+
+É o **DPO**. O que se perde: a perda só enxerga a **diferença**. Ela pode cair com as duas respostas ficando menos prováveis, desde que a ruim caia mais. A probabilidade que sobra vai para textos que ninguém avaliou. Vigie a probabilidade da resposta boa, e não só a perda.
+
+### Otimizar demais o juiz
+
+A nota é uma medida aproximada. O que acontece ao escolher a melhor entre cada vez mais candidatas?
+
+```python
+import numpy as np
+r, vezes = np.random.default_rng(0), 2_000
+print("             qualidade real da escolhida, conforme o erro do juiz")
+print("candidatas   erro comportado   erro com extremos raros")
+for n in (1, 4, 16, 64, 256, 1024):
+    real = r.normal(0, 1, (vezes, n))
+    linha = []
+    for erro in (r.normal(0, 1, (vezes, n)), r.standard_t(2, (vezes, n)) * .5):
+        escolhida = (real + erro).argmax(axis=1)
+        linha.append(real[np.arange(vezes), escolhida].mean())
+    print(f"{n:10} {linha[0]:17.2f} {linha[1]:25.2f}")
+```
+
+Com erro comportado, procurar mais ajuda sempre, cada vez menos. Com extremos raros, a qualidade sobe, para e **desaba**: entre mil candidatas, a vencedora é a que mais enganou o juiz, e volta a ser uma resposta qualquer. A nota sobe nas duas.
+
+O treino por recompensa faz a mesma busca, com mais força. É por isso que β existe, e que se para por uma medida **que não é** a do treino.
+
+### Pratique
+
+No treino por recompensa, a nota do juiz sobe toda semana. As respostas ficaram 60% mais longas, e a satisfação dos usuários caiu. O time propõe uma penalidade por tamanho. É a correção certa?
+
+<details><summary>Resposta comentada</summary>
+
+É um remendo em um dos sintomas. O juiz tem erro que se correlaciona com tamanho, e o treino achou a brecha. Fechada essa, ele procura a próxima: listas, tom confiante, elogio ao usuário.
+
+**Primeiro, pare no ponto certo:** com avaliações humanas em respostas guardadas de cada semana, ache onde a qualidade real virou, e volte para lá. **Depois, segure:** aumente β, para limitar a distância até o modelo original, e acompanhe nota e distância juntas; a mesma nota com menos distância é melhor. **Então conserte o juiz:** monte pares com o **mesmo** tamanho e com a pior resposta sendo a longa, e treine-o neles. A penalidade serve como medida temporária, com a ressalva de que ela pune também as respostas que precisam ser longas. E mantenha uma medida que o treino **nunca** vê: é a única que pode acusar a próxima brecha.
+
+</details>
+
+### Cartões
+
+**P:** Por que subtrair uma linha de base não enviesa o gradiente de política?
+**R:** Porque a média de ∇log p é zero, desde que a base não dependa da resposta sorteada.
+
+**P:** O que muda ao incluir a própria resposta na média do grupo?
+**R:** O gradiente encolhe por 1 − 1/k; a direção se mantém.
+
+**P:** Por que o DPO dispensa a constante Z?
+**R:** Ela depende só da pergunta e cancela na diferença entre duas respostas.
+
+**P:** Que sinal vigiar no DPO além da perda?
+**R:** A probabilidade da resposta boa: a perda pode cair com as duas ficando menos prováveis.
+
+## Caso resolvido: 1,2 ponto é ganho ou sorteio?
+
+O modelo novo fez 72,6% em mil perguntas; o atual, 71,4%. A troca custa três semanas. O gráfico já está no slide. Você tem uma hora.
+
+### 1. Olhar onde eles discordam
+
+Nas mesmas mil perguntas, 888 deram o mesmo resultado nos dois. O novo acertou **62** que o atual errou e errou **50** que o atual acertou. Toda a evidência está nessas 112.
+
+Se fossem iguais, cada discordância seria cara ou coroa. Quão estranho é 62 a 50?
+
+```python
+from math import comb, sqrt
+import random
+
+def sinal(ganhou, perdeu):
+    """Chance de um placar tão desigual, se cada discordância fosse cara ou coroa."""
+    n, k = ganhou + perdeu, max(ganhou, perdeu)
+    return min(1, 2 * sum(comb(n, i) for i in range(k, n + 1)) / 2 ** n)
+
+casos, ganhou, perdeu = 1_000, 62, 50
+d, discordam = (ganhou - perdeu) / casos, (ganhou + perdeu) / casos
+margem = 1.96 * sqrt((discordam - d * d) / casos)
+print(f"diferença {d:+.1%}, de {d - margem:+.1%} a {d + margem:+.1%}; chance sob empate: {sinal(ganhou, perdeu):.0%}")
+print(f"casos para enxergar 1,2 ponto: {(1.96 + .84) ** 2 * (discordam - d * d) / d ** 2:,.0f}")
+
+r, vezes = random.Random(1), 1_000
+def avaliar(verdadeira):
+    g = (discordam + verdadeira) / 2
+    return [1 if x < g else -1 if x < discordam else 0 for x in (r.random() for _ in range(casos))]
+
+def z(v):
+    m = sum(v) / len(v)
+    s = sum(x * x for x in v) / len(v) - m * m
+    return m / sqrt(s / len(v)) if s else 0
+
+iguais = [avaliar(0) for _ in range(vezes)]
+print(f"alarme falso olhando só no fim:       {sum(abs(z(v)) > 1.96 for v in iguais) / vezes:.0%}")
+print(f"alarme falso olhando a cada 100 casos: {sum(any(abs(z(v[:k])) > 1.96 for k in range(100, 1001, 100)) for v in iguais) / vezes:.0%}")
+achados = [sum(v) / casos for v in (avaliar(d) for _ in range(vezes)) if z(v) > 1.96]
+print(f"se o ganho real for 1,2: detectado em {len(achados) / vezes:.0%} das avaliações, parecendo {sum(achados) / len(achados):+.1%}")
+```
+
+A diferença vai de −0,9 a +3,3 pontos. Um placar assim aparece em 30% das vezes **sem ganho nenhum**. Para enxergar 1,2 ponto com segurança, seriam precisos cerca de 6 mil casos.
+
+Isso não prova empate. Prova que este teste **não podia** responder.
+
+### 2. O modelo contra ele mesmo
+
+Antes de comprar mais perguntas, um controle barato: rodar o modelo **atual** duas vezes. Ele discorda de si em 90 das mil, porque as respostas são sorteadas.
+
+Das 112 discordâncias, portanto, a maioria é sorteio de geração, e não diferença entre modelos. Esse ruído tem remédio. Com K respostas por pergunta e a média delas:
+
+```
+variância da diferença = (entre perguntas + sorteio / K) / casos
+```
+
+Repetir encolhe só a segunda parcela. Aqui ela domina, e K = 5 ajuda muito. Onde o modelo é estável, repetir é desperdício: compre perguntas. As recomendações do artigo *Adding Error Bars to Evals* seguem esta ordem: comparar por pergunta, repetir para reduzir variância e calcular antes se o teste enxerga o que se procura.
+
+### 3. "Mas em código ele ganhou"
+
+Alguém abre as cinco avaliações. Em uma, a chance sob empate é 3%. As outras: 30%, 41%, 55% e 80%.
+
+Com cinco testes de modelos iguais, a chance de **algum** ficar abaixo de 5% é `1 − 0,95⁵ = 23%`. O método de **Holm** corrige: ordene, e exija do menor `5% / 5 = 1%`; se passar, do segundo, `5% / 4`; e assim por diante, parando na primeira falha. Aqui, 3% não passa de 1%. Código vira **hipótese** para a próxima rodada, e não conclusão desta.
+
+### 4. "Então vamos rodando até dar"
+
+A simulação mostra o custo: conferir a cada cem casos e parar quando "der" eleva o alarme falso de 5% para **mais de 20%**. Fixe o tamanho antes, ou use um método feito para olhar no caminho, com limites mais exigentes.
+
+E a última linha do programa é a menos intuitiva. Se o ganho real fosse mesmo 1,2, este teste só o detectaria em cerca de um quinto das vezes. Quando detectasse, mostraria mais que o **dobro**. Testes fracos não só perdem ganhos: eles exageram os que acham. Desconfie do salto que ninguém consegue repetir.
+
+### 5. A resposta
+
+> **Não trocar com base nisto.** O novo pode estar de 0,9 pior a 3,3 melhor; o teste não separa.
+>
+> **O que decide:** três semanas só se pagam com 2 pontos ou mais. Vamos usar 1.500 perguntas novas, 5 respostas cada, uma única medida principal, fixada hoje. Custo: dois dias.
+>
+> **Regra:** troca se o ganho estimado for de ao menos 2 pontos e a faixa inteira ficar acima de zero. Código entra como segunda medida, com a correção.
+>
+> **Se não passar:** ficamos com o atual, e este teste não é repetido até passar.
+
+Note a segunda linha. A pergunta deixou de ser "é diferente?" e passou a ser "é diferente **o bastante**?". Com perguntas suficientes, 0,1 ponto fica significativo e continua sem valer três semanas.
+
+### Pratique
+
+Na nova rodada, o ganho foi de 2,3 pontos, com faixa de 1,3 a 3,3. O diretor pergunta: "então ganhamos 2,3?". Responda em três frases e diga o que você vigiaria depois da troca.
+
+<details><summary>Resposta comentada</summary>
+
+"Passou na regra que combinamos: há ganho, e a melhor estimativa é 2,3. Valores entre 1,3 e 3,3 são compatíveis com os dados, então não prometa 2,3 a ninguém. Como só trocamos quando o número sai alto, espere na prática um pouco menos."
+
+Depois da troca: mantenha uma parcela do tráfego no modelo antigo por algumas semanas e compare o resultado que importa ao negócio, e não a nota da avaliação. Vigie as fatias que a média esconde, como idioma, clientes grandes e perguntas longas. E guarde as perguntas em que o novo piorou: se elas tiverem um tema em comum, você tem uma regressão com nome, e não ruído.
+
+</details>
+
+### Cartões
+
+**P:** Onde está a evidência ao comparar dois modelos nas mesmas perguntas?
+**R:** Só nas perguntas em que eles discordam.
+
+**P:** O que o teste do modelo contra ele mesmo mede?
+**R:** Quanto da discordância é sorteio de geração, e se vale repetir respostas.
+
+**P:** Como funciona a correção de Holm?
+**R:** Ordena as chances e exige 5%/m da menor, 5%/(m−1) da seguinte, e para na primeira que falhar.
+
+**P:** Por que ganhos achados por testes fracos são exagerados?
+**R:** Só passam no corte quando o acaso empurrou o número para cima.
