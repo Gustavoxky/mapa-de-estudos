@@ -3953,3 +3953,324 @@ melhoras({}) → (set(), set())
 - As perguntas em que os dois empatam não entram na conta, por mais numerosas que sejam.
 - Guarde o sentido da mudança junto da chance: a correção não olha para ele.
 - Na ordem, a primeira que falha encerra tudo, mesmo que uma seguinte pareça passar.
+
+## [mediana-das-medias] Uma média que não se assusta
+médio · Matemática avançada · matematica-9
+
+Escreva `estimar(valores, delta)`, a mediana das médias, com chance de falha pedida `delta`.
+
+- O número de grupos é `k = ceil(8 * ln(1 / delta))`, limitado entre 1 e o tamanho da lista.
+- Os grupos são trechos **seguidos** da lista. Todos os valores entram: se a divisão não for exata, os primeiros grupos têm um elemento a mais.
+- Calcule a média de cada grupo e devolva a mediana delas. Com k par, é a média das duas do meio.
+
+A lista nunca é vazia.
+
+```python inicio
+from math import ceil, log
+
+def estimar(valores, delta):
+    return sum(valores) / len(valores)
+```
+```python solucao
+from math import ceil, log
+
+def estimar(valores, delta):
+    n = len(valores)
+    k = min(n, max(1, ceil(8 * log(1 / delta))))
+    medias, i = [], 0
+    for g in range(k):
+        t = n // k + (g < n % k)
+        medias.append(sum(valores[i:i + t]) / t)
+        i += t
+    medias.sort()
+    return (medias[(k - 1) // 2] + medias[k // 2]) / 2
+```
+```python testes
+from math import exp
+estimar([7], 0.01) → 7.0
+estimar([1, 2, 3, 1000], 0.01) → 2.5
+estimar([1, 2, 3, 4], 1.0) → 2.5
+estimar([1, 1, 1, 1, 4, 4], exp(-0.45)) → 2.5
+estimar([0, 0, 0, 10, 10, 1000, 6], exp(-0.3)) → 10.0
+estimar([5] * 99 + [10 ** 6], 0.05) → 5.0
+estimar(list(range(100)), 0.01) → 55.0
+```
+- `divmod(n, k)` dá o tamanho básico dos grupos e quantos ganham um a mais.
+- As posições `(k - 1) // 2` e `k // 2` coincidem quando k é ímpar.
+- Com `delta = 1`, o logaritmo é zero. Garanta ao menos um grupo.
+
+## [certificado-dual] Conferir sem resolver
+médio · Matemática avançada · matematica-10
+
+Alguém resolveu `maximizar soma(c * x), com A x ≤ b e x ≥ 0`, e entregou um plano `x` e multiplicadores `u`. Você só precisa conferir. Escreva `conferir(A, b, c, x, u)`.
+
+- `x` é viável se nenhum valor é negativo e toda linha cumpre `A x ≤ b`.
+- `u` é viável se nenhum valor é negativo e, para cada coluna j, a soma de `A[i][j] * u[i]` é ao menos `c[j]`.
+
+Devolva:
+
+- `"plano invalido"` se `x` não é viável, mesmo que `u` também não seja;
+- `"sem garantia"` se só `u` não é viável;
+- `"otimo"` se os dois são viáveis e `soma(c * x)` é igual a `soma(b * u)`;
+- senão, o número `soma(b * u) - soma(c * x)`: o máximo que ainda se pode ganhar.
+
+Os dados vêm como inteiros ou `Fraction`, então compare com exatidão.
+
+```python inicio
+def conferir(A, b, c, x, u):
+    ganho = sum(p * q for p, q in zip(c, x))
+    teto = sum(p * q for p, q in zip(b, u))
+    return "otimo" if ganho == teto else teto - ganho
+```
+```python solucao
+def conferir(A, b, c, x, u):
+    ponto = lambda p, q: sum(s * t for s, t in zip(p, q))
+    if min(x) < 0 or any(ponto(linha, x) > limite for linha, limite in zip(A, b)):
+        return "plano invalido"
+    if min(u) < 0 or any(ponto(coluna, u) < ganho for coluna, ganho in zip(zip(*A), c)):
+        return "sem garantia"
+    folga = ponto(b, u) - ponto(c, x)
+    return folga if folga else "otimo"
+```
+```python testes
+from fractions import Fraction as F
+A, b, c = [[6, 4], [1, 2]], [24, 6], [5, 4]
+conferir(A, b, c, [3, F(3, 2)], [F(3, 4), F(1, 2)]) → "otimo"
+conferir(A, b, c, [4, 0], [F(3, 4), F(1, 2)]) → 1
+conferir(A, b, c, [4, 1], [F(3, 4), F(1, 2)]) → "plano invalido"
+conferir(A, b, c, [3, F(3, 2)], [F(7, 8), 0]) → "sem garantia"
+conferir(A, b, c, [3, F(3, 2)], [1, -1]) → "sem garantia"
+conferir(A, b, c, [-1, 3], [0, 0]) → "plano invalido"
+conferir(A, b, c, [0, 0], [1, 0]) → 24
+conferir([[1, 1, 1]], [10], [2, 3, 1], [0, 10, 0], [3]) → "otimo"
+conferir([[1, 1, 1]], [10], [2, 3, 1], [10, 0, 0], [3]) → 10
+```
+- São três perguntas, em ordem: o plano serve? O certificado serve? Os valores se encontram?
+- `zip(*A)` percorre as colunas da matriz.
+- Igualdade entre os valores não quer dizer nada se um dos dois for inviável.
+
+## [passos-ate-esquecer] Quando o começo deixa de importar
+médio · Matemática avançada · matematica-11
+
+`P[i][j]` é a chance de uma cadeia de Markov ir do estado i para o j em um passo. Escreva `esquecer(P, alvo, maximo)`, que devolve o menor número de passos t, a partir de 0, em que **quaisquer dois** começos dão distribuições a uma distância de no máximo `alvo`.
+
+A distância entre duas distribuições é metade da soma dos valores absolutos das diferenças. Se isso não acontecer em até `maximo` passos, devolva `None`.
+
+Assim não é preciso conhecer a distribuição estacionária, e as cadeias que nunca esquecem aparecem sozinhas.
+
+```python inicio
+def esquecer(P, alvo, maximo):
+    n = len(P)
+    p = [1.0] + [0.0] * (n - 1)
+    for t in range(1, maximo + 1):
+        novo = [sum(p[i] * P[i][j] for i in range(n)) for j in range(n)]
+        if sum(abs(a - b) for a, b in zip(p, novo)) / 2 <= alvo:
+            return t
+        p = novo
+```
+```python solucao
+def esquecer(P, alvo, maximo):
+    n = len(P)
+    linhas = [[float(i == j) for j in range(n)] for i in range(n)]
+    for t in range(maximo + 1):
+        if all(sum(abs(a - b) for a, b in zip(p, q)) / 2 <= alvo + 1e-12 for p in linhas for q in linhas):
+            return t
+        linhas = [[sum(p[i] * P[i][j] for i in range(n)) for j in range(n)] for p in linhas]
+```
+```python testes
+def ciclo(n):
+    return [[.5 if i == j else .25 if (i - j) % n in (1, n - 1) else 0 for j in range(n)] for i in range(n)]
+esquecer([[.5, .5], [.5, .5]], 0.01, 10) → 1
+esquecer([[.75, .25], [.25, .75]], 0.1, 10) → 4
+esquecer([[0, 1], [1, 0]], 0.25, 200) → None
+esquecer([[1, 0], [0, 1]], 0.25, 200) → None
+esquecer([[.5, .5], [.5, .5]], 1, 10) → 0
+esquecer([[.99, .01], [.01, .99]], 0.5, 200) → 35
+esquecer([[.99, .01], [.01, .99]], 0.5, 34) → None
+3.5 < esquecer(ciclo(16), .25, 999) / esquecer(ciclo(8), .25, 999) < 4.5 → True
+```
+- Guarde uma distribuição para cada começo. No passo zero, elas são as linhas da identidade.
+- Comparar um passo com o seguinte não serve: uma cadeia lenta muda pouco e ainda não esqueceu nada.
+- No ciclo, dobrar o tamanho multiplica o tempo por quatro, como a aula prova.
+
+## [varrer-o-corte] O melhor lugar para cortar
+médio · Matemática avançada · matematica-12
+
+O segundo autovetor deu uma nota a cada ponto do grafo. Falta percorrer a fila. Escreva `varrer(n, arestas, notas)`.
+
+- Os pontos vão de 0 a n-1. `arestas` é uma lista de `(a, b, peso)`, sem direção e sem laços.
+- Ordene os pontos pela nota; no empate, pelo número. Os cortes possíveis separam os k primeiros dos demais, com k de 1 a n-1.
+- A **condutância** é a soma dos pesos que cruzam dividida pela menor das duas somas de graus. O grau de um ponto é a soma dos pesos das suas arestas.
+- Se um lado tem soma de graus zero, esse corte não conta.
+
+Devolva `(condutancia, lado)`: a menor condutância, arredondada em 6 casas, e a lista **ordenada** dos pontos do começo da fila. No empate, use o menor k. Se nenhum corte conta, devolva `None`.
+
+Há um teste com 20 mil pontos: recalcular tudo a cada k não termina a tempo.
+
+```python inicio
+def varrer(n, arestas, notas):
+    grau = [0] * n
+    for a, b, p in arestas:
+        grau[a] += p
+        grau[b] += p
+    ordem = sorted(range(n), key=lambda v: notas[v])
+    cruza, melhor = 0, None
+    for k in range(1, n):
+        cruza += grau[ordem[k - 1]]
+        c = cruza / min(k, n - k)
+        if melhor is None or c < melhor[0]:
+            melhor = c, k
+    return melhor[0], sorted(ordem[:melhor[1]])
+```
+```python solucao
+def varrer(n, arestas, notas):
+    viz = [[] for _ in range(n)]
+    for a, b, p in arestas:
+        viz[a].append((b, p))
+        viz[b].append((a, p))
+    grau = [sum(p for _, p in v) for v in viz]
+    ordem = sorted(range(n), key=lambda v: (notas[v], v))
+    total, dentro, cruza, entrou, melhor = sum(grau), 0, 0, [False] * n, None
+    for k, v in enumerate(ordem[:-1], 1):
+        entrou[v] = True
+        dentro += grau[v]
+        cruza += sum(-p if entrou[u] else p for u, p in viz[v])
+        menor = min(dentro, total - dentro)
+        if menor > 0 and (melhor is None or cruza / menor < melhor[0]):
+            melhor = cruza / menor, k
+    return melhor and (round(melhor[0], 6), sorted(ordem[:melhor[1]]))
+```
+```python testes
+def ponte(m):
+    tri = [(0, 1, 1), (1, 2, 1), (0, 2, 1)]
+    return tri + [(a + 3, b + 3, p) for a, b, p in tri] + [(2, 3, m)]
+def trilho(n):
+    c, lado = varrer(n, [(i, i + 1, 1) for i in range(n - 1)], list(range(n)))
+    return c, len(lado)
+varrer(6, ponte(1), [0, 1, 2, 3, 4, 5]) → (0.142857, [0, 1, 2])
+varrer(6, ponte(1), [9, 8, 7, 1, 2, 3]) → (0.142857, [3, 4, 5])
+varrer(6, ponte(1), [0, 0, 0, 0, 0, 0]) → (0.142857, [0, 1, 2])
+varrer(6, ponte(100), [0, 1, 2, 3, 4, 5]) → (0.5, [0, 1])
+varrer(4, [(0, 1, 1), (1, 2, 1), (1, 3, 1)], [0, 1, 2, 3]) → (1.0, [0])
+varrer(3, [], [1, 2, 3]) → None
+varrer(3, [(0, 1, 2)], [0, 1, 2]) → (1.0, [0])
+trilho(20001) → (5e-05, 10000)
+```
+- Ao passar um ponto para o lado de dentro, só as arestas dele mudam de situação.
+- Uma aresta para quem já está dentro deixa de cruzar; as outras passam a cruzar.
+- Guarde só o melhor k e monte a lista no fim.
+
+## [corte-sem-sorte] O sorteio que virou regra
+médio · Matemática avançada · matematica-13
+
+O argumento do sorteio garante um corte com ao menos metade do peso. Escreva `cortar(n, arestas)`, que o acha sem sortear.
+
+- Os pontos vão de 0 a n-1, e são decididos nessa ordem. `arestas` é uma lista de `(a, b, peso)`, sem direção, com pesos que **podem ser negativos**. Pode haver várias entre o mesmo par, e laços, com `a == b`, que nunca cruzam.
+- Cada ponto vai para o lado que deixa **maior** a esperança do peso que cruza, supondo que os pontos ainda não decididos sejam sorteados. No empate, vai para o lado 0.
+
+Devolva `(lados, peso)`: a lista com 0 ou 1 para cada ponto e o peso total que cruza.
+
+```python inicio
+def cortar(n, arestas):
+    lados = [v % 2 for v in range(n)]
+    return lados, sum(p for a, b, p in arestas if lados[a] != lados[b])
+```
+```python solucao
+def cortar(n, arestas):
+    antes = [[] for _ in range(n)]
+    for a, b, p in arestas:
+        if a != b:
+            antes[max(a, b)].append((min(a, b), p))
+    lados = []
+    for v in range(n):
+        em = [0, 0]
+        for u, p in antes[v]:
+            em[lados[u]] += p
+        lados.append(int(em[0] > em[1]))
+    return lados, sum(p for a, b, p in arestas if lados[a] != lados[b])
+```
+```python testes
+from random import Random
+def metade(semente):
+    r = Random(semente)
+    ar = [(a, b, r.randint(1, 9)) for a in range(30) for b in range(a) if r.random() < .3]
+    lados, peso = cortar(30, ar)
+    return 2 * peso >= sum(p for _, _, p in ar)
+cortar(3, [(0, 1, 1), (1, 2, 1), (0, 2, 1)]) → ([0, 1, 0], 2)
+cortar(4, [(0, 2, 1), (1, 3, 1)]) → ([0, 0, 1, 1], 2)
+cortar(3, [(0, 1, 1), (0, 2, 5), (1, 2, 3)]) → ([0, 1, 1], 6)
+cortar(2, [(0, 1, -4)]) → ([0, 0], 0)
+cortar(2, [(0, 0, 7), (1, 0, 2), (0, 1, 1)]) → ([0, 1], 3)
+cortar(3, []) → ([0, 0, 0], 0)
+all(metade(s) for s in range(20)) → True
+```
+- Uma aresta para um ponto ainda não decidido vale metade do peso, qualquer que seja a escolha. Ela não influi.
+- Sobram as arestas para os já decididos. Some o peso delas em cada lado.
+- O ponto vai para o lado oposto ao de maior soma.
+
+## [todos-contentes] Trocar até ninguém reclamar
+médio · Matemática avançada · matematica-14
+
+Implemente o procedimento do caso resolvido. Um ponto está **contente** se ao menos metade dos seus vizinhos está do outro lado.
+
+Escreva `acomodar(n, arestas, lados)`. Os pontos vão de 0 a n-1, `arestas` é uma lista de pares sem direção nem repetição, e `lados` é a divisão inicial, com 0 e 1.
+
+Enquanto houver descontentes, mude de lado o de **menor número**, um por vez. Devolva `(lados finais, historico)`, em que `historico` é a lista com o total de arestas que cruzam: o valor inicial e o valor após cada mudança. Não altere a lista recebida.
+
+```python inicio
+def acomodar(n, arestas, lados):
+    viz = [[] for _ in range(n)]
+    for a, b in arestas:
+        viz[a].append(b)
+        viz[b].append(a)
+    cruzam = lambda: sum(lados[a] != lados[b] for a, b in arestas)
+    historico = [cruzam()]
+    ruins = [v for v in range(n) if 2 * sum(lados[u] != lados[v] for u in viz[v]) < len(viz[v])]
+    for v in ruins:
+        lados[v] = 1 - lados[v]
+        historico.append(cruzam())
+    return lados, historico
+```
+```python solucao
+def acomodar(n, arestas, lados):
+    lados, viz = list(lados), [[] for _ in range(n)]
+    for a, b in arestas:
+        viz[a].append(b)
+        viz[b].append(a)
+    historico = [sum(lados[a] != lados[b] for a, b in arestas)]
+    v = 0
+    while v < n:
+        ganho = sum(1 if lados[u] == lados[v] else -1 for u in viz[v])
+        if ganho > 0:
+            lados[v] = 1 - lados[v]
+            historico.append(historico[-1] + ganho)
+            v = 0
+        else:
+            v += 1
+    return lados, historico
+```
+```python testes
+from random import Random
+def confere(semente):
+    r = Random(semente)
+    ar = [(a, b) for a in range(40) for b in range(a) if r.random() < .2]
+    fim, h = acomodar(40, ar, [0] * 40)
+    viz = [[a + b - v for a, b in ar if v in (a, b)] for v in range(40)]
+    bem = all(2 * sum(fim[u] != fim[v] for u in viz[v]) >= len(viz[v]) for v in range(40))
+    return bem and all(x < y for x, y in zip(h, h[1:])) and h[-1] == sum(fim[a] != fim[b] for a, b in ar)
+def intacta():
+    l = [0, 0]
+    acomodar(2, [(0, 1)], l)
+    return l
+acomodar(2, [(0, 1)], [0, 0]) → ([1, 0], [0, 1])
+acomodar(3, [(0, 1), (1, 2), (0, 2)], [0, 0, 0]) → ([1, 0, 0], [0, 2])
+acomodar(4, [(0, 1), (0, 2), (0, 3)], [0, 0, 0, 0]) → ([1, 0, 0, 0], [0, 3])
+acomodar(4, [(0, 1), (1, 2), (2, 3)], [0, 0, 0, 0]) → ([1, 0, 1, 0], [0, 1, 3])
+acomodar(3, [], [1, 0, 1]) → ([1, 0, 1], [0])
+acomodar(3, [(0, 1), (1, 2)], [0, 1, 0]) → ([0, 1, 0], [2])
+intacta() → [0, 0]
+all(confere(s) for s in range(10)) → True
+```
+- Depois de cada mudança, recomece a procura do ponto 0: um vizinho de número menor pode ter ficado descontente.
+- O ganho de mudar v é o número de vizinhos do mesmo lado menos os do outro.
+- Confira que o histórico sempre cresce. Se não crescer, a mudança foi feita em quem estava contente.

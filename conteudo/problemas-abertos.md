@@ -261,9 +261,9 @@ Ele supõe o que devia provar: que é preciso **examinar todas**. Muitos problem
 **P:** Quais as três barreiras conhecidas para provar P ≠ NP?
 **R:** Relativização, provas naturais e algebrização.
 
-## Riemann: provado, mas ainda não compreendido
+## Riemann: provado por máquina, entendido aos poucos
 
-Esta aula não é sobre um problema sem solução. É sobre um que está **mudando de estado**, e por isso ensina o que "resolvido" quer dizer. A matemática da função zeta está na última aula de Matemática avançada.
+Esta aula não é sobre um problema sem solução. É sobre um que está **mudando de estado**, e por isso ensina o que "resolvido" quer dizer. A matemática da função zeta está em Matemática avançada, na aula sobre os primos.
 
 ### O enunciado
 
@@ -271,16 +271,27 @@ Todos os zeros não triviais de ζ(s) têm parte real 1/2. Bernhard Riemann escr
 
 ### O que aconteceu em 2026
 
-- Em 20 de novembro, Levent Alpöge, da Anthropic, publicou uma prova formal em Lean, desenvolvida com o modelo Claude. Ela trata das funções L de Dirichlet, um caso mais geral, que inclui o de Riemann.
-- São cerca de **17 milhões de linhas**. Não veio acompanhada de uma prova em linguagem natural.
-- Os responsáveis pelo Lean e por sua biblioteca, a Mathlib, certificaram a correção em declaração conjunta.
-- Em 28 de dezembro, o Instituto Clay ainda listava o problema como **ativo**. As regras do prêmio pedem publicação, dois anos e aceitação geral.
+- **20 de novembro.** Levent Alpöge, da Anthropic, publicou uma prova formal em Lean, desenvolvida com o modelo Claude. Ela trata das funções L de Dirichlet, um caso mais geral, que inclui o de Riemann. Eram cerca de **17 milhões de linhas**, sem uma prova em linguagem natural.
+- **21 de novembro.** Os responsáveis pelo Lean e por sua biblioteca, a Mathlib, certificaram o enunciado e a prova.
+- **25 de novembro.** Uma reescrita muito menor virou a versão principal mantida pela comunidade: 802 arquivos e cerca de 479 mil linhas. Um estudo comparou as duas e concluiu que não foi poda: quase tudo foi escrito **de novo**.
+- **Dezembro.** Surgiram as leituras humanas. William Banks publicou uma exposição da ideia e cita ao menos uma prova escrita completa que segue a reescrita e não depende da formalização. São textos recentes, alguns de centenas de páginas, que circulam como prévias.
+- **31 de dezembro.** O Instituto Clay ainda lista o problema como **ativo**. As regras do prêmio pedem publicação, dois anos e aceitação geral.
 
 Este app também foi escrito com ajuda do Claude. Leia o relato com essa informação e confira em outras fontes.
 
+### A ideia, em um parágrafo
+
+Segundo a exposição de Banks, a prova mede um mesmo objeto de dois jeitos. É um **reticulado**, uma grade regular de pontos, formado por funções muito simétricas. De um lado, constroem-se tantos vetores curtos que o volume de sua célula tem de ser pequeno. Do outro, um princípio de divisibilidade impede que ele seja pequeno demais. Os primos entram nessa divisibilidade. As partes grandes das duas contas se cancelam, e o que sobra é um limite para uma soma sobre primos, com erro do tamanho de `1/√x`. Um argumento clássico, de Landau, traduz esse limite em "não há zeros à direita de 1/2".
+
+### O que a máquina certificou
+
+O verificador garante que **cinco enunciados** seguem de três axiomas usuais. Ele não garante que os enunciados dizem o que queremos. Isso alguém precisa ler, e aqui dá: o arquivo que os define tem **vinte linhas** e usa a definição de ζ que já existia na Mathlib. Repare na proporção: meio milhão de linhas em que não é preciso confiar, e vinte, mais as definições que elas citam, que é preciso entender.
+
+As exposições em linguagem natural **não** são verificadas. Se uma delas errar ao explicar um passo, o Lean não avisa.
+
 ### Certeza sem entendimento
 
-Uma prova faz três trabalhos: **convence** que é verdade, **explica** por quê e **ensina** um método. O verificador entrega o primeiro. Os outros dois ainda dependem de gente lendo, resumindo e reconstruindo.
+Uma prova faz três trabalhos: **convence** que é verdade, **explica** por quê e **ensina** um método. O verificador entrega o primeiro. Os outros dois dependem de gente lendo, resumindo e reconstruindo, e é isso que começou em dezembro. Outro artigo examinou 58 passos da prova e achou, em todos, ao menos uma técnica já conhecida; em 48, o argumento inteiro já existia para um fim parecido. A novidade parece estar mais na **combinação** do que nas peças.
 
 Há precedentes menores. O teorema das quatro cores, de 1976, dependeu de um computador para conferir centenas de casos. A conjectura de Kepler foi provada em 1998 e só teve a verificação formal concluída em 2014. Nos dois, a discussão sobre o que conta como prova durou anos.
 
@@ -304,8 +315,11 @@ Algo como: "Correto supondo a hipótese de Riemann generalizada para funções L
 
 ### Cartões
 
-**P:** Qual era a situação da hipótese de Riemann em 28 de dezembro de 2026?
-**R:** Prova formal em Lean publicada em novembro e certificada por mantenedores do Lean e da Mathlib; o Instituto Clay ainda a listava como ativa.
+**P:** Qual era a situação da hipótese de Riemann em 31 de dezembro de 2026?
+**R:** Prova formal em Lean certificada em novembro, exposições escritas em dezembro, e o Instituto Clay ainda listando o problema como ativo.
+
+**P:** O que é preciso ler para confiar em um teorema verificado?
+**R:** O enunciado, as definições de que ele depende e a lista de axiomas. O resto o verificador confere.
 
 **P:** Quais os três papéis de uma prova?
 **R:** Convencer que é verdade, explicar por quê e ensinar um método.

@@ -62,7 +62,7 @@
  {
   "id": "matematica",
   "nome": "Matemática avançada",
-  "projeto": "Escolha um teorema desta trilha e escreva a prova completa, sem consultar. Depois remova uma hipótese por vez e ache um contraexemplo para cada. Termine com um programa que ilustre o teorema em números."
+  "projeto": "Escolha um teorema desta trilha e escreva a prova completa, sem consultar. Depois remova uma hipótese por vez e ache um contraexemplo para cada. Conte também a tentativa que falhou e o que ela ensinou. Termine com um programa que ilustre o teorema em números."
  },
  {
   "id": "matematica-ia",

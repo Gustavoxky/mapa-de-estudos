@@ -40,7 +40,7 @@ const GREGAS: Record<string, string> = {
   μ: "mi", π: "pi", σ: "sigma", φ: "fi", ω: "ômega", Λ: "lambda", Φ: "fi",
 };
 const SOBRE = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏˢᵖˣᵀᵃᵇⁱᵈ", SOBRE_BASE = "0123456789+-nkspxTabid";
-const SUB = "₀₁₂₃₄₅₆₇₈₉ₙₖₐᵢ", SUB_BASE = "0123456789nkai";
+const SUB = "₀₁₂₃₄₅₆₇₈₉ₙₖₐᵢⱼ", SUB_BASE = "0123456789nkaij";
 
 const SIMBOLOS: [RegExp, string][] = [
   [/<->|↔/g, " equivale a "], [/->|→/g, " para "], [/←/g, " recebe "], [/[≤]|<=/g, " menor ou igual a "], [/[≥]|>=/g, " maior ou igual a "],
@@ -52,7 +52,7 @@ const SIMBOLOS: [RegExp, string][] = [
 ];
 
 const trocar = (s: string, de: string, para: string) => [...s].map((c) => para[[...de].indexOf(c)] ?? c).join("");
-const ehMatematica = (s: string) => /[×÷−≤≥≠≈→√²∇∂∫Σ∀∃·±‖≡°α-ωΔ₀-₉ⁿᵏᵀ⁰¹³-⁹ₙₖ]/.test(s) || /^[\w ,.()/=+<>^-]*$/.test(s) && /^.?$|(^|[ (/])[a-zA-Z]([ )/=^]|$)/.test(s);
+const ehMatematica = (s: string) => /[×÷−≤≥≠≈→√²∇∂∫Σ∀∃·±‖≡°α-ωΔ₀-₉ⁿᵏᵀ⁰¹³-⁹ₙₖ]/.test(s) || /^(\d+|[nk])!$/.test(s) || /^[\w ,.()/=+<>^-]*$/.test(s) && /^.?$|(^|[ (/])[a-zA-Z]([ )/=^]|$)/.test(s);
 
 function potencias(s: string): string {
   return s
@@ -68,6 +68,7 @@ function potencias(s: string): string {
 
 function formula(s: string): string {
   s = s.replace(/(?<=\S) ?\^ ?(?=\S)/g, " elevado a ");
+  s = s.replace(/(?<=[\w)])!(?![=\w])/g, " fatorial");
   return potencias(s.replace(/→/g, " leva a ").replace(/ℝ/g, "érri ").replace(/\bd([A-Z])\b/g, "d $1").replace(/\bE\[/g, "E de [").replace(/\|/g, " dado ").replace(/ ?\/ ?/g, " sobre "))
     .replace(/(^|[ (=,])-(?=[\w(])/g, "$1 menos ").replace(/ - /g, " menos ")
     .replace(/(?<=[\wα-ω])\(/g, " de ").replace(/[()]/g, " ");
