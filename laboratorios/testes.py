@@ -2,10 +2,12 @@
         python3 testes.py 3 --solucao  testa a solucao de referencia"""
 import base64, hashlib, hmac, heapq, copy, importlib, itertools, json, math, os, random
 import http.client, sqlite3, sys, tempfile, threading, time, tracemalloc, unittest
+from datetime import date, timedelta
 from urllib.parse import urlencode
 
 import dados_lab10 as dados
 import dados_lab16 as empresa
+import dados_lab17 as cripto
 import matriz
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -13,7 +15,8 @@ NOMES = {"1": "lab1_wal", "2": "lab2_mvcc", "3": "lab3_raft",
          "4": "lab4_autograd", "5": "lab5_auditoria", "6": "lab6_desempenho",
          "7": "lab7_loja", "8": "lab8_bilheteria",
          "9": "lab9_transformer", "10": "lab10_rag", "11": "lab11_api", "12": "lab12_migracao", "13": "lab13_eventos",
-         "14": "lab14_defeitos", "15": "lab15_reembolso", "16": "lab16_caminhos"}
+         "14": "lab14_defeitos", "15": "lab15_reembolso", "16": "lab16_caminhos",
+         "17": "lab17_inventario", "18": "lab18_fluxos"}
 M = None
 
 
@@ -1482,6 +1485,252 @@ class Lab16(unittest.TestCase):
             self.assertEqual(len(c), tamanho); self.assertFalse(set(c) & empresa.INTOCAVEIS)
             for i in empresa.INICIOS: self.assertNotIn(alvo, self.chega(empresa.FATOS - set(c), i))
         self.assertLess(time.perf_counter() - inicio, 10)
+
+
+class Lab17(unittest.TestCase):
+    def test_campos_do_certificado(self):
+        for s in range(150):
+            r = random.Random(s)
+            chave = r.choice(["P-256", "P-384", "P-521", "Ed25519", "ML-DSA-65", "RSA-1024", "RSA-2048", "RSA-3072"])
+            v1, vence = r.random() < .2, date(r.choice([1955, 1999, 2027, 2049, 2050, 2061]), r.randint(1, 12), 28)
+            aut = not v1 and r.random() < .5
+            der = cripto.certificado(r, assunto="São Bento", emissor="AC Raiz", chave=chave, autoridade=aut, vence=vence, v1=v1,
+                                     org=r.choice([None, "Empresa"]), isca=r.choice([None, "P-256", "P-521"]),
+                                     assinado=r.choice(["ecdsa-sha256", "ecdsa-sha384"]))
+            self.assertEqual(M.ler_certificado(der), {"nome": "São Bento", "emissor": "AC Raiz", "chave": chave,
+                                                      "autoridade": aut, "vence": vence}, f"semente {s}")
+
+    def test_sem_nome_e_curva_desconhecida(self):
+        der = cripto.certificado(random.Random(1), assunto=None, org="So a empresa")
+        self.assertEqual(M.ler_certificado(der)["nome"], "")
+        outra = der.replace(cripto.oid(cripto.OIDS["P-256"]), cripto.oid("1.2.840.10045.3.1.1"))
+        self.assertEqual(M.ler_certificado(outra)["chave"], "desconhecido")
+
+    def test_entrada_estragada_so_causa_value_error(self):
+        der = cripto.certificado(random.Random(2), autoridade=True, chave="RSA-2048")
+        for corte in range(len(der)):
+            with self.assertRaises(ValueError, msg=f"corte em {corte}"): M.ler_certificado(der[:corte])
+        with self.assertRaises(ValueError): M.ler_certificado(der + b"\0")
+        for s in range(4000):
+            r = random.Random(s); b = bytearray(der)
+            for _ in range(r.randint(1, 3)): b[r.randrange(len(b))] = r.randrange(256)
+            try: M.ler_certificado(bytes(b))
+            except ValueError: pass
+
+    def test_varredura_contra_a_verdade(self):
+        for s in range(250):
+            textos, verdade = cripto.projeto(random.Random(s))
+            antes = dict(textos); achados = M.varrer(textos)
+            self.assertEqual(textos, antes, "alterou os arquivos recebidos")
+            self.assertEqual(list(achados), sorted(verdade), f"semente {s}")
+
+    def test_fila_da_empresa(self):
+        arquivos, contexto = cripto.empresa(random.Random(17)); hoje = date(2027, 1, 4)
+        ordem, sem_dono = M.fila(arquivos, contexto, hoje)
+        self.assertEqual(sem_dono, ["legado/parceiro.pem"])
+        self.assertEqual(dict((c, d) for d, c in ordem), {
+            "tunel/clinicas.conf": date(2026, 11, 9), "borda/cadeia.pem": date(2027, 3, 1), "firmware/chave.pem": date(2027, 3, 26),
+            "aplicativo/versao.txt": date(2027, 7, 30), "interno/cadeia.pem": date(2027, 11, 19), "pedidos/verificador.yaml": date(2027, 11, 26),
+            "contas/emissor.yaml": date(2027, 12, 17), "equipe/chaves.txt": date(2027, 12, 24)})
+        self.assertEqual(ordem, sorted(ordem))
+        contexto["legado/parceiro.pem"] = {"semanas": 1}
+        self.assertIn((date(2026, 12, 28), "legado/parceiro.pem"), M.fila(arquivos, contexto, hoje)[0])
+
+    def test_dependencias_sorteadas(self):
+        prazos = {"ES256": date(2027, 12, 31), "RS256": date(2028, 12, 31), "HS256": None}
+        for s in range(300):
+            r = random.Random(s); nomes = [f"{i}.yaml" for i in range(7)]; r.shuffle(nomes)
+            algs = {n: r.choice(list(prazos)) for n in nomes}
+            ctx = {n: {"semanas": r.randint(1, 30), "depois_de": r.sample(nomes[:i], min(i, r.randint(0, 2)))} for i, n in enumerate(nomes)}
+            def fim(n):
+                return min([p for p in [prazos[algs[n]]] if p] + [c for m in nomes if n in ctx[m]["depois_de"] for c in [comeco(m)] if c], default=None)
+            def comeco(n):
+                return fim(n) and fim(n) - timedelta(weeks=ctx[n]["semanas"])
+            certo = sorted((comeco(n), n) for n in nomes if comeco(n))
+            self.assertEqual(M.fila({n: "alg: " + a for n, a in algs.items()}, ctx, date(2027, 1, 4)), (certo, []), f"semente {s}")
+
+    def test_ciclo_e_recusado(self):
+        ctx = {"a.env": {"semanas": 1, "depois_de": ["b.env"]}, "b.env": {"semanas": 1, "depois_de": ["a.env"]}}
+        with self.assertRaises(ValueError): M.fila({"a.env": "ALG=ES256"}, ctx, date(2027, 1, 4))
+
+
+class Mundo18:
+    """Diario, relogio e efeitos que podem cair antes ou depois de cada operacao."""
+    def __init__(self, quedas=(), intruso=None):
+        self.agora, self.logs, self.ops, self.quedas = 1000, {}, 0, set(quedas)
+        self.chamadas, self.feitos, self.falhar, self.intruso = [], {}, {}, intruso
+
+    def op(self, f):
+        self.ops += 1
+        if 2 * self.ops in self.quedas: raise Queda18()
+        r = f(); self.ops_ok = self.ops
+        if 2 * self.ops + 1 in self.quedas: raise Queda18()
+        return r
+
+    def ler(self, id): return self.op(lambda: copy.deepcopy(self.logs.get(id, [])))
+
+    def anexar(self, id, esperado, item):
+        if self.intruso and id in self.logs:
+            f, self.intruso = self.intruso, None; f(self)
+        def grava():
+            log = self.logs.setdefault(id, [])
+            if len(log) != esperado: raise M.Conflito()
+            log.append(copy.deepcopy(item))
+        self.op(grava)
+
+    def efeito(self, nome, valor=None, falhas=0, erro=None):
+        def f(chave):
+            self.chamadas.append((nome, chave, self.agora))
+            def faz():
+                if erro: raise ValueError(erro)
+                if self.falhar.setdefault(chave, falhas) > 0:
+                    self.falhar[chave] -= 1; raise M.Temporario("fora do ar")
+                return self.feitos.setdefault(chave, (nome, valor))[1]
+            return self.op(faz)
+        return f
+
+    def motor(self, fluxo): return M.Motor(self, lambda: self.agora, {"f": fluxo})
+
+    def levar(self, fluxo, agenda=(), limite=400, entrada=7):
+        """Inicia e conduz ate o fim, reiniciando o processo a cada queda. agenda: (instante, nome, valor, chave)."""
+        agenda, iniciado = sorted(agenda), False
+        for _ in range(limite):
+            m = self.motor(fluxo)
+            try:
+                if not iniciado: m.iniciar("x", "f", entrada); iniciado = True
+                while agenda and agenda[0][0] <= self.agora: m.sinalizar("x", *agenda[0][1:]); agenda.pop(0)
+                estado, valor = m.avancar("x")
+            except Queda18: continue
+            if estado != "esperando": return estado, valor
+            proximos = [t for t in (valor, agenda[0][0] if agenda else None) if t is not None]
+            if not proximos: raise AssertionError("esperando um sinal que nao vira")
+            if min(proximos) <= self.agora: raise AssertionError("pediu para esperar por um instante que ja chegou")
+            self.agora = min(proximos)
+        raise AssertionError("o fluxo nao termina")
+
+
+class Queda18(BaseException):
+    pass
+
+
+class Lab18(unittest.TestCase):
+    def compra(self, w):
+        def f(ctx, entrada):
+            t = ctx.agora()
+            n = ctx.passo("reservar", w.efeito("reservar", entrada * 6))
+            pago = ctx.sinal("pagamento", prazo=100)
+            if pago is None:
+                ctx.passo("soltar", w.efeito("soltar")); return ["vencido", t]
+            ctx.passo("cobrar", w.efeito("cobrar", falhas=2))
+            ctx.dormir(50)
+            try: ctx.passo("enviar", w.efeito("enviar", erro="sem endereco"))
+            except Exception as e: ctx.passo("estornar", w.efeito("estornar", str(e)))
+            return [n, pago, t]
+        return f
+
+    def test_do_comeco_ao_fim(self):
+        w = Mundo18(); r = w.levar(self.compra(w), [(1040, "pagamento", "pix", "k1")])
+        self.assertEqual(r, ("pronto", [42, "pix", 1000]))
+        self.assertEqual([(n, t) for n, _, t in w.chamadas], [("reservar", 1000), ("cobrar", 1040), ("cobrar", 1050), ("cobrar", 1070), ("enviar", 1120), ("estornar", 1120)])
+        self.assertEqual(sorted(w.feitos.values()), [("cobrar", None), ("estornar", "sem endereco"), ("reservar", 42)])
+        antes = len(w.chamadas), copy.deepcopy(w.logs)
+        self.assertEqual(w.motor(None).avancar("x"), r); self.assertEqual((len(w.chamadas), w.logs), antes)
+
+    def test_queda_em_cada_ponto(self):
+        for agenda in ([(1040, "pagamento", "pix", "k1")], []):
+            base = Mundo18(); certo = base.levar(self.compra(base), agenda)
+            for q in range(2, 2 * base.ops + 2):
+                w = Mundo18({q}); r = w.levar(self.compra(w), agenda)
+                self.assertEqual(r, certo, f"queda {q}"); self.assertEqual(w.feitos, base.feitos, f"queda {q}")
+        for s in range(300):
+            r = random.Random(s); w = Mundo18({r.randrange(2, 250) for _ in range(12)})
+            self.assertEqual(w.levar(self.compra(w), [(1040, "pagamento", "pix", "k1")])[1][:2], [42, "pix"], f"semente {s}")
+            self.assertEqual(sorted(w.feitos.values()), [("cobrar", None), ("estornar", "sem endereco"), ("reservar", 42)])
+
+    def test_chaves_estaveis_e_distintas(self):
+        w = Mundo18({11, 23, 31})
+        def f(ctx, e): return [ctx.passo("igual", w.efeito("igual", i)) for i in range(4)]
+        self.assertEqual(w.levar(f), ("pronto", [0, 1, 2, 3])); self.assertEqual(len(w.feitos), 4)
+        m = w.motor(f); m.iniciar("y", "f", 0); m.avancar("y"); self.assertEqual(len(w.feitos), 8)
+
+    def test_tentativas_contam_entre_quedas(self):
+        def f(ctx, e):
+            try: ctx.passo("p", w.efeito("p", falhas=99), tentativas=4, espera=5)
+            except M.Falhou as x: return str(x)
+        for s in range(60):
+            w = Mundo18(); w.levar(f); total = w.ops
+            self.assertEqual([t for _, _, t in w.chamadas], [1000, 1005, 1015, 1035])
+            w = Mundo18({random.Random(s).randrange(2, 2 * total + 2)}); self.assertEqual(w.levar(f), ("pronto", "fora do ar"))
+            self.assertLessEqual(len(w.chamadas), 5)
+
+    def test_sinais(self):
+        def f(ctx, e): return [ctx.sinal("a", prazo=10), ctx.sinal("b"), ctx.sinal("a"), ctx.sinal("a", prazo=10)]
+        w = Mundo18()
+        w.motor(f).sinalizar("x", "b", "B", "k0")                               # antes de iniciar
+        r = w.levar(f, [(1010, "a", 1, "k1"), (1010, "a", 1, "k1"), (1020, "a", 2, "k2")])
+        self.assertEqual(r, ("pronto", [None, "B", 1, None]))
+        w = Mundo18(); r = w.levar(f, [(1001, "a", None, "k1"), (1002, "b", 0, "k2"), (1003, "a", 5, "k3"), (1004, "a", 5, "k3")])
+        self.assertEqual(r, ("pronto", [None, 0, 5, None])); self.assertEqual(w.agora, 1013)
+
+    def test_sinal_no_meio_da_gravacao(self):
+        def f(ctx, e): return [ctx.passo("p", w.efeito("p", 1)), ctx.sinal("a", prazo=10)]
+        for n in range(8):
+            w = Mundo18(); vez = [n]
+            def chega(w):
+                if vez[0]: vez[0] -= 1; w.intruso = chega; return
+                M.Motor(w, lambda: w.agora, {}).sinalizar("x", "a", "oi", "k")
+            w.intruso = chega; r = w.levar(f)
+            if any("oi" in str(i) for i in w.logs["x"]) and w.agora < 1010: self.assertEqual(r, ("pronto", [1, "oi"]), n)
+            self.assertEqual(len(w.feitos), 1)
+
+    def test_dois_motores_ao_mesmo_tempo(self):
+        base = Mundo18(); certo = base.levar(self.compra(base), [(1040, "pagamento", "pix", "k1")])
+        for n in range(25):
+            w = Mundo18(); vez = [n]
+            def outro(w):
+                if vez[0]: vez[0] -= 1; w.intruso = outro; return
+                w.motor(self.compra(w)).avancar("x")
+            w.intruso = outro
+            self.assertEqual(w.levar(self.compra(w), [(1040, "pagamento", "pix", "k1")]), certo); self.assertEqual(w.feitos, base.feitos)
+
+    def test_divergencia_nao_grava_nem_executa(self):
+        w = Mundo18()
+        def velho(ctx, e): ctx.passo("a", w.efeito("a")); ctx.passo("b", w.efeito("b")); ctx.sinal("fim")
+        m = w.motor(velho); m.iniciar("x", "f", 0); m.avancar("x"); antes = copy.deepcopy((w.logs, w.chamadas))
+        def troca(ctx, e): ctx.passo("a", w.efeito("a")); ctx.passo("novo", w.efeito("novo"))
+        def curto(ctx, e): return ctx.passo("a", w.efeito("a"))
+        def outro_tipo(ctx, e): ctx.passo("a", w.efeito("a")); ctx.passo("b", w.efeito("b")); ctx.dormir(5)
+        def teimoso(ctx, e):
+            for n in "axyz":
+                try: ctx.passo(n, w.efeito(n))
+                except Exception: pass
+        def mesmo_nome(ctx, e): ctx.passo("a", w.efeito("a")); ctx.passo("b", w.efeito("b")); ctx.passo("fim", w.efeito("fim"))
+        for f in (troca, curto, outro_tipo, mesmo_nome, teimoso):
+            with self.assertRaises(M.Divergiu, msg=f.__name__): w.motor(f).avancar("x")
+            self.assertEqual((w.logs, w.chamadas), antes, f.__name__)
+
+    def test_trocar_o_codigo_no_meio(self):
+        def velho(ctx, e): ctx.passo("a", w.efeito("a")); ctx.sinal("ok"); ctx.passo("b", w.efeito("b")); return "velho"
+        def novo(ctx, e):
+            ctx.passo("a", w.efeito("a")); fraude = ctx.mudou("fraude")
+            if fraude: ctx.passo("fraude", w.efeito("fraude"))
+            ctx.sinal("ok"); depois = ctx.mudou("aviso"); ctx.passo("b", w.efeito("b"))
+            if depois: ctx.passo("aviso", w.efeito("aviso"))
+            return [fraude, depois]
+        w = Mundo18(); m = w.motor(velho); m.iniciar("x", "f", 0); m.avancar("x")       # parou esperando "ok"
+        self.assertEqual(w.motor(novo).avancar("x"), ("esperando", None))
+        w.motor(novo).sinalizar("x", "ok", 1, "k"); self.assertEqual(w.motor(novo).avancar("x"), ("pronto", [False, True]))
+        base = Mundo18(); w = base; self.assertEqual(w.levar(novo, [(1005, "ok", 1, "k")]), ("pronto", [True, True]))
+        for q in range(2, 2 * base.ops + 2):
+            w = Mundo18({q}); self.assertEqual(w.levar(novo, [(1005, "ok", 1, "k")]), ("pronto", [True, True]), f"queda {q}")
+
+    def test_falha_do_fluxo_e_inicio_repetido(self):
+        w = Mundo18()
+        def f(ctx, e): ctx.passo("a", w.efeito("a")); raise ValueError(f"nao sei tratar {e}")
+        m = w.motor(f)
+        with self.assertRaises(KeyError): m.avancar("x")
+        m.iniciar("x", "f", 1); m.iniciar("x", "f", 2)
+        self.assertEqual([m.avancar("x"), w.motor(None).avancar("x")], [("falhou", "nao sei tratar 1")] * 2)
 
 
 if __name__ == "__main__":

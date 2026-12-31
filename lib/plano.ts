@@ -19,7 +19,7 @@ export const plano: Etapa[] = [
   {
     quando: "Mês 6",
     titulo: "Verificação e falhas",
-    texto: "Aulas 4 e 5 de Staff e principal, com TLA+, a trilha de Arquitetura de software e o laboratório 13. Entregue: um fluxo crítico do trabalho modelado.",
+    texto: "Aulas 4 e 5 de Staff e principal, com TLA+, a trilha de Arquitetura de software e os laboratórios 13 e 18. Entregue: um fluxo crítico do trabalho modelado.",
   },
   {
     quando: "Mês 7",
@@ -44,7 +44,7 @@ export const plano: Etapa[] = [
   {
     quando: "Toda semana",
     titulo: "Segurança prática",
-    texto: "Meses 1 a 6: trilha de Pentest, a loja do laboratório 7, o portal do laboratório 15 e os caminhos do laboratório 16, com ataque, correção e relatório. Meses 7 a 12: criptografia e segurança de memória, em Artigos e fundamentos.",
+    texto: "Meses 1 a 6: trilha de Pentest, a loja do laboratório 7, o portal do laboratório 15 e os caminhos do laboratório 16, com ataque, correção e relatório. Meses 7 a 12: criptografia, com o inventário do laboratório 17, e segurança de memória, em Artigos e fundamentos.",
   },
   {
     quando: "Anos 2 e 3",

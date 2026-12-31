@@ -37,6 +37,8 @@ python3 testes.py 1 --solucao   # testa a referência
 | 14 | Doze defeitos para investigar | 3 a 6 horas |
 | 15 | Portal com falhas encadeadas, na trilha de Pentest | 6 a 12 horas |
 | 16 | Caminhos de identidade e menor correção, na trilha de Pentest | 4 a 8 horas |
+| 17 | Inventário de criptografia e fila de migração | 5 a 10 horas |
+| 18 | Motor de execução durável | 8 a 16 horas |
 
 São estimativas para quem já programa bem. Passar nos testes é o **começo**: cada laboratório termina com extensões sem gabarito, e é nelas que está o nível mais alto.
 
@@ -550,3 +552,116 @@ python3 testes.py 14
 2. **Cache de volta**: o preço é lido milhares de vezes por segundo. Traga o cache com uma defasagem máxima que o negócio aceite, e teste essa promessa.
 3. **Regras automáticas**: escreva um verificador, com `ast`, que ache argumento padrão mutável e `except` que engole tudo. Rode em um projeto seu.
 4. **Seu próprio laboratório**: pegue três defeitos reais do seu trabalho, reduza cada um a vinte linhas e entregue a um colega só a reclamação.
+
+## Laboratório 17: inventário de criptografia
+
+Implemente três funções em `lab17_inventario.py`: uma lê certificados, outra varre um projeto atrás de criptografia, e a terceira diz **por onde começar** a troca. Acompanha a aula "Migrar com prazo", em Pesquisa e criação.
+
+```bash
+cd ~/esturos/laboratorios
+python3 testes.py 17
+```
+
+### O ambiente
+
+Você recebe arquivos como texto: configurações, chaves de SSH, tokens, documentação e certificados colados no meio de tudo isso. Há iscas em toda parte. Um comentário cita um algoritmo que ninguém usa. Um certificado com P-384 traz, em uma extensão qualquer, o identificador da P-256. Outro foi cortado ao meio por quem copiou.
+
+As chaves e as assinaturas são bytes sorteados. Nada aqui abre nada, e nada usa a rede. Só a biblioteca padrão vale: você mesmo lerá o formato binário dos certificados.
+
+### Invariantes
+
+1. O algoritmo informado é o da **chave do dono**. O da assinatura pertence a quem emitiu.
+2. O que não deu para ler **aparece** no resultado. Um inventário que esconde o que não entendeu é pior que nenhum.
+3. Uma entrada estragada causa `ValueError`, e nunca outro erro, uma volta sem fim ou uma resposta inventada.
+4. Nenhum trabalho começa antes de terminar aquilo de que ele depende.
+5. Um achado sem dono não some da fila: vai para uma lista à parte.
+
+### Um caminho
+
+1. O formato binário é sempre **tipo, tamanho, conteúdo**, e o conteúdo pode ser uma lista de outros iguais. Escreva uma função que leia um item e devolva onde o próximo começa.
+2. Faça todas as conferências de limite nela, e em nenhum outro lugar.
+3. Imprima a árvore de um certificado seu. O comando `openssl asn1parse` mostra a mesma coisa, para comparar.
+4. Tire os campos, um por vez. Deixe a extensão de autoridade por último.
+5. Só então varra os arquivos. A fila vem no fim, e é a parte curta.
+
+### Perguntas antes de codar
+
+- Procurar os bytes do identificador da P-256 no certificado inteiro acha quase todos. Quais ela acha a mais?
+- O certificado do site usa P-256, e a autoridade que o emitiu também. Qual dos dois o navegador vai recusar em março?
+- O emissor de tokens e o verificador usam o mesmo algoritmo. Quem muda primeiro? E se houver um aplicativo antigo no celular dos clientes?
+- Uma data escrita com dois dígitos de ano diz "55". Que ano é?
+
+<details><summary>Os defeitos mais comuns</summary>
+
+(1) Supor que o campo de versão existe: em certificados antigos ele falta, e todos os outros andam uma casa. (2) Ver a extensão de restrições básicas e concluir que é autoridade. Ela também aparece para dizer que **não** é. (3) Aceitar bytes sobrando depois do fim. (4) Ler o tamanho e confiar nele: um byte trocado pede quatro bilhões de bytes. (5) Contar o bit de sinal no tamanho da chave RSA e informar 2.056. (6) Na fila, propagar a data só para o vizinho. A dependência da dependência também precisa andar para trás.
+
+</details>
+
+### O que a fila ensina
+
+Rode a sua função com a empresa fictícia de `dados_lab17.py`, em 4 de janeiro de 2027. O túnel das clínicas devia ter começado em **novembro**. O firmware, cujo prazo é dezembro, precisa começar em **março**. E o aplicativo, que não tem criptografia nenhuma para trocar, entra na fila em julho, porque o emissor de tokens não pode mudar antes dele. É a linha que uma planilha ordenada por algoritmo nunca mostraria.
+
+### Extensões sem gabarito
+
+1. **Um projeto seu**: rode a varredura em um repositório de verdade. Anote cada falso alarme e cada uso que ela perdeu, e transforme três deles em testes.
+2. **A cadeia toda**: dado o certificado do site e uma pasta de intermediários, monte a cadeia pelo emissor e diga qual elo tem P-256.
+3. **Código-fonte**: ache chamadas que geram chaves, com `ast`. O que fazer quando a curva vem de uma variável?
+4. **Só o que mudou**: rode na integração contínua e falhe apenas se um uso **novo** de curva pequena aparecer. Como tratar os antigos sem calar o alarme para sempre?
+5. **Formato aberto**: exporte para o CycloneDX, que tem um perfil para inventários de criptografia. O que se perde na conversão?
+
+## Laboratório 18: um motor de execução durável
+
+Implemente `Motor` em `lab18_fluxos.py`. Ele executa processos longos, que esperam dias, falham no meio e **continuam de onde pararam**. Acompanha a aula "Um fluxo durável por dentro", em Temas para 2027 em diante. O motor de lá tem trinta linhas; este precisa sobreviver ao mundo.
+
+```bash
+cd ~/esturos/laboratorios
+python3 testes.py 18
+```
+
+### O ambiente
+
+O diário só cresce, e aceita uma entrada apenas se ninguém gravou antes de você. O processo cai antes ou depois de qualquer leitura, gravação ou efeito. Dois motores avançam o mesmo fluxo ao mesmo tempo. Sinais de fora chegam repetidos, cedo demais, ou no instante exato em que o prazo vence. E o código do fluxo **muda** enquanto milhares deles estão no meio do caminho.
+
+Os testes derrubam o processo em **cada** ponto possível, um por vez, e comparam o resultado com o da execução sem quedas.
+
+### Invariantes
+
+1. O resultado de um fluxo é o mesmo, com ou sem quedas.
+2. Todo efeito recebe a mesma chave em toda repetição, e nenhuma chave serve a dois efeitos.
+3. Uma decisão que dependeu do relógio ou de um sinal fica gravada **antes** de o fluxo agir sobre ela.
+4. Se o código não combina com o diário, nada é gravado e nada é executado.
+5. Nenhum `except Exception` no código do fluxo consegue engolir uma parada do motor.
+
+### Um caminho
+
+1. Escolha as entradas do diário no papel. Para cada uma, responda: se a queda vier logo depois, o que o próximo motor conclui?
+2. `iniciar`, `passo` sem falhas e o fim. O teste das chaves passa.
+3. Falhas temporárias, com a contagem no diário.
+4. `agora` e `dormir`.
+5. `sinal`, que é o mais difícil. Depois, `mudou`.
+
+### Perguntas antes de codar
+
+- O fluxo parou esperando um sinal. O que, no diário, prova que ele **chegou** até ali?
+- O prazo venceu às 10h, o motor estava desligado, e o sinal chegou às 10h05. Ao religar às 11h, o que o fluxo vê?
+- Dois sinais com o mesmo nome estão guardados. Como o segundo `ctx.sinal` sabe qual já foi usado, depois de uma queda?
+- O código novo termina um passo antes do antigo. Que linha percebe isso?
+
+<details><summary>Os defeitos mais comuns</summary>
+
+(1) Contar o tempo a partir de agora: a cada reinício, `dormir` recomeça. Grave quando a espera **começou**. (2) Interromper o fluxo com uma `Exception` comum: um `try` do usuário a engole, e o fluxo segue por um caminho que nunca aconteceu. O mesmo vale para o conflito de gravação. (3) Tratar como nova uma execução parada em uma espera: `mudou` olha só os comandos concluídos, e a espera pendente fica de fora. (4) Usar o nome do passo como chave: dois passos iguais viram um. (5) Recusar o início porque o diário não está vazio, quando havia só um sinal adiantado. (6) Conferir a divergência só nos comandos pedidos, e não ver que o código terminou antes do diário.
+
+</details>
+
+### O limite do motor
+
+Nenhum teste exige que cada efeito rode **uma** vez. Isso é impossível: a queda pode vir entre fazer e gravar. O que os testes exigem é que, repetido com a mesma chave, o efeito conte uma vez só no destino. Se o seu destino não aceita chave, a garantia não existe, e é o fluxo que precisa perguntar antes: *isto já foi feito?*
+
+### Extensões sem gabarito
+
+1. **Diário de verdade**: guarde em SQLite e rode dois processos de sistema. Mate um deles, com `kill -9`, em momentos sorteados.
+2. **Histórico longo**: depois de mil comandos, retomar fica lento. Encerre com um resumo e recomece dele, sem perder sinais guardados.
+3. **Passos em paralelo**: dispare três e espere todos. Como numerar os comandos se eles terminam em ordem diferente a cada vez?
+4. **Cancelar**: um pedido de cancelamento chega no meio. Quais compensações rodam, e o que acontece se uma delas falhar?
+5. **Teste de versão**: grave diários reais, sem dados pessoais, e rode o código novo contra eles na integração contínua. Quantas divergências ele teria causado no último mês?
+6. **Um agente**: faça cada chamada ao modelo e a cada ferramenta ser um passo. O que muda quando a resposta tem dez mil palavras?

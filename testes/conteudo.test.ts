@@ -120,6 +120,7 @@ describe("conteúdo real", () => {
     expect(trilhas.find((t) => t.id === "staff")!.aulas.length).toBe(15);
     expect(trilhas.find((t) => t.id === "futuro")!.aulas.length).toBe(20);
     expect(trilhas.find((t) => t.id === "pesquisa")!.aulas.length).toBe(17);
+    expect(trilhas.find((t) => t.id === "especialista")!.aulas.length).toBe(15);
     expect(trilhas.every((t) => t.revisao < t.aulas.length)).toBe(true);
   });
 
