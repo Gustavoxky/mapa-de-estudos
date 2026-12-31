@@ -10,7 +10,7 @@ const LETRAS: Record<string, string> = {
 };
 /** Escritas em maiúsculas, mas lidas como palavras. */
 const LIDAS = new Set(("OWASP NIST FIPS SCIM SAML RAG ACID CAP REST CRUD MAC ROPE LORA NOT AND OR IN ON LIKE NULL JOIN WHERE FROM " +
-  "SET WAL AKS SIM NEM COM SEM DE DO DA OS AS UM POR NO NA SELECT SUM GROUP ORDER BY GET POST PUT OVER LEAN DORA SOLID LEFT RIGHT INNER WITH CHECK VIEW BEGIN END TRUE FALSE SKIP TABLE INDEX LIMIT USER HEAD EXISTS PIX MITRE TRIM SIEM NAT CORS DASH DOM DBOS KEV ZAP LAPS").split(" "));
+  "SET WAL AKS SIM NEM COM SEM DE DO DA OS AS UM POR NO NA SELECT SUM GROUP ORDER BY GET POST PUT OVER LEAN DORA SOLID LEFT RIGHT INNER WITH CHECK VIEW BEGIN END TRUE FALSE SKIP TABLE INDEX LIMIT USER HEAD EXISTS PIX MITRE TRIM SIEM NAT CORS DASH DOM DBOS KEV ZAP LAPS ARTEMIS").split(" "));
 
 /** Como escrever em português para a voz dizer o termo do jeito usual no Brasil. */
 const PRONUNCIA: Record<string, string> = {
@@ -23,7 +23,7 @@ const PRONUNCIA: Record<string, string> = {
   dynamodb: "dáinamo dê bê", script: "iscrípt", build: "bíld", fuzzing: "fâzin", root: "rút", webhook: "uéb rúk", webhooks: "uéb rúks",
   mock: "mók", mocks: "móks", raft: "réft", branch: "brêntch", timeout: "táim áut", timeouts: "táim áuts", feedback: "fídbéc",
   framework: "frêimuork", deadlock: "dédlók", lock: "lók", locks: "lóks", exploit: "eksplóit", container: "contêiner",
-  kubernetes: "cubernétis", docker: "dóquer", postgres: "póstgres", pipeline: "páip láin", rollback: "rôubéc", retry: "ritrái",
+  kubernetes: "cubernétis", docker: "dóquer", oauth: "ôu óf", pickle: "píkou", postgres: "póstgres", pipeline: "páip láin", rollback: "rôubéc", retry: "ritrái",
   passkeys: "pés quís", passkey: "pés quí", rust: "râst", security: "sequiúriti", online: "onláin", offline: "ófláin",
   sandbox: "séndbóks", prompt: "prómpt", prompts: "prómpts", softmax: "sóft méks", embeddings: "embédins", embedding: "embédin",
   goldbach: "gôldbarr", cauchy: "cochí", euler: "óiler", bayes: "bêis", poincaré: "poancarrê", hodge: "rójd", clay: "clêi",

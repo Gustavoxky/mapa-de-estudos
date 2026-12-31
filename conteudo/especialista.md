@@ -35,6 +35,7 @@ python3 testes.py 1 --solucao   # testa a referência
 | 12 | Migração de legado sem parar | 5 a 10 horas |
 | 13 | Eventos como fonte da verdade | 5 a 10 horas |
 | 14 | Doze defeitos para investigar | 3 a 6 horas |
+| 15 | Portal com falhas encadeadas, na trilha de Pentest | 6 a 12 horas |
 
 São estimativas para quem já programa bem. Passar nos testes é o **começo**: cada laboratório termina com extensões sem gabarito, e é nelas que está o nível mais alto.
 

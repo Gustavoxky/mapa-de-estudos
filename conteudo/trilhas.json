@@ -42,7 +42,7 @@
  {
   "id": "pentest",
   "nome": "Pentest",
-  "projeto": "Faça um pentest completo em uma máquina de laboratório e entregue um relatório como se fosse para um cliente."
+  "projeto": "Faça um pentest completo em uma máquina de laboratório e entregue um relatório como se fosse para um cliente. Depois repita com IA ao lado, dentro do mesmo escopo, e compare: o que ela achou a mais, o que era falso e quanto tempo você gastou conferindo. Para fechar no nível avançado, vença o portal do laboratório 15 e escreva o achado da corrente."
  },
  {
   "id": "fundamentos",

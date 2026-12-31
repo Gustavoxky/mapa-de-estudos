@@ -44,7 +44,7 @@ export const plano: Etapa[] = [
   {
     quando: "Toda semana",
     titulo: "Segurança prática",
-    texto: "Meses 1 a 6: trilha de Pentest e a loja do laboratório 7, com ataque, correção e relatório. Meses 7 a 12: criptografia e segurança de memória, em Artigos e fundamentos.",
+    texto: "Meses 1 a 6: trilha de Pentest, a loja do laboratório 7 e o portal do laboratório 15, com ataque, correção e relatório. Meses 7 a 12: criptografia e segurança de memória, em Artigos e fundamentos.",
   },
   {
     quando: "Anos 2 e 3",

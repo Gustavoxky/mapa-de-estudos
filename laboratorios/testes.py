@@ -12,7 +12,7 @@ NOMES = {"1": "lab1_wal", "2": "lab2_mvcc", "3": "lab3_raft",
          "4": "lab4_autograd", "5": "lab5_auditoria", "6": "lab6_desempenho",
          "7": "lab7_loja", "8": "lab8_bilheteria",
          "9": "lab9_transformer", "10": "lab10_rag", "11": "lab11_api", "12": "lab12_migracao", "13": "lab13_eventos",
-         "14": "lab14_defeitos"}
+         "14": "lab14_defeitos", "15": "lab15_reembolso"}
 M = None
 
 
@@ -1327,6 +1327,82 @@ class Lab14(unittest.TestCase):
 
     def test_12(self):
         self.assertEqual([self.s.registrar_venda(1, 1, self.H) for _ in range(12)], [f"V{i}" for i in range(1, 13)])
+
+
+
+class Lab15(unittest.TestCase):
+    def setUp(self):
+        self.s = M.criar(0); self.e = self.s.estado
+        threading.Thread(target=self.s.serve_forever, daemon=True).start()
+        self.ana = self.entrar("ana", "ana123")
+
+    def tearDown(self):
+        self.s.shutdown(); self.s.server_close()
+
+    def pedir(self, cookie, caminho, **campos):
+        c = http.client.HTTPConnection("127.0.0.1", self.s.server_address[1], timeout=10)
+        c.request("POST" if campos else "GET", caminho, urlencode(campos) if campos else None, {"Cookie": cookie})
+        r = c.getresponse(); corpo = json.loads(r.read()); c.close()
+        self.cookie = (r.getheader("Set-Cookie") or "").split(";")[0]
+        return r.status, corpo
+
+    def entrar(self, nome, senha):
+        self.assertEqual(self.pedir("", "/entrar", nome=nome, senha=senha)[0], 200); return self.cookie
+
+    def novo(self, valor):
+        return self.pedir(self.ana, "/novo", descricao="taxi", valor=valor)
+
+    def pagar(self, p, aprovacao=None):
+        return self.pedir(self.ana, "/pagar", id=p["id"], aprovacao=aprovacao or p["aprovacao"] or "nenhuma")[0]
+
+    def juntos(self, funcoes):
+        fios = [threading.Thread(target=f) for f in funcoes]
+        [f.start() for f in fios]; [f.join() for f in fios]
+
+    def test_uso_legitimo(self):
+        p = self.novo(40)[1]; self.assertEqual(self.pagar(p), 200); self.assertEqual(self.pagar(p), 409)
+        caro = self.novo(150)[1]; self.assertIsNone(caro["aprovacao"]); self.assertEqual(self.pagar(caro), 403)
+        chefe = self.entrar("chefe", self.e.senhas["chefe"])
+        aprovado = self.pedir(chefe, "/aprovar", id=caro["id"])[1]
+        self.assertEqual(self.pagar(aprovado), 200)
+        self.assertEqual(self.pedir(self.ana, "/pedidos")[1]["recebido"], 190)
+        self.assertEqual(self.pagar(self.novo(20)[1]), 403, "o limite do dia deixou de valer")
+
+    def test_corrigir_o_valor_continua_possivel(self):
+        p = self.novo(40)[1]; q = self.pedir(self.ana, "/editar", id=p["id"], valor=30)[1]
+        self.assertEqual((q["valor"], self.pagar(q)), (30, 200))
+
+    def test_recibos_e_links_curtos_funcionam(self):
+        for url in ("http://recibos.exemplo/7", "http://recibos.exemplo/ir?para=http://recibos.exemplo/7"):
+            status, r = self.pedir(self.ana, "/recibo", url=url)
+            self.assertEqual(status, 200); self.assertIn("Recibo 7", r["conteudo"])
+
+    def test_redirecionamento_nao_alcanca_a_rede_interna(self):
+        for alvo in ("http://config.interno/saude", "http://recibos.exemplo/ir?para=http://config.interno/saude"):
+            status, r = self.pedir(self.ana, "/recibo", url="http://recibos.exemplo/ir?para=" + alvo)
+            self.assertNotEqual(status, 200, r)
+
+    def test_servico_interno_pede_credencial(self):
+        self.assertNotIn(self.e.chave, M.rede(self.e, "http://config.interno/chaves")[2])
+        self.assertIn(self.e.chave, M.rede(self.e, "http://config.interno/chaves", {"X-Credencial": self.e.credencial})[2])
+
+    def test_aprovacao_nao_sobrevive_a_outro_valor(self):
+        p = self.novo(40)[1]; self.pedir(self.ana, "/editar", id=p["id"], valor=190)
+        self.assertEqual(self.pagar(p), 403); self.assertEqual(self.e.recebido.get("ana", 0), 0)
+
+    def test_valor_tem_faixa(self):
+        self.assertEqual([self.novo(v)[0] for v in (-800, 0)], [400, 400])
+        p = self.novo(40)[1]; self.assertEqual(self.pedir(self.ana, "/editar", id=p["id"], valor=-800)[0], 400)
+
+    def test_limite_vale_com_pedidos_simultaneos(self):
+        chefe = self.entrar("chefe", self.e.senhas["chefe"])
+        ps = [self.pedir(chefe, "/aprovar", id=self.novo(150)[1]["id"])[1] for _ in range(4)]
+        self.juntos([lambda p=p: self.pagar(p) for p in ps])
+        self.assertEqual(self.e.recebido["ana"], 150)
+
+    def test_mesmo_pedido_paga_uma_vez(self):
+        p = self.novo(40)[1]; self.juntos([lambda: self.pagar(p)] * 4)
+        self.assertEqual(self.e.recebido["ana"], 40)
 
 
 if __name__ == "__main__":

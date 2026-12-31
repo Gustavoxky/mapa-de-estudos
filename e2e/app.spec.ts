@@ -35,7 +35,7 @@ test("do mapa à revisão, com o progresso guardado", async ({ page }) => {
   await expect(page.getByText(/^1 cartão para hoje/)).toBeVisible();
 
   await page.getByRole("link", { name: "Mapa", exact: true }).click();
-  await expect(page.getByRole("button", { name: /^Pentest/ })).toContainText("1 de 8 aulas");
+  await expect(page.getByRole("button", { name: /^Pentest/ })).toContainText("1 de 19 aulas");
 });
 
 test("busca sem acento, abre a aula e volta", async ({ page }) => {

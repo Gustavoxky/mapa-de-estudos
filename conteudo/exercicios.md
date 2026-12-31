@@ -845,3 +845,169 @@ medir([True] * 10, [True] + [False] * 9) → (0.1, 1.0)
 - `True` vale 1 em uma soma.
 - As duas medidas têm o mesmo numerador: os casos marcados que eram mesmo fraude.
 - O último teste mostra por que é preciso olhar as duas: marcar tudo dá revocação perfeita.
+
+## [no-escopo] Este alvo está autorizado?
+médio · Segurança · pentest-11
+
+Um agente de pentest só pode acessar o que foi contratado. Escreva `autorizado(url, permitidos, excluidos)`, que devolve `True` ou `False`.
+
+- `permitidos` e `excluidos` são listas de domínios. Cada um vale para o próprio domínio e para os subdomínios dele.
+- Exclusão vence permissão.
+- Só `http` e `https`. Maiúsculas não fazem diferença.
+- Na dúvida, recuse.
+
+```python inicio
+def autorizado(url, permitidos, excluidos=()):
+    return any(d in url for d in permitidos)
+```
+```python solucao
+from urllib.parse import urlsplit
+
+def autorizado(url, permitidos, excluidos=()):
+    try:
+        partes = urlsplit(url)
+        host = (partes.hostname or "").rstrip(".")     # já vem em minúsculas, sem usuário nem porta
+    except ValueError:
+        return False
+    if partes.scheme not in ("http", "https") or not host:
+        return False
+    def pertence(dominios):
+        return any(host == d.lower() or host.endswith("." + d.lower()) for d in dominios)
+    return pertence(permitidos) and not pertence(excluidos)
+```
+```python testes
+autorizado("https://loja.example/entrar", ["loja.example"]) → True
+autorizado("https://API.Loja.example:8443/v1", ["loja.example"]) → True
+autorizado("https://loja.example.outro.test/", ["loja.example"]) → False
+autorizado("https://minhaloja.example/", ["loja.example"]) → False
+autorizado("https://loja.example@outro.test/", ["loja.example"]) → False
+autorizado("https://outro.test/?volta=loja.example", ["loja.example"]) → False
+autorizado("https://pagamentos.loja.example/", ["loja.example"], ["pagamentos.loja.example"]) → False
+autorizado("https://v2.pagamentos.loja.example/", ["loja.example"], ["pagamentos.loja.example"]) → False
+autorizado("ftp://loja.example/", ["loja.example"]) → False
+autorizado("loja.example", ["loja.example"]) → False
+```
+- Procurar o domínio no meio do texto aceita `loja.example.outro.test`. Separe primeiro o nome da máquina: `urllib.parse.urlsplit` faz isso.
+- `minhaloja.example` termina com `loja.example`, mas não é subdomínio. Que caractere precisa vir antes?
+- O que vem antes de `@` em um endereço é usuário, não máquina.
+
+## [prova-com-controle] Falha real ou alarme falso?
+fácil · Segurança · pentest-12
+
+Uma IA sugeriu várias falhas, e você testou cada uma algumas vezes. Cada teste é um par `(ataque, controle)`: `True` se o sinal da falha apareceu com o ataque, e `True` se apareceu também no controle, sem ataque.
+
+Escreva `classificar(testes)`, que devolve:
+
+- `"sem dados"`, se não houver testes;
+- `"alarme falso"`, se o sinal apareceu em **algum** controle: o teste não distingue nada;
+- `"descartada"`, se o sinal nunca apareceu;
+- `"confirmada"`, se apareceu em todos os ataques;
+- `"intermitente: 2 de 5"`, com os números certos, nos outros casos.
+
+```python inicio
+def classificar(testes):
+    return "confirmada" if any(ataque for ataque, controle in testes) else "descartada"
+```
+```python solucao
+def classificar(testes):
+    if not testes:
+        return "sem dados"
+    if any(controle for _, controle in testes):
+        return "alarme falso"
+    vezes = sum(ataque for ataque, _ in testes)
+    if vezes == 0:
+        return "descartada"
+    if vezes == len(testes):
+        return "confirmada"
+    return f"intermitente: {vezes} de {len(testes)}"
+```
+```python testes
+classificar([(True, False), (True, False)]) → "confirmada"
+classificar([(True, True), (True, True)]) → "alarme falso"
+classificar([(True, False), (True, True)]) → "alarme falso"
+classificar([(False, False)]) → "descartada"
+classificar([(True, False), (False, False), (True, False), (False, False), (False, False)]) → "intermitente: 2 de 5"
+classificar([]) → "sem dados"
+```
+- A ordem das perguntas importa. Qual delas invalida todas as outras?
+- `True` vale 1 em uma soma.
+
+## [aprovacao-assinada] A aprovação que não muda de dono
+médio · Segurança · pentest-15
+
+Um sistema assina cada aprovação de despesa, mas a assinatura cobre só o número do pedido. Assim, dá para aprovar R$ 50 e depois trocar o valor. Conserte.
+
+Escreva `assinar(chave, pedido)`, que devolve um texto, e `valida(chave, pedido, assinatura)`, que devolve `True` ou `False`. Cada pedido tem `id`, `dono` e `valor`, e mudar qualquer um deles invalida a assinatura. O pedido também traz `descricao`, que pode mudar à vontade.
+
+```python inicio
+import hashlib, hmac
+
+def assinar(chave, pedido):
+    return hmac.new(chave, str(pedido["id"]).encode(), hashlib.sha256).hexdigest()
+
+def valida(chave, pedido, assinatura):
+    return hmac.compare_digest(assinar(chave, pedido), assinatura)
+```
+```python solucao
+import hashlib, hmac, json
+
+def assinar(chave, pedido):
+    dados = json.dumps([pedido["id"], pedido["dono"], pedido["valor"]]).encode()
+    return hmac.new(chave, dados, hashlib.sha256).hexdigest()
+
+def valida(chave, pedido, assinatura):
+    return hmac.compare_digest(assinar(chave, pedido), assinatura)
+```
+```python testes
+p = {"id": 1, "dono": "ana", "valor": 50, "descricao": "taxi"}
+def depois_de(**mudancas):
+    return valida(b"k", {**p, **mudancas}, assinar(b"k", p))
+depois_de() → True
+depois_de(descricao="táxi do aeroporto") → True
+depois_de(valor=5000) → False
+depois_de(dono="bia") → False
+depois_de(id=2) → False
+valida(b"outra", p, assinar(b"k", p)) → False
+assinar(b"k", {**p, "id": 1, "dono": "1ana"}) == assinar(b"k", {**p, "id": 11, "dono": "ana"}) → False
+```
+- O que ficar fora da assinatura pode mudar sem ninguém perceber.
+- Cuidado ao colar os campos: `1` com `1ana` e `11` com `ana` viram o mesmo texto. Use um formato que marque onde cada campo termina, como JSON.
+
+## [corrente-de-falhas] Até onde isso vai?
+médio · Segurança · pentest-18
+
+Cada falha exige algumas capacidades e entrega uma. Escreva `correcoes_unicas(falhas, inicio, objetivo)`, que devolve, em ordem alfabética, as falhas que, corrigidas **sozinhas**, impedem o objetivo.
+
+`falhas` é um dicionário `{nome: (exige, entrega)}`, em que `exige` é um conjunto. Se o objetivo já não é alcançado hoje, devolva uma lista vazia.
+
+```python inicio
+def correcoes_unicas(falhas, inicio, objetivo):
+    ...
+```
+```python solucao
+def correcoes_unicas(falhas, inicio, objetivo):
+    def alcanca(ignorada=None):
+        tem, mudou = set(inicio), True
+        while mudou:
+            mudou = False
+            for nome, (exige, entrega) in falhas.items():
+                if nome != ignorada and entrega not in tem and set(exige) <= tem:
+                    tem.add(entrega)
+                    mudou = True
+        return objetivo in tem
+    if not alcanca():
+        return []
+    return sorted(nome for nome in falhas if not alcanca(nome))
+```
+```python testes
+longa = {"ssrf": ({"conta"}, "rede"), "painel": ({"rede"}, "chave"), "chave fraca": ({"chave"}, "admin")}
+correcoes_unicas(longa, {"conta"}, "admin") → ["chave fraca", "painel", "ssrf"]
+correcoes_unicas({**longa, "papel": ({"conta"}, "admin")}, {"conta"}, "admin") → []
+correcoes_unicas({**longa, "backup": ({"conta"}, "chave")}, {"conta"}, "admin") → ["chave fraca"]
+correcoes_unicas({"b": ({"x", "y"}, "admin"), "a": ({"x"}, "y")}, {"x"}, "admin") → ["a", "b"]
+correcoes_unicas({"a": ({"y"}, "x"), "b": ({"x"}, "y")}, {"conta"}, "y") → []
+correcoes_unicas(longa, {"conta"}, "outro") → []
+```
+- Primeiro resolva outra pergunta: com estas falhas, o objetivo é alcançado? Aplique as falhas até nada mudar.
+- Depois repita a pergunta, ignorando uma falha de cada vez.
+- Se há dois caminhos independentes, nenhuma correção sozinha basta.
