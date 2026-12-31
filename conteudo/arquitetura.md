@@ -1394,3 +1394,731 @@ Primeiro, o estado da divisão. Expandir e contrair foi escolhido também por is
 
 **P:** O que torna seguro pausar uma mudança grande no meio?
 **R:** Fazê-la por expandir e contrair, com cada passo estável e reversível.
+
+## Regras que atravessam módulos
+
+Daqui até o fim da trilha, o nível é **avançado**. As aulas anteriores separaram o sistema em módulos, cada um com seus dados e suas transações. Fica uma conta a pagar: algumas regras do negócio não respeitam essa separação.
+
+"O cliente não pode dever mais de R$ 10 mil", somando pedidos, assinaturas e parcelas, que moram em três lugares. Quem garante?
+
+### Liste as regras antes de cortar
+
+Uma regra que precisa ser verdadeira o tempo todo chama-se **invariante**. Para cada uma, faça duas perguntas: *o que acontece se ela for violada por dez segundos? E como se conserta?* A resposta a coloca em um de três grupos:
+
+- **Nunca.** Violar causa dano sem conserto: vender o mesmo assento, usar o mesmo código de acesso duas vezes. Exige que tudo o que ela envolve esteja em **uma** transação, logo em um módulo.
+- **Conserta-se.** Violar tem um custo conhecido: vender um livro sem estoque e devolver o dinheiro. Aceite, detecte e compense.
+- **É um alvo.** "O limite é 10 mil" quase sempre quer dizer "por volta de 10 mil". Pergunte ao negócio quanto de excesso já aceita hoje, no processo manual.
+
+O primeiro grupo é o menor, e é ele que desenha os limites dos módulos. Quem corta antes de listar descobre o invariante em produção.
+
+### O que a saga não protege
+
+Uma saga divide a transação em passos, e entre eles **outros olham**. Todos sabem que ela pode falhar no meio. Menos gente lembra que duas delas, ambas com sucesso, podem se atrapalhar. Dá para verificar todas as ordens:
+
+```python
+from collections import Counter
+
+def ordens(a, b):
+    """Todas as formas de intercalar duas sequências, sem trocar a ordem interna."""
+    if not a or not b:
+        yield a + b
+        return
+    for resto in ordens(a[1:], b): yield a[:1] + resto
+    for resto in ordens(a, b[1:]): yield b[:1] + resto
+
+def rodar(ordem, limite=100):
+    divida, viu = 0, {}
+    for quem, passo, valor in ordem:
+        if passo == "consulta":
+            viu[quem] = divida + valor <= limite
+        elif passo == "lança" and viu[quem]:
+            divida += valor
+        elif passo == "reserva" and divida + valor <= limite:      # confere e grava de uma vez
+            divida += valor
+    return divida
+
+def compra(quem, valor, *passos):
+    return [(quem, p, valor) for p in passos]
+
+for nome, passos in {"consulta, depois lança": ("consulta", "lança"), "reserva": ("reserva",)}.items():
+    fins = Counter(rodar(o) for o in ordens(compra("A", 60, *passos), compra("B", 60, *passos)))
+    print(f"{nome}: dívida final -> em quantas ordens: {dict(fins)}")
+```
+
+Com limite de 100, em quatro das seis ordens a dívida chega a 120. Nenhum passo falhou. Um teste comum, que roda uma compra por vez, nunca verá isso.
+
+### Reservar em vez de consultar
+
+A diferença está em quem decide. "Consultar o limite" devolve uma informação que envelhece. "**Reservar** 60 do limite" é uma decisão, tomada pelo dono do dado, em uma transação só dele. A resposta é uma promessa: *estes 60 são seus até as 15h*.
+
+```mermaid
+%% O dono do limite decide. A reserva vence sozinha se a compra não terminar.
+sequenceDiagram
+  participant P as Pedidos
+  participant C as Crédito
+  participant G as Pagamento
+  P->>C: reservar 60, por 15 minutos
+  C-->>P: reservado, r-81
+  P->>G: cobrar
+  alt aprovado
+    P->>C: confirmar r-81
+  else recusado
+    P->>C: liberar r-81
+  end
+```
+
+Três detalhes decidem se funciona:
+
+1. Toda reserva **vence**. Quem pediu pode cair e nunca mais voltar.
+2. Confirmar uma reserva vencida precisa de resposta definida **pelo negócio**. Cobrou-se às 15h01: aceita com folga ou estorna?
+3. A tela mostra o disponível, já descontadas as reservas. "Limite de 40, com 60 em análise" evita a ligação para o suporte.
+
+### Repartir para não perguntar
+
+Quando o mesmo número é disputado o tempo todo, entregue **cotas**. Um estoque de 1.000 vira 300 para cada uma de três lojas, com 100 no centro. Cada loja vende a sua parte sem falar com ninguém, e a soma nunca passa de 1.000. O preço: uma loja pode dizer "acabou" enquanto outra tem sobra. É a troca entre vender o último item e vender rápido os primeiros 900, e quase sempre a segunda vale mais.
+
+### Ver o que acabou de gravar
+
+A pessoa muda o endereço, a tela recarrega e mostra o antigo, porque a leitura vem de uma cópia atrasada. Nenhuma regra foi violada, e o suporte recebe o chamado. As saídas, da mais simples à mais cara:
+
+- A própria resposta da gravação devolve o dado novo, e a tela o usa.
+- Quem gravou lê da origem por alguns segundos.
+- A gravação devolve uma **versão**, e a leitura espera a cópia alcançá-la ou vai à origem.
+
+### Quem confere no fim
+
+Todo invariante do segundo grupo precisa de uma **conferência** periódica: um processo que recalcula, compara e abre um caso para cada diferença. Decida o dono antes. O número de diferenças por dia é o melhor termômetro da integração, e zero por muito tempo pede uma pergunta: ela ainda está rodando?
+
+### Pratique
+
+Uma academia vende planos. A regra: no máximo 30 pessoas por aula. As reservas ficam no módulo Agenda. O plano, que define quantas aulas por semana a pessoa pode fazer, fica no módulo Planos. Um desenvolvedor propõe juntar os dois "porque a reserva depende do plano". O que você responde?
+
+<details><summary>Resposta comentada</summary>
+
+São dois invariantes, com donos diferentes. "Trinta por aula" envolve só reservas: cabe em uma transação da Agenda, e já está resolvido. "Três aulas por semana" também conta **reservas**: o que vem do Planos é apenas o número três, que muda uma vez por ano para cada pessoa. A Agenda pode guardar uma cópia desse número, atualizada por evento, e decidir sozinha. E se a pessoa trocou de plano há dez segundos? Ela reserva uma aula a mais ou a menos. Pergunte ao negócio, que vai rir: é do terceiro grupo. Então não junte. O engano é comum: "A precisa de um dado de B" foi lido como "A e B precisam mudar juntos". A primeira frase pede uma cópia; só a segunda pede o mesmo módulo.
+
+</details>
+
+### Cartões
+
+**P:** O que é um invariante, e por que listá-los antes de dividir módulos?
+**R:** Uma regra que precisa valer sempre. O que ela envolve deve caber em uma transação, logo em um só módulo.
+
+**P:** Que problema surge entre duas sagas que terminam com sucesso?
+**R:** Uma vê o estado intermediário da outra. As duas consultam o limite, as duas passam, e a soma estoura.
+
+**P:** Qual a diferença entre consultar e reservar?
+**R:** A consulta devolve uma informação que envelhece. A reserva é uma decisão do dono do dado, com prazo.
+
+**P:** Um módulo precisa de um dado de outro. Eles devem ser juntados?
+**R:** Não por isso. Uma cópia resolve. Junte só o que precisa mudar na mesma transação.
+
+## Dados que têm história
+
+"Qual é o preço?" parece ter uma resposta. Tem pelo menos três: o de hoje, o que valia em 10 de março e o que **achávamos**, em 10 de março, que valia. Sistemas que guardam só o valor atual respondem à primeira e inventam as outras.
+
+### Dois relógios
+
+- **Vigência**: quando o fato vale no mundo. *O reajuste vale a partir de 1º de março.*
+- **Registro**: quando o sistema ficou sabendo. *Foi cadastrado em 9 de março.*
+
+Se os dois andassem juntos, um bastaria. Mas contratos são assinados com data retroativa, alguém digita errado e corrige um mês depois, e a tabela do fornecedor chega atrasada. Com os dois relógios, cada pergunta tem consulta:
+
+```python
+from datetime import date as d
+
+# (vale a partir de, registrado em, preço)
+fatos = [
+    (d(2026, 1, 1), d(2025, 12, 20), 100),
+    (d(2026, 3, 1), d(2026, 3, 9), 110),       # o reajuste chegou atrasado
+    (d(2026, 3, 1), d(2026, 4, 2), 108),       # e foi corrigido depois
+]
+
+def preco(vale_em, sabido_em):
+    conhecidos = [f for f in fatos if f[0] <= vale_em and f[1] <= sabido_em]
+    return max(conhecidos)[2] if conhecidos else None      # a vigência mais recente; nela, o último registro
+
+print("fatura de 5 de março, emitida no dia 5:", preco(d(2026, 3, 5), d(2026, 3, 5)))
+print("a mesma data, vista em 15 de março:    ", preco(d(2026, 3, 5), d(2026, 3, 15)))
+print("a mesma data, vista hoje:              ", preco(d(2026, 3, 5), d(2026, 12, 31)))
+```
+
+Três respostas, todas **corretas**. Quando o cliente pergunta por que pagou 100, a primeira explica. Quando o financeiro calcula a diferença a cobrar, usa a terceira menos a primeira.
+
+### Corrigir sem apagar
+
+A regra que sustenta tudo: nunca altere um fato, acrescente outro. O valor de 110 estava errado, mas foi **usado**, e apagá-lo deixaria faturas sem explicação.
+
+No banco, a consulta escolhe a última versão conhecida:
+
+```sql
+CREATE TEMP TABLE precos (item int, vale_de date, registrado date, centavos int);
+INSERT INTO precos VALUES
+  (9, '2026-01-01', '2025-12-20', 10000),
+  (9, '2026-03-01', '2026-03-09', 11000),
+  (9, '2026-03-01', '2026-04-02', 10800);
+
+SELECT p.dia, p.sabido, x.centavos
+FROM (VALUES (date '2026-03-05', date '2026-03-05'),
+             (date '2026-03-05', date '2026-03-15'),
+             (date '2026-03-05', date '2026-12-31')) AS p(dia, sabido)
+CROSS JOIN LATERAL (
+  SELECT centavos FROM precos
+  WHERE item = 9 AND vale_de <= p.dia AND registrado <= p.sabido
+  ORDER BY vale_de DESC, registrado DESC
+  LIMIT 1
+) x
+ORDER BY p.sabido;
+```
+
+### Início sem fim, ou início e fim?
+
+No exemplo, só há o início: cada fato vale até o próximo. É impossível haver buraco ou sobreposição. Já com início **e** fim, os dois aparecem, e o defeito clássico é o dia da virada pertencer a dois preços ou a nenhum. Use fim quando o fato pode mesmo acabar, como um contrato, e então:
+
+- Intervalo **fechado no início e aberto no fim**. Vale de 1º de março até 1º de abril, sem incluir abril. O fim de um é o início do outro, sem somar um dia.
+- Deixe o **banco** recusar a sobreposição. O PostgreSQL faz isso com restrições de exclusão e, desde a versão 18, com chaves que têm a cláusula `WITHOUT OVERLAPS`.
+- Defina o fuso de "um dia". A virada em São Paulo acontece três horas depois da virada em UTC.
+
+### Regra também tem vigência
+
+O cálculo muda, e não só os números. Se o imposto de 2025 era arredondado de um jeito e o de 2026 de outro, recalcular uma fatura antiga exige a **regra** antiga:
+
+```python
+from bisect import bisect_right
+
+REGRAS = [                                     # (vigente desde, função), em ordem
+    ("2025-01-01", lambda base: base * 5 // 100),
+    ("2026-01-01", lambda base: (base * 5 + 50) // 100),
+]
+
+def imposto(base, dia):
+    i = bisect_right([desde for desde, _ in REGRAS], dia) - 1
+    if i < 0:
+        raise ValueError(f"sem regra para {dia}")
+    return REGRAS[i][1](base)
+
+for dia in ("2025-12-31", "2026-01-01"):
+    print(dia, imposto(1990, dia))
+```
+
+O erro por falta de regra é proposital. Usar a mais antiga "porque funciona" é como nascem diferenças que ninguém explica.
+
+Existe uma alternativa barata e muitas vezes suficiente: **guardar o resultado** junto com o que o produziu. A fatura leva preço, regra e valor. Ninguém a recalcula: ela é um documento.
+
+### Quando a história muda o passado
+
+Chega em abril uma correção que vale desde março. O que já foi feito com o valor errado? Trate como um processo, e não como uma alteração:
+
+1. Encontre o que **usou** o fato. Só é possível se cada resultado guardou de onde veio.
+2. Calcule a diferença, sem tocar nos documentos emitidos.
+3. Emita o ajuste como um fato novo, com a data de hoje e o motivo.
+4. Se o período está fechado na contabilidade, o ajuste cai no período aberto. Pergunte antes de programar.
+
+### Quando não usar
+
+Dois relógios encarecem toda consulta e todo teste. Use em preço, contrato, imposto, salário, cadastro que vira documento. Para o apelido da pessoa, guarde o atual. A pergunta que decide: *alguém, um dia, vai pedir explicação sobre este valor?*
+
+### Pratique
+
+Um sistema de folha guarda o salário atual em uma coluna. Um aumento foi acertado em 10 de junho, valendo desde 1º de maio. O RH altera a coluna. Que problemas aparecem, e qual o menor desenho que os resolve?
+
+<details><summary>Resposta comentada</summary>
+
+A folha de maio, já paga, não combina mais com o cadastro, e ninguém sabe provar por quê. A diferença de maio não é paga, porque nada no sistema sabe que ela existe. Férias, horas extras e rescisão que usem a média dos meses saem erradas. E quem perguntar "quanto essa pessoa ganhava em maio?" terá uma resposta que mudou em junho. O menor desenho: uma tabela de salários com a pessoa, o valor, **vale desde**, **registrado em** e quem registrou, só com inclusões. A folha usa o valor conhecido no fechamento e grava nela mesma o valor usado. No fechamento de junho, um passo compara, para cada mês já pago, o que se usou com o que se sabe agora, e gera a linha "diferença de maio". Repare que o segundo relógio não foi luxo: sem a data de registro, não há como separar "pago errado" de "certo na época".
+
+</details>
+
+### Cartões
+
+**P:** Quais são os dois relógios de um dado com história?
+**R:** A vigência, quando o fato vale no mundo, e o registro, quando o sistema ficou sabendo.
+
+**P:** Como corrigir um fato já usado em documentos?
+**R:** Acrescentar outro com a mesma vigência e registro novo. O antigo fica, porque explica o que foi emitido.
+
+**P:** Por que usar intervalos fechados no início e abertos no fim?
+**R:** O fim de um é o início do próximo. O dia da virada pertence a exatamente um deles.
+
+**P:** O que fazer quando uma correção vale para um período já processado?
+**R:** Achar o que usou o valor, calcular a diferença e emitir um ajuste novo, sem alterar os documentos.
+
+## Processos como máquinas de estado
+
+Um pedido, um sinistro, uma contratação: coisas que duram dias e passam por muitas mãos. No código, costumam virar uma coluna `status` e trinta `if` espalhados. Ninguém sabe dizer quais mudanças são possíveis, e a resposta honesta é "todas".
+
+### Três colunas que mentem
+
+`pago = true`, `cancelado = true`, `enviado_em` vazio. O que é isso? Com três campos independentes há oito combinações, e talvez quatro façam sentido. Cada tela interpreta as outras à sua maneira.
+
+Um único estado, com nome de **negócio**, elimina as combinações impossíveis. O que só existe em certo estado mora junto dele: não há código de rastreio antes de haver envio.
+
+### A tabela é o projeto
+
+Escreva as transições como dados. Então dá para perguntar coisas à máquina antes de programar qualquer tela:
+
+```python
+TRANSICOES = {
+    ("aguardando pagamento", "pagou"): "pago",
+    ("aguardando pagamento", "venceu"): "cancelado",
+    ("pago", "separou"): "separado",
+    ("pago", "pediu cancelamento"): "estornando",
+    ("separado", "enviou"): "enviado",
+    ("enviado", "entregou"): "entregue",
+    ("enviado", "devolveu"): "estornando",
+    ("em análise", "aprovou"): "pago",
+}
+INICIO, FINAIS = "aguardando pagamento", {"entregue", "cancelado", "estornado"}
+
+estados = {e for e, _ in TRANSICOES} | set(TRANSICOES.values()) | {INICIO} | FINAIS
+
+def alcanca(origem):
+    vistos, pilha = {origem}, [origem]
+    while pilha:
+        atual = pilha.pop()
+        for (de, _), para in TRANSICOES.items():
+            if de == atual and para not in vistos:
+                vistos.add(para)
+                pilha.append(para)
+    return vistos
+
+print("ninguém chega em:", sorted(estados - alcanca(INICIO)))
+print("presos para sempre:", sorted(e for e in alcanca(INICIO) if not alcanca(e) & FINAIS))
+eventos = sorted({ev for _, ev in TRANSICOES})
+sem_resposta = [(e, ev) for e in sorted(alcanca(INICIO) - FINAIS) for ev in eventos if (e, ev) not in TRANSICOES]
+print(len(sem_resposta), "casos sem resposta, como", sem_resposta[0], "e", ("separado", "pediu cancelamento"))
+```
+
+Vinte linhas que poupam uma semana de chamados. O estorno começa e **nunca termina**: faltou o evento que o conclui. A análise existe e ninguém entra nela. E a última linha é a mais valiosa: o que acontece se o cliente cancela quando o pacote já foi separado? Leve essa lista a quem conhece o negócio. As respostas são três: ignorar, recusar com mensagem ou criar uma transição.
+
+### Todo estado de espera tem prazo
+
+Para cada estado que depende de alguém de fora, pergunte: *e se ele nunca responder?* Pagamento que não vem, transportadora que não avisa, gerente de férias. O prazo é um **evento** como os outros, gravado como uma linha no banco: *em 15 de março, às 10h, se o pedido 42 ainda estiver aguardando, dispare "venceu"*.
+
+Um temporizador em memória some quando o servidor reinicia. E o disparo precisa conferir o estado: o pagamento pode ter chegado um segundo antes.
+
+### Duas pessoas, um clique
+
+Dois operadores abrem o mesmo pedido. Um envia e o outro cancela. A mudança deve ser **condicional**:
+
+```sql
+CREATE TEMP TABLE processos (id int PRIMARY KEY, estado text NOT NULL, versao int NOT NULL DEFAULT 1);
+CREATE TEMP TABLE historico (processo int, de text, para text, evento text, por text);
+INSERT INTO processos VALUES (42, 'separado');
+
+WITH mudou AS (
+  UPDATE processos SET estado = 'enviado', versao = versao + 1
+  WHERE id = 42 AND estado = 'separado' AND versao = 1
+  RETURNING id
+)
+INSERT INTO historico SELECT id, 'separado', 'enviado', 'enviou', 'ana' FROM mudou;
+
+WITH mudou AS (
+  UPDATE processos SET estado = 'estornando', versao = versao + 1
+  WHERE id = 42 AND estado = 'separado' AND versao = 1
+  RETURNING id
+)
+INSERT INTO historico SELECT id, 'separado', 'estornando', 'pediu cancelamento', 'beto' FROM mudou;
+
+SELECT p.estado, p.versao, h.evento, h.por FROM processos p JOIN historico h ON h.processo = p.id;
+```
+
+O segundo não encontrou a linha no estado esperado e não fez nada. A tela dele deve dizer: *Ana enviou este pedido há 3 segundos*. O histórico sai de graça, na mesma transação, e responde à pergunta mais comum do suporte.
+
+Chamadas externas, como cobrar ou enviar e-mail, ficam **fora** da transação, disparadas pela transição gravada. É a caixa de saída outra vez.
+
+### O processo que mudou no caminho
+
+Você acrescentou a etapa "conferência fiscal" entre pago e separado. Há 2 mil pedidos em andamento. Para cada estado antigo, decida:
+
+- **Seguem na regra antiga**: grave em cada processo a versão da definição. Simples, e as duas convivem até o último terminar.
+- **Migram**: escreva a tabela de estado antigo para novo. Quem já foi separado volta para a conferência? Isso é decisão de negócio, com consequência física: a caixa já está fechada.
+
+Se o processo dura horas, espere terminar. Se dura meses, como um financiamento, a convivência é a vida normal do sistema, e merece teste.
+
+### Motor pronto ou tabela própria?
+
+Uma tabela, um histórico e um processo que dispara prazos resolvem a maioria dos casos. Um motor de fluxos ou de execução durável se paga quando há muitos processos diferentes, passos com repetição e compensação, e gente que precisa **ver** onde cada um parou. O preço é mais um sistema crítico e um modelo de programação com regras próprias.
+
+O sinal de que a tabela passou do ponto: a equipe começou a escrever um motor.
+
+### Pratique
+
+Um processo de contratação tem os estados: triagem, entrevista, proposta, aceito e recusado. O RH pede "um botão para voltar ao estado anterior, porque às vezes clicamos errado". O que você pergunta, e o que constrói?
+
+<details><summary>Resposta comentada</summary>
+
+"Voltar" esconde pedidos diferentes. **Clicou errado**, há segundos: a transição já teve efeitos? Se a proposta foi enviada por e-mail, não há volta, há um segundo e-mail. A melhor saída é atrasar o efeito por um ou dois minutos, com "desfazer" na tela. **Mudou de ideia**: a pessoa recusou e a empresa quer tentar de novo. Isso é um evento de negócio, "reabriu", com motivo, autor e destino próprio, que talvez não seja o estado anterior. **Dado errado**: o candidato era outro. É uma correção, feita por poucos, registrada. Um botão genérico trata os três como iguais, apaga a história e cria transições que ninguém desenhou, como voltar de aceito para proposta depois de o contrato ter sido assinado. Construa o desfazer com prazo e o "reabrir", e veja no histórico, depois de um mês, se alguém ainda sente falta do resto.
+
+</details>
+
+### Cartões
+
+**P:** Que três defeitos dá para achar só com a tabela de transições?
+**R:** Estados em que ninguém chega, estados de onde não se sai e eventos sem resposta definida.
+
+**P:** Como tratar a espera por alguém de fora?
+**R:** Com prazo gravado no banco, que dispara um evento e confere se o estado ainda é o mesmo.
+
+**P:** Como impedir que duas pessoas mudem o mesmo processo ao mesmo tempo?
+**R:** Alterar só se o estado e a versão forem os esperados. Quem chega depois não altera nada e é avisado.
+
+**P:** O que decidir ao mudar um processo que tem casos em andamento?
+**R:** Se eles seguem na definição antiga, com a versão gravada em cada um, ou se migram, com uma tabela aprovada pelo negócio.
+
+## Onde cortar, com números
+
+"Estes dois módulos deveriam ser separados?" costuma ser decidido por gosto. Dá para fazer melhor: um corte tem **custo** e **ganho**, e boa parte dos dois pode ser medida antes.
+
+### O que um corte cobra
+
+Entre dois módulos no mesmo processo, conversar é de graça. Ao passar um corte entre eles, cada relação vira uma despesa:
+
+- **Transações em comum**: quantas operações gravam nos dois lados. Cada uma vira uma saga, com compensação e conferência. É o item mais caro, de longe.
+- **Mudanças em comum**: quantas entregas tocam os dois. Cada uma vira duas publicações combinadas.
+- **Chamadas**: quantas por operação, e não por dia. Uma por pedido é barata; uma por **linha** do pedido é um defeito esperando.
+
+O ganho aparece quando partes separadas podem ser cuidadas por times que não se esperam. Mais de um time no mesmo pedaço disputa a mesma fila de publicação.
+
+### Testar todos os cortes
+
+Com meia dúzia de módulos, o computador avalia todas as divisões possíveis:
+
+```python
+from itertools import combinations
+
+modulos = ["catálogo", "pedidos", "estoque", "pagamento", "entrega", "fidelidade"]
+#            (transações em comum, entregas em comum) por mês
+relacao = {
+    ("pedidos", "estoque"): (9, 14), ("pedidos", "pagamento"): (4, 6), ("pedidos", "entrega"): (0, 5),
+    ("pedidos", "fidelidade"): (0, 2), ("catálogo", "estoque"): (0, 3), ("catálogo", "pedidos"): (0, 4),
+    ("pagamento", "fidelidade"): (0, 1), ("entrega", "estoque"): (1, 2),
+}
+tamanho = {"catálogo": 3, "pedidos": 4, "estoque": 2, "pagamento": 3, "entrega": 4, "fidelidade": 2}   # pessoas
+
+def divisoes(itens):
+    if not itens:
+        yield []
+        return
+    primeiro, *resto = itens
+    for d in divisoes(resto):
+        yield [[primeiro]] + d
+        for i in range(len(d)):
+            yield d[:i] + [[primeiro] + d[i]] + d[i + 1:]
+
+def custo(divisao, transacao=10, entrega=1, espera=3, maximo=8):
+    onde = {m: i for i, parte in enumerate(divisao) for m in parte}
+    total = sum(t * transacao + e * entrega for (a, b), (t, e) in relacao.items() if onde[a] != onde[b])
+    for parte in divisao:                                  # gente demais no mesmo pedaço se atrapalha
+        excesso = max(0, sum(tamanho[m] for m in parte) - maximo)
+        total += espera * excesso ** 2
+    return total + 4 * len(divisao)                        # cada pedaço custa operação
+
+todas = sorted(divisoes(modulos), key=custo)
+print(len(todas), "divisões possíveis")
+for d in todas[:3]:
+    print(custo(d), d)
+print("tudo junto:", custo([modulos]), "| tudo separado:", custo([[m] for m in modulos]))
+```
+
+Nem tudo junto, nem tudo separado: os dois extremos perdem por muito. Mas não leve o número a sério demais. Os pesos são **palpites**, e a utilidade está em discuti-los: quanto vale, para nós, uma transação que vira saga?
+
+O teste que importa é a **sensibilidade**. Dobre e corte pela metade cada peso. Um par que continua junto em todas as variações é uma conclusão. Um que muda de lado a cada ajuste é um empate, e empate se decide pelo que é mais fácil de **desfazer**.
+
+### Desfazer custa diferente
+
+Separar depois o que nasceu junto, com porta e tabelas próprias, leva semanas. Juntar o que foi separado é mais fácil no código e mais difícil nas pessoas: há um time, um nome e um orçamento em volta. Por isso, na dúvida, **deixe junto com a porta fechada**.
+
+### Juntar de volta
+
+Os sinais de que um corte foi errado:
+
+- Mais de metade das entregas toca os dois lados.
+- Um não funciona, nem por um minuto, sem o outro.
+- As mesmas pessoas cuidam dos dois.
+- Existe um terceiro serviço cujo trabalho é manter os dois de acordo.
+
+O caminho de volta, sem parar nada: traga o código para o mesmo repositório; rode os dois no mesmo processo, ainda conversando pela porta; troque a rede por chamada direta; junte os bancos por último, e só se houver transação a recuperar. Metade do ganho vem no segundo passo.
+
+```mermaid
+%% A volta também é feita em passos. Os bancos ficam por último e podem nunca ser juntados.
+flowchart TD
+  A[Dois serviços, dois bancos] --> B[Um repositório]
+  B --> C[Um processo, conversando pela porta]
+  C --> D[Chamada direta no lugar da rede]
+  D --> E{{Há transação a recuperar?}}
+  E -->|sim| F[Juntar os bancos]
+  E -->|não| G([Parar aqui])
+```
+
+### O organograma vota
+
+Um corte que atravessa um time gera um módulo mal cuidado; dois times no mesmo módulo geram uma fila. Se o melhor desenho não cabe nas equipes atuais, há duas opções honestas: mudar as equipes ou aceitar o segundo melhor. Desenhar o primeiro e torcer é a terceira, e a mais usada.
+
+Confira também a **carga** de cada time. Quatro pessoas com nove serviços não são donas de nenhum.
+
+### Pratique
+
+A análise mostra que Pedidos e Estoque têm 9 transações em comum e deveriam ficar juntos. Só que o estoque é usado também pelas lojas físicas, com outro ritmo e outro time. O que você faz?
+
+<details><summary>Resposta comentada</summary>
+
+Olhe **quais** são as nove transações. É provável que quase todas sejam a mesma: ao fechar o pedido, baixar o estoque. Ela pode mudar de natureza: em vez de Pedidos gravar no estoque, ele **reserva**, e o Estoque decide. A regra "não vender o que não há" passa a morar em um lugar só, e a transação em comum desaparece, trocada por uma reserva com prazo. Refaça a conta com esse desenho: o corte que era caro ficou barato. É o uso mais importante da análise: ela não dá só uma resposta, mostra **qual relação** mudar para que outra resposta seja possível. Se, depois disso, ainda sobrarem transações de verdade, como a troca de um item por outro no mesmo pedido, pergunte se um atraso de segundos seria aceitável. Se não for, o estoque da loja virtual e o das lojas físicas talvez sejam dois conceitos com o mesmo nome.
+
+</details>
+
+### Cartões
+
+**P:** Qual relação entre módulos torna um corte mais caro?
+**R:** Transações que gravam nos dois lados. Cada uma vira uma saga, com compensação e conferência.
+
+**P:** Para que serve variar os pesos na análise de um corte?
+**R:** Para separar conclusão de empate. O que não muda com os pesos é sólido; o resto se decide pelo mais fácil de desfazer.
+
+**P:** Na dúvida entre separar ou não dois módulos, o que fazer?
+**R:** Deixar juntos com a porta fechada. Separar depois custa semanas; juntar esbarra em times e orçamentos.
+
+**P:** Ao juntar dois serviços de volta, o que fica por último?
+**R:** Os bancos, e só se houver uma transação a recuperar.
+
+## Arquitetura com trinta equipes
+
+Com três equipes, a arquitetura cabe em uma conversa. Com trinta, surge um comitê que aprova desenhos. Ele vira fila, as equipes aprendem a escrever o que passa, e as decisões de verdade acontecem fora dele. A pergunta deixa de ser "qual é o bom desenho?" e passa a ser *como boas decisões acontecem sem mim?*
+
+### Poucas regras, com motivo e verificação
+
+Uma regra só existe se estiver escrita com quatro partes: o que é proibido, o **motivo**, como se verifica e como se pede exceção. "Usem filas com cuidado" não é regra. Boas candidatas têm dano que **atravessa** equipes:
+
+- Nenhum serviço lê o banco de outro.
+- Toda chamada externa tem prazo.
+- Dado pessoal não vai para o registro.
+- Todo serviço tem dono, e o dono existe.
+
+Preferências que só afetam a própria equipe não entram. Cada regra a mais dilui as outras. Se a lista passou de dez, corte.
+
+### A exceção é parte da regra
+
+Uma regra sem saída oficial é contornada em silêncio. Aceite exceções, com motivo, dono e **data**. Quem verifica é o computador:
+
+```python
+from datetime import date
+
+violacoes = {                                  # encontradas hoje, pela verificação automática
+    ("frete", "lê o banco de pedidos"), ("busca", "chamada sem prazo"),
+    ("portal", "lê o banco de clientes"), ("cupom", "chamada sem prazo"),
+}
+excecoes = {
+    ("frete", "lê o banco de pedidos"): date(2026, 9, 30),
+    ("portal", "lê o banco de clientes"): date(2027, 3, 31),
+    ("legado", "sem dono"): date(2027, 1, 31),
+}
+
+def situacao(violacoes, excecoes, hoje):
+    return {
+        "bloqueia": sorted(v for v in violacoes if v not in excecoes),
+        "venceu": sorted(v for v in violacoes if v in excecoes and excecoes[v] < hoje),
+        "aceita": sorted(v for v in violacoes if v in excecoes and excecoes[v] >= hoje),
+        "já resolvida": sorted(e for e in excecoes if e not in violacoes),
+    }
+
+for nome, itens in situacao(violacoes, excecoes, date(2026, 12, 31)).items():
+    print(f"{nome}: {itens}")
+```
+
+O último grupo é esquecido e importa: a exceção resolvida deve **sair** da lista, senão a violação pode voltar amparada por ela.
+
+E o que fazer com a vencida? Parar a publicação de uma equipe às 18h por causa de uma data não ajuda ninguém. Avise com 30 dias, cobre em público e bloqueie apenas violações **novas**. Uma exceção renovada pela terceira vez traz um recado: a regra está errada, ou ninguém deu tempo para cumpri-la.
+
+### A estrada pavimentada
+
+O jeito certo precisa ser o jeito **mais fácil**. Um modelo de serviço que já nasce com prazos, registros, painel, publicação e segurança convence mais que qualquer documento. Regras de convivência:
+
+- É opcional. Quem sai da estrada pode, e cuida do próprio caminho.
+- É um produto, com usuários que reclamam e um time que atende.
+- Mede-se pela **adoção**, e não pelo que oferece.
+- Atualiza sozinha. Um modelo copiado uma vez vira trinta versões diferentes em um ano.
+
+Se quase ninguém usa, a culpa é da estrada.
+
+### Decidir perto, com conselho
+
+Quem vai conviver com a decisão a toma, depois de **ouvir** duas partes: quem será afetado e quem entende do assunto. Ouvir é obrigatório; obedecer, não. O registro da decisão diz quem foi ouvido e o que discordaram.
+
+```mermaid
+%% Só o que afeta muitos e é difícil de desfazer sobe. O resto fica com a equipe.
+flowchart TD
+  D([Decisão]) --> A{{Afeta outras equipes?}}
+  A -->|não| E[A equipe decide]
+  A -->|sim| R{{É fácil desfazer?}}
+  R -->|sim| O[A equipe decide, depois de ouvir os afetados]
+  R -->|não| C[Discussão aberta, com responsável e prazo]
+```
+
+O fórum semanal de arquitetura continua útil, com outro papel: um lugar em que decisões são **contadas**, perguntas são feitas e padrões aparecem. Quando três equipes resolvem o mesmo problema de formas diferentes, está na hora de conversar, e não antes.
+
+### Saber o que existe
+
+Sem um catálogo confiável, toda conversa começa por "quem cuida disso?". O que mantém um catálogo vivo é ele ser **usado por máquinas**: o alerta vai para o dono registrado, a publicação exige o cadastro, a conta da nuvem é dividida por ele. Um catálogo mantido por boa vontade envelhece em um trimestre.
+
+### Medir a saúde, e não a obediência
+
+- Quantos dias entre uma decisão ser necessária e ser tomada?
+- Quantas entregas dependeram de **outra** equipe?
+- Quantos serviços sem dono ou com dono que já saiu?
+- Quantas exceções vencidas, e há quanto tempo?
+- Quantas decisões foram revistas depois de um ano? Zero não é bom sinal.
+
+Cuidado com "percentual de aderência aos padrões": ele sobe quando as equipes aprendem a preencher o formulário.
+
+### Pratique
+
+Duas equipes adotaram bancos diferentes do padrão da empresa. Uma tem um caso real de busca por proximidade, com medidas. A outra "queria aprender". O diretor pede que você proíba qualquer banco fora do padrão. O que você faz?
+
+<details><summary>Resposta comentada</summary>
+
+A proibição total trata os dois casos como iguais e ensina todos a esconder. Mas o diretor aponta um custo verdadeiro: cada banco novo precisa de alguém que o conserte às 3 da manhã, faça cópias, aplique correções e o conheça quando os autores saírem. Escreva a regra em torno **desse** custo: fora do padrão, a equipe assume a operação completa, prova que consegue restaurar uma cópia, e registra o motivo com medida e a data de revisão. A primeira equipe provavelmente aceita, e talvez o banco dela vire padrão se uma terceira precisar do mesmo. A segunda, ao ler a lista, costuma voltar sozinha; ajude com um prazo decente. E dê saída à vontade de aprender, que é legítima: um projeto interno, sem cliente dependendo. Ao diretor, mostre em seis meses o número que ele quer controlar: quantos bancos existem, e quantos **sem** alguém capaz de restaurá-los.
+
+</details>
+
+### Cartões
+
+**P:** Que partes uma regra de arquitetura precisa ter?
+**R:** O que proíbe, o motivo, como se verifica e como se pede exceção.
+
+**P:** O que toda exceção a uma regra deve ter?
+**R:** Motivo, dono e data de fim. Quando a violação é resolvida, a exceção sai da lista.
+
+**P:** O que faz as equipes adotarem um padrão sem obrigação?
+**R:** Ele ser o caminho mais fácil: um modelo pronto, mantido como produto e atualizado sozinho.
+
+**P:** O que mantém um catálogo de serviços atualizado?
+**R:** Ser usado por máquinas, como alertas, publicação e divisão de custos.
+
+## Caso resolvido: a divisão que voltou atrás
+
+O caso da clínica tratou de um monólito que não devia virar microsserviços. Este é o oposto: já viraram. A empresa é fictícia; os problemas, não. A cada etapa, decida antes de ler.
+
+### A situação
+
+Uma empresa de entregas tem 40 desenvolvedores em seis equipes e 23 serviços, criados em três anos. Os sintomas:
+
+- Uma funcionalidade média leva **34 dias**, e já levou 12.
+- O preço cobrado difere do preço cotado em 1,8% dos envios. O financeiro ajusta à mão.
+- Na Black Friday, uma lentidão no serviço de endereços parou a empresa por 50 minutos.
+
+A direção técnica está dividida. Metade quer "terminar a migração", com mais serviços. Metade quer "voltar ao monólito".
+
+### Etapa 1: medir a conversa
+
+Uma analista cruzou três meses de histórico, chamadas e gravações. Do resultado, a parte mais reveladora:
+
+```python
+entregas = [                                   # serviços tocados por funcionalidade, uma amostra
+    {"cotação", "tarifas", "descontos", "envios"}, {"cotação", "tarifas"}, {"tarifas", "descontos", "cotação"},
+    {"rastreio"}, {"cotação", "descontos", "tarifas"}, {"rastreio", "avisos"}, {"envios", "etiquetas"},
+    {"tarifas", "cotação", "descontos"}, {"envios", "etiquetas", "cotação"}, {"avisos"},
+    {"envios", "etiquetas"}, {"rastreio"},
+]
+
+def juntos(a, b):
+    """Das entregas que tocam o MENOS mexido dos dois, quantas tocam ambos?"""
+    na, nb = (sum(x in e for e in entregas) for x in (a, b))
+    return sum(a in e and b in e for e in entregas) / min(na, nb)
+
+servicos = sorted(set().union(*entregas))
+pares = sorted(((juntos(a, b), a, b) for i, a in enumerate(servicos) for b in servicos[i + 1:]), reverse=True)
+for p, a, b in pares[:6]:
+    print(f"{p:.0%}  {a} + {b}")
+sozinhas = sum(len(e) == 1 for e in entregas)
+print(f"{sozinhas} de {len(entregas)} entregas tocaram um serviço só")
+```
+
+Cotação, tarifas e descontos são **um** conceito, o preço, cortado em três. Envios e etiquetas também andam juntos. Já rastreio vive bem sozinho: tem outra carga, outro ritmo e quase nenhuma dependência.
+
+As duas metades da direção tinham razão, sobre serviços **diferentes**.
+
+### Etapa 2: o preço que muda no caminho
+
+Por que 1,8% dos envios são cobrados com outro valor? A hipótese da equipe era arredondamento. A analista pegou cem casos e olhou as datas:
+
+- Em 71, a tabela de tarifas havia mudado entre a cotação e a cobrança. O serviço de cobrança **recalculava** com a tabela do dia.
+- Em 22, um desconto expirou nesse intervalo.
+- Em 7, a tarifa foi corrigida com data retroativa.
+
+Nenhum era arredondamento. Faltavam duas ideias desta trilha. A cotação é uma **promessa**: deve ser guardada com preço, regra e prazo, e a cobrança usa o que foi prometido. E a tarifa precisa de dois relógios, para que uma correção retroativa gere um ajuste explícito, e não uma surpresa.
+
+Repare que esse defeito existiria no monólito. Juntar serviços não o corrigiria.
+
+### Etapa 3: os 50 minutos
+
+Endereços era chamado por 14 serviços, sempre de forma síncrona. Quando ficou lento, cada um prendeu suas conexões esperando, e a lentidão subiu até a tela.
+
+A pergunta certa não foi "como deixar endereços mais rápido?". Foi: *quem precisa dele **agora**?* Só a cotação, para validar o que a pessoa digita. Os outros 13 queriam um endereço que já tinha sido validado e que deveria estar **gravado no envio**.
+
+### As decisões
+
+**ADR 1. Três serviços viram o módulo Preço.** Cotação, tarifas e descontos passam a um processo, com uma equipe. Alternativa: melhorar os contratos entre eles. Rejeitada porque quase toda entrega de um toca os outros. Consequência ruim: a equipe de descontos deixa de existir como tal, e isso foi conversado antes do anúncio.
+
+**ADR 2. A cotação é guardada e vale por 48 horas.** A cobrança não recalcula. Consequência ruim: a empresa honra preços antigos por dois dias. O comercial estimou o custo em menos do que o financeiro gasta ajustando.
+
+**ADR 3. O envio carrega o endereço validado.** Treze chamadas deixam de existir. Consequência ruim: corrigir um endereço exige um evento e uma regra: até quando dá para mudar?
+
+**ADR 4. Rastreio continua separado**, e mais ninguém é dividido por um ano. *Rever se* uma equipe provar, com números, que espera por outra.
+
+```mermaid
+%% Depois: o preço é um só módulo, a cotação é uma promessa gravada, e o rastreio segue à parte.
+flowchart TD
+  C([Cliente]) --> P[Preço]
+  P --> K[(Cotação: preço, regra, prazo)]
+  K --> E[Envios e etiquetas]
+  E --> B[Cobrança]
+  E -.->|eventos| R[Rastreio]
+  R --> A[Avisos]
+```
+
+### A ordem
+
+A decisão 2 veio **primeiro**, em três semanas, embora fosse a menos arquitetural: cortava uma dor visível e não dependia das outras. Depois o endereço, porque a próxima Black Friday tinha data. A junção do preço, a mais polêmica, ficou por último, quando o grupo já tinha crédito.
+
+A junção seguiu os passos da aula Onde cortar, com números: um repositório, um processo, chamada direta. Os três bancos continuam separados até hoje. Ninguém achou uma transação que justificasse juntá-los.
+
+### Nove meses depois
+
+- Funcionalidade média: de 34 para **15 dias**.
+- Diferença entre cotado e cobrado: de 1,8% para 0,1%. O resto são mudanças de peso na balança, que são legítimas e agora aparecem com esse nome.
+- Serviços: de 23 para 20. Reduzir nunca foi a meta, e foi melhor assim.
+- O que não funcionou: envios e etiquetas foram juntados, e a impressão de etiquetas, que consome muito processador, passou a atrasar os envios. Voltou a ser um processo separado, com o **mesmo** código e o mesmo dono.
+
+O último item ensina uma distinção útil: módulo, repositório, processo e equipe são **quatro** decisões. Os microsserviços as juntam em uma só, e quase nunca as quatro pedem a mesma resposta.
+
+### O que levar
+
+- Meça o que muda junto antes de discutir estilos.
+- Um defeito de modelo não se corrige movendo caixas.
+- Pergunte quem precisa da informação **agora**, e quem só precisa dela gravada.
+- Comece pela correção mais visível, e não pela mais bonita.
+
+### Pratique
+
+Um membro da direção lê o resultado e conclui: "microsserviços foram um erro; vamos juntar os 20 restantes". Responda em até seis linhas.
+
+<details><summary>Um exemplo e os critérios</summary>
+
+"O erro não foi dividir, foi dividir o preço em três. O rastreio recebe cinquenta vezes mais acessos que o resto e atravessou a última Black Friday sozinho: junto, teria levado os envios com ele. Dos 20, os números mostram mais um par que muda junto em metade das entregas, e proponho olhar esse. Os outros quase não se tocam, e juntá-los custaria meses sem encurtar nenhuma entrega. O que acompanhar é o tempo de uma funcionalidade e quantas equipes ela envolve. Se piorarem, voltamos à conversa com os dados."
+
+Critérios: concorda com o que há de certo; dá um exemplo **concreto** de separação que funcionou; oferece um próximo passo pequeno; troca o debate de estilo por um número que os dois aceitam. Se a sua resposta defendeu microsserviços em geral, você entrou na discussão errada.
+
+</details>
+
+### Cartões
+
+**P:** Como descobrir que um conceito foi cortado em vários serviços?
+**R:** Eles mudam juntos em quase toda entrega. Meça pelo histórico, antes de discutir estilos.
+
+**P:** Por que a cobrança não deve recalcular o preço de uma cotação?
+**R:** A cotação é uma promessa. Guarde preço, regra e prazo, e cobre o que foi prometido.
+
+**P:** Muitos serviços chamam um mesmo serviço de forma síncrona. O que perguntar?
+**R:** Quem precisa da informação agora. Os outros devem usar a que já foi gravada.
+
+**P:** Que quatro decisões os microsserviços costumam juntar em uma?
+**R:** Módulo, repositório, processo e equipe. Cada uma pode ter uma resposta diferente.

@@ -1392,3 +1392,761 @@ Sem lugar marcado, a reserva vira um **contador**: `UPDATE setores SET livres = 
 
 **P:** Com 24 mil vagas simultâneas e 4 minutos por compra, quantos admitir por segundo?
 **R:** 100, pela lei de Little.
+
+## Dimensionar com números
+
+Daqui até o fim da trilha, o nível é **avançado**. As contas de cabeça das primeiras aulas dizem se uma ideia é possível. Esta aula responde à pergunta que vem depois da aprovação: *quantas máquinas, com que folga, e quando comprar mais?*
+
+### A folga tem três motivos
+
+Quem divide o pico pela capacidade de uma máquina chega a um número que falha no primeiro dia ruim. Falta somar:
+
+1. **A espera.** Perto de 100% de uso, a fila explode. O teto útil costuma ficar entre 50% e 75%.
+2. **A perda.** Se uma zona cai, as outras recebem a parte dela **na hora**. Não dá tempo de comprar.
+3. **O prazo.** O que você usa entre perceber que falta e a capacidade nova chegar.
+
+```python
+from math import ceil
+
+def maquinas(pico, por_maquina, uso=0.65, zonas=3):
+    """O total, repartido por zona, que aguenta o pico com uma zona inteira fora."""
+    necessarias = ceil(pico / (por_maquina * uso))
+    return ceil(necessarias / (zonas - 1)) * zonas
+
+pico, uma = 24_000, 800
+print("conta ingênua:", ceil(pico / uma))
+for zonas in (2, 3, 4):
+    n = maquinas(pico, uma, zonas=zonas)
+    print(f"{zonas} zonas: {n} máquinas, com {pico / (n * uma):.0%} de uso no pico de um dia normal")
+```
+
+Duas zonas custam o dobro do necessário; três, uma vez e meia. É por isso que três é tão comum. E veja o uso em um dia normal: perto de 42%. Alguém do financeiro vai chamar isso de desperdício. A resposta é a conta acima, com o preço de uma hora parada ao lado.
+
+### A média esconde o tamanho dos pedidos
+
+Dois serviços recebem a mesma carga, com o mesmo tempo **médio** por pedido. Em um, todos levam 10 milissegundos. No outro, quase todos são rápidos, e 2% são relatórios enormes:
+
+```python
+import heapq, random
+
+def simular(uso, servidores, duracao, n=40_000):
+    r = random.Random(4)
+    livres, agora, esperas = [0.0] * servidores, 0.0, []
+    for _ in range(n):
+        agora += r.expovariate(uso * servidores / 10)      # chegadas ao acaso; a duração média é 10
+        inicio = max(agora, heapq.heappop(livres))
+        heapq.heappush(livres, inicio + duracao(r))
+        esperas.append(inicio - agora)                      # só o tempo parado na fila
+    esperas.sort()
+    return sum(esperas) / n, esperas[int(n * 0.99)]
+
+iguais = lambda r: 10
+mistos = lambda r: 255 if r.random() < 0.02 else 5          # média: 0,02 × 255 + 0,98 × 5 = 10
+for uso in (0.5, 0.7, 0.9):
+    for nome, d in (("iguais", iguais), ("mistos", mistos)):
+        media, cauda = simular(uso, 4, d)
+        print(f"uso {uso:.0%}, {nome}: espera média de {media:.1f} ms, 99% esperam até {cauda:.0f} ms")
+```
+
+A mesma média e o mesmo uso, com experiências que não se parecem. O pedido pequeno fica preso atrás do grande. Antes de comprar máquinas, **separe os tamanhos**: uma fila e um grupo de máquinas para o que é demorado. Costuma render mais do que dobrar a capacidade.
+
+### Grupos grandes trabalham melhor
+
+Vinte máquinas atendendo uma fila só suportam mais uso que cinco grupos de quatro, porque uma folga em qualquer lugar serve a todos. É um argumento **contra** dividir demais, e bate de frente com o isolamento: grupos separados limitam o estrago. Você está escolhendo entre eficiência e raio de impacto. Diga isso em voz alta, com os dois números.
+
+### Achar o limite de verdade
+
+A capacidade de uma máquina não se calcula: mede-se. Aumente a carga em degraus, com a mistura **real** de pedidos, e anote o ponto em que o p99 dobra, e não aquele em que tudo cai. Depois:
+
+- Descubra **o que** acabou: processador, conexões, memória, um limite do provedor. Se foram conexões, mais processador não muda nada.
+- Repita com o cache vazio e com uma dependência lenta. São esses os dias que contam.
+- Refaça a cada trimestre. A capacidade por máquina cai em silêncio, conforme o código cresce.
+
+Um modo barato e contínuo: na produção, mande mais tráfego para **uma** máquina e veja quando ela começa a sofrer.
+
+### Escalar sozinho tem atraso
+
+O ajuste automático reage ao que já aconteceu. Entre a carga subir e a máquina nova atender, passam minutos: medir, decidir, ligar, aquecer. Se o seu pico dobra em um minuto, ele não salva. Combine:
+
+- **Agenda** para o que se conhece: segunda às 8h, campanha às 20h.
+- **Automático** para o que varia devagar.
+- **Folga e recusa** para o que ninguém previu.
+
+E ponha um teto. Sem ele, um defeito que gera carga vira uma fatura, ou esgota as conexões do banco: dobrar os servidores dobra quem disputa a mesma tabela.
+
+### Quando pedir mais
+
+Projete o pico, e não a média, e trabalhe de trás para a frente. Se o banco chega ao limite em 10 meses e trocar de máquina leva um fim de semana, espere. Se a saída é **repartir** o banco, que leva dois trimestres, você já está atrasado. O gráfico útil tem uma linha só: *meses até o limite, menos meses para resolver*.
+
+### Pratique
+
+Um serviço roda em 12 máquinas, em 2 zonas, com 45% de uso no pico. O diretor pede para cortar o custo pela metade: "estão ociosas". O que você responde, com números?
+
+<details><summary>Resposta comentada</summary>
+
+Com uma zona fora, seis máquinas recebem tudo: **90%** de uso. Já hoje, a queda de uma zona deixaria o serviço sofrendo. Cortar para seis levaria a 90% todos os dias, e a queda de uma zona, a 180%: fora do ar. Então a ociosidade não existe; falta folga. Mas há economia possível. A mesma carga equivale a 5,4 máquinas cheias. Com teto de 65% e uma zona fora, são necessárias 9: em **três** zonas, 5 por zona, 15 no total; em duas, 18. Hoje há 12, o que é uma aposta sobre a zona não cair no pico. Ofereça escolhas: manter e aceitar o risco por escrito; ou pagar por 15. E procure o corte onde ele está: máquinas desligadas à noite, compromisso de longo prazo para a parte constante e o relatório pesado que ocupa um terço do processador.
+
+</details>
+
+### Cartões
+
+**P:** Quais são os três motivos para ter folga de capacidade?
+**R:** A espera, que explode perto do limite; a perda de uma zona; e o prazo até a capacidade nova chegar.
+
+**P:** Dois serviços têm a mesma média de duração e o mesmo uso. Por que um pode ser muito mais lento?
+**R:** Pela variação. Pedidos enormes prendem os pequenos atrás deles. Separe por tamanho.
+
+**P:** Por que o ajuste automático não resolve um pico repentino?
+**R:** Ele reage com minutos de atraso. Picos conhecidos pedem agenda, e os desconhecidos, folga e recusa.
+
+**P:** O que acontece com o uso das máquinas restantes quando uma de duas zonas cai?
+**R:** Dobra. Com 45% de uso normal, vai a 90%.
+
+## Repartir um banco que não pode parar
+
+A aula Os blocos de construção explicou como escolher a chave. O difícil é o resto: o banco já existe, tem 6 TB, recebe gravações o dia todo e está a oito meses do limite.
+
+### Antes, adie
+
+Repartir encarece todo o trabalho futuro. Esgote o que é mais barato, nesta ordem:
+
+1. Tirar o que não precisa estar ali: registros, anexos, histórico de mais de dois anos.
+2. Corrigir as cinco consultas que mais consomem.
+3. Levar leituras e relatórios para réplicas.
+4. Separar por **assunto**: a tabela de eventos, que cresce mais que tudo, vai para um banco próprio.
+5. Uma máquina maior. É feio e compra um ano.
+
+Só reparta quando as **gravações** ou o tamanho não couberem mais em uma máquina.
+
+### Partes lógicas e físicas
+
+O erro que custa um ano é criar quatro bancos e calcular `cliente % 4`. No dia em que forem cinco, quase tudo muda de lugar.
+
+Crie muitas partes **lógicas** desde o início, por exemplo 1.024, e um mapa pequeno que diz em que máquina cada uma está. Crescer é mover partes inteiras e trocar uma linha do mapa. A função que leva o cliente à parte nunca muda.
+
+### O cliente que vale por mil
+
+Espalhar por igual a **quantidade** de clientes não espalha a carga, porque clientes não são iguais:
+
+```python
+import hashlib
+
+pesos = {f"c{i}": 3000 // (i + 10) for i in range(2000)}      # poucos enormes, muitos pequenos
+MAQUINAS = 8
+
+def parte(c, n):
+    return int(hashlib.sha256(c.encode()).hexdigest(), 16) % n
+
+def carga(onde):
+    total = [0] * MAQUINAS
+    for c, p in pesos.items():
+        total[onde[c]] += p
+    return total
+
+def mostrar(nome, onde):
+    t = carga(onde)
+    print(f"{nome}: a mais cheia tem {max(t) / (sum(t) / MAQUINAS):.2f} vezes a média")
+
+espalhado = {c: parte(c, 1024) % MAQUINAS for c in pesos}
+mostrar("só por espalhamento", espalhado)
+
+grandes = sorted(pesos, key=pesos.get, reverse=True)[:40]
+onde = {c: m for c, m in espalhado.items() if c not in grandes}
+total = carga({**dict.fromkeys(grandes, 0), **onde})
+total[0] -= sum(pesos[c] for c in grandes)
+for c in grandes:                                        # os 40 maiores: cada um na máquina mais vazia
+    m = total.index(min(total))
+    onde[c], total[m] = m, total[m] + pesos[c]
+mostrar("com 40 exceções no mapa", onde)
+```
+
+Quarenta linhas de exceção resolvem o que nenhuma função de espalhamento resolveria. Se um único cliente for maior que uma máquina, aí sim a chave precisa mudar **para ele**: cliente e mês, por exemplo.
+
+### O que deixa de funcionar
+
+Liste antes de começar, porque cada item é uma conversa com um time:
+
+- **Junções e transações** entre partes. Se são comuns, a chave está errada.
+- **Unicidade global.** "E-mail único" não é garantido por oito bancos. Exige uma tabela própria, repartida por e-mail, gravada antes.
+- **Busca por outro campo.** "O pedido 981" sem saber o cliente vira oito consultas. Ponha a parte **dentro** do identificador do pedido.
+- **Relatórios.** "Os dez maiores do mês" pergunta a todos e junta. A resposta demora o tempo da parte mais lenta.
+- **Mudanças de esquema.** São oito, e uma pode falhar.
+
+### Mover uma parte, com gente usando
+
+```mermaid
+%% A cópia persegue a origem. A pausa acontece só no fim, quando a distância já é de segundos.
+sequenceDiagram
+  participant A as Aplicação
+  participant V as Máquina velha
+  participant N as Máquina nova
+  V->>N: cópia inicial, de horas
+  V->>N: mudanças feitas desde então
+  Note over V,N: até a distância ficar em segundos
+  A->>V: grava
+  V->>V: recusa gravações desta parte
+  V->>N: as últimas mudanças
+  Note over V,N: conferir contagem e somas
+  A->>N: o mapa mudou, grava na nova
+```
+
+A pausa dura poucos segundos e atinge **uma** parte em 1.024. O ponto perigoso é um servidor com o mapa antigo na memória. Quem protege não é a aplicação, é o banco: a máquina velha **recusa** a parte que não é mais dela, com uma versão do mapa em cada pedido. A aplicação recebe a recusa, relê o mapa e tenta de novo.
+
+Guarde a cópia velha por alguns dias, sem aceitar gravações. E mova primeiro a parte dos clientes internos.
+
+### A primeira divisão
+
+Sair de um banco para dois é o passo mais arriscado, porque muda o código inteiro. Reduza-o:
+
+1. Faça **toda** consulta levar a chave, ainda com um banco só. Registre as que não levam. Isso é a maior parte do trabalho, e não tem risco.
+2. Crie as partes lógicas no mesmo banco, como esquemas.
+3. Mova uma.
+
+Se o projeto for cancelado depois do primeiro passo, ele já valeu: você sabe exatamente quais consultas atravessam clientes.
+
+### Pratique
+
+Um sistema de recursos humanos quer repartir por **empresa**. A maior tem 30% dos dados. Os relatórios do governo exigem somar todas as empresas, uma vez por mês. O que você decide?
+
+<details><summary>Resposta comentada</summary>
+
+A empresa é uma boa chave: quase toda consulta é dentro de uma, as transações também, e isolar clientes tem valor próprio. A maior, com 30%, vai sozinha para uma máquina, por uma linha no mapa. Se crescer além dela, reparta **só essa** por filial ou por ano, sem impor a complexidade às outras. O relatório mensal não deve influenciar a chave: uma consulta por mês não paga o custo de todas as outras. Leve os dados por log de mudanças a um armazém analítico, que soma tudo sem tocar na produção. Antes disso, verifique se o problema é mesmo de escala: com 30% em um cliente, talvez mover **ele** para um banco próprio já devolva dois anos de folga, com um décimo do projeto. Essa costuma ser a primeira entrega, e às vezes a última.
+
+</details>
+
+### Cartões
+
+**P:** Por que criar mais partes lógicas que máquinas?
+**R:** Crescer passa a ser mover partes inteiras e trocar o mapa. A função que leva a chave à parte nunca muda.
+
+**P:** Como tratar um cliente muito maior que os outros?
+**R:** Com uma exceção no mapa, em uma máquina escolhida. Se ele passar de uma máquina, uma chave mais fina só para ele.
+
+**P:** Ao mover uma parte, quem impede gravações no lugar antigo?
+**R:** A própria máquina antiga, que recusa a parte que não é mais dela. A aplicação pode ter um mapa velho.
+
+**P:** Qual o primeiro passo para repartir, ainda com um banco só?
+**R:** Fazer toda consulta levar a chave e registrar as que não levam.
+
+## Projeto resolvido: contar anúncios em tempo real
+
+Anunciantes pagam por exibição e querem ver o painel **agora**. A fatura sai no fim do mês, e precisa estar certa. São dois produtos com o mesmo nome, e confundi-los é a origem de quase todo problema deste projeto.
+
+### Requisitos
+
+Contar exibições e cliques por campanha e por minuto. Painel com até um minuto de atraso. Fatura exata, auditável, sem cobrar duas vezes. Aceitar celulares que ficaram sem rede e enviam depois.
+
+### Contas
+
+```
+2 bilhões de exibições por dia   ≈ 23 mil por segundo, pico de 70 mil
+200 bytes por evento             = 400 GB por dia, 12 TB por mês
+campanhas ativas                 = 100 mil
+resultado: 100 mil × 1.440 min   = até 144 milhões de linhas por dia
+```
+
+O resultado é pequeno perto da entrada. O trabalho é **reduzir** 23 mil eventos por segundo a alguns milhares de linhas por minuto, sem errar.
+
+### Versão simples
+
+Somar 1 em uma linha do banco a cada evento. Falha por três motivos: a campanha mais vista concentra milhares de gravações por segundo na mesma linha; uma repetição conta dobrado; e, quando o número parece errado, não há com o que comparar.
+
+### Decisão 1: guardar os eventos, contar depois
+
+O evento bruto vai para um log e para arquivos baratos, sem alteração. **Toda** contagem é derivada e pode ser refeita. Um defeito no contador deixa de ser uma perda e vira um recálculo.
+
+### Decisão 2: de que minuto é este evento?
+
+Um celular exibiu o anúncio às 10h01, no metrô, e enviou às 10h07. Conta para 10h01, a hora do **fato**. Mas então, quando o minuto 10h01 está pronto? Nunca se sabe com certeza. O que se usa é uma aposta, chamada **marca d'água**: *já vi eventos das 10h08; com 2 minutos de tolerância, considero fechado tudo antes de 10h06*.
+
+```python
+def contar(eventos, tamanho, tolerancia):
+    """eventos: (id, momento), na ordem de CHEGADA."""
+    abertas, vistos, marca, atrasados = {}, set(), float("-inf"), 0
+    for id_, momento in eventos:
+        if id_ in vistos:
+            print(f"  {id_}: repetido, ignorado")
+            continue
+        vistos.add(id_)
+        janela = momento // tamanho * tamanho
+        if janela + tamanho <= marca:
+            atrasados += 1
+            print(f"  {id_}: chegou tarde para a janela {janela}")
+            continue
+        abertas[janela] = abertas.get(janela, 0) + 1
+        marca = max(marca, momento - tolerancia)
+        for j in sorted(j for j in abertas if j + tamanho <= marca):
+            print(f"  janela {j} fechada com {abertas.pop(j)}")
+    return abertas, atrasados
+
+fluxo = [("a", 5), ("b", 40), ("c", 70), ("b", 40), ("d", 55), ("e", 185), ("f", 20), ("g", 130)]
+print(contar(fluxo, tamanho=60, tolerancia=60))
+```
+
+O evento `d` chegou depois de `c`, fora de ordem, e ainda contou. O `f` chegou tarde demais. A tolerância é uma troca entre **atraso** do painel e eventos perdidos, e o número vem dos dados: meça quanto demoram a chegar 99% e 99,9% deles.
+
+Cuidado com um celular de relógio adiantado: um único evento "de amanhã" empurraria a marca e fecharia tudo. Rejeite o que está no futuro.
+
+### Decisão 3: o painel erra, a fatura não
+
+- **Caminho rápido**: conta em memória, publica a cada minuto, aceita perder os atrasados. É rotulado como estimativa.
+- **Caminho exato**: de hora em hora, e de novo depois de três dias, recalcula a partir dos arquivos, tira repetidos e aplica as regras contra fraude. Só ele alimenta a fatura.
+
+```mermaid
+%% Um log, dois caminhos. A comparação entre os dois é o melhor alarme do sistema.
+flowchart TD
+  A([Aplicativos]) --> E[Entrada: valida e grava]
+  E --> L[[Log]]
+  L --> R[Contador rápido]
+  R --> P[Painel, estimativa]
+  L --> B[(Arquivos brutos)]
+  B --> X[Recalcular, por hora]
+  X --> F[(Contagem exata)]
+  F --> N[Fatura]
+  R -.-> C{{Diferença maior que 1%?}}
+  F -.-> C
+```
+
+A diferença entre os dois é um presente: se passa de 1%, algo quebrou em um deles. O custo é manter a mesma regra em dois lugares. Escreva-a uma vez, como função pura, e use-a nos dois.
+
+### Decisão 4: a campanha gigante
+
+Repartir o log por campanha põe metade do tráfego em uma partição. Reparta por **identificador do evento**, some em cada trabalhador e junte as somas parciais no fim. Somar em partes funciona porque a ordem não importa. Contar pessoas **diferentes** não tem essa sorte: uma pessoa vista por dois trabalhadores contaria duas vezes. Aí se juntam conjuntos, ou resumos aproximados que cabem em poucos quilobytes e erram perto de 1%.
+
+Repetidos do mesmo evento caem sempre no mesmo trabalhador, já que a partição vem do identificador. Lembrar 24 horas deles custa 2 bilhões × 16 bytes = 32 GB, espalhados. É viável, e um motivo para não lembrar um mês.
+
+### Falhas
+
+- **O contador reinicia.** Ele grava, na **mesma transação**, as somas e a posição lida no log. Ao voltar, continua daquele ponto. Se gravasse separado, perderia ou contaria dobrado.
+- **O log atrasa 20 minutos.** O painel mostra "dados até 10h12", e não números baixos sem explicação. Mostrar a marca d'água evita dezenas de chamados.
+- **Uma versão ruim contou errado por 6 horas.** Corrija e recalcule dos arquivos. Ensaie isso antes de precisar.
+- **A entrada cai.** O aplicativo guarda e reenvia com o mesmo identificador. É por isso que ele nasce no **celular**.
+
+### O que mudaria tudo
+
+Se a campanha tivesse de **parar** no instante em que o orçamento acaba, contar com um minuto de atraso custaria dinheiro. Seria preciso distribuir cotas de orçamento aos servidores de anúncio, como na aula Regras que atravessam módulos, em Arquitetura de software.
+
+### Pratique
+
+O painel mostrou 1.000.000 de exibições no dia 3. A fatura cobrou 941.000. O anunciante, contente, pergunta por quê. No mês seguinte acontece o contrário, e ele fica furioso. O que você precisa ter no sistema para responder nos dois casos?
+
+<details><summary>Resposta comentada</summary>
+
+A decomposição da diferença, pronta, por motivo: tantas eram repetidas, tantas foram consideradas robôs, tantas chegaram depois e entraram. Sem isso, os dois números são opiniões. Cada evento descartado precisa guardar **por que** foi, e a contagem exata precisa registrar a versão das regras que usou, já que a regra contra fraude muda. No caso em que a fatura é maior que o painel, a causa típica são os atrasados: a correção não é na fatura, é no painel, que deve subir quando o recálculo termina, e perder o rótulo de estimativa. O pior desenho é o que deixa os dois números divergirem para sempre, cada um em uma tela. E combine em contrato qual vale: a contagem exata, fechada no terceiro dia.
+
+</details>
+
+### Cartões
+
+**P:** O que é a marca d'água em um processamento de fluxo?
+**R:** Uma aposta sobre até que momento os eventos já chegaram. Ela decide quando uma janela é fechada.
+
+**P:** Por que manter um caminho rápido e um exato?
+**R:** O painel precisa ser imediato e pode errar; a fatura precisa ser exata e pode esperar. A diferença entre eles é um alarme.
+
+**P:** Por que o contador grava a soma e a posição do log na mesma transação?
+**R:** Se cair entre as duas gravações, ao voltar perderia eventos ou os contaria de novo.
+
+**P:** Somas parciais podem ser juntadas. E contagens de pessoas diferentes?
+**R:** Não por soma: a mesma pessoa aparece em várias partes. Juntam-se conjuntos ou resumos aproximados.
+
+## Projeto resolvido: entregadores no mapa
+
+A pessoa pede o jantar e vê a moto se aproximar. Por trás, dois problemas diferentes: **saber** onde estão 200 mil entregadores e **decidir** quem leva cada pedido. O primeiro parece difícil e é fácil. O segundo parece fácil.
+
+### Requisitos
+
+Posição de cada entregador, atualizada a cada 4 segundos. Achar os próximos a um restaurante em menos de 100 milissegundos. Escolher um, oferecer, e passar ao seguinte se ele não aceitar. Mostrar o trajeto a quem espera.
+
+### Contas
+
+```
+200 mil entregadores ÷ 4 segundos   = 50 mil gravações por segundo
+estado atual: 200 mil × 100 bytes   = 20 MB
+histórico: 50 mil/s × 50 bytes      = 216 GB por dia
+pedidos no pico                     = 300 por segundo
+```
+
+Leia a segunda linha de novo. **Vinte megabytes.** O estado que todos imaginam gigante cabe na memória de um celular. O que é grande é o histórico, que tem outra finalidade e outro destino.
+
+### Decisão 1: a posição atual mora na memória
+
+Gravar 50 mil posições por segundo em um banco durável é caro e inútil: em quatro segundos o dado está velho. Guarde em memória. Se o servidor cair, em 4 segundos os próprios entregadores repovoam tudo. É raro um dado com um plano de recuperação tão bom.
+
+O histórico segue por um log para arquivos, em lotes. Serve para disputas, cálculo de distância e modelos de previsão.
+
+### Decisão 2: procurar por quadrado
+
+Comparar um restaurante com 200 mil posições, 300 vezes por segundo, são 60 milhões de contas por segundo. Divida o mapa em quadrados e olhe só os vizinhos:
+
+```python
+import random
+from collections import defaultdict
+from math import hypot
+
+r = random.Random(2)
+entregadores = {f"e{i}": (r.uniform(0, 30_000), r.uniform(0, 30_000)) for i in range(20_000)}   # metros
+LADO = 1_000
+
+grade = defaultdict(list)
+for nome, (x, y) in entregadores.items():
+    grade[int(x // LADO), int(y // LADO)].append(nome)
+
+def proximos(x, y, k):
+    """Abre anéis até ter certeza de que ninguém de fora está mais perto."""
+    cx, cy, anel, achados, vistos = int(x // LADO), int(y // LADO), 0, [], 0
+    while True:
+        for i in range(cx - anel, cx + anel + 1):
+            for j in range(cy - anel, cy + anel + 1):
+                if max(abs(i - cx), abs(j - cy)) == anel:
+                    for nome in grade.get((i, j), ()):
+                        ex, ey = entregadores[nome]
+                        achados.append((hypot(ex - x, ey - y), nome))
+                        vistos += 1
+        achados.sort()
+        garantido = min(x - (cx - anel) * LADO, (cx + anel + 1) * LADO - x,
+                        y - (cy - anel) * LADO, (cy + anel + 1) * LADO - y)
+        if len(achados) >= k and achados[k - 1][0] <= garantido or anel > 40:
+            return achados[:k], vistos
+        anel += 1
+
+perto, vistos = proximos(15_950, 12_020, 5)
+print(f"olhou {vistos} de {len(entregadores)}; o mais perto está a {perto[0][0]:.0f} metros")
+certo = sorted((hypot(x - 15_950, y - 12_020), n) for n, (x, y) in entregadores.items())[:5]
+print("igual à busca completa:", perto == certo)
+```
+
+O defeito clássico é olhar só o quadrado do restaurante. Se ele fica na borda, o entregador do outro lado da rua está em **outro** quadrado. O critério de parada do exemplo cuida disso.
+
+Em produção, use o recurso pronto: extensões geográficas do banco, comandos de localização de um armazenamento em memória, ou grades conhecidas, em quadrados ou hexágonos. E lembre que um grau de longitude encolhe longe do equador: calcule em metros.
+
+### Decisão 3: perto no mapa não é perto na rua
+
+O mais próximo em linha reta pode estar do outro lado do rio. Use a grade para escolher uns 20 candidatos e só então peça ao serviço de rotas o **tempo** de cada um. É o mesmo desenho da busca de produtos: uma etapa barata que não perde ninguém, e uma cara que ordena.
+
+### Decisão 4: decidir em grupo
+
+Dar cada pedido ao melhor entregador livre, um por vez, parece ótimo:
+
+```python
+from itertools import permutations
+
+minutos = {"pedido 1": {"Ana": 4, "Beto": 5}, "pedido 2": {"Ana": 5, "Beto": 14}}
+
+livres, total = {"Ana", "Beto"}, 0
+for p, opcoes in minutos.items():
+    e = min(livres, key=opcoes.get)
+    livres.remove(e)
+    total += opcoes[e]
+    print(f"um por vez: {p} para {e}, {opcoes[e]} min")
+print("soma:", total)
+
+pedidos = list(minutos)
+melhor = min(permutations(["Ana", "Beto"]), key=lambda es: sum(minutos[p][e] for p, e in zip(pedidos, es)))
+print("em grupo:", dict(zip(pedidos, melhor)), "soma:", sum(minutos[p][e] for p, e in zip(pedidos, melhor)))
+```
+
+Esperar alguns segundos para juntar pedidos da mesma região e resolver **juntos** reduz o total. O tamanho da espera é uma medida de produto: três segundos ninguém percebe; trinta, sim. E a soma mínima pode sacrificar sempre a mesma pessoa, no mesmo bairro afastado. Ponha um teto por pedido.
+
+### Decisão 5: a oferta é uma reserva
+
+Oferecido a Ana, o pedido não pode ser oferecido a Beto, e Ana não pode receber outro. A oferta é uma reserva com prazo de uns 20 segundos, sobre **duas** coisas. Aqui, ao contrário da posição, é preciso um banco com transação: são só 300 por segundo.
+
+Se Ana aceita no segundo 21, quem ganha? O banco decide, com a condição na própria gravação. A tela dela mostra "já foi para outra pessoa", e não um erro.
+
+### Desenho
+
+```mermaid
+%% A posição é volátil e vive na memória. A oferta é uma promessa e vive no banco.
+flowchart TD
+  E([Entregadores]) -->|posição, a cada 4 segundos| G[Grade em memória, por cidade]
+  G --> H[(Histórico em arquivos)]
+  P([Pedido novo]) --> D[Despacho, em grupos de 3 segundos]
+  G -->|20 candidatos| D
+  R[Serviço de rotas] -->|tempo real de cada um| D
+  D --> B[(Ofertas e entregas)]
+  B -->|oferta| X([Entregador escolhido])
+  G -->|posição de um só| C([Cliente que espera])
+```
+
+**A cidade é a célula.** Nenhum pedido de Recife precisa de um entregador de Curitiba. Cada cidade pode ter a sua grade, falhar sozinha e receber versões novas em separado.
+
+### Falhas
+
+- **Serviço de rotas fora**: use a linha reta com um fator, como 1,4. Pior escolha, serviço no ar.
+- **Celular sem sinal**: a posição envelhece. Depois de 30 segundos sem notícia, ele sai dos candidatos, mas a entrega em andamento continua dele.
+- **Posição saltando 2 km**: erro de GPS entre prédios. Descarte velocidades impossíveis antes de mostrar.
+- **Chuva**: pedidos sobem, entregadores somem, e as recusas gastam o tempo de todos. É o cenário que dimensiona o sistema, e não a sexta-feira comum.
+
+### Privacidade
+
+O cliente vê a posição de **um** entregador, só durante a entrega dele, e nunca o ponto em que o turno começou, que costuma ser a casa da pessoa. O histórico tem prazo para ser apagado ou reduzido. Trajeto diário identifica qualquer um, mesmo sem nome.
+
+### Pratique
+
+Em horários calmos tudo vai bem. No pico, o tempo até alguém aceitar sobe de 25 segundos para 4 minutos, embora haja entregadores livres por perto. A equipe quer "otimizar a busca geográfica". Você concorda?
+
+<details><summary>Resposta comentada</summary>
+
+A busca leva milissegundos; ninguém ganha minutos ali. Quatro minutos são cerca de **doze ofertas** de 20 segundos, uma depois da outra. Pergunte por que são recusadas ou ignoradas. No pico, os entregadores escolhem: recusam corridas longas, restaurantes que atrasam e valores baixos. Outros nem viram a oferta, porque estão no trânsito. Meça a proporção de recusadas, de vencidas e o motivo. Os remédios mudam conforme a resposta: prazo menor para quem costuma ignorar; ordenar os candidatos também pela chance de aceitar; oferecer a dois ao mesmo tempo, com o primeiro levando, e o custo de frustrar o outro; pagar mais por corridas ruins; não oferecer pedido de restaurante que ainda não começou a preparar. Só a última e a primeira são de engenharia pura. O sistema está mostrando um problema de **mercado**.
+
+</details>
+
+### Cartões
+
+**P:** Por que guardar a posição atual só em memória?
+**R:** Ela envelhece em segundos, cabe em poucos megabytes e os próprios aparelhos a repõem depois de uma queda.
+
+**P:** Qual o erro clássico ao buscar vizinhos em uma grade?
+**R:** Olhar só o quadrado do ponto. Perto da borda, o mais próximo pode estar no quadrado ao lado.
+
+**P:** Por que decidir as entregas em grupos de alguns segundos?
+**R:** Escolher um por vez gasta o melhor entregador com quem tinha alternativa. Em conjunto, o total cai.
+
+**P:** Posição e oferta pedem armazenamentos diferentes. Por quê?
+**R:** A posição é volátil e se recompõe. A oferta é uma promessa, que exige transação e prazo.
+
+## Projeto resolvido: agendador de tarefas
+
+"Todo dia às 8h, envie o resumo." Cada sistema tem um agendador, quase sempre uma linha no `cron` de uma máquina que ninguém lembra qual é. Este projeto faz isso para 50 milhões de agendamentos de milhares de clientes.
+
+### Requisitos
+
+Agendar uma vez ou de forma repetida. Disparar com até 5 segundos de atraso. Não esquecer nenhuma. Não disparar duas vezes quando for possível evitar, e dizer com clareza quando não for. Pausar, alterar e ver o que aconteceu.
+
+### Contas
+
+```
+50 milhões de agendamentos, uma vez por dia em média
+  = 580 disparos por segundo, na média
+mas 6% estão marcados para as 8h em ponto
+  = 3 milhões em um minuto, ou 50 mil por segundo
+registro de cada execução: 200 bytes × 50 milhões = 10 GB por dia
+```
+
+A média não serve para nada aqui. As pessoas marcam **8h, 9h e meia-noite**. O sistema é ocioso o dia inteiro e afogado em cinco minutos.
+
+### Decisão 1: separar achar, enfileirar e executar
+
+```mermaid
+%% Três etapas com ritmos próprios. Uma tarefa lenta não atrasa o relógio das outras.
+flowchart TD
+  U([Clientes]) --> A[(Agendamentos, com o próximo horário)]
+  A -->|o que vence no próximo minuto| V[Vigias, um por parte]
+  V -->|no segundo certo| F[[Filas, por prioridade]]
+  F --> T[Trabalhadores]
+  T --> H[(Histórico de execuções)]
+  A <---|próximo horário| T
+```
+
+O **vigia** só pergunta "o que vence agora?". Para isso, um índice pelo próximo horário basta. Ele lê o próximo minuto com antecedência e guarda na memória, então o segundo exato não depende do banco.
+
+Os agendamentos são repartidos pelo identificador, e não pelo horário. Por horário, a parte das 8h receberia tudo.
+
+### Decisão 2: um vigia por parte
+
+Dois vigias na mesma parte disparam em dobro; nenhum, esquece. Cada vigia tem uma concessão que ele renova. Se cair, outro assume em segundos.
+
+Mas um vigia que **pausou** e voltou acha que ainda é o dono. A proteção é o disparo ser uma gravação condicional: *crie a execução deste agendamento, deste horário*. A chave única é o par. O segundo a tentar não cria nada.
+
+Esse par, agendamento e horário **previsto**, é o identificador da execução, e segue até o destino. Quem recebe pode recusar o repetido. Prometa isso, e só isso: *entregamos ao menos uma vez, sempre com o mesmo identificador*.
+
+### Decisão 3: o pico das 8h
+
+Quase ninguém que marcou 8h precisa do segundo exato. Pergunte ao cliente, na criação: "exatamente às 8h" ou "**por volta** das 8h"? A segunda opção, como padrão, dá uma janela para espalhar:
+
+```python
+import hashlib
+from collections import Counter
+
+def segundo(agendamento, janela):
+    """Sempre o mesmo para o mesmo agendamento: a pessoa não recebe cada dia em um horário."""
+    return int(hashlib.sha256(agendamento.encode()).hexdigest(), 16) % janela
+
+tarefas = [f"t{i}" for i in range(30_000)]                 # 1% do pico real
+for janela in (1, 60, 300, 900):
+    pico = max(Counter(segundo(t, janela) for t in tarefas).values())
+    print(f"janela de {janela} s: no pior segundo, {pico} disparos")
+```
+
+Dez minutos de flexibilidade valem mais do que centenas de máquinas. O sorteio é **fixo** por agendamento, para que o intervalo entre dois dias continue sendo de 24 horas.
+
+### Decisão 4: o que foi perdido
+
+O sistema ficou fora das 7h às 10h. Ao voltar, há 3 horas de disparos atrasados. Rodar tudo pode ser um desastre: três avisos de "a reunião começa em 10 minutos". Não há resposta geral, então cada agendamento escolhe:
+
+- **Todas**: cobrar a mensalidade de cada mês perdido.
+- **Só a última**: atualizar um relatório.
+- **Nenhuma**: avisar que a reunião vai começar.
+
+O padrão deve ser "só a última", com limite de atraso. E a volta é **gradual**, senão a recuperação vira o segundo pico do dia.
+
+### Decisão 5: calcular o próximo
+
+Guarde a **regra** e o fuso, e não uma lista de instantes. "Todo dia às 9h, em Lisboa" muda de instante quando muda o horário de verão. O Brasil não o adota desde 2019, e por isso o defeito passa nos nossos testes e aparece no primeiro cliente de fora.
+
+Três casos para decidir por escrito:
+
+- O horário que **não existe**: 2h30 na noite em que o relógio pula.
+- O horário que acontece **duas vezes**, na noite em que ele volta.
+- Dia 31 em um mês de 30.
+
+E calcule o próximo a partir do horário **previsto**, e nunca de agora. Uma tarefa "a cada 60 minutos", contada do fim da execução, atrasa um pouco por dia e em um mês roda em outra hora.
+
+### A tarefa que não acaba
+
+A execução das 8h ainda roda, e chegou a das 9h. Escolha por agendamento: pular, esperar ou rodar junto. O padrão seguro é **pular e avisar**. Toda execução tem prazo máximo, e um cliente tem limite de execuções simultâneas, para que o vizinho não pague por ele.
+
+### Falhas
+
+- **O destino está fora**: tente de novo com espera crescente, até um limite. O próximo disparo não espera por isso.
+- **O banco dos agendamentos para por 1 minuto**: os vigias já têm esse minuto na memória. É para isso que leem antes.
+- **Ninguém percebe que parou**: o pior caso. Uma tarefa que não rodou não gera erro algum. Mantenha agendamentos de teste, de minuto em minuto, e alerte pela **ausência** deles.
+
+### Pratique
+
+Um cliente reclama: "a tarefa das 2h não rodou no domingo". O registro mostra que ela foi disparada e que o destino respondeu 200 em 80 milissegundos. O que pode ter acontecido, e o que o produto deveria oferecer?
+
+<details><summary>Resposta comentada</summary>
+
+O agendador fez a parte dele, e o cliente também tem razão. As hipóteses: o destino **aceitou** a tarefa, respondeu 200 e falhou depois, em segundo plano; 80 milissegundos para um trabalho de 20 minutos sugerem exatamente isso. Ou o 200 veio de uma página de manutenção. Ou "2h" era no fuso dele e o disparo foi às 2h de outro. Ou aquele domingo teve mudança de horário, e as 2h não existiram. Mostre a ele, sem que precise pedir: o horário previsto no fuso dele, o real, a resposta recebida com o começo do corpo, e o identificador para procurar no lado dele. E ofereça o que falta: um modo em que a tarefa só é concluída quando o destino **confirma o fim**, com prazo e alerta. "Disparei" e "terminou" são promessas diferentes, e o cliente comprou a segunda pensando que as duas eram a mesma.
+
+</details>
+
+### Cartões
+
+**P:** Por que a média de disparos não serve para dimensionar um agendador?
+**R:** As pessoas marcam horários redondos. Um minuto pode concentrar milhões de disparos.
+
+**P:** Qual o identificador único de uma execução agendada?
+**R:** O agendamento mais o horário previsto. Quem tenta criar o mesmo par de novo não cria nada.
+
+**P:** Depois de horas fora do ar, o que fazer com os disparos perdidos?
+**R:** O que cada agendamento escolheu: todos, só o último ou nenhum. E devolver aos poucos.
+
+**P:** Como alertar sobre uma tarefa que deixou de rodar?
+**R:** Pela ausência. Ela não gera erro, então o alarme espera um sinal que não chegou.
+
+## Caso resolvido: a loja que não conseguia voltar
+
+Uma loja virtual ficou 3 horas e 10 minutos fora do ar. A causa inicial durou **quatro minutos**. A empresa é fictícia, e a sequência é uma das mais comuns do setor. Siga a linha do tempo e decida em cada parada.
+
+### O sistema, em números
+
+```
+20.000 consultas de produto por segundo no pico
+97% respondidas pelo cache          → 600 por segundo chegam ao banco
+o banco aguenta 2.500 por segundo   → folga de 4 vezes, no papel
+prazo de cada consulta: 2 segundos; em caso de erro, o site repete 2 vezes
+```
+
+Antes de seguir: qual é o ponto fraco? Está nas três primeiras linhas.
+
+### 20h02: o gatilho
+
+Uma atualização de rotina reinicia o grupo de cache. Quatro minutos depois ele está de pé, saudável e **vazio**. As 20 mil consultas por segundo vão ao banco, que aguenta 2.500.
+
+A folga de quatro vezes era uma ilusão. O banco nunca foi dimensionado para a carga do site; foi dimensionado para o site **com** cache. Ninguém tinha escrito isso em lugar nenhum.
+
+### 20h06 às 21h20: por que não volta
+
+O raciocínio de quem estava de plantão: "o cache vai enchendo, e em minutos normaliza". Faz sentido, e é falso. Uma simulação simplificada, em escala de um para dez:
+
+```python
+import random
+from itertools import accumulate
+
+ITENS, PEDIDOS, BANCO = 30_000, 2_000, 250
+pesos = list(accumulate(1 / (i + 1) ** 0.9 for i in range(ITENS)))       # poucos produtos muito vistos
+
+def simular(segundos, admitir=lambda acerto: float("inf")):
+    r = random.Random(8)
+    cache, repetidos, acerto, linha = set(), 0, 0.0, []
+    for t in range(segundos):
+        chegam = PEDIDOS + repetidos
+        entram = int(min(chegam, admitir(acerto)))
+        pedidos = r.choices(range(ITENS), cum_weights=pesos, k=entram)
+        faltas = [p for p in pedidos if p not in cache]
+        uteis = len(faltas)
+        if uteis > BANCO:                                    # sobrecarga: quase tudo estoura o prazo
+            uteis = int(BANCO * (BANCO / uteis) ** 2)
+        cache.update(faltas[:uteis])
+        falhas = len(faltas) - uteis
+        repetidos = min(2 * PEDIDOS, 2 * falhas)             # cada falha gera duas repetições
+        acerto = 1 - len(faltas) / max(1, entram)
+        linha.append((entram - falhas) / PEDIDOS)
+    return linha
+
+def mostrar(nome, linha):
+    print(f"{nome}: " + ", ".join(f"{t} s: {min(1, linha[t]):.0%}" for t in (5, 30, 60, 119)))
+
+mostrar("portas abertas   ", simular(120))
+mostrar("entrada controlada", simular(120, lambda acerto: 0.9 * BANCO / max(0.02, 1 - acerto)))
+```
+
+Os números são a fração de pedidos atendidos por segundo. Com as portas abertas, o banco gasta quase todo o esforço em consultas que estouram o prazo e **não enchem** o cache. As repetições triplicam a carga. O sistema se mantém no chão sozinho, embora nada mais esteja quebrado.
+
+A diferença entre as duas linhas é uma só: quantos pedidos se deixa entrar.
+
+### 21h20: as três tentativas que pioraram
+
+- **Reiniciar o banco.** Voltou com a memória dele também vazia, e passou a aguentar 1.500 por segundo.
+- **Dobrar os servidores do site.** Dobrou o número de conexões disputando o banco.
+- **Aumentar o prazo para 10 segundos.** Cada consulta condenada passou a ocupar uma conexão por cinco vezes mais tempo.
+
+As três são razoáveis quando falta capacidade ao **site**. Faltava ao banco. Sob pressão, a equipe ajustou o que sabia ajustar.
+
+### 22h40: o que funcionou
+
+Uma engenheira perguntou: *quantas consultas o banco aguenta agora, e como deixo passar só essas?* Em quatro passos:
+
+1. Página estática para 90% dos visitantes, na borda. Clientes com compra em andamento entravam primeiro.
+2. Repetições desligadas por configuração.
+3. Um programa leu os 20 mil produtos mais vendidos e os pôs no cache, no ritmo que o banco aceitava.
+4. A cada dois minutos, dobrar a entrada, olhando **uma** medida: o tempo de resposta do banco.
+
+Em 32 minutos, tudo aberto. O passo 3 poderia ter sido feito às 20h10.
+
+### O que mudou depois
+
+Os itens foram ordenados pela pergunta: *isto teria encurtado a queda?*
+
+1. **Uma consulta por item.** Quando falta no cache, só o primeiro pedido vai ao banco, e os outros esperam por ele. Sozinho, corta a maior parte das faltas dos produtos populares.
+2. **Limite na frente do banco**, com recusa imediata acima de 2.200 por segundo. O banco nunca mais trabalha para quem já desistiu.
+3. **Chave de entrada** na borda, ensaiada todo mês, com percentual e prioridade.
+4. **Repetição com orçamento**: no máximo 10% de chamadas extras.
+5. **O cache nunca reinicia inteiro.** Uma parte por vez, e a próxima só quando a anterior estiver com 90% de acerto.
+6. Na tela do plantão, um número novo: *se o cache sumir agora, o banco aguenta quantas vezes menos do que o necessário?* Hoje, oito.
+
+Ficou de fora, com motivo escrito: um banco que aguentasse 20 mil por segundo. Custaria mais por ano do que dez quedas como essa.
+
+### O que levar
+
+- Um cache que o banco não consegue substituir não é otimização: é uma **dependência crítica**. Trate-o como tal.
+- A causa explica como caiu. O ciclo explica por que ficou no chão. São investigações diferentes.
+- Em sobrecarga, a primeira ação é **reduzir a entrada**. Ela é contraintuitiva, e por isso precisa estar ensaiada.
+- Dimensionar é responder pelo dia ruim: cache frio, zona fora, dependência lenta.
+
+### Pratique
+
+Escolha um sistema seu com cache. Com três números, o total de consultas, a taxa de acerto e a capacidade do banco, responda: ele volta sozinho com o cache vazio? Se não, qual é a primeira coisa que você faria na segunda-feira?
+
+<details><summary>Como avaliar a sua resposta</summary>
+
+A conta é uma divisão: consultas totais sobre a capacidade do banco. Se der menos de um, ele volta. Entre um e dois, provavelmente volta devagar, se não houver repetições. Acima disso, planeje como se não voltasse. Confira de onde veio a capacidade do banco: se foi do site do fornecedor, e não de um teste com as suas consultas, você ainda não a conhece. E ela cai quando o próprio banco também está frio. Quanto à segunda-feira, a resposta forte **não** é comprar um banco maior. É poder limitar a entrada: uma configuração, testada, que qualquer pessoa do plantão saiba usar às 3 da manhã. Leva dias, vale para qualquer causa futura e protege enquanto o resto é construído. Se você respondeu "uma consulta por item", ótima segunda medida, e às vezes é uma linha de configuração.
+
+</details>
+
+### Cartões
+
+**P:** Um banco recebe 600 consultas por segundo e aguenta 2.500. Por que a folga pode ser falsa?
+**R:** Se o cache responde 97%, sem ele chegam 20 mil. A folga só existe enquanto o cache funciona.
+
+**P:** Por que um cache vazio pode não se encher sozinho?
+**R:** Sobrecarregado, o banco gasta o esforço em consultas que estouram o prazo, e poucas respostas chegam ao cache.
+
+**P:** Qual a primeira ação diante de uma sobrecarga que se sustenta?
+**R:** Reduzir a entrada ao que a parte mais fraca aguenta e devolver aos poucos.
+
+**P:** O que faz a técnica de uma consulta por item?
+**R:** Quando falta no cache, só o primeiro pedido vai ao banco. Os outros esperam a mesma resposta.

@@ -18,6 +18,7 @@ CREATE TABLE pagamentos (id text PRIMARY KEY, situacao text NOT NULL);
 CREATE TABLE lugares (evento bigint, id text, pedido text, reservado_ate timestamptz, vendido boolean DEFAULT false, PRIMARY KEY (evento, id));
 CREATE TABLE trabalhos (id int PRIMARY KEY, situacao text NOT NULL DEFAULT 'pendente', dono text, vence timestamptz);
 CREATE TABLE esperas (processo int, espera_por int);
+CREATE TABLE tarifas (rota text, vale_de date, vale_ate date, centavos int);
 
 INSERT INTO clientes VALUES (1, 'Ana'), (2, 'Bia'), (3, 'Caio');
 INSERT INTO telefones VALUES (1, '11'), (1, '22'), (3, '33');
@@ -32,6 +33,9 @@ INSERT INTO trabalhos (id) SELECT generate_series(1, 6);
 UPDATE trabalhos SET situacao = 'fazendo', dono = 'w8', vence = now() + interval '1 hour' WHERE id = 1;
 UPDATE trabalhos SET situacao = 'fazendo', dono = 'w9', vence = now() - interval '1 minute' WHERE id = 2;
 INSERT INTO esperas VALUES (101, 100), (102, 101), (103, 101), (201, 200);
+INSERT INTO tarifas VALUES
+  ('SP-RJ', '2026-01-01', '2026-03-01', 500), ('SP-RJ', '2026-03-01', '2026-06-01', 520), ('SP-RJ', '2026-06-10', NULL, 540),
+  ('SP-MG', '2026-01-01', '2026-04-01', 610), ('SP-MG', '2026-03-15', '2026-09-01', 640), ('SP-MG', '2026-09-01', NULL, 660);
 INSERT INTO pedidos_das_14h (id, empresa_id, cliente_id, dia, total, pago) VALUES
   (1, 7, 1, '2026-03-01', 999, 0), (3, 8, 2, '2026-03-05', 90, 0),
   (4, 8, 3, '2026-03-06', 35, 0),  (6, 8, 1, '2026-03-04', 45, 0), (9, 7, 2, '2026-03-04', 80, 0);

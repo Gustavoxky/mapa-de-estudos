@@ -2102,3 +2102,569 @@ separar({"a": (100, 90), "b": (100, 10)}, {"a": (190, 152), "b": (10, 0)}) → (
 - Calcule três taxas: a total de antes, a total de depois e a **esperada**, com volumes novos e taxas antigas.
 - A mistura é a esperada menos a de antes. O desempenho é a de depois menos a esperada. As duas somam a mudança inteira.
 - No último teste a média **subiu**, embora os dois tipos tenham piorado. É esse engano que a separação revela.
+
+## [todas-as-ordens] O que pode dar errado entre duas operações
+difícil · Sistemas · arquitetura-13
+
+Duas operações rodam ao mesmo tempo sobre um saldo. Cada uma é uma lista de passos:
+
+- `("ler",)`: copia o saldo para uma anotação só dela;
+- `("gravar", n)`: o saldo passa a ser a anotação mais `n`;
+- `("somar", n)`: soma `n` direto ao saldo, de uma vez;
+- `("exigir", minimo)`: se a **anotação** for menor que `minimo`, a operação para ali, e os passos seguintes dela não fazem nada.
+
+Escreva `finais(a, b, saldo)`: a lista, em ordem crescente e sem repetição, de todos os saldos finais possíveis, considerando toda intercalação que respeite a ordem dentro de cada operação.
+
+```python inicio
+def finais(a, b, saldo):
+    for passo in a + b:
+        if passo[0] == "somar":
+            saldo += passo[1]
+    return [saldo]
+```
+```python solucao
+def finais(a, b, saldo):
+    achados = set()
+    def seguir(filas, notas, saldo):
+        if not any(filas):
+            achados.add(saldo)
+            return
+        for i in (0, 1):
+            if not filas[i]:
+                continue
+            (passo, *arg), resto = filas[i][0], filas[i][1:]
+            novas, novo = list(notas), saldo
+            if passo == "ler":
+                novas[i] = saldo
+            elif passo == "gravar":
+                novo = notas[i] + arg[0]
+            elif passo == "somar":
+                novo = saldo + arg[0]
+            elif notas[i] < arg[0]:
+                resto = []
+            outras = list(filas)
+            outras[i] = resto
+            seguir(outras, novas, novo)
+    seguir([a, b], [None, None], saldo)
+    return sorted(achados)
+```
+```python testes
+soma = [("somar", 10)]
+le = [("ler",), ("gravar", 10)]
+saca = lambda n: [("ler",), ("exigir", n), ("somar", -n)]
+finais(soma, soma, 0) → [20]
+finais(le, le, 0) → [10, 20]
+finais(le, [("somar", 5)], 0) → [10, 15]
+finais(saca(60), saca(60), 100) → [-20, 40]
+finais(saca(60), saca(30), 100) → [10]
+finais(saca(60), saca(60), 50) → [50]
+finais(saca(60), soma, 55) → [5, 65]
+finais([], soma, 1) → [11]
+finais([], [], 7) → [7]
+```
+- Em cada momento, ou a primeira operação dá o próximo passo, ou a segunda. Tente os dois caminhos, com recursão.
+- Passe adiante **cópias** do estado: o que falta de cada uma, as duas anotações e o saldo. Alterar a mesma lista mistura os caminhos.
+- Quando a exigência falha, esvazie o que falta daquela operação.
+
+## [na-data] O valor que valia, e o que se sabia
+médio · Código do dia a dia · arquitetura-14
+
+Cada fato é `(vale_de, registrado, valor)`, com datas em texto, como `"2026-03-01"`. Um fato vale até começar o próximo. Para a mesma `vale_de`, o registrado por último corrige os anteriores.
+
+Escreva `valor_em(fatos, vale_em, sabido_em)`: o valor para o dia `vale_em`, usando só o que estava registrado até `sabido_em`, inclusive. Devolva `None` se nada valia.
+
+Escreva também `diferencas(fatos, usados, hoje)`. `usados` é uma lista de `(dia, sabido_em)`, de documentos já emitidos. Devolva, na ordem, `(dia, diferenca)` para cada documento cujo valor mudaria com o que se sabe `hoje`: positiva se faltou cobrar.
+
+Os fatos podem vir fora de ordem. Dentro de `usados`, sempre havia um valor.
+
+```python inicio
+def valor_em(fatos, vale_em, sabido_em):
+    return fatos[-1][2]
+
+def diferencas(fatos, usados, hoje):
+    return []
+```
+```python solucao
+def valor_em(fatos, vale_em, sabido_em):
+    validos = [f for f in fatos if f[0] <= vale_em and f[1] <= sabido_em]
+    return max(validos, key=lambda f: (f[0], f[1]))[2] if validos else None
+
+def diferencas(fatos, usados, hoje):
+    pares = [(dia, valor_em(fatos, dia, hoje) - valor_em(fatos, dia, sabido)) for dia, sabido in usados]
+    return [(dia, d) for dia, d in pares if d]
+```
+```python testes
+F = [("2026-03-01", "2026-04-02", 108), ("2026-01-01", "2025-12-20", 100), ("2026-03-01", "2026-03-09", 110)]
+valor_em(F, "2026-03-05", "2026-03-05") → 100
+valor_em(F, "2026-03-05", "2026-03-09") → 110
+valor_em(F, "2026-03-05", "2026-12-31") → 108
+valor_em(F, "2026-02-28", "2026-12-31") → 100
+valor_em(F, "2025-12-31", "2026-12-31") → None
+valor_em(F, "2026-03-05", "2025-01-01") → None
+diferencas(F, [("2026-02-10", "2026-02-10"), ("2026-03-05", "2026-03-05"), ("2026-03-20", "2026-03-20")], "2026-12-31") → [("2026-03-05", 8), ("2026-03-20", -2)]
+diferencas(F, [("2026-03-05", "2026-05-01")], "2026-12-31") → []
+valor_em([("2026-01-01", "2026-02-01", 5), ("2026-01-10", "2026-01-05", 7)], "2026-01-15", "2026-03-01") → 7
+```
+- São dois filtros: a vigência já começou **e** o registro já existia.
+- Entre os que sobram, vence a vigência mais recente. O registro só desempata.
+- Datas em texto no formato ano, mês e dia podem ser comparadas diretamente.
+
+## [vigencias] Dias sem preço, dias com dois
+difícil · SQL · arquitetura-14
+
+A tabela `tarifas` tem `rota`, `vale_de`, `vale_ate` e `centavos`. O início conta e o fim **não** conta; `vale_ate` nulo quer dizer que ainda vale.
+
+Em cada rota, compare cada tarifa com a **seguinte**, na ordem de `vale_de`. Mostre as que não se encaixam, com as colunas:
+
+- `rota`;
+- `problema`: `buraco`, se há dias sem tarifa entre as duas, ou `sobreposição`, se há dias com duas;
+- `de`: o primeiro dia do problema;
+- `ate`: o início da seguinte, no caso de buraco. Na sobreposição, o menor dos dois fins, ou nulo se nenhuma das duas termina.
+
+Nenhuma rota tem duas tarifas com o mesmo início. Ordene por `rota` e `de`.
+
+```sql inicio
+SELECT rota, 'buraco' AS problema, vale_ate AS de, vale_ate AS ate
+FROM tarifas
+WHERE vale_ate IS NOT NULL;
+```
+```sql solucao
+WITH pares AS (
+  SELECT rota, vale_ate,
+         lead(vale_de)  OVER w AS prox_de,
+         lead(vale_ate) OVER w AS prox_ate
+  FROM tarifas
+  WINDOW w AS (PARTITION BY rota ORDER BY vale_de)
+)
+SELECT rota,
+       CASE WHEN vale_ate < prox_de THEN 'buraco' ELSE 'sobreposição' END AS problema,
+       CASE WHEN vale_ate < prox_de THEN vale_ate ELSE prox_de END AS de,
+       CASE WHEN vale_ate < prox_de THEN prox_de ELSE least(vale_ate, prox_ate) END AS ate
+FROM pares
+WHERE prox_de IS NOT NULL AND vale_ate IS DISTINCT FROM prox_de
+ORDER BY rota, de;
+```
+```sql testes
+INSERT INTO tarifas VALUES
+  ('SP-BA', '2026-01-01', NULL, 900), ('SP-BA', '2026-05-01', NULL, 950),
+  ('SP-CE', '2026-01-01', '2026-12-01', 700), ('SP-CE', '2026-02-01', '2026-03-01', 650);
+DELETE FROM tarifas WHERE rota = 'SP-RJ';
+```
+- `lead(coluna) OVER (PARTITION BY rota ORDER BY vale_de)` traz o valor da linha seguinte da mesma rota.
+- O encaixe perfeito é o fim de uma ser igual ao início da outra. Um fim nulo não é igual a nada: use `IS DISTINCT FROM`.
+- `least` ignora os nulos, que é justamente o que o fim da sobreposição pede.
+
+## [processo-completo] O fluxo tem saída?
+médio · Sistemas · arquitetura-15
+
+`transicoes` é um dicionário `{(estado, evento): proximo}`. Escreva `revisar(transicoes, inicio, finais)`, que devolve um dicionário com três listas, cada uma em ordem alfabética:
+
+- `"inalcançáveis"`: estados citados a que não se chega partindo do início;
+- `"presos"`: estados alcançáveis de onde **nenhum** final pode ser atingido;
+- `"finais com saída"`: estados finais que têm alguma transição partindo deles.
+
+Um estado é citado se aparece nas transições, nos finais ou se é o início.
+
+```python inicio
+def revisar(transicoes, inicio, finais):
+    return {"inalcançáveis": [], "presos": [], "finais com saída": []}
+```
+```python solucao
+def revisar(transicoes, inicio, finais):
+    def alcanca(origem):
+        vistos, pilha = {origem}, [origem]
+        while pilha:
+            atual = pilha.pop()
+            for (de, _), para in transicoes.items():
+                if de == atual and para not in vistos:
+                    vistos.add(para)
+                    pilha.append(para)
+        return vistos
+    finais = set(finais)
+    citados = {e for e, _ in transicoes} | set(transicoes.values()) | finais | {inicio}
+    vivos = alcanca(inicio)
+    return {
+        "inalcançáveis": sorted(citados - vivos),
+        "presos": sorted(e for e in vivos if not alcanca(e) & finais),
+        "finais com saída": sorted({e for e, _ in transicoes} & finais),
+    }
+```
+```python testes
+T = {("novo", "pagou"): "pago", ("pago", "enviou"): "fim"}
+revisar(T, "novo", ["fim"]) → {"inalcançáveis": [], "presos": [], "finais com saída": []}
+revisar({**T, ("pago", "cancelou"): "estornando"}, "novo", ["fim"]) → {"inalcançáveis": [], "presos": ["estornando"], "finais com saída": []}
+revisar({**T, ("análise", "ok"): "pago"}, "novo", ["fim"]) → {"inalcançáveis": ["análise"], "presos": [], "finais com saída": []}
+revisar({**T, ("fim", "reabriu"): "novo"}, "novo", ["fim"]) → {"inalcançáveis": [], "presos": [], "finais com saída": ["fim"]}
+revisar({("a", "x"): "b", ("b", "x"): "a"}, "a", ["fim"]) → {"inalcançáveis": ["fim"], "presos": ["a", "b"], "finais com saída": []}
+revisar({**T, ("novo", "travou"): "e1", ("e1", "x"): "e2", ("e2", "x"): "e1"}, "novo", ["fim"]) → {"inalcançáveis": [], "presos": ["e1", "e2"], "finais com saída": []}
+revisar({}, "só", ["só"]) → {"inalcançáveis": [], "presos": [], "finais com saída": []}
+```
+- Escreva uma função que devolve todos os estados alcançáveis a partir de um. Ela resolve as duas primeiras listas.
+- "Preso" não é só quem não tem saída: dois estados que apontam um para o outro também prendem.
+- Um estado final alcança a si mesmo, e por isso nunca está preso.
+
+## [melhor-corte] Dividir em dois, gastando pouco
+difícil · Algoritmos · arquitetura-16
+
+`relacoes` é um dicionário `{(a, b): custo}`: quanto custa separar os módulos `a` e `b`. `pessoas` diz quantas cuidam de cada módulo.
+
+Escreva `cortar(pessoas, relacoes, maximo)`, que divide **todos** os módulos em dois grupos, nenhum vazio, com no máximo `maximo` pessoas em cada um, pelo menor custo total.
+
+Devolva `(custo, grupo)`, em que `grupo` é a lista, em ordem alfabética, do grupo que contém o **primeiro** módulo em ordem alfabética. Em empate de custo, prefira o menor `grupo` na comparação de listas do Python. Devolva `None` se não houver divisão possível. Há no máximo 14 módulos.
+
+```python inicio
+def cortar(pessoas, relacoes, maximo):
+    primeiro = min(pessoas)
+    return (0, [primeiro])
+```
+```python solucao
+def cortar(pessoas, relacoes, maximo):
+    nomes = sorted(pessoas)
+    total, melhor = sum(pessoas.values()), None
+    for escolha in range(2 ** (len(nomes) - 1) - 1):          # a última deixaria o outro grupo vazio
+        grupo = [nomes[0]] + [n for i, n in enumerate(nomes[1:]) if escolha >> i & 1]
+        dentro = sum(pessoas[n] for n in grupo)
+        if dentro > maximo or total - dentro > maximo:
+            continue
+        custo = sum(c for (a, b), c in relacoes.items() if (a in grupo) != (b in grupo))
+        if melhor is None or (custo, grupo) < melhor:
+            melhor = (custo, grupo)
+    return melhor
+```
+```python testes
+cortar({"a": 3, "b": 3}, {("a", "b"): 7}, 5) → (7, ["a"])
+cortar({"a": 3, "b": 3, "c": 3}, {("a", "b"): 9, ("b", "c"): 1}, 6) → (1, ["a", "b"])
+cortar({"a": 3, "b": 3, "c": 3}, {("a", "b"): 9, ("b", "c"): 1}, 5) → None
+cortar({"a": 1, "b": 1, "c": 1, "d": 1}, {("a", "b"): 5, ("c", "d"): 5, ("b", "c"): 2, ("a", "d"): 1}, 3) → (3, ["a", "b"])
+cortar({"a": 1, "b": 1, "c": 1}, {}, 9) → (0, ["a"])
+cortar({"só": 2}, {}, 9) → None
+cortar({"a": 4, "b": 2, "c": 2, "d": 2}, {("a", "b"): 1, ("a", "c"): 8, ("a", "d"): 1, ("b", "d"): 3}, 6) → (2, ["a", "c"])
+cortar({chr(97 + i): 1 for i in range(14)}, {(chr(97 + i), chr(98 + i)): 2 if i == 6 else 5 for i in range(13)}, 10) → (2, ["a", "b", "c", "d", "e", "f", "g"])
+```
+- Fixe o primeiro módulo em um dos lados. Cada um dos outros vai para um lado ou para o outro: são `2 ** (n - 1)` escolhas.
+- Uma delas deixa o segundo grupo vazio. Não a considere.
+- Comparar as tuplas `(custo, grupo)` já resolve o desempate.
+
+## [excecao-vencida] A lista que não pode crescer
+fácil · Código do dia a dia · arquitetura-17
+
+Uma verificação automática encontra `violacoes`, uma lista de textos. `excecoes` é um dicionário `{violacao: data_de_fim}`, com datas como `"2026-12-31"`. A exceção ainda vale no próprio dia do fim.
+
+Escreva `conferir(violacoes, excecoes, hoje)`, que devolve `(passa, avisos)`:
+
+- `passa` é `False` se houver alguma violação **sem** exceção. Exceção vencida não reprova.
+- `avisos` é uma lista de textos em ordem alfabética: `"nova: X"`, para violação sem exceção; `"vencida: X"`, para violação com exceção vencida; e `"remover: X"`, para exceção cuja violação já não existe.
+
+Uma violação pode aparecer repetida; avise uma vez só.
+
+```python inicio
+def conferir(violacoes, excecoes, hoje):
+    return (not violacoes, violacoes)
+```
+```python solucao
+def conferir(violacoes, excecoes, hoje):
+    achadas = set(violacoes)
+    novas = achadas - excecoes.keys()
+    avisos = [f"nova: {v}" for v in novas]
+    avisos += [f"vencida: {v}" for v in achadas & excecoes.keys() if excecoes[v] < hoje]
+    avisos += [f"remover: {v}" for v in excecoes.keys() - achadas]
+    return (not novas, sorted(avisos))
+```
+```python testes
+conferir([], {}, "2026-12-31") → (True, [])
+conferir(["a lê b"], {}, "2026-12-31") → (False, ["nova: a lê b"])
+conferir(["a lê b"], {"a lê b": "2026-12-31"}, "2026-12-31") → (True, [])
+conferir(["a lê b"], {"a lê b": "2026-12-30"}, "2026-12-31") → (True, ["vencida: a lê b"])
+conferir([], {"a lê b": "2027-01-01"}, "2026-12-31") → (True, ["remover: a lê b"])
+conferir(["x", "y", "x"], {"y": "2020-01-01", "z": "2020-01-01"}, "2026-12-31") → (False, ["nova: x", "remover: z", "vencida: y"])
+```
+- Conjuntos resolvem quase tudo: `-` dá a diferença, e `&`, o que há em comum.
+- As chaves de um dicionário já se comportam como um conjunto: `excecoes.keys()`.
+
+## [quantas-maquinas] A conta que aguenta o dia ruim
+médio · Sistemas · system-design-13
+
+Escreva `planejar(pico, por_maquina, uso, zonas, crescimento, meses)`, com o total de máquinas necessárias daqui a `meses` meses.
+
+- `pico` são os pedidos por segundo de hoje, e crescem `crescimento` por cento **ao mês**, acumulando.
+- Cada máquina atende `por_maquina` pedidos por segundo, mas só pode ser usada até `uso` por cento.
+- As máquinas ficam divididas **por igual** entre as zonas, e o pico precisa ser atendido com uma zona inteira fora. Com uma zona só, não há essa proteção.
+
+As porcentagens são números inteiros. O resultado precisa ser exato, inclusive quando a conta dá um número redondo.
+
+```python inicio
+from math import ceil
+
+def planejar(pico, por_maquina, uso, zonas, crescimento, meses):
+    return ceil(pico / por_maquina)
+```
+```python solucao
+from fractions import Fraction
+from math import ceil
+
+def planejar(pico, por_maquina, uso, zonas, crescimento, meses):
+    demanda = pico * (1 + Fraction(crescimento, 100)) ** meses
+    necessarias = ceil(demanda / (por_maquina * Fraction(uso, 100)))
+    if zonas == 1:
+        return necessarias
+    return ceil(Fraction(necessarias, zonas - 1)) * zonas
+```
+```python testes
+planejar(24000, 800, 65, 3, 0, 0) → 72
+planejar(24000, 800, 65, 2, 0, 0) → 94
+planejar(1000, 100, 100, 1, 0, 0) → 10
+planejar(1000, 100, 50, 1, 0, 0) → 20
+planejar(1000, 100, 70, 3, 0, 0) → 24
+planejar(1000, 100, 100, 1, 10, 1) → 11
+planejar(1000, 100, 100, 1, 10, 2) → 13
+planejar(1000, 1100, 100, 3, 10, 1) → 3
+planejar(700, 10, 70, 1, 0, 0) → 100
+planejar(5000, 250, 60, 4, 5, 12) → 80
+```
+- São três contas em sequência: o pico futuro, as máquinas para ele, e a repartição pelas zonas que sobram.
+- Arredonde para cima **por zona** e só depois multiplique pelo número de zonas.
+- `1000 * 1.1` dá `1100.0000000000002`, e o arredondamento para cima acrescenta uma máquina. `Fraction` faz a conta exata.
+
+## [mover-pouco] Aliviar a máquina cheia
+difícil · Algoritmos · system-design-14
+
+`onde` diz em que máquina está cada cliente, e `peso`, quanto ele ocupa. As máquinas são numeradas de 0 a `maquinas - 1`, e nenhuma pode passar de `maximo`.
+
+Mover um cliente é arriscado. Escreva `mover(onde, peso, maquinas, maximo)`, com o **menor número** de clientes que precisam mudar de máquina para que todas fiquem dentro do limite. Devolva `None` se não houver arranjo possível.
+
+Há no máximo 12 clientes e 4 máquinas.
+
+```python inicio
+def mover(onde, peso, maquinas, maximo):
+    return 0
+```
+```python solucao
+def mover(onde, peso, maquinas, maximo):
+    clientes = sorted(onde, key=lambda c: -peso[c])          # os maiores primeiro: falha mais cedo
+    melhor = [None]
+
+    def tentar(i, cargas, mudancas):
+        if melhor[0] is not None and mudancas >= melhor[0]:
+            return
+        if i == len(clientes):
+            melhor[0] = mudancas
+            return
+        c = clientes[i]
+        destinos = [onde[c]] + [m for m in range(maquinas) if m != onde[c]]
+        for m in destinos:
+            if cargas[m] + peso[c] <= maximo:
+                novas = cargas[:m] + (cargas[m] + peso[c],) + cargas[m + 1:]
+                tentar(i + 1, novas, mudancas + (m != onde[c]))
+
+    tentar(0, (0,) * maquinas, 0)
+    return melhor[0]
+```
+```python testes
+mover({"a": 0, "b": 0}, {"a": 5, "b": 5}, 2, 10) → 0
+mover({"a": 0, "b": 0}, {"a": 5, "b": 5}, 2, 9) → 1
+mover({"a": 0, "b": 0, "c": 1}, {"a": 6, "b": 5, "c": 5}, 2, 10) → 1
+mover({"a": 0, "b": 0, "c": 0, "d": 1}, {"a": 3, "b": 3, "c": 3, "d": 6}, 2, 9) → 0
+mover({"a": 0, "b": 0, "c": 0, "d": 1}, {"a": 4, "b": 4, "c": 4, "d": 6}, 2, 10) → 1
+mover({"a": 0, "b": 0, "c": 1, "d": 1}, {"a": 7, "b": 5, "c": 4, "d": 4}, 2, 11) → 2
+mover({"a": 0}, {"a": 11}, 3, 10) → None
+mover({"a": 0, "b": 1, "c": 1}, {"a": 6, "b": 6, "c": 6}, 2, 10) → None
+mover({}, {}, 2, 5) → 0
+mover({f"c{i}": 0 for i in range(12)}, {f"c{i}": 1 for i in range(12)}, 4, 3) → 9
+```
+- Decida um cliente por vez: ele fica onde está ou vai para uma das outras. É uma busca com recursão.
+- Pare cedo em dois casos: a máquina passaria do limite, ou já houve tantas mudanças quanto na melhor resposta.
+- Tentar primeiro "fica onde está" e começar pelos clientes mais pesados corta a maior parte do trabalho.
+
+## [janela-que-fecha] Contar sem saber se acabou
+difícil · Sistemas · system-design-15
+
+`eventos` é uma lista de `(id, momento)`, na ordem em que **chegaram**. Conte por janelas de `tamanho` segundos: a janela que começa em `j` vai de `j` até antes de `j + tamanho`, e todo início é múltiplo de `tamanho`.
+
+A marca d'água é o maior momento aceito até agora, menos `tolerancia`. Uma janela fecha quando o fim dela é menor ou igual à marca. Para cada evento, nesta ordem:
+
+1. id já visto: ignore por completo;
+2. `momento` mais de `futuro` segundos à frente do maior aceito até agora: rejeite. Não vale para o primeiro evento, e o id continua **não** visto;
+3. janela já fechada: conte como atrasado;
+4. senão, conte na janela, atualize a marca e feche as que venceram.
+
+Escreva `contar(eventos, tamanho, tolerancia, futuro)`, que devolve `(fechadas, atrasados)`. `fechadas` é a lista de `(inicio, total)`, na ordem de fechamento e, no mesmo instante, da mais antiga para a mais nova. Janelas sem evento não aparecem, nem as que ainda estão abertas.
+
+```python inicio
+def contar(eventos, tamanho, tolerancia, futuro):
+    totais = {}
+    for _, momento in eventos:
+        inicio = momento // tamanho * tamanho
+        totais[inicio] = totais.get(inicio, 0) + 1
+    return (sorted(totais.items()), 0)
+```
+```python solucao
+def contar(eventos, tamanho, tolerancia, futuro):
+    vistos, abertas, fechadas, atrasados, maior = set(), {}, [], 0, None
+    for id_, momento in eventos:
+        if id_ in vistos or (maior is not None and momento - maior > futuro):
+            continue
+        vistos.add(id_)
+        inicio = momento // tamanho * tamanho
+        if maior is not None and inicio + tamanho <= maior - tolerancia:
+            atrasados += 1
+            continue
+        abertas[inicio] = abertas.get(inicio, 0) + 1
+        maior = momento if maior is None else max(maior, momento)
+        for j in sorted(j for j in abertas if j + tamanho <= maior - tolerancia):
+            fechadas.append((j, abertas.pop(j)))
+    return (fechadas, atrasados)
+```
+```python testes
+contar([("a", 5), ("b", 40), ("c", 70)], 60, 0, 999) → ([(0, 2)], 0)
+contar([("a", 5), ("b", 40), ("c", 70)], 60, 60, 999) → ([], 0)
+contar([("a", 5), ("c", 70), ("d", 55), ("e", 185), ("f", 20)], 60, 60, 999) → ([(0, 2), (60, 1)], 1)
+contar([("a", 5), ("a", 5), ("a", 5), ("b", 60)], 60, 0, 999) → ([(0, 1)], 0)
+contar([("a", 5), ("x", 90000), ("b", 40), ("c", 60)], 60, 0, 300) → ([(0, 2)], 0)
+contar([("a", 0), ("x", 500), ("b", 250), ("x", 500), ("c", 600)], 100, 0, 300) → ([(0, 1), (200, 1), (500, 1)], 0)
+contar([("a", 10), ("b", 119), ("c", 120)], 60, 60, 999) → ([(0, 1)], 0)
+contar([("a", 9999), ("b", 5)], 60, 0, 10) → ([], 1)
+contar([], 60, 0, 10) → ([], 0)
+```
+- Guarde o maior momento aceito, e não a marca. A marca é só ele menos a tolerância.
+- A ordem dos quatro passos importa. Um evento rejeitado por estar no futuro pode chegar de novo mais tarde e valer.
+- Feche as janelas em ordem crescente, logo depois de atualizar o maior momento.
+
+## [despacho] Quem leva cada pedido
+difícil · Algoritmos · system-design-16
+
+`minutos[p][e]` é o tempo do entregador `e` para o pedido `p`, ou `None` se ele não pode fazer aquele. Cada pedido vai para um entregador diferente. Pode sobrar entregador, mas nenhum pedido pode ficar sem.
+
+Escreva `despachar(minutos, teto)`, que devolve `(total, escolhas)`, com a menor soma possível em que nenhum pedido passe de `teto` minutos. `escolhas[p]` é o entregador do pedido `p`. Entre soluções de mesmo total, devolva a menor lista na comparação do Python. Devolva `None` se não houver solução.
+
+Há até 9 pedidos e 11 entregadores: testar todas as filas possíveis passa de 19 milhões.
+
+```python inicio
+def despachar(minutos, teto):
+    escolhas = []
+    for tempos in minutos:
+        livres = [e for e in range(len(tempos)) if e not in escolhas]
+        escolhas.append(min(livres, key=lambda e: tempos[e]))
+    return (sum(minutos[p][e] for p, e in enumerate(escolhas)), escolhas)
+```
+```python solucao
+from functools import lru_cache
+
+def despachar(minutos, teto):
+    @lru_cache(maxsize=None)
+    def melhor(p, ocupados):
+        """O melhor (total, escolhas) para os pedidos de p em diante."""
+        if p == len(minutos):
+            return (0, ())
+        opcoes = []
+        for e, tempo in enumerate(minutos[p]):
+            if tempo is None or tempo > teto or ocupados >> e & 1:
+                continue
+            resto = melhor(p + 1, ocupados | 1 << e)
+            if resto is not None:
+                opcoes.append((tempo + resto[0], (e, *resto[1])))
+        return min(opcoes, default=None)
+    achado = melhor(0, 0)
+    return None if achado is None else (achado[0], list(achado[1]))
+```
+```python testes
+despachar([[4, 5], [5, 14]], 99) → (10, [1, 0])
+despachar([[4, 5], [5, 14]], 4) → None
+despachar([[1, 9], [9, 20]], 99) → (18, [1, 0])
+despachar([[1, 9], [2, 11]], 99) → (11, [1, 0])
+despachar([[1, 10], [2, 11]], 10) → (12, [1, 0])
+despachar([[3, 3, 3], [3, 3, 3]], 5) → (6, [0, 1])
+despachar([[None, 7]], 9) → (7, [1])
+despachar([[None, 7], [None, 3]], 9) → None
+despachar([[1], [1]], 9) → None
+despachar([], 9) → (0, [])
+despachar([[(p * 7 + e * 5) % 11 + 1 for e in range(11)] for p in range(9)], 99) → (9, [0, 3, 6, 9, 1, 4, 7, 10, 2])
+```
+- Para os pedidos que faltam, só importa **quais** entregadores estão ocupados, e não quem levou o quê. São no máximo 2.048 conjuntos.
+- Represente os ocupados por um número: o bit `e` ligado quer dizer ocupado. Assim o conjunto serve de chave para `lru_cache`.
+- Devolver `(total, escolhas)` como tupla faz o `min` resolver o desempate.
+
+## [disparos-perdidos] O agendador ficou fora do ar
+médio · Sistemas · system-design-17
+
+Um agendamento começa no minuto `inicio` e se repete a cada `cada` minutos. `ultimo` é o horário **previsto** do último disparo feito, ou `None` se nunca disparou. O sistema acabou de voltar, no minuto `agora`.
+
+Escreva `ao_voltar(inicio, cada, ultimo, agora, politica, atraso=30)`, que devolve `(disparar, proximo)`:
+
+- `disparar` é a lista dos horários previstos a disparar já, em ordem. Um horário está pendente se é maior que `ultimo` e menor ou igual a `agora`;
+- com a política `"todas"`, são todos os pendentes; com `"ultima"`, só o mais recente; com `"nenhuma"`, lista vazia;
+- na política `"ultima"`, se o mais recente estiver atrasado **mais** de `atraso` minutos, ele também é descartado;
+- `proximo` é o primeiro horário previsto **depois** de `agora`.
+
+```python inicio
+def ao_voltar(inicio, cada, ultimo, agora, politica, atraso=30):
+    return ([agora], agora + cada)
+```
+```python solucao
+def ao_voltar(inicio, cada, ultimo, agora, politica, atraso=30):
+    proximo = inicio if agora < inicio else inicio + ((agora - inicio) // cada + 1) * cada
+    primeiro = inicio if ultimo is None else ultimo + cada
+    if politica == "todas":
+        return (list(range(primeiro, agora + 1, cada)), proximo)
+    recente = proximo - cada
+    if politica == "ultima" and primeiro <= recente and agora - recente <= atraso:
+        return ([recente], proximo)
+    return ([], proximo)
+```
+```python testes
+ao_voltar(0, 60, 60, 250, "todas") → ([120, 180, 240], 300)
+ao_voltar(0, 60, 60, 250, "ultima") → ([240], 300)
+ao_voltar(0, 60, 60, 250, "nenhuma") → ([], 300)
+ao_voltar(0, 60, 60, 275, "ultima") → ([], 300)
+ao_voltar(0, 60, 60, 270, "ultima") → ([240], 300)
+ao_voltar(0, 60, 240, 250, "ultima") → ([], 300)
+ao_voltar(0, 60, 240, 250, "todas") → ([], 300)
+ao_voltar(10, 60, None, 5, "todas") → ([], 10)
+ao_voltar(10, 60, None, 5, "ultima") → ([], 10)
+ao_voltar(10, 60, None, 10, "ultima") → ([10], 70)
+ao_voltar(0, 60, None, 120, "todas") → ([0, 60, 120], 180)
+ao_voltar(0, 1, None, 10**12, "ultima") → ([10**12], 10**12 + 1)
+```
+- Os horários são sempre `inicio + n * cada`. Nunca some `cada` a partir de `agora`: o agendamento sairia do lugar.
+- Com a divisão inteira, você acha o próximo sem percorrer um por um. O último teste exige isso.
+- O mais recente é o próximo menos `cada`. Falta conferir se ele existe e se já foi disparado.
+
+## [abrir-aos-poucos] Quanto deixar entrar
+médio · Sistemas · system-design-18
+
+Depois de uma queda, o cache está vazio, e o banco aguenta `banco` consultas por segundo. A cada segundo, você sabe a taxa de acerto do cache, em porcentagem inteira, e decide quantos pedidos admitir.
+
+Escreva `admitir(pedidos, banco, acertos)`, com a lista de quantos entram em cada segundo. `pedidos` é quantos chegam por segundo, e `acertos` traz a taxa de cada segundo. Três limites valem ao mesmo tempo:
+
+- os que não estão no cache não podem passar de `banco`. Com acerto de 90%, só um em cada dez vai ao banco;
+- a entrada pode, no máximo, **dobrar** de um segundo para o outro. No primeiro, no máximo `banco`;
+- não entram mais do que chegam.
+
+Use só números inteiros e arredonde para baixo. A redução é imediata.
+
+```python inicio
+def admitir(pedidos, banco, acertos):
+    return [pedidos for _ in acertos]
+```
+```python solucao
+def admitir(pedidos, banco, acertos):
+    entradas, teto = [], banco
+    for acerto in acertos:
+        cabem = pedidos if acerto == 100 else banco * 100 // (100 - acerto)
+        entradas.append(min(pedidos, cabem, teto))
+        teto = 2 * entradas[-1]
+    return entradas
+```
+```python testes
+admitir(20000, 2500, [0]) → [2500]
+admitir(20000, 2500, [0, 50, 80, 90]) → [2500, 5000, 10000, 20000]
+admitir(20000, 2500, [0, 90, 90, 90]) → [2500, 5000, 10000, 20000]
+admitir(20000, 2500, [90, 90, 0, 90, 90]) → [2500, 5000, 2500, 5000, 10000]
+admitir(20000, 2500, [97, 97, 97, 97, 97]) → [2500, 5000, 10000, 20000, 20000]
+admitir(1000, 2500, [0, 0]) → [1000, 1000]
+admitir(20000, 2500, [100, 100, 100, 100]) → [2500, 5000, 10000, 20000]
+admitir(100, 7, [30, 30, 30]) → [7, 10, 10]
+admitir(20000, 2500, []) → []
+```
+- Se entram `n` pedidos, vão ao banco `n * (100 - acerto) / 100`. Isole `n`.
+- Com 100% de acerto, a divisão seria por zero. O banco não limita nada nesse caso.
+- Guarde o valor admitido no segundo anterior: o teto do próximo é o dobro **dele**, e não do que chegou.

@@ -113,6 +113,11 @@ describe("conteúdo real", () => {
     expect([s.revisao, s.aulas.length]).toEqual([4, 17]);
     const ia = trilhas.find((t) => t.id === "ia")!;
     expect([ia.revisao, ia.aulas.length]).toEqual([3, 18]);
+    const arq = trilhas.find((t) => t.id === "arquitetura")!;
+    expect([arq.revisao, arq.aulas.length]).toEqual([3, 18]);
+    const sd = trilhas.find((t) => t.id === "system-design")!;
+    expect([sd.revisao, sd.aulas.length]).toEqual([3, 18]);
+    expect(trilhas.find((t) => t.id === "staff")!.aulas.length).toBe(15);
     expect(trilhas.every((t) => t.revisao < t.aulas.length)).toBe(true);
   });
 

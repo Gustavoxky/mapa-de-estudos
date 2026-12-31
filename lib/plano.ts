@@ -34,7 +34,7 @@ export const plano: Etapa[] = [
   {
     quando: "Mês 10",
     titulo: "Estratégia",
-    texto: "Aulas 2, 3 e 6 de Staff e principal. Entregue: estratégia do problema do ano aprovada por quem pode vetar.",
+    texto: "Aulas 2, 3 e 6 de Staff e principal, e os casos, da 10 em diante, um por semana. Entregue: estratégia do problema do ano aprovada por quem pode vetar.",
   },
   {
     quando: "Meses 11 e 12",

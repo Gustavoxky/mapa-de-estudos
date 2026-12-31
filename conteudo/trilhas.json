@@ -2,7 +2,7 @@
  {
   "id": "staff",
   "nome": "Staff e principal",
-  "projeto": "Escolha um problema real que atravesse pelo menos dois times. Leve do diagnóstico à estratégia, à decisão e ao resultado medido."
+  "projeto": "Escolha um problema real que atravesse pelo menos dois times. Leve do diagnóstico à estratégia, à decisão e ao resultado medido. No começo, escreva a história do fracasso dele e o que faria você parar; os casos, da aula 10 em diante, mostram como."
  },
  {
   "id": "especialista",
@@ -23,12 +23,14 @@
  {
   "id": "arquitetura",
   "nome": "Arquitetura de software",
-  "projeto": "Faça com um sistema real o que o caso da clínica faz: meça dependências, ciclos e o que muda junto; escolha três qualidades; desenhe os dois primeiros níveis do C4; escreva três registros de decisão e um plano com uma melhoria visível no primeiro mês. Depois compare com o caso resolvido, no fim da trilha."
+  "revisao": 3,
+  "projeto": "Faça com um sistema real o que o caso da clínica faz: meça dependências, ciclos e o que muda junto; escolha três qualidades; desenhe os dois primeiros níveis do C4; escreva três registros de decisão e um plano com uma melhoria visível no primeiro mês. Depois compare com o caso da clínica. No nível avançado, liste os invariantes do sistema, diga qual módulo garante cada um e desenhe a tabela de transições do processo que mais gera chamados."
  },
  {
   "id": "system-design",
   "nome": "System design",
-  "projeto": "Projete um sistema por semana em 45 minutos, no papel, e só depois abra o projeto resolvido: são sete, da linha do tempo aos ingressos. Compare as decisões, não os desenhos. No fim, construa um deles em pequeno: o laboratório 8, em Laboratórios de especialista."
+  "revisao": 3,
+  "projeto": "Projete um sistema por semana em 45 minutos, no papel, e só depois abra o projeto resolvido: são dez, da linha do tempo ao agendador de tarefas. Compare as decisões, não os desenhos. No fim, construa um deles em pequeno: o laboratório 8, em Laboratórios de especialista. No nível avançado, pegue um sistema seu e responda com números: ele aguenta uma zona fora, e volta sozinho com o cache vazio?"
  },
  {
   "id": "solucoes",
