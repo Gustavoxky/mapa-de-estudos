@@ -2668,3 +2668,331 @@ admitir(20000, 2500, []) → []
 - Se entram `n` pedidos, vão ao banco `n * (100 - acerto) / 100`. Isole `n`.
 - Com 100% de acerto, a divisão seria por zero. O banco não limita nada nesse caso.
 - Guarde o valor admitido no segundo anterior: o teto do próximo é o dobro **dele**, e não do que chegou.
+
+## [fila-da-revisao] Onde a produção para
+fácil · Sistemas · futuro-15
+
+Uma mudança passa por etapas em sequência, como escrever, revisar e publicar. Cada etapa tem uma capacidade por semana, e cada uma devolve ao início uma parte do que recebe, em porcentagem inteira.
+
+Escreva `gargalo(etapas)`, que recebe uma lista de `(nome, capacidade, devolve)` e devolve `(nome, entregas)`: a etapa que limita o sistema e quantas mudanças ele termina por semana, arredondadas para baixo.
+
+O que é devolvido refaz todo o caminho e ocupa capacidade de novo. Para entregar uma mudança, cada etapa recebe mais de uma: a última recebe `100 / (100 - devolve)`, e as anteriores recebem ainda mais, porque também abastecem o que será devolvido depois. Em caso de empate, vale a primeira etapa. `devolve` é sempre menor que 100.
+
+```python inicio
+def gargalo(etapas):
+    nome, capacidade, _ = min(etapas, key=lambda e: e[1])
+    return (nome, capacidade)
+```
+```python solucao
+from fractions import Fraction
+
+def gargalo(etapas):
+    por_entrega, melhor = Fraction(1), None
+    for nome, capacidade, devolve in reversed(etapas):
+        por_entrega *= Fraction(100, 100 - devolve)
+        entregas = capacidade / por_entrega
+        if melhor is None or entregas <= melhor[1]:
+            melhor = (nome, entregas)
+    return (melhor[0], int(melhor[1]))
+```
+```python testes
+gargalo([("escrever", 60, 0), ("revisar", 40, 0), ("publicar", 100, 0)]) → ("revisar", 40)
+gargalo([("escrever", 120, 0), ("revisar", 40, 0), ("publicar", 100, 0)]) → ("revisar", 40)
+gargalo([("escrever", 50, 0), ("revisar", 50, 0)]) → ("escrever", 50)
+gargalo([("escrever", 50, 0), ("revisar", 60, 50)]) → ("escrever", 25)
+gargalo([("escrever", 100, 0), ("revisar", 60, 50)]) → ("revisar", 30)
+gargalo([("escrever", 100, 0), ("revisar", 90, 10), ("publicar", 85, 20)]) → ("revisar", 64)
+gargalo([("escrever", 10, 90)]) → ("escrever", 1)
+gargalo([("a", 49, 0), ("b", 49, 51)]) → ("a", 24)
+```
+- Pense de trás para a frente: quantas mudanças precisam **entrar** na última etapa para que uma saia?
+- Se a última devolve metade, entram duas para sair uma. A etapa anterior precisa produzir essas duas.
+- Divida a capacidade de cada etapa pelo que ela recebe por entrega. A menor razão é o limite. `Fraction` evita erros de arredondamento.
+
+## [corrente-de-atores] Quem agiu em nome de quem
+médio · Segurança · futuro-16
+
+Um serviço recebe um token já verificado, como dicionário, e decide se atende. Escreva `autorizar(token, servico, acao, agora, politica)`, que devolve `(permitido, registro)`.
+
+Permita só se **tudo** isto for verdade:
+
+- `token["aud"]` é o próprio `servico`;
+- `agora` é menor que `token["exp"]`;
+- `acao` está em `token["scope"]`;
+- se houver `act`, o ator **atual**, o mais externo, pode fazer a ação: `acao` está em `politica.get(ator, set())`. Atores anteriores não influenciam.
+
+`registro` é um texto com a corrente, do ator atual até a pessoa, separada por `" < "`. Sem `act`, é só o `sub`. Ele sai igual quando o acesso é negado.
+
+```python inicio
+def autorizar(token, servico, acao, agora, politica):
+    return (acao in token["scope"], token["sub"])
+```
+```python solucao
+def autorizar(token, servico, acao, agora, politica):
+    atores, atual = [], token.get("act")
+    while atual:
+        atores.append(atual["sub"])
+        atual = atual.get("act")
+    permitido = (token["aud"] == servico and agora < token["exp"] and acao in token["scope"]
+                 and (not atores or acao in politica.get(atores[0], set())))
+    return (permitido, " < ".join([*atores, token["sub"]]))
+```
+```python testes
+P = {"pedidos": {"ler"}, "agente": {"ler", "comprar"}}
+def T(aud="estoque", exp=100, scope=("ler", "comprar"), act=None):
+    base = {"sub": "ana", "aud": aud, "exp": exp, "scope": set(scope)}
+    return {**base, "act": act} if act else base
+autorizar(T(), "estoque", "ler", 50, P) → (True, "ana")
+autorizar(T(), "estoque", "apagar", 50, P) → (False, "ana")
+autorizar(T(aud="pedidos"), "estoque", "ler", 50, P) → (False, "ana")
+autorizar(T(), "estoque", "ler", 100, P) → (False, "ana")
+autorizar(T(act={"sub": "agente"}), "estoque", "comprar", 50, P) → (True, "agente < ana")
+autorizar(T(act={"sub": "pedidos", "act": {"sub": "agente"}}), "estoque", "comprar", 50, P) → (False, "pedidos < agente < ana")
+autorizar(T(act={"sub": "agente", "act": {"sub": "estranho"}}), "estoque", "ler", 50, P) → (True, "agente < estranho < ana")
+autorizar(T(act={"sub": "estranho"}), "estoque", "ler", 50, P) → (False, "estranho < ana")
+```
+- Percorra a corrente com um laço: cada `act` pode ter outro `act` dentro.
+- Monte o registro antes de decidir. A tentativa negada é a que mais interessa à auditoria.
+- O ator atual é o primeiro que você encontra, e não o do fundo.
+
+## [versao-em-espera] Nova demais para instalar
+médio · Segurança · futuro-17
+
+Para reduzir o risco de pacotes contaminados, a sua empresa só adota versões publicadas há pelo menos `espera` dias. Escreva `escolher(versoes, atual, hoje, espera, urgentes)`, que devolve a versão a usar.
+
+- `versoes` é uma lista de `(versao, dia, retirada)`. A versão é uma tupla, como `(2, 1, 0)`; `dia` é um número inteiro; `retirada` é verdadeiro se o registro a removeu.
+- Candidatas são as versões **maiores** que `atual`, com o mesmo primeiro número, não retiradas e com `hoje - dia >= espera`.
+- As versões no conjunto `urgentes`, aprovadas por uma pessoa, não precisam esperar. As outras regras continuam valendo.
+- Devolva a maior candidata. Sem nenhuma, devolva `atual`.
+- Se a própria `atual` foi retirada e não há candidata maior, devolva a maior versão **menor** que ela que cumpra as mesmas regras. Se também não houver, devolva `None`.
+
+```python inicio
+def escolher(versoes, atual, hoje, espera, urgentes):
+    return max(v for v, dia, retirada in versoes)
+```
+```python solucao
+def escolher(versoes, atual, hoje, espera, urgentes):
+    boas = [v for v, dia, retirada in versoes
+            if v[0] == atual[0] and not retirada and (v in urgentes or hoje - dia >= espera)]
+    maiores = [v for v in boas if v > atual]
+    if maiores:
+        return max(maiores)
+    if any(v == atual and retirada for v, _, retirada in versoes):
+        return max((v for v in boas if v < atual), default=None)
+    return atual
+```
+```python testes
+V = [((1, 0, 0), 1, False), ((1, 1, 0), 50, False), ((1, 2, 0), 98, False), ((2, 0, 0), 60, False)]
+W = [((1, 0, 0), 1, False), ((1, 1, 0), 50, True), ((1, 2, 0), 98, False)]
+escolher(V, (1, 0, 0), 100, 7, set()) → (1, 1, 0)
+escolher(V, (1, 0, 0), 105, 7, set()) → (1, 2, 0)
+escolher(V, (1, 0, 0), 100, 7, {(1, 2, 0)}) → (1, 2, 0)
+escolher(V, (1, 1, 0), 100, 7, set()) → (1, 1, 0)
+escolher(V, (1, 0, 0), 20, 7, {(2, 0, 0)}) → (1, 0, 0)
+escolher(W, (1, 0, 0), 100, 7, set()) → (1, 0, 0)
+escolher(W, (1, 1, 0), 100, 7, set()) → (1, 0, 0)
+escolher(W, (1, 1, 0), 100, 7, {(1, 2, 0)}) → (1, 2, 0)
+escolher([((1, 1, 0), 50, True)], (1, 1, 0), 100, 7, {(1, 1, 0)}) → None
+escolher([((1, 9, 0), 1, False), ((1, 10, 0), 2, False)], (1, 9, 0), 100, 7, set()) → (1, 10, 0)
+```
+- Separe em dois passos: primeiro, as versões que cumprem as regras; depois, qual delas usar.
+- Tuplas já se comparam número a número. `(1, 10, 0)` é maior que `(1, 9, 0)`, o que não acontece com texto.
+- Uma versão urgente e retirada continua fora: a aprovação dispensa só a espera.
+
+## [prazo-do-aviso] O relógio começa ao saber
+médio · Segurança · futuro-17
+
+Uma equipe acompanha os avisos que deve às autoridades. As horas são números inteiros, contados de um mesmo início. Escreva `proximo_aviso(caso, agora)`, que devolve `(etapa, prazo, situacao)`.
+
+`caso` tem `soube`, `tipo` (`"vulnerabilidade"` ou `"incidente"`), `correcao` (hora em que a correção ficou disponível, ou `None`) e `enviados`, que associa cada etapa entregue à hora do envio.
+
+As etapas, em ordem:
+
+1. `"alerta"`: até 24 horas depois de `soube`;
+2. `"notificacao"`: até 72 horas depois de `soube`;
+3. `"final"`: para vulnerabilidade, até 14 dias depois de `correcao`. Para incidente, até 30 dias depois do **envio** da notificação.
+
+Devolva a primeira etapa ainda não enviada. `situacao` é `"atrasado"` se `agora` passou do prazo, e `"no prazo"` caso contrário. Se for a etapa final de uma vulnerabilidade sem correção, devolva `("final", None, "aguarda correcao")`. Com tudo enviado, devolva `(None, None, "encerrado")`.
+
+Este é um modelo para programar; o prazo real de um caso é assunto do jurídico.
+
+```python inicio
+def proximo_aviso(caso, agora):
+    prazo = caso["soube"] + 24
+    return ("alerta", prazo, "atrasado" if agora > prazo else "no prazo")
+```
+```python solucao
+def proximo_aviso(caso, agora):
+    enviados = caso["enviados"]
+    if "alerta" not in enviados:
+        etapa, prazo = "alerta", caso["soube"] + 24
+    elif "notificacao" not in enviados:
+        etapa, prazo = "notificacao", caso["soube"] + 72
+    elif "final" not in enviados:
+        etapa = "final"
+        if caso["tipo"] == "incidente":
+            prazo = enviados["notificacao"] + 30 * 24
+        elif caso["correcao"] is None:
+            return ("final", None, "aguarda correcao")
+        else:
+            prazo = caso["correcao"] + 14 * 24
+    else:
+        return (None, None, "encerrado")
+    return (etapa, prazo, "atrasado" if agora > prazo else "no prazo")
+```
+```python testes
+def C(tipo="vulnerabilidade", correcao=None, **enviados):
+    return {"soube": 100, "tipo": tipo, "correcao": correcao, "enviados": enviados}
+proximo_aviso(C(), 110) → ("alerta", 124, "no prazo")
+proximo_aviso(C(), 124) → ("alerta", 124, "no prazo")
+proximo_aviso(C(), 125) → ("alerta", 124, "atrasado")
+proximo_aviso(C(alerta=130), 131) → ("notificacao", 172, "no prazo")
+proximo_aviso(C(alerta=110, notificacao=150), 200) → ("final", None, "aguarda correcao")
+proximo_aviso(C(correcao=0, alerta=110, notificacao=150), 400) → ("final", 336, "atrasado")
+proximo_aviso(C(correcao=300, alerta=110, notificacao=150), 400) → ("final", 636, "no prazo")
+proximo_aviso(C(tipo="incidente", alerta=110, notificacao=150), 400) → ("final", 870, "no prazo")
+proximo_aviso(C(alerta=110, notificacao=150, final=500), 900) → (None, None, "encerrado")
+```
+- Os dois primeiros prazos contam de `soube`, e não do envio anterior. Um alerta atrasado não empurra a notificação.
+- Só a etapa final depende do tipo de caso.
+- `correcao` pode ser zero. Compare com `None`, e não com "verdadeiro ou falso".
+
+## [fluxo-que-retoma] Retomar de onde parou
+difícil · Sistemas · futuro-19
+
+Escreva `executar(fluxo, diario, maximo)`, um motor de execução durável. `fluxo` é uma função que recebe `passo`, e chama `passo(nome, funcao)` para cada efeito. `diario` é uma lista de `(nome, resultado)`, que o motor completa.
+
+- Um passo já gravado devolve o resultado do diário, **sem** chamar a função.
+- Um passo novo chama a função e grava o resultado antes de devolvê-lo.
+- Em cada execução, no máximo `maximo` passos **novos** podem rodar. Ao pedir mais um, a execução é interrompida e devolve `("pausado", None)`.
+- Se o nome pedido for diferente do gravado naquela posição, devolva `("divergiu", posicao)`, sem executar nada.
+- Se o fluxo terminar sem consumir todo o diário, devolva também `("divergiu", posicao)`, com a posição do primeiro passo não consumido.
+- Se terminar bem, devolva `("pronto", resultado)`. Erros da função do passo sobem para quem chamou, sem gravar nada.
+
+O fluxo pode ter `except Exception` por dentro. Ele não pode engolir a sua interrupção.
+
+```python inicio
+def executar(fluxo, diario, maximo):
+    def passo(nome, funcao):
+        resultado = funcao()
+        diario.append((nome, resultado))
+        return resultado
+    return ("pronto", fluxo(passo))
+```
+```python solucao
+class Parada(BaseException):
+    pass
+
+def executar(fluxo, diario, maximo):
+    posicao = novos = 0
+
+    def passo(nome, funcao):
+        nonlocal posicao, novos
+        if posicao < len(diario):
+            gravado, resultado = diario[posicao]
+            if gravado != nome:
+                raise Parada("divergiu", posicao)
+        else:
+            if novos == maximo:
+                raise Parada("pausado", None)
+            resultado = funcao()
+            diario.append((nome, resultado))
+            novos += 1
+        posicao += 1
+        return resultado
+
+    try:
+        resultado = fluxo(passo)
+    except Parada as parada:
+        return parada.args
+    if posicao < len(diario):
+        return ("divergiu", posicao)
+    return ("pronto", resultado)
+```
+```python testes
+feitos = []
+def faz(nome, valor):
+    def f():
+        feitos.append(nome)
+        return valor
+    return f
+def soma(passo):
+    a = passo("a", faz("a", 2))
+    b = passo("b", faz("b", a * 10))
+    return passo("c", faz("c", a + b))
+def teimoso(passo):
+    for n in range(3):
+        try:
+            passo(f"t{n}", lambda: n)
+        except Exception:
+            pass
+    return "fim"
+def falha(passo):
+    try:
+        passo("x", lambda: 1 / 0)
+    except ZeroDivisionError:
+        return passo("plano b", lambda: "b")
+def rodadas(fluxo, maximo, vezes):
+    feitos.clear()
+    d = []
+    return [executar(fluxo, d, maximo) for _ in range(vezes)], d, list(feitos)
+executar(soma, [], 10) → ("pronto", 22)
+rodadas(soma, 1, 3) → ([("pausado", None), ("pausado", None), ("pronto", 22)], [("a", 2), ("b", 20), ("c", 22)], ["a", "b", "c"])
+rodadas(soma, 5, 2)[2] → ["a", "b", "c"]
+executar(soma, [("a", 5)], 10) → ("pronto", 55)
+executar(soma, [("a", 2), ("z", 1)], 10) → ("divergiu", 1)
+executar(soma, [("a", 2), ("b", 20), ("c", 22), ("d", 0)], 10) → ("divergiu", 3)
+executar(soma, [("a", 2), ("b", 20), ("c", 22)], 0) → ("pronto", 22)
+rodadas(teimoso, 2, 2)[0] → [("pausado", None), ("pronto", "fim")]
+rodadas(falha, 5, 1)[:2] → ([("pronto", "b")], [("plano b", "b")])
+executar(soma, [("a", 2)], 0) → ("pausado", None)
+```
+- Guarde a posição atual em uma variável externa a `passo`, com `nonlocal`. O diário é lido por posição, e não por nome.
+- Para interromper sem ser engolido por `except Exception`, a sua exceção precisa herdar de outra classe.
+- Avance a posição só quando o passo termina bem. Se a função falha, nada foi gravado, e o próximo passo ocupa o mesmo lugar.
+
+## [ultima-data] A última data para começar
+difícil · Algoritmos · futuro-20
+
+Um plano tem trabalhos com prazos, e alguns dependem de outros. Escreva `ultimos_inicios(trabalhos, prazo_final)`, que devolve um dicionário com o último dia em que cada um pode **começar** sem atrasar ninguém.
+
+`trabalhos` associa cada nome a `(duracao, prazo, depende)`: a duração em dias, o prazo próprio, ou `None`, e a lista dos trabalhos que precisam terminar antes. Os dias são inteiros. Um trabalho que começa no dia 3 e dura 2 termina no dia 5, e o seguinte pode começar no dia 5.
+
+O fim de um trabalho não pode passar do prazo próprio, nem do `prazo_final`, nem do último início de quem depende dele. O resultado pode ser negativo: aquele trabalho já devia ter começado. Se houver dependência circular, devolva `None`.
+
+```python inicio
+def ultimos_inicios(trabalhos, prazo_final):
+    return {nome: (prazo or prazo_final) - duracao
+            for nome, (duracao, prazo, _) in trabalhos.items()}
+```
+```python solucao
+from graphlib import CycleError, TopologicalSorter
+
+def ultimos_inicios(trabalhos, prazo_final):
+    try:
+        ordem = list(TopologicalSorter({n: t[2] for n, t in trabalhos.items()}).static_order())
+    except CycleError:
+        return None
+    fim = {n: prazo_final if t[1] is None else min(t[1], prazo_final) for n, t in trabalhos.items()}
+    inicio = {}
+    for nome in reversed(ordem):
+        inicio[nome] = fim[nome] - trabalhos[nome][0]
+        for anterior in trabalhos[nome][2]:
+            fim[anterior] = min(fim[anterior], inicio[nome])
+    return inicio
+```
+```python testes
+ultimos_inicios({"a": (5, None, [])}, 30) → {"a": 25}
+ultimos_inicios({"a": (5, 10, []), "b": (3, None, [])}, 30) → {"a": 5, "b": 27}
+ultimos_inicios({"a": (5, None, []), "b": (10, 20, ["a"])}, 30) → {"a": 5, "b": 10}
+ultimos_inicios({"b": (10, 20, ["a"]), "a": (5, 4, [])}, 30) → {"a": -1, "b": 10}
+ultimos_inicios({"base": (4, None, []), "x": (2, 12, ["base"]), "y": (9, 15, ["base"])}, 30) → {"base": 2, "x": 10, "y": 6}
+ultimos_inicios({"a": (1, None, []), "b": (1, None, ["a"]), "c": (1, 5, ["b"])}, 30) → {"a": 2, "b": 3, "c": 4}
+ultimos_inicios({"a": (3, 99, [])}, 30) → {"a": 27}
+ultimos_inicios({"a": (3, 0, [])}, 30) → {"a": -3}
+ultimos_inicios({"a": (1, None, ["b"]), "b": (1, None, ["a"])}, 30) → None
+ultimos_inicios({}, 30) → {}
+```
+- Comece por quem não tem ninguém esperando. O início dele limita o fim de quem vem antes.
+- Percorra a ordem topológica de trás para a frente. `graphlib` traz a ordenação pronta e avisa quando há ciclo.
+- O prazo pode ser o dia zero. Compare com `None`.

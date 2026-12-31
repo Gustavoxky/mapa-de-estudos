@@ -118,6 +118,7 @@ describe("conteúdo real", () => {
     const sd = trilhas.find((t) => t.id === "system-design")!;
     expect([sd.revisao, sd.aulas.length]).toEqual([3, 18]);
     expect(trilhas.find((t) => t.id === "staff")!.aulas.length).toBe(15);
+    expect(trilhas.find((t) => t.id === "futuro")!.aulas.length).toBe(20);
     expect(trilhas.every((t) => t.revisao < t.aulas.length)).toBe(true);
   });
 

@@ -770,3 +770,605 @@ O supervisor é **local**, então os limites e a detecção de obstáculos conti
 
 **P:** Por que a realimentação com atraso causa oscilação?
 **R:** A correção se baseia em informação velha e continua sendo aplicada depois que já fez efeito.
+
+## Medir o efeito dos agentes na equipe
+
+Daqui até o fim da trilha, o nível é **avançado**: cada aula pega um tema das anteriores e o leva até a decisão de engenharia. As datas e os estudos citados foram conferidos em 31 de dezembro de 2026. São justamente a parte que envelhece: antes de decidir por eles, confira de novo.
+
+### O que se sabe, com as ressalvas
+
+Em 2025, o instituto METR sorteou 246 tarefas reais entre "com IA" e "sem IA", com 16 pessoas muito experientes nos próprios repositórios. Com IA, elas levaram **19% mais tempo**. Depois do estudo, ainda achavam que tinham sido 20% mais rápidas.
+
+O resultado envelheceu, e o próprio instituto diz isso. Em fevereiro de 2026, novos dados apontaram na direção contrária, para ganho de velocidade, mas com intervalos que ainda incluíam efeito nenhum. Os autores os chamaram de evidência muito fraca, por um motivo revelador: muita gente já se recusava a trabalhar sem IA, ou deixava fora do sorteio tarefas que não queria fazer sem ela.
+
+O que ficou de pé não é o número. É a **distância entre sentir e medir**: cerca de 40 pontos.
+
+O relatório DORA de 2025, uma pesquisa com quase 5 mil profissionais, achou a adoção de IA associada a **mais entrega** e a **menos estabilidade**. A imagem que os autores usam é a do amplificador: a IA aumenta o que já existe, de bom e de ruim. É associação, e não prova de causa.
+
+### Por que acelerar uma etapa pode não acelerar nada
+
+Escrever código é uma etapa de uma fila. Se a próxima é revisão, e ela já estava cheia, produzir mais só aumenta a espera:
+
+```python
+import random
+
+def simular(por_dia, horas_de_revisao, retrabalho, dias=250, capacidade=16):
+    """Devolve entregas por dia e a espera média, em dias, na fila de revisão."""
+    r = random.Random(3)
+    fila, prontas, esperas = [], 0, []
+    for dia in range(dias):
+        chegam = int(por_dia) + (r.random() < por_dia % 1)
+        fila += [dia] * chegam
+        horas = capacidade
+        while fila and horas >= horas_de_revisao:
+            horas -= horas_de_revisao
+            entrou = fila.pop(0)
+            if r.random() < retrabalho:
+                fila.append(dia)                    # volta para o fim da fila
+            else:
+                prontas += 1
+                esperas.append(dia - entrou)
+    return prontas / dias, sum(esperas) / len(esperas), len(fila)
+
+for nome, args in {
+    "antes":                          (6, 2.0, 0.10),
+    "agentes, revisão igual":         (12, 2.0, 0.10),
+    "agentes, mudanças maiores":      (12, 2.6, 0.20),
+    "agentes, revisão por risco":     (12, 1.0, 0.10),
+}.items():
+    entregas, espera, sobra = simular(*args)
+    print(f"{nome}: {entregas:.1f} por dia, espera de {espera:.1f} dias, {sobra} na fila")
+```
+
+Dobrar a produção sem mexer na revisão rendeu pouco e criou uma fila que não para de crescer. Com mudanças maiores e mais retrabalho, a equipe entrega **menos do que antes**, com todos se sentindo mais produtivos. O ganho aparece quando a etapa seguinte muda junto.
+
+"Revisão por risco" não é revisar com pressa. É decidir o que uma pessoa **não** precisa ler, porque testes, tipos e limites já garantem, e gastar o tempo no resto: autorização, dados, dinheiro, contratos entre serviços.
+
+### Medir na sua equipe
+
+1. **Escolha o resultado**, e não a atividade. Tempo do pedido até a produção, falhas causadas por mudanças, retrabalho em 30 dias. Linhas e número de mudanças sobem sozinhos.
+2. **Sorteie, quando der.** Durante seis semanas, tarefas parecidas entram por sorteio em "com agente" e "sem". Sorteie **depois** de estimar.
+3. **Registre quem desistiu do sorteio** e por quê. Foi isso que estragou o estudo de 2026.
+4. **Meça a dívida que chega depois**: quantas pessoas conseguem explicar aquele módulo sem abrir o agente?
+5. **Combine antes o que muda a decisão.** Se nenhum resultado mudaria o plano, não gaste seis semanas.
+
+Com equipes pequenas, o intervalo será largo. Diga isso, em vez de anunciar a média.
+
+### Pratique
+
+A diretoria quer comunicar: "com IA, estamos 40% mais produtivos". A base é uma pesquisa interna e o número de mudanças integradas. Você precisa revisar o texto.
+
+<details><summary>Resposta comentada</summary>
+
+As duas fontes têm defeitos conhecidos. A pesquisa mede sensação, que já errou por 40 pontos. O número de mudanças é atividade, e os agentes o aumentam por si só. Não responda só com a crítica: traga o que daria para afirmar. "As pessoas relatam economia de tempo; o tempo do pedido até a produção passou de 9 para 8 dias; as falhas por mudança subiram de 4% para 6%." É menos vistoso e resiste a uma pergunta. Aponte também o risco prático: um número público de 40% vira meta de orçamento, e alguém vai propor cortar 40% da equipe com base em uma pesquisa de opinião. Ofereça um prazo curto para um número melhor, e diga qual será.
+
+</details>
+
+### Cartões
+
+**P:** O que o estudo do METR de 2025 mostrou de mais durável?
+**R:** A distância entre sentir e medir. As pessoas foram 19% mais lentas e acreditavam ter sido 20% mais rápidas.
+
+**P:** Agentes dobraram a produção de código, mas as entregas quase não subiram. Onde olhar?
+**R:** Na etapa seguinte, em geral a revisão. Se ela já estava cheia, só a fila cresce.
+
+**P:** Por que o número de mudanças integradas é uma medida ruim do efeito da IA?
+**R:** É atividade, e os agentes a aumentam sozinhos. Meça tempo até a produção, falhas e retrabalho.
+
+**P:** O que registrar em um experimento interno além dos resultados?
+**R:** Quem saiu do sorteio e por quê. A desistência seletiva distorce a comparação.
+
+## Agir em nome de alguém
+
+A aula Segurança de agentes de IA disse que a permissão efetiva é a **interseção** entre pessoa e agente. Aqui está como isso se constrói, quando o agente chama um serviço, que chama outro.
+
+### Personificar ou representar
+
+A norma RFC 8693, de troca de tokens, separa dois casos:
+
+- **Personificação**: o agente recebe um token em que ele **é** a Ana. O serviço não tem como saber que havia um agente.
+- **Delegação**: o token diz que o assunto é a Ana e que **quem age** é o agente. São duas identidades, e as duas chegam ao destino.
+
+A segunda usa um campo chamado `act`, de *actor*. Quando há uma corrente, ele se aninha:
+
+```json
+{
+  "sub": "ana",
+  "aud": "https://estoque.interno",
+  "scope": "estoque:ler",
+  "exp": 1798761600,
+  "act": { "sub": "servico-pedidos", "act": { "sub": "agente-compras" } }
+}
+```
+
+Quem age agora é o serviço de pedidos; antes dele, o agente. Um detalhe da norma derruba muita implementação: só o agente **atual** serve para decidir acesso. Os anteriores são informação, útil para auditoria.
+
+### Repassar o token é a falha
+
+O atalho comum é o servidor receber o token do agente e usá-lo, igual, na chamada seguinte. A especificação de autorização do MCP proíbe isso, e exige três coisas:
+
+1. O cliente pede o token **para um destino**, com o parâmetro `resource`.
+2. O servidor **recusa** tokens cujo destino não seja ele.
+3. O servidor **não repassa** o token recebido. Para chamar outro serviço, obtém o próprio.
+
+Sem isso, um servidor de ferramentas qualquer, instalado para consultar o clima, recebe um token que também abre o seu repositório.
+
+```mermaid
+%% Cada salto tem um token novo, com destino próprio e escopo menor. Nenhum token atravessa dois serviços.
+flowchart TD
+  U([Ana autoriza]) --> A[Agente]
+  A -->|"destino: pedidos"| P[Pedidos]
+  P -->|troca| T[Emissor de tokens]
+  T -->|"destino: estoque, só leitura"| E[Estoque]
+```
+
+### Trocar, sempre para menos
+
+```python
+def trocar(token, ator, destino, pedido, politica):
+    """Emite um token novo para `destino`. O escopo só pode diminuir."""
+    if token["aud"] != ator:
+        raise PermissionError(f"token era para {token['aud']}, e não para {ator}")
+    permitido = politica.get((ator, destino), set())
+    escopo = token["scope"] & pedido & permitido
+    if not escopo:
+        raise PermissionError(f"{ator} não pode {sorted(pedido)} em {destino}")
+    return {"sub": token["sub"], "aud": destino, "scope": escopo,
+            "validade": min(token["validade"], 300),       # segundos
+            "act": {"sub": ator, "act": token.get("act")}}
+
+def corrente(token):
+    atores, atual = [], token.get("act")
+    while atual:
+        atores.append(atual["sub"])
+        atual = atual.get("act")
+    return " por ".join([*atores, token["sub"]])
+
+politica = {("agente", "pedidos"): {"ler", "comprar"}, ("pedidos", "estoque"): {"ler"}}
+inicial = {"sub": "ana", "aud": "agente", "scope": {"ler", "comprar", "apagar"}, "validade": 3600}
+
+t1 = trocar(inicial, "agente", "pedidos", {"ler", "comprar"}, politica)
+t2 = trocar(t1, "pedidos", "estoque", {"ler", "comprar"}, politica)
+print(sorted(t1["scope"]), "|", corrente(t1))
+print(sorted(t2["scope"]), "|", corrente(t2))
+try:
+    trocar(t1, "agente", "estoque", {"ler"}, politica)
+except PermissionError as erro:
+    print("recusado:", erro)
+```
+
+A Ana pode apagar. O agente nunca pôde, e por isso nenhum token da corrente carrega essa permissão, seja qual for o texto que o agente leia.
+
+### O que o escopo não resolve
+
+"Pode comprar" não diz **quanto**, nem **de quem**. Limites por valor, fornecedor e frequência ficam em quem executa a ação, como regra de negócio. E para o que não tem volta, a aprovação da pessoa deve estar presa **àquela** ação: valor, destino e prazo curto. Uma aprovação genérica vira uma credencial.
+
+### Revogar
+
+Ana sai da empresa às 14h. O que ainda funciona às 14h10? Tokens curtos respondem quase tudo: no pior caso, cinco minutos. Restam os trabalhos longos. Um agente que roda por seis horas precisa **renovar**, e a renovação é o ponto em que a saída da Ana aparece. Agentes agendados, sem pessoa presente, têm identidade própria, dono com nome e revisão com data.
+
+### Pratique
+
+Uma auditoria pergunta: "quem apagou o cadastro do cliente 812?". O registro diz "ana". Ela afirma que não foi. O que faltou, e em que lugares?
+
+<details><summary>Resposta comentada</summary>
+
+Faltou registrar as **duas** identidades. O agente personificou a Ana, e a informação se perdeu na origem: nenhum serviço adiante consegue recuperá-la. Corrija a emissão, com delegação, e o registro, que deve guardar assunto, corrente de agentes, o identificador da execução e a aprovação, se houve. Com a execução, você chega ao que o agente leu antes de decidir, e pode descobrir se foi um pedido da Ana, um erro ou uma instrução plantada em um documento. Repare em outra pergunta: por que o agente **podia** apagar? Se a tarefa era consultar, a permissão não devia existir na corrente. Quanto à Ana, o registro atual não prova nada contra ela, e é importante dizer isso com todas as letras.
+
+</details>
+
+### Cartões
+
+**P:** Qual a diferença entre personificação e delegação em tokens?
+**R:** Na personificação, o agente aparece como a pessoa. Na delegação, o token carrega as duas identidades.
+
+**P:** Em uma corrente de agentes no token, qual deles decide o acesso?
+**R:** Só o atual, junto com o assunto. Os anteriores servem para auditoria.
+
+**P:** Por que um servidor MCP não pode repassar o token que recebeu?
+**R:** O token foi emitido para ele. Repassado, dá ao próximo serviço um acesso que ninguém autorizou.
+
+**P:** O que acontece com o escopo a cada troca de token?
+**R:** Só pode diminuir: é a interseção do recebido, do pedido e da política.
+
+## Anatomia de um ataque à cadeia
+
+Em setembro de 2025, um programa que se copiava sozinho comprometeu mais de 500 pacotes do npm. Ficou conhecido como Shai-Hulud. Vale estudá-lo porque ele encadeou fraquezas comuns, e nenhuma delas era uma falha do código das vítimas.
+
+### O ciclo
+
+1. Uma pessoa mantenedora perde a credencial.
+2. Sai uma versão nova, legítima na aparência, com código que roda ao ser instalada.
+3. Em cada máquina, o código procura credenciais: do GitHub, de nuvem, do próprio registro de pacotes.
+4. Publica o que achou em um repositório público.
+5. Com a credencial de publicação de **mais uma** pessoa, publica versões contaminadas dos pacotes dela. Volta ao passo 2.
+
+O passo 5 muda a escala: o alcance deixa de depender do atacante. Do lado de quem se defende, basta quebrar **um** elo, e cada controle quebra um diferente.
+
+### Quanto cada controle reduz
+
+```python
+import random
+
+def alcance(n=3000, espera=0, com_script=1.0, com_token=0.30, detecta=8, sementes=30):
+    """Pacotes contaminados até a retirada, em média. Cada passo é uma hora."""
+    total = 0
+    for s in range(sementes):
+        r = random.Random(s)
+        dependentes = [[r.randrange(n) for _ in range(6)] for _ in range(n)]
+        ruins, novos = {0}, [0]
+        for hora in range(detecta):
+            if hora < espera:                       # ninguém instala versão tão nova
+                continue
+            proximos = []
+            for p in novos:
+                for d in dependentes[p]:
+                    instala_e_roda = r.random() < com_script
+                    if d not in ruins and instala_e_roda and r.random() < com_token:
+                        ruins.add(d)
+                        proximos.append(d)
+            novos = proximos
+        total += len(ruins)
+    return total / sementes
+
+print(f"sem controles:                       {alcance():.0f} pacotes")
+print(f"metade não roda scripts ao instalar: {alcance(com_script=0.5):.0f}")
+print(f"menos credenciais longas:            {alcance(com_token=0.10):.0f}")
+print(f"detecção em 4 horas:                 {alcance(detecta=4):.0f}")
+print(f"todos esperam 24 horas:              {alcance(espera=24):.0f}")
+```
+
+É um modelo de brinquedo, com números inventados, mas a forma é real. Quando cada pacote contamina, em média, **menos de um** outro, a propagação morre sozinha. Você não precisa chegar a zero.
+
+A espera funciona porque versões maliciosas costumam ser descobertas em horas ou dias. Tem um custo: correções de segurança também esperam. Tenha um caminho rápido, com aprovação, para elas. E ela depende de alguém instalar antes e olhar.
+
+### Publicar sem segredo guardado
+
+A publicação confiável do npm troca a credencial longa por uma identidade da CI. O registro sabe que o pacote só pode vir **daquele** repositório e **daquele** fluxo, e emite uma credencial de minutos. Para pacote público, em repositório público, no GitHub Actions ou no GitLab, a prova de origem sai junto, sem pedir.
+
+Limites a conhecer:
+
+- Ela não protege se alguém consegue **alterar o fluxo**. Proteja a branch e o arquivo do fluxo, com revisão.
+- Só vale se o caminho antigo for **fechado**: proíba tokens nas configurações do pacote.
+- Instalar dependências privadas ainda pede um token, só de leitura.
+
+### O aviso virou obrigação
+
+Desde 11 de setembro de 2026, o Regulamento de Ciberresiliência da União Europeia obriga fabricantes de produtos com elementos digitais a avisar sobre vulnerabilidades **exploradas ativamente** e incidentes graves:
+
+- alerta inicial em até **24 horas** depois de saber;
+- notificação completa em até **72 horas**;
+- relatório final em até **14 dias depois da correção disponível**, no caso de vulnerabilidade; ou **um mês depois da notificação**, no caso de incidente.
+
+As demais obrigações principais valem a partir de 11 de dezembro de 2027. Projetos de código aberto sem exploração comercial ficam, em geral, de fora, mas uma empresa que os põe no próprio produto responde por ele. Alcança quem **vende** na Europa, de onde for. Confirme o seu caso com quem entende de direito.
+
+Repare no efeito sobre a engenharia: 24 horas contam a partir de **saber**. Se ninguém de plantão sabe quem decide, o prazo acaba em uma troca de mensagens.
+
+### Pratique
+
+São 18h de sexta. Uma dependência indireta sua aparece em uma lista de versões contaminadas, publicada às 9h. A CI instalou essa versão às 11h, em três projetos. Escreva a primeira hora.
+
+<details><summary>Resposta comentada</summary>
+
+**Primeiros 10 minutos**: congele publicações e a CI, para nada novo sair nem entrar. Nomeie quem conduz e quem escreve. **Até 30**: descubra o que a CI alcançava às 11h, em cada um dos três projetos: tokens de publicação, chaves de nuvem, segredos de implantação. Comece a trocá-los, a partir de uma máquina que **não** instalou a versão, pelo que permite publicar, porque é o que espalha. **Até 45**: procure uso desses segredos desde as 11h, repositórios criados, versões suas publicadas que ninguém reconhece. Se publicou algo contaminado, você agora é o passo 5 para outras pessoas, e avisar é urgente. **Até 60**: máquinas de desenvolvimento que instalaram depois das 9h, e quem precisa saber: jurídico, por causa dos prazos, e clientes. Guarde os registros **antes** de destruir os ambientes. O erro clássico é começar removendo o pacote: dá sensação de progresso, e a credencial já saiu há sete horas.
+
+</details>
+
+### Cartões
+
+**P:** O que fez o ataque ao npm de 2025 se espalhar sozinho?
+**R:** Ele usava a credencial de publicação de cada vítima para contaminar os pacotes dela.
+
+**P:** O que a publicação confiável elimina?
+**R:** A credencial de publicação guardada. O registro aceita só a identidade de um repositório e de um fluxo.
+
+**P:** Quais são os prazos de aviso do Regulamento de Ciberresiliência?
+**R:** 24 horas para o alerta, 72 para a notificação e, depois, um relatório final.
+
+**P:** Qual o custo de esperar dias antes de adotar versões novas?
+**R:** Correções de segurança também esperam. É preciso um caminho rápido e aprovado para elas.
+
+## Certificados de 47 dias e a troca de algoritmos
+
+Duas mudanças parecem separadas: certificados cada vez mais curtos e criptografia pós-quântica. As duas exigem a mesma capacidade, **trocar criptografia sem projeto e sem susto**. A primeira tem data marcada e serve de treino para a segunda.
+
+### O calendário
+
+A validade máxima de certificados públicos de TLS está caindo:
+
+- desde 15 de março de 2026, **200 dias**;
+- a partir de 15 de março de 2027, **100 dias**;
+- a partir de 15 de março de 2029, **47 dias**, com a validação do domínio valendo só 10.
+
+A Let's Encrypt anda antes disso. Seu perfil padrão passa a emitir certificados de 64 dias em 10 de fevereiro de 2027, e de 45 em 16 de fevereiro de 2028.
+
+### O que quebra é a margem
+
+Um processo manual que falha uma vez a cada cinquenta parece bom com renovação anual. Veja o que a frequência faz com ele, e o que muda ao tentar de novo:
+
+```python
+def renovacoes(validade, fracao=2/3):
+    return 365 / (validade * fracao)
+
+def expirados(validade, certificados, falha, tentativas):
+    """Certificados que vencem por ano, com tentativas independentes."""
+    return certificados * renovacoes(validade) * falha ** tentativas
+
+for validade in (398, 200, 100, 47):
+    n = 300 * renovacoes(validade)
+    print(f"{validade} dias: {n:,.0f} renovações por ano | "
+          f"uma tentativa: {expirados(validade, 300, .02, 1):.0f} vencidos | "
+          f"três: {expirados(validade, 300, .02, 3):.3f}")
+```
+
+Renovar a dois terços da validade deixa, com 47 dias, cerca de **16 dias** para perceber e corrigir. É bastante para quem tem alerta e pouco para quem depende de alguém voltar de férias.
+
+Mas a conta supõe falhas **independentes**, e elas não são. Um DNS mal configurado falha nas três tentativas e em todos os certificados. Por isso o alerta precisa olhar o que está **no ar**: conecte de fora, leia a data do certificado servido e avise quando passar do ponto em que já devia ter sido trocado. "A tarefa rodou" não diz isso: o certificado pode ter sido renovado, e o servidor nunca recarregado.
+
+### Onde moram os esquecidos
+
+Os servidores web já estão automatizados. O problema aparece em balanceadores antigos, equipamentos de rede, integrações em que o parceiro **fixou** o certificado, aplicativos móveis com a chave gravada e aquele serviço interno exposto por engano. Os registros públicos de **transparência de certificados** listam tudo o que foi emitido para os seus domínios. Comece o inventário por eles, e não por uma planilha.
+
+Fixar certificado ou chave intermediária em cliente que você não atualiza é uma falha com data marcada.
+
+### A migração pós-quântica como programa
+
+Na troca de chaves, a mudança já aconteceu em boa parte: no fim de outubro de 2025, a Cloudflare informou que a maioria do tráfego humano que recebia usava o modo híbrido. Muitas vezes basta atualizar bibliotecas e **conferir** o que é negociado.
+
+Nas assinaturas, o caminho é mais longo. Elas são grandes, os certificados públicos ainda dependem de padrões e de navegadores, e as raízes de confiança duram décadas.
+
+Uma ordem que funciona:
+
+1. **Medir** no tráfego real: que versão de TLS e que grupo cada conexão negocia? Isso acha clientes que nenhum inventário conhece.
+2. **Ligar o híbrido** na borda, com queda controlada para o antigo, e acompanhar falhas de conexão. Mensagens maiores já derrubaram equipamentos que supunham um único pacote.
+3. **Dado de vida longa** em seguida: túneis, cópias de segurança, arquivos.
+4. **Exigir em contrato** o plano de cada fornecedor, com data.
+5. **O que sai de fábrica** agora e vive quinze anos: a verificação de atualização precisa aceitar um segundo algoritmo desde já.
+
+### Agilidade, na prática
+
+Agilidade não é aceitar qualquer algoritmo. Um sistema que negocia tudo pode ser empurrado para o pior. É ter **uma lista curta, versionada**, com o algoritmo gravado junto de cada dado cifrado, e um ensaio de troca por ano. A pergunta de teste: *quanto tempo leva trocar a chave e o algoritmo deste sistema, em produção?* Se ninguém sabe, a resposta é "um projeto".
+
+### Pratique
+
+Um parceiro bancário exige receber o certificado novo por e-mail 30 dias antes de cada troca, para fixá-lo do lado dele. Vocês trocam uma vez por ano. O que você propõe, e quando?
+
+<details><summary>Resposta comentada</summary>
+
+Agora, porque o prazo de 100 dias começa em 15 de março de 2027, e bancos planejam em trimestres. Com 47 dias, o aviso de 30 consome quase toda a validade: o processo é impossível, e não só chato. Entenda o que ele quer proteger: provavelmente garantir que fala com vocês e com mais ninguém. Há opções melhores. Ele pode confiar em uma **autoridade** e no nome, em vez de no certificado exato. Podem usar uma autoridade **privada** para essa ligação, combinada entre os dois, com a validade que quiserem, já que os limites valem para certificados públicos. Ou fixar a **chave**, e não o certificado, com uma segunda já cadastrada para a troca. Leve a proposta com a data e um teste no ambiente de homologação. E procure quem mais tem esse arranjo: raramente é um só.
+
+</details>
+
+### Cartões
+
+**P:** Qual a validade máxima de um certificado público de TLS a partir de março de 2027? E de 2029?
+**R:** 100 dias, e depois 47.
+
+**P:** Por que monitorar a tarefa de renovação não basta?
+**R:** O certificado pode ter sido renovado e não carregado. Leia de fora a data do que está sendo servido.
+
+**P:** Qual a melhor fonte inicial para um inventário de certificados públicos?
+**R:** Os registros de transparência de certificados, que listam o que foi emitido para os seus domínios.
+
+**P:** Agilidade criptográfica é aceitar muitos algoritmos?
+**R:** Não. É uma lista curta e versionada, com o algoritmo gravado junto do dado e troca ensaiada.
+
+## Um fluxo durável por dentro
+
+A aula Plataformas internas e execução durável mostrou o que essas ferramentas fazem. Construir uma versão mínima mostra **por que** elas impõem regras estranhas e onde elas quebram.
+
+### O motor em trinta linhas
+
+A ideia inteira: guardar o resultado de cada passo em um diário, em ordem. Depois de uma queda, rodar a função **desde o início**; os passos já gravados devolvem o resultado guardado, sem executar.
+
+```python
+class Queda(Exception): pass
+class Divergiu(Exception): pass
+
+class Contexto:
+    def __init__(self, diario, cair_apos=None):
+        self.diario, self.posicao, self.cair_apos = diario, 0, cair_apos
+
+    def passo(self, nome, funcao):
+        i, self.posicao = self.posicao, self.posicao + 1
+        if i < len(self.diario):                        # já aconteceu: só devolve
+            gravado, valor = self.diario[i]
+            if gravado != nome:
+                raise Divergiu(f"no passo {i}, o diário tem '{gravado}' e o código pede '{nome}'")
+            return valor
+        valor = funcao()
+        if self.cair_apos == i:                         # fez, e caiu antes de gravar
+            raise Queda(nome)
+        self.diario.append((nome, valor))
+        return valor
+
+efeitos = []
+def cobrar(chave):
+    efeitos.append(chave)
+    return "pago"
+
+def pedido(ctx):
+    numero = ctx.passo("numerar", lambda: 812)
+    ctx.passo("cobrar", lambda: cobrar(f"pedido-{numero}"))
+    return ctx.passo("enviar", lambda: "enviado")
+
+diario = []
+try:
+    pedido(Contexto(diario, cair_apos=1))
+except Queda as q:
+    print("caiu em", q, "| diário:", diario)
+print(pedido(Contexto(diario)), "| cobranças feitas:", efeitos)
+```
+
+A numeração não se repetiu, porque estava gravada. A cobrança aconteceu **duas vezes**: a queda veio entre fazer e gravar. Nenhuma ferramenta elimina essa janela, porque o efeito está em outro sistema. O que resolve é a chave: as duas tentativas levam `pedido-812`, e quem cobra descarta a segunda. Ela precisa ser igual nas duas, então não pode ser sorteada fora de um passo.
+
+### A regra do determinismo
+
+Se o código entre os passos olhar o relógio e tomar outro caminho na segunda vez, o diário não combina com o que ele pede. O motor acima detecta a diferença pelo nome. Sem essa conferência, ele devolveria o resultado de **outro** passo, e o erro apareceria longe dali.
+
+### Mudar o código com fluxos em andamento
+
+Este é o problema que mais surpreende em produção. Há 4 mil pedidos no meio do caminho, e você precisa incluir uma análise de fraude antes da cobrança:
+
+```python trecho
+def pedido_novo(ctx):
+    numero = ctx.passo("numerar", lambda: 812)
+    ctx.passo("analisar", lambda: "ok")
+    ctx.passo("cobrar", lambda: cobrar(f"pedido-{numero}"))
+    return ctx.passo("enviar", lambda: "enviado")
+
+try:
+    pedido_novo(Contexto([("numerar", 812), ("cobrar", "pago")]))
+except Divergiu as erro:
+    print(erro)
+```
+
+```
+no passo 1, o diário tem 'cobrar' e o código pede 'analisar'
+```
+
+Três saídas, da mais simples para a mais trabalhosa:
+
+1. **Versões lado a lado.** Fluxos antigos terminam no código antigo, e novos começam no novo. Ideal quando duram horas.
+2. **Marca no diário.** O código pergunta "este fluxo já passou daqui na versão antiga?", e a resposta fica gravada. Necessária quando duram meses. As marcas se acumulam, e alguém precisa remover as vencidas.
+3. **Encerrar e recomeçar** de um ponto conhecido, com o estado resumido.
+
+Decida qual delas usará **antes** do primeiro fluxo em produção. E teste: guarde diários reais, sem dados pessoais, e rode o código novo contra eles na CI. É o teste que mais evita incidentes aqui.
+
+### O diário cresce
+
+Reexecutar custa proporcionalmente ao tamanho do histórico. Um agente que roda por dias, com milhares de passos, fica lento para retomar. Resuma: a cada tantos passos, encerre com um estado compacto e comece outro fluxo a partir dele. E guarde **referências** a arquivos grandes, não o conteúdo. O diário é também uma cópia de dados pessoais, com prazo e direito de exclusão.
+
+### Agentes como fluxos
+
+Uma chamada a um modelo não é determinística: por isso é um **passo**, e a resposta fica gravada. Ao retomar, o agente não "pensa" de novo, e segue da mesma resposta. Cada ferramenta é outro passo, com chave própria. E a espera pela aprovação de uma pessoa é só um evento que pode levar três dias, sem nada rodando.
+
+### Pratique
+
+Um fluxo envia um e-mail de cobrança, espera sete dias e, sem pagamento, suspende a conta. O código usa a hora atual para calcular o fim do prazo. O servidor reinicia no quinto dia. O que acontece com a conta?
+
+<details><summary>Resposta comentada</summary>
+
+Se a hora é lida fora de um passo, a reexecução calcula o prazo a partir do **quinto** dia, e a suspensão só vem no décimo segundo. Se houver reinícios toda semana, nunca vem, e ninguém recebe um erro: o sintoma é receita que não entra. O conserto é ler a hora em um passo, ou usar o temporizador da ferramenta, que grava o vencimento. Há um segundo problema no mesmo fluxo: a pessoa pode pagar às 23h59 do sétimo dia, e a confirmação chegar à 0h05. Antes de suspender, consulte o estado atual do pagamento em um passo, e faça a suspensão ser fácil de desfazer. Em teste, adiante o relógio e provoque um reinício em **cada** ponto, e não só no meio.
+
+</details>
+
+### Cartões
+
+**P:** Como um motor de execução durável retoma um fluxo depois de uma queda?
+**R:** Reexecuta a função do início, devolvendo os resultados gravados dos passos já feitos.
+
+**P:** Execução durável garante que cada efeito aconteça uma única vez?
+**R:** Não. Se cair entre fazer e gravar, o passo se repete. Use uma chave estável no destino.
+
+**P:** O que acontece ao inserir um passo no meio de um fluxo com execuções em andamento?
+**R:** O diário antigo não combina com o código novo. É preciso versão paralela, marca ou recomeço.
+
+**P:** Como uma chamada a um modelo entra em um fluxo durável?
+**R:** Como um passo. A resposta fica gravada, e a retomada segue dela em vez de gerar outra.
+
+## Caso resolvido: um plano para 2027
+
+Fecha a trilha um exercício de escolha. Os temas de futuro competem pela mesma equipe, e quase todos parecem urgentes. O trabalho é separar **data**, **risco** e **moda**.
+
+### A empresa
+
+Fictícia: 60 pessoas de engenharia, com sede no Brasil. Vende um equipamento de controle de acesso, com aplicativo, a clientes do Brasil e da Europa. O equipamento vive 12 anos. Há também um módulo novo que ordena currículos com IA, usado por dois clientes europeus. Todos os certificados são renovados à mão. A capacidade para isso tudo é de **quatro pessoas** ao longo do ano.
+
+### As propostas na mesa
+
+1. Automatizar os certificados.
+2. Processo de aviso de vulnerabilidades, com plantão.
+3. Lista de componentes e correções para o equipamento, por toda a vida útil.
+4. Segundo algoritmo de assinatura na atualização do equipamento.
+5. Adequar o módulo de currículos às regras de alto risco.
+6. Plataforma interna para agentes.
+7. Trocar o motor de filas por execução durável.
+8. Reescrever o aplicativo como local-first.
+
+<details><summary>Pare aqui: ordene as oito e diga quais não faria em 2027</summary>
+
+Antes de ler, marque ao lado de cada uma: tem data imposta por fora? O custo de atrasar é constante, ou cresce? Dá para desfazer depois?
+
+</details>
+
+### Três perguntas
+
+**Tem data externa?** A 2 já está **atrasada**: o aviso em 24 horas vale desde setembro de 2026. A 1 tem 15 de março de 2027. A 5 tem 2 de dezembro de 2027. A 3 tem 11 de dezembro de 2027.
+
+**O custo de adiar cresce?** A 4 não tem data, e é a que mais engana. Cada equipamento vendido sem ela sai de fábrica com um problema que dura 12 anos. Adiar custa **por unidade vendida**.
+
+**Resolve uma dor medida?** 6, 7 e 8 são boas ideias, e ninguém trouxe um número. Vão para uma lista com condição de entrada, e não para o plano.
+
+### De trás para a frente
+
+Uma data externa é a do fim. O que importa é a **última data para começar**:
+
+```python
+from datetime import date, timedelta
+
+def ultimo_inicio(prazo, semanas, folga=0.3):
+    return prazo - timedelta(weeks=round(semanas * (1 + folga)))
+
+trabalhos = [                       # nome, prazo, semanas, pessoas
+    ("certificados",        date(2027, 3, 15),  8, 1),
+    ("aviso em 24 horas",   date(2027, 1, 31),  3, 2),
+    ("componentes",         date(2027, 12, 11), 30, 1),
+    ("currículos com IA",   date(2027, 12, 2),  26, 2),
+    ("segunda assinatura",  date(2027, 6, 30),  16, 1),
+]
+hoje = date(2027, 1, 4)
+for nome, prazo, semanas, pessoas in sorted(trabalhos, key=lambda t: ultimo_inicio(t[1], t[2])):
+    inicio = ultimo_inicio(prazo, semanas)
+    aviso = " <- já passou" if inicio < hoje else ""
+    print(f"{inicio:%d/%m} {nome}: {semanas} semanas, {pessoas} pessoa(s){aviso}")
+print("pessoas-semana:", sum(s * p for _, _, s, p in trabalhos), "de", 4 * 46)
+```
+
+Dois trabalhos precisam começar **nesta semana**, e um deles já perdeu a folga por um dia. O prazo de janeiro para o aviso é interno, porque o da lei já passou.
+
+A soma cabe no ano com sobra, e por isso engana. Ponha os trabalhos lado a lado: de abril ao fim de maio, os três últimos correm juntos e ocupam as quatro pessoas. Quem olha só o total promete a plataforma e descobre isso em abril.
+
+### A decisão que muda a conta
+
+O módulo de currículos consome 52 pessoas-semana para dois clientes. Antes de adequar, pergunte se ele deve **existir**. Há três saídas: adequar, retirar do mercado europeu ou transformar em filtros objetivos, escolhidos pelo cliente. A última pode mudar a classificação, mas quem diz isso é o jurídico, e não a engenharia.
+
+Essa é uma conversa de janeiro. Em agosto, metade do dinheiro já foi gasta.
+
+### O plano, em meia página
+
+> **Janeiro:** aviso em 24 horas, com plantão, modelo de texto e um ensaio. Decisão sobre o módulo de currículos.
+> **Até 15 de março:** certificados automáticos, vigiados de fora. Os três parceiros que fixam certificado, avisados em janeiro.
+> **Até junho:** todo equipamento novo aceita um segundo algoritmo na atualização.
+> **Até dezembro:** componentes e correções por toda a vida útil; currículos, conforme a decisão.
+> **Não faremos em 2027:** plataforma de agentes, execução durável, local-first. Voltam se: três equipes montarem a mesma ferramenta; perdermos processos por reinício mais de uma vez por mês; clientes perderem vendas por falta de rede.
+
+A última linha é a mais útil do documento. "Não agora" sem condição volta à mesa todo mês.
+
+### Como ler o futuro sem correr atrás dele
+
+Para cada tema novo que surgir em 2027, três perguntas bastam: *quem é obrigado, e quando?* *O que encarece a cada mês em que não fazemos?* *Que sinal, na nossa operação, diria que chegou a hora?* Sem resposta para nenhuma, é leitura de fim de semana. E leitura de fim de semana é importante: é de lá que virão os sinais.
+
+### Pratique
+
+Em abril, a presidência volta de um evento: "todos os concorrentes têm agentes. Quero uma plataforma até julho". As quatro pessoas estão ocupadas. O que você responde?
+
+<details><summary>Resposta comentada</summary>
+
+Não comece pelo "não cabe". Pergunte o que foi visto e por que incomodou: perder uma venda, parecer atrasado, ou um cliente que pediu algo concreto? Muitas vezes há um pedido menor dentro do grande, como um agente que responde ao suporte sobre o próprio equipamento, que duas pessoas de **outra** equipe testam em quatro semanas. Mostre o plano de meia página e o que sairia dele: tirar alguém da segunda assinatura significa vender por mais seis meses equipamentos que não poderão trocar de algoritmo. Tirar do módulo de currículos exige decidir se ele continua. Quem preside pode escolher assim mesmo, e é legítimo, desde que a troca esteja escrita. E verifique a condição que você mesmo pôs: se três equipes já montaram a mesma ferramenta, a hora chegou, e o pedido tem razão por outro motivo.
+
+</details>
+
+### Cartões
+
+**P:** Que tipo de trabalho sem prazo é urgente mesmo assim?
+**R:** Aquele cujo custo cresce a cada unidade vendida, como a verificação de assinatura em um equipamento de vida longa.
+
+**P:** De uma data externa, qual data deve sair no plano?
+**R:** A última para começar: o prazo menos a duração, com folga.
+
+**P:** O que acompanha um bom "não agora"?
+**R:** A condição observável que faria o tema voltar à mesa.
+
+**P:** O que perguntar antes de adequar um produto a uma nova lei?
+**R:** Se ele deve continuar existindo naquele mercado, dado o custo e quantos o usam.
