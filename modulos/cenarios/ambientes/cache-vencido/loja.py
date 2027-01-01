@@ -81,7 +81,8 @@ async def principal():
     proximo = agora()
     while True:
         solta(pedido(random.randrange(PRODUTOS)))
-        proximo += 0.01
+        # depois de uma suspensão do computador, retoma o ritmo em vez de fazer de uma vez os pedidos do tempo parado
+        proximo = max(proximo + 0.01, agora() - 1)
         await asyncio.sleep(max(0, proximo - agora()))
 
 

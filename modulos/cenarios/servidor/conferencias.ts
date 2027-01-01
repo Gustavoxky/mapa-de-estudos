@@ -6,8 +6,11 @@ import { conferir as consultaLenta } from "@/modulos/cenarios/servidor/conferenc
 import { conferir as credencialVazada } from "@/modulos/cenarios/servidor/conferencias/credencial-vazada";
 import { conferir as discoCheio } from "@/modulos/cenarios/servidor/conferencias/disco-cheio";
 import { conferir as doisLideres } from "@/modulos/cenarios/servidor/conferencias/dois-lideres";
+import { conferir as duasVersoes } from "@/modulos/cenarios/servidor/conferencias/duas-versoes";
+import { conferir as enderecoAntigo } from "@/modulos/cenarios/servidor/conferencias/endereco-antigo";
 import { conferir as filaTravada } from "@/modulos/cenarios/servidor/conferencias/fila-travada";
 import { conferir as migracaoTravada } from "@/modulos/cenarios/servidor/conferencias/migracao-travada";
+import { conferir as pedidoAlheio } from "@/modulos/cenarios/servidor/conferencias/pedido-alheio";
 import { conferir as primarioCaiu } from "@/modulos/cenarios/servidor/conferencias/primario-caiu";
 import { conferir as processoSome } from "@/modulos/cenarios/servidor/conferencias/processo-some";
 import { conferir as semConexoes } from "@/modulos/cenarios/servidor/conferencias/sem-conexoes";
@@ -33,4 +36,7 @@ export const conferencias: Record<string, (cenario: string, etapa: number, estad
   "dois-lideres": doisLideres,
   "fila-travada": filaTravada,
   "processo-some": processoSome,
+  "duas-versoes": duasVersoes,
+  "endereco-antigo": enderecoAntigo,
+  "pedido-alheio": pedidoAlheio,
 };

@@ -12,7 +12,9 @@ export function avaliarEtapa(etapa: number, { lista, painel, importados, indiceV
   switch (etapa) {
     case 0:
       if (lista === null) return nao(muda);
-      if (lista >= 50) return nao(`A lista ainda leva até ${ms(lista)}.${indiceValido ? " Espere alguns segundos para novas medidas, ou veja de novo o plano." : " O plano não usa nenhum índice por cliente."}`);
+      // o tempo sozinho não basta: em uma máquina rápida, ler a tabela inteira também é ligeiro
+      if (!indiceValido) return nao(`A lista leva até ${ms(lista)}, e o plano não usa nenhum índice por cliente.`);
+      if (lista >= 20) return nao(`A lista ainda leva até ${ms(lista)}. Espere alguns segundos para novas medidas, ou veja de novo o plano.`);
       return sim(`A lista abre em até ${ms(lista)}.`);
     case 1:
       if (importados < LOTE) return nao("Os pedidos de hoje ainda não chegaram. Use o botão Importar os pedidos de hoje.");

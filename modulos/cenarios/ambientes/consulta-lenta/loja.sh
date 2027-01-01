@@ -12,7 +12,7 @@ medir() {
   echo $agora > /loja/$tela.estado
 }
 (while true; do
-  medir lista 50 "SELECT id, valor FROM pedidos WHERE cliente = $((RANDOM % 40000 + 1)) ORDER BY id DESC LIMIT 50"
+  medir lista 20 "SELECT id, valor FROM pedidos WHERE cliente = $((RANDOM % 40000 + 1)) ORDER BY id DESC LIMIT 50"
   sleep 0.5
 done) &
 (while true; do

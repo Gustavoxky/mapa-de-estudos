@@ -1,0 +1,2 @@
+PS1='\h$ '
+for c in apontar consultar idade quem; do eval "$c() { python3 /cenario/comandos.py $c \"\$@\"; }"; done

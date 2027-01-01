@@ -1,3 +1,6 @@
+import { avaliarEtapa as versoes, type Copia, type Fatos as Versoes } from "@/modulos/cenarios/servidor/conferencias/duas-versoes";
+import { avaliarEtapa as endereco, type Fatos as Endereco } from "@/modulos/cenarios/servidor/conferencias/endereco-antigo";
+import { avaliarEtapa as alheio, type Fatos as Alheio } from "@/modulos/cenarios/servidor/conferencias/pedido-alheio";
 import { avaliarEtapa as cache, type Fatos as Cache } from "@/modulos/cenarios/servidor/conferencias/cache-vencido";
 import { avaliarEtapa as lideres, type Fatos as Lideres } from "@/modulos/cenarios/servidor/conferencias/dois-lideres";
 import { avaliarEtapa as fila, type Fatos as Fila } from "@/modulos/cenarios/servidor/conferencias/fila-travada";
@@ -103,7 +106,7 @@ describe("a consulta que ficou lenta", () => {
     expect([passou(0, { importados: 0 }), passou(1, { limites: { pedidos: 200_050 } }), passou(2)]).toEqual([true, true, true]);
   });
   it("e não passa com tela lenta ou sem medida, sem a importação ou com o autovacuum distante", () => {
-    expect([passou(0, { lista: 50 }), passou(0, { lista: null }), passou(1, { importados: 0 }), passou(1, { painel: 1100 }), passou(1, { painel: null }),
+    expect([passou(0, { lista: 20 }), passou(0, { indiceValido: false }), passou(0, { lista: null }), passou(1, { importados: 0 }), passou(1, { painel: 1100 }), passou(1, { painel: null }),
       passou(2, { limites: { pedidos: 5000, envios: 50_050 } }), passou(2, { limites: { pedidos: null } }), passou(2, { painel: 1100 })]).not.toContain(true);
   });
 });
@@ -206,5 +209,50 @@ describe("o processo que some", () => {
   it("e não passa sem prova, com memória crescendo ou com pedidos perdidos ao publicar", () => {
     expect([passou(0, { mortes: 0 }), passou(0, { retrato: 0 }), passou(0, { retrato: 8 }), passou(1, { vida: 10 }), passou(1, { cresceu: 20 }), passou(1, { recebe: false }),
       passou(2, { publicou: null }), passou(2, { publicou: 90 }), passou(2, { agora: 203 }), passou(2, { perdidos: [200] }), passou(2, { mortesPublicando: 1 }), passou(2, { recebe: false })]).not.toContain(true);
+  });
+});
+
+describe("duas versões no ar", () => {
+  const copia = (versao: string, antigo: boolean, novo: boolean, ...grava: string[]): Copia => ({ versao, le: { antigo, novo }, grava });
+  const v1 = copia("v1", true, false, "total"), v2b = copia("v2b", true, true, "total_centavos"), v2 = copia("v2", false, true, "total_centavos"), duplo = copia("v3", true, true, "total+total_centavos");
+  const passou = (etapa: number, loja1: Copia, loja2: Copia, f: Partial<Versoes> = {}) =>
+    versoes(etapa, { antigos: 500, novos: 50, semCentavos: 500, copias: { loja1, loja2 }, gravouNovo: true, haQuanto: 20, errosAgora: 0, errosNaEntrada: 0, errosNaVersao: 0, ...f }).passou;
+  const so = { antigos: 0, semCentavos: 0 };
+  it("passa em cada etapa no estado certo, também gravando os dois campos no caminho", () => {
+    expect([passou(0, v1, v1, { novos: 0 }), passou(1, v2b, v2b), passou(1, duplo, duplo), passou(2, v2, v2, so)]).toEqual([true, true, true, true]);
+  });
+  it("não aceita voltar só o código, mesmo sem erros recentes", () => {
+    expect([passou(0, v1, v1), passou(0, v1, v1, { gravouNovo: false, novos: 0 }), passou(0, v1, v2)]).not.toContain(true);
+  });
+  it("nem uma troca com erros, pela metade ou que deixa o formato antigo", () => {
+    expect([passou(1, v2b, v1), passou(1, v2, v2), passou(1, v2b, v2b, { errosNaEntrada: 1 }), passou(1, v2b, v2b, { haQuanto: 2 }),
+      passou(2, v2, v2), passou(2, v2b, v2, so), passou(2, duplo, duplo, so), passou(2, v2, v2, { ...so, errosNaVersao: 2 })]).not.toContain(true);
+  });
+});
+
+describe("metade no endereço antigo", () => {
+  const linha = (...partes: [ate: number, quem: string][]): [number, string][] => Array.from({ length: 200 }, (_, h) => [h, partes.find(([ate]) => h < ate)![1]]);
+  const todas = (quem: string) => linha([999, quem]), base = { agora: 199.5, aponta: "novo", ttl: 40, mudou: 100, novoLigado: true };
+  const passou = (etapa: number, loja1: [number, string][], loja2: [number, string][], f: Partial<Endereco> = {}) => endereco(etapa, { ...base, lojas: { loja1, loja2 }, ...f }).passou;
+  const queda = { aponta: "antigo", ttl: 3, novoLigado: false }, rapida = linha([95, "novo"], [104, "-"], [999, "antigo"]);
+  it("passa em cada etapa no estado certo", () => {
+    expect([passou(0, todas("novo"), todas("antigo")), passou(1, todas("novo"), todas("novo")), passou(2, rapida, rapida, queda)]).toEqual([true, true, true]);
+  });
+  it("e não passa com alguém preso, com erro ou com uma troca lenta ou ensaiada sem queda", () => {
+    expect([passou(0, todas("antigo"), todas("antigo")), passou(0, todas("novo"), todas("novo"), { aponta: "antigo" }), passou(1, todas("novo"), todas("antigo")), passou(1, todas("novo"), todas("-")),
+      passou(2, rapida, rapida), passou(2, rapida, rapida, { ...queda, aponta: "novo" }), passou(2, rapida, linha([95, "novo"], [130, "-"], [999, "antigo"]), queda), passou(2, rapida, linha([95, "novo"], [999, "-"]), queda),
+      passou(2, linha([101, "novo"], [999, "antigo"]), linha([101, "novo"], [999, "antigo"]), queda)]).not.toContain(true);
+  });
+});
+
+describe("o pedido do vizinho", () => {
+  const certo: Alheio = { explorou: true, proprio: 200, alheio: 404, atendimento: 200, minhaLista: true, listaAlheia: false, listaAtendimento: true, relato: [128, 761], conta: 128, pedidos: 761 };
+  const passou = (etapa: number, f: Partial<Alheio> = {}) => alheio(etapa, { ...certo, ...f }).passou;
+  it("passa em cada etapa no estado certo, com 404 ou 403", () => {
+    expect([passou(0, { alheio: 200, relato: null }), passou(1, { relato: null }), passou(1, { alheio: 403 }), passou(2)]).toEqual([true, true, true, true]);
+  });
+  it("e não passa com uma porta aberta, com gente barrada à toa nem com a conta errada", () => {
+    expect([passou(0, { explorou: false }), passou(1, { alheio: 200 }), passou(1, { listaAlheia: true }), passou(1, { proprio: 404 }), passou(1, { minhaLista: false }), passou(1, { atendimento: 404 }), passou(1, { listaAtendimento: false }), passou(1, { alheio: 500 }),
+      passou(2, { relato: null }), passou(2, { relato: [7, 761] }), passou(2, { relato: [128, 946] }), passou(2, { alheio: 200 })]).not.toContain(true);
   });
 });

@@ -6,8 +6,11 @@ import { cenario as consultaLenta } from "@/modulos/cenarios/ambientes/consulta-
 import { cenario as credencialVazada } from "@/modulos/cenarios/ambientes/credencial-vazada/roteiro";
 import { cenario as discoCheio } from "@/modulos/cenarios/ambientes/disco-cheio/roteiro";
 import { cenario as doisLideres } from "@/modulos/cenarios/ambientes/dois-lideres/roteiro";
+import { cenario as duasVersoes } from "@/modulos/cenarios/ambientes/duas-versoes/roteiro";
+import { cenario as enderecoAntigo } from "@/modulos/cenarios/ambientes/endereco-antigo/roteiro";
 import { cenario as filaTravada } from "@/modulos/cenarios/ambientes/fila-travada/roteiro";
 import { cenario as migracaoTravada } from "@/modulos/cenarios/ambientes/migracao-travada/roteiro";
+import { cenario as pedidoAlheio } from "@/modulos/cenarios/ambientes/pedido-alheio/roteiro";
 import { cenario as primarioCaiu } from "@/modulos/cenarios/ambientes/primario-caiu/roteiro";
 import { cenario as processoSome } from "@/modulos/cenarios/ambientes/processo-some/roteiro";
 import { cenario as semConexoes } from "@/modulos/cenarios/ambientes/sem-conexoes/roteiro";
@@ -27,6 +30,7 @@ export type Cenario = {
 };
 
 export const cenarios: Cenario[] = [
-  primarioCaiu, migracaoTravada, discoCheio, apagaramOsPedidos, consultaLenta, semConexoes, vendeuDemais,
-  cobrancaDupla, filaTravada, doisLideres, tempestade, cacheVencido, processoSome, certificadoVencido, credencialVazada,
+  primarioCaiu, migracaoTravada, duasVersoes, discoCheio, apagaramOsPedidos, consultaLenta, semConexoes, vendeuDemais,
+  cobrancaDupla, filaTravada, doisLideres, tempestade, cacheVencido, processoSome, certificadoVencido, enderecoAntigo,
+  pedidoAlheio, credencialVazada,
 ];

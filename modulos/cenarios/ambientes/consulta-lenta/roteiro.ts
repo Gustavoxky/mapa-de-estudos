@@ -16,7 +16,7 @@ export const cenario: Cenario = {
   etapas: [
     {
       titulo: "A lista de pedidos",
-      objetivo: "A lista de pedidos de um cliente deveria abrir em menos de 50 ms. Descubra por que o plano não usa o índice que existe para isso e corrija sem bloquear as vendas.",
+      objetivo: "A lista de pedidos de um cliente deveria abrir em menos de 20 ms. Descubra por que o plano não usa o índice que existe para isso e corrija sem bloquear as vendas.",
       pistas: [
         "pg_stat_statements mostra onde o banco gasta o tempo. Pegue a consulta e peça o plano com EXPLAIN (ANALYZE, BUFFERS).",
         "O índice pedidos_cliente aparece em \\d pedidos. Leia a linha dele até o fim.",

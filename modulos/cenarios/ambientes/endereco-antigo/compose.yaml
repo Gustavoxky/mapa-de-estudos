@@ -1,0 +1,50 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+x-maquina: &maquina
+  image: python:3.14-slim-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  mem_limit: 128m
+  pids_limit: 50
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 2s
+  environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1" }
+
+services:
+  antigo:
+    <<: *maquina
+    hostname: antigo
+    entrypoint: ["python3", "/cenario/pagamento.py"]
+    volumes: ["./:/cenario:ro", "contas:/contas"]
+  novo:
+    <<: *maquina
+    hostname: novo
+    entrypoint: ["python3", "/cenario/pagamento.py"]
+    volumes: ["./:/cenario:ro", "contas:/contas"]
+  dns:
+    <<: *maquina
+    hostname: dns
+    entrypoint: ["python3", "/cenario/dns.py"]
+    volumes: ["./:/cenario:ro", "zona:/zona", "contas:/contas:ro"]
+    depends_on: [antigo, novo]
+  loja1:
+    <<: *maquina
+    hostname: loja1
+    entrypoint: ["python3", "/cenario/loja.py"]
+    volumes: ["./:/cenario:ro", "contas:/contas", "zona:/zona:ro"]
+    depends_on: [dns]
+  loja2:
+    <<: *maquina
+    hostname: loja2
+    entrypoint: ["python3", "/cenario/loja.py"]
+    volumes: ["./:/cenario:ro", "contas:/contas", "zona:/zona:ro"]
+    depends_on: [dns]
+
+networks:
+  interna: { internal: true }
+
+volumes:
+  contas:
+  zona:

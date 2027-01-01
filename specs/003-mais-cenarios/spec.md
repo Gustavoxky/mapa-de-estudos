@@ -89,7 +89,7 @@ Dois milhões de pedidos. Um índice inválido, deixado por um `CREATE INDEX CON
 
 | Etapa | A conferência passa quando |
 |---|---|
-| 1. A lista de pedidos | as últimas medidas da loja ficam abaixo de 50 ms |
+| 1. A lista de pedidos | há um índice válido por cliente, e as últimas medidas da loja ficam abaixo de 20 ms |
 | 2. O painel do dia | com a importação feita, as últimas medidas ficam abaixo de 300 ms |
 | 3. A importação de amanhã | 6 mil linhas bastam para o autovacuum atualizar as duas tabelas |
 
@@ -162,3 +162,33 @@ Um cache sem limite em um contêiner de 96 MB, sem troca em disco. O kernel ence
 | 1. Achar quem encerra e por quê | o kernel registrou a morte, e há um retrato com pelo menos 20 MB |
 | 2. Estancar o vazamento | o processo vive há 25 segundos e cresceu menos de 4 MB nos últimos 15 |
 | 3. Saber sair | uma publicação depois da mudança não perdeu nenhum pedido |
+
+## Cenário 16: duas versões no ar
+
+Duas cópias da loja e um banco. A v2 muda o formato de um campo e não lê o anterior. A pessoa escreve as versões intermediárias.
+
+| Etapa | A conferência passa quando |
+|---|---|
+| 1. Voltar atrás de verdade | a v2 já gravou, e todo pedido do banco pode ser lido pelas duas cópias |
+| 2. Publicar em dois passos | as duas gravam em centavos, sem erro desde 5 segundos antes de o formato novo começar |
+| 3. Terminar a mudança | nenhum pedido nem código usa o formato antigo, sem erro perto da última publicação |
+
+## Cenário 17: metade no endereço antigo
+
+Um DNS de verdade, mínimo, e dois clientes: um que respeita o TTL e outro que nunca solta a conexão.
+
+| Etapa | A conferência passa quando |
+|---|---|
+| 1. Mudar o endereço | o DNS aponta para o novo, e a loja1 chegou a ele |
+| 2. Soltar quem não percebe | nenhuma loja usou o antigo nos últimos 8 segundos, e as duas pagam |
+| 3. Trocar em segundos | com o novo desligado, as duas chegam ao antigo em até 8 segundos depois da mudança do registro |
+
+## Cenário 18: o pedido do vizinho
+
+Uma API que confere a sessão e não o dono do pedido. Os dados e o registro de uma semana são sorteados a cada vez, e por isso a resposta muda.
+
+| Etapa | A conferência passa quando |
+|---|---|
+| 1. Comprovar a falha | a conta 7 abriu um pedido de outro cliente |
+| 2. Corrigir as duas portas | provas feitas na API mostram cada cliente só com os seus pedidos, e o atendimento com todos |
+| 3. Medir o que vazou | a conta e o número de pedidos registrados conferem com o registro de acessos |

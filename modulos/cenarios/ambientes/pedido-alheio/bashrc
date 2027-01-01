@@ -1,0 +1,3 @@
+PS1='\h$ '
+pedir() { python3 /cenario/pedir.py "$@"; }
+relatar() { python3 /cenario/relatar.py "$@"; }

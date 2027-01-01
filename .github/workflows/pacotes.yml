@@ -55,14 +55,26 @@ jobs:
             sh < public/instalar.sh
           fi
           node ferramentas/pacote/provar.mjs "$HOME/.mapa-de-estudos/mapa-de-estudos"
-      - name: Cenário completo no Docker
-        if: runner.os == 'Linux'
-        run: |
-          npm ci
-          MAPA_PACOTE="$PWD/extraido/mapa-de-estudos" npm run test:cenarios
+  cenarios:
+    needs: gerar
+    strategy:
+      fail-fast: false
+      matrix: { parte: [1, 2, 3] }
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/download-artifact@v4
+        with: { name: pacotes, path: pacotes }
+      - run: npm ci
+      - run: unzip -q pacotes/mapa-de-estudos-linux-x64.zip -d extraido
+      - name: Percorrer os cenários no Docker
+        run: MAPA_PACOTE="$PWD/extraido/mapa-de-estudos" npm run test:cenarios -- --shard=${{ matrix.parte }}/3
   publicar:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: provar
+    needs: [provar, cenarios]
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
