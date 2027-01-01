@@ -54,11 +54,12 @@ export const cenario: Cenario = {
         "Comece pelas linhas novas: um gatilho as preenche enquanto a loja não muda. Só depois cuide das antigas.",
         "Um UPDATE na tabela toda segura cada linha alterada até o fim. Experimente e veja a loja. Em lotes, com um COMMIT por lote, cada trava dura pouco.",
         "No PostgreSQL 18, NOT NULL aceita NOT VALID: vale para as linhas novas na hora, e o VALIDATE lê as antigas sem impedir escritas.",
+        "Depois do preenchimento, o autovacuum trabalha na tabela e segura uma trava. O PostgreSQL só o cancela quando alguém espera por deadlock_timeout, aqui 1 s: com um lock_timeout igual ou menor, a sua alteração desiste antes.",
       ],
       comandos: [
         { onde: "deploy", texto: "psql <<'SQL'\nCREATE FUNCTION centavos() RETURNS trigger LANGUAGE plpgsql AS\n  'BEGIN NEW.valor_centavos := NEW.valor * 100; RETURN NEW; END';\nCREATE TRIGGER centavos BEFORE INSERT OR UPDATE ON pedidos\n  FOR EACH ROW EXECUTE FUNCTION centavos();\nSQL" },
         { onde: "deploy", texto: "psql <<'SQL'\nDO $$\nDECLARE de bigint := 0; ate bigint := (SELECT max(id) FROM pedidos);\nBEGIN\n  WHILE de <= ate LOOP\n    UPDATE pedidos SET valor_centavos = valor * 100\n      WHERE id > de AND id <= de + 10000 AND valor_centavos IS NULL;\n    COMMIT;\n    de := de + 10000;\n  END LOOP;\nEND $$;\nSQL" },
-        { onde: "deploy", texto: "for n in 1 2 3 4 5 6; do psql -c \"SET lock_timeout = '1s'\" -c \"ALTER TABLE pedidos ADD CONSTRAINT centavos_obrigatorio NOT NULL valor_centavos NOT VALID\" && break; sleep 1; done" },
+        { onde: "deploy", texto: "for n in 1 2 3 4 5 6; do psql -c \"SET lock_timeout = '1500ms'\" -c \"ALTER TABLE pedidos ADD CONSTRAINT centavos_obrigatorio NOT NULL valor_centavos NOT VALID\" && break; sleep 1; done" },
         { onde: "deploy", texto: "psql -c \"ALTER TABLE pedidos VALIDATE CONSTRAINT centavos_obrigatorio\"" },
       ],
       pensar: "O PostgreSQL 18 também tem colunas geradas virtuais, que dispensariam o gatilho e o preenchimento. Por que elas não bastam se o plano é abandonar a coluna valor?",
