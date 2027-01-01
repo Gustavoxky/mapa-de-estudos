@@ -185,11 +185,19 @@ test("no celular o menu fica no rodapé, e trocar de trilha não tira o tema toc
   expect(Math.abs((await tema.boundingBox())!.y - antes)).toBeLessThan(3);
 });
 
-test("sem o app local, os cenários oferecem o download e a API não atende", async ({ page, request }) => {
+test("sem o app local, os cenários oferecem o download e a API não atende", async ({ page, request }, info) => {
   await page.goto("/cenarios/primario-caiu");
-  await expect(page.getByRole("link", { name: "Baixar o app (.zip)" })).toHaveAttribute("href", /archive\/refs\/heads\/main\.zip$/);
-  await page.getByRole("button", { name: "Windows" }).click();
-  await expect(page.getByText("iniciar.bat")).toBeVisible();
+  const baixar = page.getByRole("link", { name: /^Baixar para/ });
+  if (info.project.name === "celular") {
+    await expect(page.getByText(/Abra esta página em um deles/)).toBeVisible();
+    await expect(baixar).toHaveCount(0);
+  } else {
+    // o navegador de teste se apresenta como Windows
+    await expect(baixar).toHaveAttribute("href", /releases\/latest\/download\/mapa-de-estudos-windows-x64\.zip$/);
+    await expect(page.getByText(/^irm .*instalar\.ps1 \| iex$/)).toBeVisible();
+    await page.goto("/");
+    await expect(baixar).toBeVisible();
+  }
   await expect(page.getByRole("button", { name: /Subir|Conferir/ })).toHaveCount(0);
   expect((await request.get(`${RAIZ}/api/local/diagnostico`, { headers: { "x-mapa-local": "1" } })).status()).toBe(404);
 });

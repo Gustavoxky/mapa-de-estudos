@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:cenarios": "playwright test -c playwright.cenarios.config.ts",
+    "empacotar": "node local/empacotar.mjs",
     "publicar": "sh publicar.sh",
     "audio": "node audio/roteiros.mjs .next/roteiros.json && uv run audio/gerar.py .next/roteiros.json",
     "typecheck": "next typegen && tsc --noEmit"

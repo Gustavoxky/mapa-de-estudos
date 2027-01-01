@@ -38,7 +38,7 @@ O campo `revisao`, em `conteudo/trilhas.json`, diz quantas das primeiras aulas a
 
 ## Cenários em contêineres
 
-Só existem no app iniciado localmente, com `npm run local` ou os arquivos `iniciar.*`, em http://localhost:3210. Precisam do Docker. A especificação está em `specs/001-cenarios-locais/`.
+Só existem no app local: o pacote baixado do site ou, no código, `npm run local`. Ele atende em http://localhost:3210. Precisam do Docker. A especificação está em `specs/001-cenarios-locais/`.
 
 A API local (`lib/local/`) só liga com `MAPA_LOCAL=1`, que `npm run local` define junto com `-H 127.0.0.1`. Não a ligue com `npm run dev`, que atende a rede toda. O arquivo da rota se chama `route.local.ts` para ficar fora do site estático.
 
@@ -47,6 +47,18 @@ Para criar um cenário: uma pasta em `cenarios/` com `compose.yaml`, sem `ports`
 ```bash
 npm run test:cenarios   # roteiro completo no Docker, depois de npm run build
 ```
+
+## Pacotes para baixar
+
+O botão do site baixa de Releases um `.zip` com o Node e o app prontos. A especificação está em `specs/002-baixar-e-rodar/`.
+
+```bash
+npm run empacotar                  # todos; ou -- macos-arm64, só um
+node local/provar.mjs <pasta>      # inicia um pacote extraído e confere
+git tag v1.0.0 && git push origin v1.0.0   # o GitHub gera, prova nos três sistemas e publica
+```
+
+Depois de empacotar, rode `npm run build` antes de `npm start`.
 
 ## Publicar
 

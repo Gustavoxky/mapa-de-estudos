@@ -6,6 +6,7 @@ import { CampoBusca } from "@/componentes/CampoBusca";
 import { Copia } from "@/componentes/Copia";
 import { Menu } from "@/componentes/Menu";
 import { trilhas } from "@/lib/conteudo";
+import { AUDIO } from "@/lib/raiz";
 import "./globals.css";
 
 const leitura = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--f-leitura" });
@@ -16,7 +17,7 @@ const codigo = JetBrains_Mono({ subsets: ["latin"], variable: "--f-codigo" });
 const DEV = process.env.NODE_ENV === "development";
 const POLITICA = [
   "default-src 'self'", `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${DEV ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "worker-src 'self' blob:",
+  "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "worker-src 'self' blob:", `media-src 'self'${AUDIO.startsWith("https://") ? ` ${new URL(AUDIO).origin}` : ""}`,
   `connect-src 'self'${DEV ? " ws:" : ""}`, "object-src 'none'", "base-uri 'none'", "form-action 'self'",
 ].join("; ");
 

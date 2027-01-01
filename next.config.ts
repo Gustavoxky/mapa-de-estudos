@@ -6,9 +6,10 @@ const RAIZ = process.env.RAIZ ?? "";
 const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: { position: "bottom-right" }, // à esquerda cobriria o player
-  env: { RAIZ },
+  env: { RAIZ, AUDIO: process.env.AUDIO ?? `${RAIZ}/audio` },
   // route.local.ts só vira rota fora do site estático, que não aceita POST nem deve conter a API local
   pageExtensions: RAIZ ? ["tsx", "ts"] : ["local.ts", "tsx", "ts"],
+  ...(process.env.PACOTE && { output: "standalone" as const }), // local/empacotar.mjs
   ...(RAIZ ? { output: "export", basePath: RAIZ, trailingSlash: true } : { headers: async () => [{
     source: "/:caminho*",
     headers: [

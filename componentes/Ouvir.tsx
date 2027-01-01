@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { RAIZ } from "@/lib/raiz";
+import { AUDIO } from "@/lib/raiz";
 import { useEffect, useRef, useState } from "react";
 import type { Audio } from "@/lib/audio";
 import type { Secao } from "@/lib/markdown";
@@ -114,7 +114,7 @@ export function Ouvir({ aula, audio, secoes, proxima }: Props) {
   return (
     <section className={aberto ? "ouvir tocador" : "ouvir"} aria-label="Aula em áudio">
       <audio
-        ref={som} src={`${RAIZ}/audio/${aula.id}.m4a?v=${audio.versao}`} preload="none"
+        ref={som} src={`${AUDIO}/${aula.id}.m4a?v=${audio.versao}`} preload="none"
         onPlay={() => setTocando(true)} onPause={() => { setTocando(false); if (!som.current?.ended) lembrar(som.current?.currentTime ?? 0); }}
         onError={() => setFalhou(true)} onEnded={terminar}
         onTimeUpdate={(e) => {

@@ -1,0 +1,72 @@
+# Gera os pacotes, inicia cada um no seu sistema e, com uma etiqueta v*, os publica em Releases.
+name: Pacotes
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npx next typegen && npx tsc --noEmit
+      - run: npm run empacotar
+      - uses: actions/upload-artifact@v4
+        with: { name: pacotes, path: pacotes/, compression-level: 0, if-no-files-found: error }
+  provar:
+    needs: gerar
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { sistema: macos-latest, pacote: macos-arm64 }
+          - { sistema: windows-latest, pacote: windows-x64 }
+          - { sistema: ubuntu-latest, pacote: linux-x64 }
+    runs-on: ${{ matrix.sistema }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: pacotes, path: pacotes }
+      - name: Extrair e iniciar
+        if: runner.os != 'Windows'
+        run: unzip -q pacotes/mapa-de-estudos-${{ matrix.pacote }}.zip -d extraido && node local/provar.mjs extraido/mapa-de-estudos
+      - name: Extrair e iniciar
+        if: runner.os == 'Windows'
+        run: |
+          Expand-Archive pacotes/mapa-de-estudos-${{ matrix.pacote }}.zip -DestinationPath extraido
+          node local/provar.mjs extraido/mapa-de-estudos
+      - name: Instalar por um comando
+        shell: bash
+        env: { MAPA_BASE: "http://127.0.0.1:3300", MAPA_SO_INSTALAR: "1" }
+        run: |
+          node -e 'const{createReadStream:r,existsSync:e}=require("fs");require("http").createServer((q,s)=>{const f="pacotes"+q.url;if(!e(f))return s.writeHead(404).end();r(f).pipe(s)}).listen(3300,"127.0.0.1")' &
+          sleep 2
+          if [ "$RUNNER_OS" = Windows ]; then
+            powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Content -Raw public/instalar.ps1 | Invoke-Expression"
+          else
+            sh < public/instalar.sh
+          fi
+          node local/provar.mjs "$HOME/.mapa-de-estudos/mapa-de-estudos"
+      - name: Cenário completo no Docker
+        if: runner.os == 'Linux'
+        run: |
+          npm ci
+          MAPA_PACOTE="$PWD/extraido/mapa-de-estudos" npm run test:cenarios
+  publicar:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: provar
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: pacotes, path: pacotes }
+      - run: gh release create "$GITHUB_REF_NAME" pacotes/*.zip pacotes/SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "Mapa de estudos ${GITHUB_REF_NAME#v}" --notes "Baixe o arquivo do seu sistema, extraia e abra iniciar. Para os cenários, instale o Docker."
+        env: { GH_TOKEN: "${{ github.token }}" }

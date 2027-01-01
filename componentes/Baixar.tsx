@@ -1,38 +1,73 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useLocal } from "@/lib/usar-local";
 
-const ZIP = "https://github.com/Gustavoxky/mapa-de-estudos/archive/refs/heads/main.zip";
-type So = "macos" | "windows" | "linux";
-const SISTEMAS: [So, string][] = [["macos", "macOS"], ["windows", "Windows"], ["linux", "Linux"]];
+const REPOSITORIO = "https://github.com/Gustavoxky/mapa-de-estudos";
+const SITE = "https://gustavoxky.github.io/mapa-de-estudos";
+export type Pacote = "macos-arm64" | "macos-x64" | "windows-x64" | "linux-x64" | "linux-arm64";
+const PACOTES: [Pacote, string][] = [["macos-arm64", "Mac com Apple Silicon"], ["macos-x64", "Mac com Intel"], ["windows-x64", "Windows"], ["linux-x64", "Linux"], ["linux-arm64", "Linux em ARM"]];
+const endereco = (p: Pacote) => `${REPOSITORIO}/releases/latest/download/mapa-de-estudos-${p}.zip`;
 
-export function sistemaDoNavegador(agente: string): So {
-  return /windows/i.test(agente) ? "windows" : /mac os|macintosh|iphone|ipad/i.test(agente) ? "macos" : "linux";
+/** null em celular e tablet, que não rodam o app. O iPad se apresenta como Mac, mas tem tela de toque. */
+export function pacoteDoNavegador(agente: string, toques = 0): Pacote | null {
+  if (/android|iphone|ipad|mobile/i.test(agente) || (/macintosh/i.test(agente) && toques > 1)) return null;
+  if (/windows/i.test(agente)) return "windows-x64";
+  if (/macintosh|mac os/i.test(agente)) return "macos-arm64";
+  return /aarch64|arm64/i.test(agente) ? "linux-arm64" : "linux-x64";
 }
 
-/** Como levar o app para a própria máquina. O navegador não pode iniciar o que baixou: esse passo é da pessoa. */
+function usePacote() {
+  const [pacote, setPacote] = useState<Pacote | null | undefined>(undefined);
+  useEffect(() => {
+    const achado = pacoteDoNavegador(navigator.userAgent, navigator.maxTouchPoints);
+    setPacote(achado);
+    // só os navegadores baseados no Chromium contam qual é o processador do Mac
+    const dados = (navigator as { userAgentData?: { getHighEntropyValues(nomes: string[]): Promise<{ architecture?: string }> } }).userAgentData;
+    if (achado === "macos-arm64") dados?.getHighEntropyValues(["architecture"]).then((d) => { if (d.architecture === "x86") setPacote("macos-x64"); }, () => {});
+  }, []);
+  return pacote;
+}
+const nomeDe = (p: Pacote) => PACOTES.find(([id]) => id === p)![1];
+
+/** O convite da página inicial. Só aparece no site: dentro do app local não há o que baixar. */
+export function ConviteBaixar() {
+  const { situacao } = useLocal(), pacote = usePacote();
+  if (situacao !== "site" || pacote === undefined) return null;
+  return (
+    <aside className="convite">
+      <p><b>Rode tudo na sua máquina.</b> {pacote ? "O mesmo app, mais servidores de verdade para derrubar e consertar." : "Abra este site no computador para baixar o app e subir servidores de teste."}</p>
+      {pacote && <a className="botao" href={endereco(pacote)}>{`Baixar para ${nomeDe(pacote)}`}</a>}
+      {pacote && <Link href="/cenarios#baixar">Como abrir e outros sistemas</Link>}
+    </aside>
+  );
+}
+
 export function Baixar() {
-  const [so, setSo] = useState<So>("macos");
-  useEffect(() => setSo(sistemaDoNavegador(navigator.userAgent)), []);
+  const pacote = usePacote();
+  const mac = pacote?.startsWith("macos"), windows = pacote?.startsWith("windows");
+  const comando = windows ? `irm ${SITE}/instalar.ps1 | iex` : `curl -fsSL ${SITE}/instalar.sh | sh`;
   return (
     <section className="baixar" aria-labelledby="baixar">
-      <h2 id="baixar">Rode na sua máquina</h2>
-      <p>Os cenários criam contêineres, e uma página da internet não pode fazer isso. Baixe o app, que é este mesmo site com o código aberto, e inicie-o aí.</p>
-      <div className="acoes">
-        <a className="botao" href={ZIP}>Baixar o app (.zip)</a>
-        <a className="botao leve" href="https://github.com/Gustavoxky/mapa-de-estudos">Ver o código</a>
-      </div>
-      <div className="abas" role="group" aria-label="Sistema">
-        {SISTEMAS.map(([id, nome]) => <button key={id} type="button" aria-pressed={so === id} onClick={() => setSo(id)}>{nome}</button>)}
-      </div>
-      <ol>
-        <li>Instale o <a href="https://nodejs.org/pt/download">Node.js</a> 20.9 ou mais novo. Para os cenários, instale também o <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>.</li>
-        <li>Extraia o <code>.zip</code>.</li>
-        {so === "macos" && <li>Abra <code>iniciar.command</code>. Se o macOS bloquear o arquivo, vá a Ajustes do Sistema, Privacidade e Segurança, e escolha Abrir Mesmo Assim.</li>}
-        {so === "windows" && <li>Abra <code>iniciar.bat</code>. Se o Windows avisar que protegeu o computador, escolha Mais informações e Executar assim mesmo.</li>}
-        {so === "linux" && <li>Na pasta extraída, execute <code>sh iniciar.sh</code>.</li>}
-        <li>O navegador abre o app. A primeira vez demora alguns minutos e precisa de internet.</li>
-      </ol>
-      <p className="sub">O progresso deste site não passa sozinho: use Baixar uma cópia, no rodapé, e restaure-a no app local.</p>
+      <h2 id="baixar">Rode tudo na sua máquina</h2>
+      {pacote === null && <p>O app roda em computadores com macOS, Windows ou Linux. Abra esta página em um deles para baixar.</p>}
+      {pacote && (
+        <>
+          <p>Baixe o app inteiro, pronto para usar. Ele abre no navegador, como este site, e consegue subir as máquinas de teste. Não precisa instalar mais nada para estudar; para as máquinas, precisa do <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>.</p>
+          <div className="acoes"><a className="botao" href={endereco(pacote)}>{`Baixar para ${nomeDe(pacote)}`}</a></div>
+          <ol>
+            <li>Extraia o arquivo baixado.</li>
+            <li>Abra <code>{windows ? "iniciar.bat" : mac ? "iniciar.command" : "iniciar.sh"}</code>. O app aparece no navegador.</li>
+          </ol>
+          {mac && <p className="sub">Na primeira vez, o macOS bloqueia o arquivo por não conhecer o autor. Vá a Ajustes do Sistema, Privacidade e Segurança, e escolha Abrir Mesmo Assim.</p>}
+          {windows && <p className="sub">Na primeira vez, o Windows pode avisar que não conhece o autor. Escolha Mais informações e Executar assim mesmo.</p>}
+          <h3>Ou com um comando</h3>
+          <p>{`Cole no ${windows ? "PowerShell" : "Terminal"}. Ele baixa, confere e já abre o app, sem o aviso do sistema.`}</p>
+          <pre tabIndex={0}><code>{comando}</code></pre>
+        </>
+      )}
+      <p className="outros">Todos os pacotes: {PACOTES.map(([id, nome], i) => <span key={id}>{i > 0 && ", "}<a href={endereco(id)}>{nome}</a></span>)}. <a href={REPOSITORIO}>Ver o código</a>.</p>
+      <p className="sub">O progresso deste site não passa sozinho: use Baixar uma cópia, no rodapé, e restaure-a no app.</p>
     </section>
   );
 }

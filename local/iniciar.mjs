@@ -38,6 +38,7 @@ function abrir(endereco) {
 }
 
 async function iniciar() {
+  const pronto = existsSync(join(PASTA, "app/server.js")); // no pacote, o app já vem gerado
   process.chdir(PASTA);
   const env = { ...process.env, MAPA_LOCAL: "1", NEXT_TELEMETRY_DISABLED: "1" };
   delete env.RAIZ;
@@ -50,26 +51,27 @@ async function iniciar() {
   const pedida = Number(process.env.PORTA) || 3210;
   if (!(await livre(pedida)) && await jaAberto(pedida)) {
     console.log(`O app já está aberto em http://localhost:${pedida}`);
-    return abrir(`http://localhost:${pedida}/cenarios`);
+    return abrir(`http://localhost:${pedida}`);
   }
   let porta = pedida;
   while (!(await livre(porta))) porta++;
   if (porta !== pedida) console.log(`A porta ${pedida} está ocupada: vou usar a ${porta}. O progresso salvo é separado por porta.`);
 
   // no Windows, npm é um .cmd e só abre por um shell; o texto é fixo
-  if (precisaInstalar(PASTA)) passo("Instalando as dependências (só na primeira vez)…", "npm install --no-audit --no-fund", [], { shell: true });
+  if (!pronto && precisaInstalar(PASTA)) passo("Instalando as dependências (só na primeira vez)…", "npm install --no-audit --no-fund", [], { shell: true });
   const next = "node_modules/next/dist/bin/next";
-  if (precisaGerar(PASTA)) {
+  if (!pronto && precisaGerar(PASTA)) {
     passo("Preparando o sandbox…", process.execPath, ["sandbox/preparar.mjs"]);
     passo("Gerando o app…", process.execPath, [next, "build"]);
     writeFileSync(MARCA, readFileSync(".next/BUILD_ID"));
   }
-  const servidor = spawn(process.execPath, [next, "start", "-H", "127.0.0.1", "-p", String(porta)], { stdio: ["ignore", "ignore", "inherit"], env });
+  const args = pronto ? [join(PASTA, "app/server.js")] : [next, "start", "-H", "127.0.0.1", "-p", String(porta)];
+  const servidor = spawn(process.execPath, args, { stdio: ["ignore", "ignore", "inherit"], env: { ...env, HOSTNAME: "127.0.0.1", PORT: String(porta) } });
   for (const sinal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.on(sinal, () => servidor.kill());
   servidor.on("exit", (codigo) => process.exit(codigo ?? 0));
   while (!(await jaAberto(porta))) await new Promise((r) => setTimeout(r, 200));
-  console.log(`\nApp aberto em http://localhost:${porta}\nDeixe esta janela aberta. Para encerrar, aperte Ctrl+C. Os cenários que estiverem no ar continuam até você apagá-los no app.`);
-  abrir(`http://localhost:${porta}/cenarios`);
+  console.log(`\nApp aberto em http://localhost:${porta}\nDeixe esta janela aberta. Para encerrar, feche-a ou aperte Ctrl+C. Os cenários que estiverem no ar continuam até você apagá-los no app.`);
+  abrir(`http://localhost:${porta}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await iniciar();

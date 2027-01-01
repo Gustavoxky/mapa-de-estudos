@@ -1,3 +1,4 @@
+import { ConviteBaixar } from "@/componentes/Baixar";
 import { Mapa } from "@/componentes/Mapa";
 import { Retomar } from "@/componentes/Retomar";
 import { trilhas } from "@/lib/conteudo";
@@ -17,6 +18,7 @@ export default function Pagina() {
         </div>
         <Retomar trilhas={mapa} />
       </div>
+      <ConviteBaixar />
       <Mapa trilhas={mapa} />
     </>
   );
