@@ -14,7 +14,8 @@ async def principal():
         lote = []
         try:
             lote = await chamar("loja", 8000, acao="pegar")
-            if len(lote) >= 2 or not os.path.exists("/estado/cair"):
+            cair = os.path.exists("/estado/cair")  # decidido antes do lote, para sempre sobrar pedido por cobrar
+            if len(lote) >= 2 or not cair:
                 if lote and config["confirmar"] == "antes":
                     await chamar("loja", 8000, acao="confirmar", pedidos=lote)
                 for i, pedido in enumerate(lote, 1):
@@ -23,7 +24,7 @@ async def principal():
                     total += 1
                     if r["repetida"]:
                         print(f"Pedido {pedido}: o banco já tinha cobrado (cobrança {r['cobranca']}).")
-                    if i >= len(lote) / 2 and os.path.exists("/estado/cair"):
+                    if cair and i == len(lote) // 2:
                         os.remove("/estado/cair")
                         anotar("/estado/quedas", int(time.time()))
                         print(f"Caí depois de cobrar {i} dos {len(lote)} pedidos do lote.")
