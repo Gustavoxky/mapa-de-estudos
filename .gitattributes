@@ -1,4 +1,4 @@
 # sh e bash só aceitam LF, também dentro dos contêineres; o PowerShell espera CRLF.
 *.sh text eol=lf
 *.ps1 text eol=crlf
-cenarios/** text eol=lf
+modulos/cenarios/ambientes/** text eol=lf

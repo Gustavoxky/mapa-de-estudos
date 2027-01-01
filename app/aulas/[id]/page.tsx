@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BotaoConcluir } from "@/componentes/progresso/BotaoConcluir";
-import { ExemplosVivos } from "@/componentes/aula/ExemplosVivos";
-import { FalarIngles } from "@/componentes/aula/FalarIngles";
-import { Indice } from "@/componentes/aula/Indice";
-import { ListaExercicios } from "@/componentes/exercicios/ListaExercicios";
-import { Ouvir } from "@/componentes/aula/Ouvir";
-import { audioDa } from "@/lib/audio";
-import { EM_INGLES, trilhas } from "@/lib/conteudo";
-import { exercicios } from "@/lib/exercicios";
+import { BotaoConcluir } from "@/modulos/progresso/BotaoConcluir";
+import { ExemplosVivos } from "@/modulos/sandbox/ExemplosVivos";
+import { FalarIngles } from "@/modulos/aulas/FalarIngles";
+import { Indice } from "@/modulos/aulas/Indice";
+import { ListaExercicios } from "@/modulos/exercicios/ListaExercicios";
+import { Ouvir } from "@/modulos/aulas/Ouvir";
+import { audioDa } from "@/modulos/aulas/audio";
+import { EM_INGLES, trilhas } from "@/modulos/aulas/conteudo";
+import { exercicios } from "@/modulos/exercicios/exercicios";
 
 type Props = { params: Promise<{ id: string }> };
 

@@ -1,7 +1,7 @@
-import { ConviteBaixar } from "@/componentes/cenarios/Baixar";
-import { Mapa } from "@/componentes/mapa/Mapa";
-import { Retomar } from "@/componentes/progresso/Retomar";
-import { trilhas } from "@/lib/conteudo";
+import { ConviteBaixar } from "@/modulos/cenarios/Baixar";
+import { Mapa } from "@/modulos/navegacao/Mapa";
+import { Retomar } from "@/modulos/navegacao/Retomar";
+import { trilhas } from "@/modulos/aulas/conteudo";
 
 export default function Pagina() {
   const mapa = trilhas.map(({ id, nome, grupo, cor, projeto, revisao, aulas }) => ({

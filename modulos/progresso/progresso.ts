@@ -1,0 +1,108 @@
+import type { Cartao, Cor } from "@/modulos/aulas/conteudo";
+
+/** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento.
+ *  `ex` guarda os exercícios: o código escrito e se ele já passou nos testes alguma vez. */
+export type Progresso = {
+  done: Record<string, { v: boolean; t: number }>;
+  cards: Record<string, { b: number; due: number; t: number }>;
+  ex?: Record<string, { v: boolean; codigo: string; t: number }>;
+};
+export type CartaoDeAula = Cartao & { aula: { id: string; nome: string; cor: Cor } };
+
+export const vazio: Progresso = { done: {}, cards: {} };
+
+const DIA = 86_400_000;
+const DEZ_MINUTOS = 600_000;
+const INTERVALOS = [1, 3, 7, 16, 35];
+
+export const aulaFeita = (p: Progresso, aula: string) => p.done[aula]?.v === true;
+
+export function alternarAula(p: Progresso, aula: string, agora: number): Progresso {
+  return { ...p, done: { ...p.done, [aula]: { v: !aulaFeita(p, aula), t: agora } } };
+}
+
+/** Em quanto tempo o cartão volta, conforme a resposta. */
+export function intervalo(p: Progresso, cartao: string, acertou: boolean): number {
+  return acertou ? INTERVALOS[Math.min(p.cards[cartao]?.b ?? 0, INTERVALOS.length - 1)]! * DIA : DEZ_MINUTOS;
+}
+
+export function responder(p: Progresso, cartao: string, acertou: boolean, agora: number): Progresso {
+  const b = acertou ? Math.min((p.cards[cartao]?.b ?? 0) + 1, INTERVALOS.length) : 0;
+  const due = agora + intervalo(p, cartao, acertou);
+  return { ...p, cards: { ...p.cards, [cartao]: { b, due, t: agora } } };
+}
+
+export function paraRevisar<C extends { id: string; aula: { id: string } }>(
+  cartoes: C[], p: Progresso, agora: number, todos = false,
+): C[] {
+  return cartoes.filter((c) => {
+    const visto = p.cards[c.id];
+    return visto ? visto.due <= agora : todos || aulaFeita(p, c.aula.id);
+  });
+}
+
+/** Segue a trilha da última aula concluída; depois, a primeira que faltar em qualquer trilha. */
+export function proximaAula<T extends { aulas: { id: string }[] }>(
+  trilhas: T[], p: Progresso,
+): { trilha: T; aula: T["aulas"][number] } | null {
+  let atual: T | undefined, ultima = -1, quando = -Infinity;
+  for (const t of trilhas) {
+    t.aulas.forEach((a, i) => {
+      const d = p.done[a.id];
+      if (d?.v && d.t > quando) [atual, ultima, quando] = [t, i, d.t];
+    });
+  }
+  const falta = (a: { id: string }) => !aulaFeita(p, a.id);
+  for (const trilha of atual ? [atual, ...trilhas] : trilhas) {
+    const aula = (trilha === atual ? trilha.aulas.slice(ultima + 1).find(falta) : undefined) ?? trilha.aulas.find(falta);
+    if (aula) return { trilha, aula };
+  }
+  return null;
+}
+
+function validos<T>(valor: unknown, campos: Record<string, string>): Record<string, T> {
+  if (typeof valor !== "object" || valor === null) return {};
+  return Object.fromEntries(
+    Object.entries(valor).filter(([, v]) =>
+      Object.entries(campos).every(([campo, tipo]) => typeof (v as Record<string, unknown> | null)?.[campo] === tipo)),
+  ) as Record<string, T>;
+}
+
+/** O navegador pode devolver qualquer coisa: aproveita o que estiver íntegro. */
+export function lerProgresso(texto: string | null): Progresso {
+  try {
+    const bruto = JSON.parse(texto ?? "null");
+    const ex = validos<NonNullable<Progresso["ex"]>[string]>(bruto?.ex, { v: "boolean", codigo: "string", t: "number" });
+    return {
+      ...(Object.keys(ex).length && { ex }),
+      done: validos(bruto?.done, { v: "boolean", t: "number" }),
+      cards: validos(bruto?.cards, { b: "number", due: "number", t: "number" }),
+    };
+  } catch {
+    return vazio;
+  }
+}
+
+export const exercicioFeito = (p: Progresso, id: string) => p.ex?.[id]?.v === true;
+
+/** Um exercício resolvido continua resolvido, mesmo que o código mude depois. */
+export function guardarExercicio(p: Progresso, id: string, codigo: string, passou: boolean, agora: number): Progresso {
+  return { ...p, ex: { ...p.ex, [id]: { v: passou || exercicioFeito(p, id), codigo, t: agora } } };
+}
+
+function maisNovos<T extends { t: number }>(a: Record<string, T> = {}, b: Record<string, T> = {}): Record<string, T> {
+  return { ...a, ...Object.fromEntries(Object.entries(b).filter(([id, x]) => !(id in a) || x.t > a[id]!.t)) };
+}
+
+/** Junta duas cópias: em cada item vale a mudança mais recente. */
+export function juntar(a: Progresso, b: Progresso): Progresso {
+  const ex = Object.fromEntries(Object.entries(maisNovos(a.ex, b.ex)).map(([id, x]) =>
+    [id, { ...x, v: exercicioFeito(a, id) || exercicioFeito(b, id) }]));
+  return { ...(Object.keys(ex).length && { ex }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
+}
+
+export const contar = (p: Progresso) => ({
+  aulas: Object.values(p.done).filter((x) => x.v).length,
+  cartoes: Object.keys(p.cards).length,
+  exercicios: Object.values(p.ex ?? {}).filter((x) => x.v).length,
+});

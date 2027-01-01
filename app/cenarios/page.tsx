@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CenariosInicio } from "@/componentes/cenarios/CenariosInicio";
-import { cenarios } from "@/lib/cenarios";
+import { CenariosInicio } from "@/modulos/cenarios/CenariosInicio";
+import { cenarios } from "@/modulos/cenarios/cenarios";
 
 export const metadata: Metadata = { title: "Cenários", description: "Falhas reais para praticar em contêineres, na sua máquina." };
 

@@ -14,17 +14,35 @@ npm run typecheck
 npm run build && npm run test:navegador   # contra o build; usa o Google Chrome instalado
 ```
 
-| Pasta | O que tem |
+## Arquitetura
+
+Um só app Next.js, sem banco de dados. O mesmo código gera o site estático, no GitHub Pages, e o app local, que também controla o Docker.
+
+```
+conteudo/  →  modulos/ (regras e telas de cada assunto)  →  app/ (rotas)  →  site estático ou app local
+```
+
+**Para mudar um assunto, abra a pasta dele em `modulos/`.** Ela tem as regras, as telas e os testes de unidade.
+
+| Módulo | O que faz | Usa |
+|---|---|---|
+| `aulas` | Lê as aulas em Markdown, desenha os diagramas, narra e toca | |
+| `progresso` | O que foi concluído, a revisão espaçada e o plano | `aulas` |
+| `sandbox` | Executa Python e SQL no navegador | `aulas` |
+| `exercicios` | Lê, mostra e corrige os exercícios | `aulas`, `progresso`, `sandbox` |
+| `navegacao` | Menu, busca e mapa das trilhas | `aulas`, `progresso` |
+| `cenarios` | Telas, `servidor/` (a API local) e `ambientes/` (os contêineres) | |
+| `comum` | O pouco que todos usam | |
+
+A coluna "Usa" é uma regra: `modulos/fronteiras.test.ts` falha se um módulo usar outro fora dela (`comum` é livre), ou se uma tela chamar o código que controla o Docker.
+
+| Outras pastas | O que tem |
 |---|---|
-| `conteudo/` | As aulas e os exercícios, em Markdown. Única fonte do texto |
-| `app/` | Páginas e a rota da API local |
-| `componentes/` | Partes interativas, uma pasta por área da tela |
-| `lib/` | Regras: leitura das aulas, progresso, busca, plano. `lib/local/` é a API dos cenários |
-| `cenarios/` | Ambientes em contêineres, um por pasta |
-| `laboratorios/`, `pesquisa/` | Código em Python que as aulas mandam rodar na máquina |
+| `conteudo/` | O material de estudo: `aulas/`, `exercicios.md`, e o Python de `laboratorios/` e `pesquisa/`, que roda na máquina de quem estuda |
+| `app/` | As rotas, que só juntam os módulos, e o estilo |
 | `public/` | Arquivos servidos como estão, com os instaladores de um comando |
 | `ferramentas/` | Empacotar, publicar, gerar os áudios e preparar o sandbox |
-| `testes/` | `unidade/`, `navegador/` e `cenarios/` (este usa o Docker) |
+| `testes/` | Os que precisam do app inteiro: `navegador/` e `cenarios/` (este usa o Docker) |
 | `specs/` | Especificação e plano de cada entrega grande |
 
 ## Conteúdo
@@ -45,9 +63,9 @@ O campo `revisao`, em `conteudo/trilhas.json`, diz quantas das primeiras aulas a
 
 Só existem no app local: o pacote baixado do site ou, no código, `npm run build && npm run local`. Ele atende em http://localhost:3210. Precisam do Docker. A especificação está em `specs/001-cenarios-locais/`.
 
-A API local (`lib/local/`) só liga com `MAPA_LOCAL=1`, que `npm run local` define junto com `-H 127.0.0.1`. Não a ligue com `npm run dev`, que atende a rede toda. O arquivo da rota se chama `route.local.ts` para ficar fora do site estático.
+A API local (`modulos/cenarios/servidor/`) só liga com `MAPA_LOCAL=1`, que `npm run local` define junto com `-H 127.0.0.1`. Não a ligue com `npm run dev`, que atende a rede toda. O arquivo da rota se chama `route.local.ts` para ficar fora do site estático.
 
-Para criar um cenário: uma pasta em `cenarios/` com `compose.yaml`, sem `ports` e com limites; a descrição em `lib/cenarios.ts`; e as conferências em `lib/local/conferencias.ts`, que hoje só conhecem o primeiro.
+Para criar um cenário: em `modulos/cenarios/`, uma pasta em `ambientes/` com `compose.yaml`, sem `ports` e com limites; a descrição em `cenarios.ts`; e as conferências em `servidor/conferencias.ts`, que hoje só conhecem o primeiro.
 
 ```bash
 npm run test:cenarios   # roteiro completo no Docker, depois de npm run build
@@ -84,7 +102,7 @@ npm run audio -- --so ia-3       # uma aula
 npm run audio -- --voz pm_santa  # outra voz: pf_dora, pm_alex ou pm_santa
 ```
 
-A voz é o modelo aberto Kokoro, que roda na sua máquina: o texto não sai dela. Precisa de `uv` e `ffmpeg`; a primeira vez baixa 350 MB para `~/.cache/mapa-de-estudos`. `lib/narracao.ts` transforma cada aula em roteiro falado; para corrigir uma pronúncia, mude o dicionário no começo dele.
+A voz é o modelo aberto Kokoro, que roda na sua máquina: o texto não sai dela. Precisa de `uv` e `ffmpeg`; a primeira vez baixa 350 MB para `~/.cache/mapa-de-estudos`. `modulos/aulas/narracao.ts` transforma cada aula em roteiro falado; para corrigir uma pronúncia, mude o dicionário no começo dele.
 
 Os arquivos ficam em `public/audio/`, fora do Git. Sem eles, o app funciona e só não mostra o player.
 

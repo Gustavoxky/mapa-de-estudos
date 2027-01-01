@@ -2,11 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
-import { CampoBusca } from "@/componentes/navegacao/CampoBusca";
-import { Copia } from "@/componentes/progresso/Copia";
-import { Menu } from "@/componentes/navegacao/Menu";
-import { trilhas } from "@/lib/conteudo";
-import { AUDIO } from "@/lib/raiz";
+import { CampoBusca } from "@/modulos/navegacao/CampoBusca";
+import { Copia } from "@/modulos/progresso/Copia";
+import { Menu } from "@/modulos/navegacao/Menu";
+import { trilhas } from "@/modulos/aulas/conteudo";
+import { AUDIO } from "@/modulos/comum/raiz";
 import "./globals.css";
 
 const leitura = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--f-leitura" });

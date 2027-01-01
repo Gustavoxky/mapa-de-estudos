@@ -1,4 +1,4 @@
-import { plano, semana } from "@/lib/plano";
+import { plano, semana } from "@/modulos/progresso/plano";
 
 export const metadata = { title: "Plano" };
 

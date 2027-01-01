@@ -1,4 +1,4 @@
-import { responder } from "@/lib/local/api";
+import { responder } from "@/modulos/cenarios/servidor/api";
 
 export const dynamic = "force-dynamic";
 

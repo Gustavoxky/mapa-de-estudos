@@ -7,7 +7,7 @@ const sobras = () => [docker("ps", "-aq", "--filter", ROTULO), docker("volume", 
 
 // Não apaga um cenário que a pessoa esteja usando.
 test.beforeAll(() => { if (sobras()) throw new Error("O cenário já está no ar: apague-o no app antes de testar."); });
-test.afterAll(() => { if (sobras()) execFileSync("docker", ["compose", "-p", "mapa-primario-caiu", "-f", "cenarios/primario-caiu/compose.yaml", "down", "-v", "-t", "1"]); });
+test.afterAll(() => { if (sobras()) execFileSync("docker", ["compose", "-p", "mapa-primario-caiu", "-f", "modulos/cenarios/ambientes/primario-caiu/compose.yaml", "down", "-v", "-t", "1"]); });
 
 const terminal = (page: Page, nome: string) => page.getByRole("group", { name: `Terminal de ${nome}` });
 async function digitar(page: Page, nome: string, texto: string) {

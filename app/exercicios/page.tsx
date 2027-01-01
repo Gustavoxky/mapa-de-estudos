@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { FiltroExercicios } from "@/componentes/exercicios/FiltroExercicios";
-import { exercicios } from "@/lib/exercicios";
+import { FiltroExercicios } from "@/modulos/exercicios/FiltroExercicios";
+import { exercicios } from "@/modulos/exercicios/exercicios";
 
 export const metadata: Metadata = { title: "Exercícios", description: "Exercícios de Python e SQL corrigidos na hora, no navegador." };
 

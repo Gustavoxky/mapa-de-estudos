@@ -1,5 +1,5 @@
-import type { Documento } from "@/lib/busca";
-import { trilhas } from "@/lib/conteudo";
+import type { Documento } from "@/modulos/navegacao/busca";
+import { trilhas } from "@/modulos/aulas/conteudo";
 
 export const dynamic = "force-static";
 

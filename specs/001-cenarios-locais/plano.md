@@ -14,11 +14,11 @@
 
 ## Partes
 
-- `cenarios/<id>/`: `compose.yaml`, scripts montados só para leitura.
-- `lib/cenarios.ts`: textos, serviços, ações e etapas. Vai para o site.
-- `lib/local/`: só no servidor. `guarda.ts` (R15), `diagnostico.ts` (R7, R8), `docker.ts`, `conferencias.ts` (R12), `terminal.ts` (R11), `api.ts`.
+- `modulos/cenarios/ambientes/<id>/`: `compose.yaml`, scripts montados só para leitura.
+- `modulos/cenarios/cenarios.ts`: textos, serviços, ações e etapas. Vai para o site.
+- `modulos/cenarios/servidor/`: só no servidor. `guarda.ts` (R15), `diagnostico.ts` (R7, R8), `docker.ts`, `conferencias.ts` (R12), `terminal.ts` (R11), `api.ts`.
 - `app/api/local/[...caminho]/route.local.ts`: entrega os pedidos a `api.ts`.
-- `app/cenarios/`, `componentes/`: telas.
+- `app/cenarios/`, `modulos/cenarios/`: telas.
 - Início (R4 a R6): substituído pela 002.
 
 ## Tarefas e provas
@@ -26,8 +26,8 @@
 | Tarefa | Requisitos | Prova |
 |---|---|---|
 | T1 Cenário no Docker | R12, R17 a R19 | roteiro completo em `testes/cenarios/` |
-| T2 Guarda e API | R13, R15, R16 | `testes/unidade/local.test.ts` |
-| T3 Diagnóstico | R7 a R9 | `testes/unidade/local.test.ts` |
+| T2 Guarda e API | R13, R15, R16 | `modulos/cenarios/servidor/local.test.ts` |
+| T3 Diagnóstico | R7 a R9 | `modulos/cenarios/servidor/local.test.ts` |
 | T4 Terminal e logs | R10, R11 | `testes/cenarios/` |
 | T5 Telas | R1, R2, R9, R10, R14 | `testes/navegador/` |
 | T6 Início | R4 a R6 | substituída pela 002 |

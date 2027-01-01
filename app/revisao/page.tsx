@@ -1,5 +1,5 @@
-import { Revisao } from "@/componentes/progresso/Revisao";
-import { cartoes } from "@/lib/conteudo";
+import { Revisao } from "@/modulos/progresso/Revisao";
+import { cartoes } from "@/modulos/aulas/conteudo";
 
 export const metadata = { title: "Revisão" };
 
