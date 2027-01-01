@@ -1,5 +1,7 @@
 import type { Cartao, Cor } from "@/modulos/aulas/conteudo";
 
+/** O melhor resultado no modo sem ajuda: quantas ajudas foram pedidas e em quantos segundos. */
+export type SemAjuda = { ajudas: number; seg: number };
 /** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento.
  *  `ex` guarda os exercícios: o código escrito e se ele já passou nos testes alguma vez.
  *  `cen` guarda os cenários: quantas etapas já passaram em uma mesma subida e se alguma vez passaram todas. */
@@ -7,7 +9,7 @@ export type Progresso = {
   done: Record<string, { v: boolean; t: number }>;
   cards: Record<string, { b: number; due: number; t: number }>;
   ex?: Record<string, { v: boolean; codigo: string; t: number }>;
-  cen?: Record<string, { v: boolean; n: number; t: number }>;
+  cen?: Record<string, { v: boolean; n: number; t: number; s?: SemAjuda }>;
 };
 export type CartaoDeAula = Cartao & { aula: { id: string; nome: string; cor: Cor } };
 
@@ -76,6 +78,7 @@ export function lerProgresso(texto: string | null): Progresso {
     const bruto = JSON.parse(texto ?? "null");
     const ex = validos<NonNullable<Progresso["ex"]>[string]>(bruto?.ex, { v: "boolean", codigo: "string", t: "number" });
     const cen = validos<NonNullable<Progresso["cen"]>[string]>(bruto?.cen, { v: "boolean", n: "number", t: "number" });
+    for (const c of Object.values(cen)) if (typeof c.s?.ajudas !== "number" || typeof c.s.seg !== "number") delete c.s;
     return {
       ...(Object.keys(ex).length && { ex }),
       ...(Object.keys(cen).length && { cen }),
@@ -100,7 +103,18 @@ export const cenarioFeito = (p: Progresso, id: string) => p.cen?.[id]?.v === tru
 export function guardarCenario(p: Progresso, id: string, etapas: number, total: number, agora: number): Progresso {
   const antes = p.cen?.[id];
   if (antes && etapas <= antes.n) return p;
-  return { ...p, cen: { ...p.cen, [id]: { v: cenarioFeito(p, id) || etapas >= total, n: etapas, t: agora } } };
+  return { ...p, cen: { ...p.cen, [id]: { ...antes, v: cenarioFeito(p, id) || etapas >= total, n: etapas, t: agora } } };
+}
+
+function melhor(a?: SemAjuda, b?: SemAjuda) {
+  if (!a || !b) return a ?? b;
+  return b.ajudas < a.ajudas || (b.ajudas === a.ajudas && b.seg < a.seg) ? b : a;
+}
+
+/** Guarda o resultado de um cenário já concluído, se for o melhor. */
+export function guardarSemAjuda(p: Progresso, id: string, s: SemAjuda): Progresso {
+  const c = p.cen?.[id];
+  return !c?.v || melhor(c.s, s) === c.s ? p : { ...p, cen: { ...p.cen, [id]: { ...c, s } } };
 }
 
 function maisNovos<T extends { t: number }>(a: Record<string, T> = {}, b: Record<string, T> = {}): Record<string, T> {
@@ -111,8 +125,8 @@ function maisNovos<T extends { t: number }>(a: Record<string, T> = {}, b: Record
 export function juntar(a: Progresso, b: Progresso): Progresso {
   const ex = Object.fromEntries(Object.entries(maisNovos(a.ex, b.ex)).map(([id, x]) =>
     [id, { ...x, v: exercicioFeito(a, id) || exercicioFeito(b, id) }]));
-  const cen = Object.fromEntries(Object.entries(maisNovos(a.cen, b.cen)).map(([id, x]) =>
-    [id, { ...x, v: cenarioFeito(a, id) || cenarioFeito(b, id), n: Math.max(a.cen?.[id]?.n ?? 0, b.cen?.[id]?.n ?? 0) }]));
+  const cen = Object.fromEntries(Object.entries(maisNovos(a.cen, b.cen)).map(([id, x]) => [id, { ...x, s: melhor(a.cen?.[id]?.s, b.cen?.[id]?.s) }] as const).map(([id, { s, ...x }]) =>
+    [id, { ...x, ...(s && { s }), v: cenarioFeito(a, id) || cenarioFeito(b, id), n: Math.max(a.cen?.[id]?.n ?? 0, b.cen?.[id]?.n ?? 0) }]));
   return { ...(Object.keys(ex).length && { ex }), ...(Object.keys(cen).length && { cen }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
 }
 

@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Ajuda } from "@/modulos/cenarios/Ajuda";
 import { Baixar } from "@/modulos/cenarios/Baixar";
 import { Diagnostico } from "@/modulos/cenarios/Diagnostico";
 import { Registros } from "@/modulos/cenarios/Registros";
@@ -7,7 +8,7 @@ import { Terminal } from "@/modulos/cenarios/Terminal";
 import type { Cenario as Dados } from "@/modulos/cenarios/cenarios";
 import type { Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta";
 import type { Estado } from "@/modulos/cenarios/servidor/estado";
-import { guardarFeitas, lerFeitas, useFeitosAntes, type Feitas } from "@/modulos/cenarios/feitas";
+import { comAjudas, duracao, guardarFeitas, guardarPreferencia, lerFeitas, lerPreferencia, passarEtapa, useFeitosAntes, type Feitas } from "@/modulos/cenarios/feitas";
 import { acompanhar, pedir, useLocal } from "@/modulos/cenarios/usar-local";
 
 const LOGS = "logs";
@@ -29,7 +30,8 @@ export function Cenario({ cenario }: { cenario: Dados }) {
   const local = situacao === "local", { id } = cenario;
 
   const atualizar = useCallback(() => pedir(`cenarios/${id}`).then((r) => r.json()).then(setEstado, () => setEstado(null)), [id]);
-  useEffect(() => setFeitas(lerFeitas(id)), [id]);
+  const [semAjuda, setSemAjuda] = useState(false);
+  useEffect(() => { setFeitas(lerFeitas(id)); setSemAjuda(lerPreferencia()); }, [id]);
   useFeitosAntes(useMemo(() => [{ id, etapas: cenario.etapas.length }], [id, cenario]));
   useEffect(() => {
     if (!local) return;
@@ -55,13 +57,12 @@ export function Cenario({ cenario }: { cenario: Dados }) {
     setSaida("");
   });
   const agir = (acao: string) => executar(acao, async () => { await pedir(`cenarios/${id}/acao`, { acao }); });
+  const mudarFeitas = (novas: Feitas) => { setFeitas(novas); guardarFeitas(id, novas); };
   const conferir = (etapa: number) => executar(`etapa-${etapa}`, async () => {
     const r: Resposta = await (await pedir(`cenarios/${id}/conferir`, { etapa })).json();
     setRespostas((antes) => ({ ...antes, [etapa]: r }));
     if (!r.passou || !estado) return;
-    const novas = { vez: estado.vez, etapas: [...new Set([...(feitas.vez === estado.vez ? feitas.etapas : []), etapa])] };
-    setFeitas(novas);
-    guardarFeitas(id, novas, cenario.etapas.length);
+    mudarFeitas(passarEtapa(id, feitas.vez === estado.vez ? feitas : { vez: estado.vez, etapas: [] }, etapa, cenario.etapas.length, Date.now()));
   });
   const abrirTerminal = (servico: string) => { setAbertos((a) => (a.includes(servico) ? a : [...a, servico])); setAba(servico); setMostrar((n) => n + 1); };
 
@@ -70,12 +71,32 @@ export function Cenario({ cenario }: { cenario: Dados }) {
   const prontas = noAr && feitas.vez === estado.vez ? feitas.etapas : [];
   const atual = cenario.etapas.findIndex((_, i) => !prontas.includes(i));
 
+  // Máquinas novas: começa outra subida, no modo escolhido.
+  const nova = noAr && !montando && !fazendo && feitas.vez !== estado.vez ? estado.vez : null;
+  useEffect(() => {
+    if (nova === null) return;
+    const novas: Feitas = { vez: nova, etapas: [], ...(lerPreferencia() && { semAjuda: { inicio: Date.now(), ajudas: [] } }) };
+    setFeitas(novas);
+    guardarFeitas(id, novas);
+  }, [nova, id]);
+  const desafio = noAr && !montando && feitas.vez === estado.vez ? feitas.semAjuda : undefined;
+  const esconder = local && (desafio !== undefined || (semAjuda && (!noAr || montando || nova !== null)));
+  const pedidas = (i: number) => ({ pistas: desafio?.ajudas.filter((a) => a.startsWith(`${i}-p`)).length ?? 0, comandos: !!desafio?.ajudas.includes(`${i}-c`) });
+  const pedirAjuda = (i: number, qual: "pista" | "comandos") => desafio && mudarFeitas({ ...feitas, semAjuda: { ...desafio, ajudas: [...desafio.ajudas, qual === "pista" ? `${i}-p${pedidas(i).pistas}` : `${i}-c`] } });
+  const mostrarTudo = () => { const { semAjuda: _, ...resto } = feitas; mudarFeitas(resto); };
+
   return (
     <div className="cenario">
       <div className="roteiro">
         {situacao === "site" && <Baixar />}
         {local && diagnostico && !diagnostico.pronto && <Diagnostico dados={diagnostico} conferir={diagnosticar} />}
         <h2>Etapas</h2>
+        {desafio && !desafio.fim && (
+          <p className="desafio">
+            <span>{`Sem ajuda: ${duracao((Date.now() - desafio.inicio) / 1000)}, ${desafio.ajudas.length === 0 ? "nenhuma ajuda pedida" : `${desafio.ajudas.length} ${desafio.ajudas.length === 1 ? "ajuda pedida" : "ajudas pedidas"}`}`}</span>
+            <button type="button" onClick={mostrarTudo}>Mostrar tudo e sair do modo</button>
+          </p>
+        )}
         <ol className="passos">
           {cenario.etapas.map((e, i) => {
             const r = respostas[i], feita = prontas.includes(i);
@@ -83,11 +104,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
               <li key={e.titulo} className={feita ? "feita" : undefined} aria-current={noAr && i === atual ? "step" : undefined}>
                 <h3>{e.titulo}{feita && <span className="oculto"> (concluída)</span>}</h3>
                 <p>{e.objetivo}</p>
-                <details><summary>Pistas</summary><ul>{e.pistas.map((p) => <li key={p}>{p}</li>)}</ul></details>
-                <details>
-                  <summary>Comandos</summary>
-                  {e.comandos.map((c) => <div key={c.texto}><small>{`No terminal de ${c.onde}`}</small><pre tabIndex={0}><code>{c.texto}</code></pre></div>)}
-                </details>
+                <Ajuda etapa={e} pedidas={esconder ? pedidas(i) : undefined} pedir={desafio && !desafio.fim ? (qual) => pedirAjuda(i, qual) : undefined} />
                 {local && <button type="button" className={i === atual ? "botao" : "botao leve"} disabled={!noAr || !!fazendo} onClick={() => conferir(i)}>{fazendo === `etapa-${i}` ? "Conferindo…" : "Conferir"}</button>}
                 <div role="status">{r && <p className="veredito" data-passou={r.passou}>{r.texto}</p>}</div>
                 {feita && <p className="pensar"><b>Para pensar:</b> {e.pensar}</p>}
@@ -95,7 +112,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
             );
           })}
         </ol>
-        {prontas.length === cenario.etapas.length && <p className="veredito" data-passou>Cenário concluído. Ele já conta no seu progresso, e você pode apagar as máquinas.</p>}
+        {prontas.length === cenario.etapas.length && <p className="veredito" data-passou>{`Cenário concluído${desafio?.fim ? ` ${comAjudas(desafio.ajudas.length)}, em ${duracao((desafio.fim - desafio.inicio) / 1000)}` : ""}.`} Ele já conta no seu progresso, e você pode apagar as máquinas.</p>}
       </div>
 
       <section className="mesa-cenario" aria-label="Máquinas do cenário">
@@ -118,6 +135,12 @@ export function Cenario({ cenario }: { cenario: Dados }) {
             );
           })}
         </ul>
+        {local && !noAr && !montando && (
+          <label className="sem-ajuda">
+            <input type="checkbox" checked={semAjuda} onChange={(e) => { setSemAjuda(e.target.checked); guardarPreferencia(e.target.checked); }} />
+            <span><b>Sem ajuda</b><small>Pistas e comandos só aparecem quando você pedir. O tempo e as ajudas ficam anotados.</small></span>
+          </label>
+        )}
         {local && (
           <div className="acoes">
             {!noAr && <button type="button" className="botao" disabled={!diagnostico?.pronto || montando} onClick={() => transmitir("subir")}>{montando ? "Subindo…" : "Subir o cenário"}</button>}

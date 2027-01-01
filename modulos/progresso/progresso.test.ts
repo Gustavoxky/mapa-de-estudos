@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternarAula, aulaFeita, cenarioFeito, contar, exercicioFeito, guardarCenario, guardarExercicio, juntar, lerProgresso, paraRevisar, proximaAula, responder, vazio } from "@/modulos/progresso/progresso";
+import { alternarAula, aulaFeita, cenarioFeito, contar, exercicioFeito, guardarCenario, guardarExercicio, guardarSemAjuda, juntar, lerProgresso, paraRevisar, proximaAula, responder, vazio } from "@/modulos/progresso/progresso";
 
 const AGORA = 1_800_000_000_000;
 const DIA = 86_400_000;
@@ -120,6 +120,20 @@ describe("exercícios e cópias", () => {
     expect(cenarioFeito(guardarCenario(feito, "c", 4, 5, 5), "c")).toBe(true); // o cenário ganhou etapas
     expect(lerProgresso(JSON.stringify(feito))).toEqual(feito);
     expect(lerProgresso('{"cen":{"c":{"v":true},"d":7}}')).toEqual(vazio);
+  });
+
+  it("sem ajuda, guarda o melhor: menos ajudas e, no empate, menos tempo", () => {
+    const s = (p: typeof vazio) => p.cen!.c!.s, feito = guardarCenario(vazio, "c", 3, 3, 1);
+    expect(guardarSemAjuda(guardarCenario(vazio, "c", 2, 3, 1), "c", { ajudas: 0, seg: 9 }).cen!.c!.s).toBeUndefined();
+    const um = guardarSemAjuda(feito, "c", { ajudas: 2, seg: 600 });
+    expect(guardarSemAjuda(um, "c", { ajudas: 3, seg: 10 })).toBe(um);
+    expect(guardarSemAjuda(um, "c", { ajudas: 2, seg: 700 })).toBe(um);
+    const dois = guardarSemAjuda(um, "c", { ajudas: 0, seg: 900 });
+    expect(s(dois)).toEqual({ ajudas: 0, seg: 900 });
+    expect(s(guardarCenario(dois, "c", 4, 4, 2))).toEqual({ ajudas: 0, seg: 900 });
+    for (const junto of [juntar(um, dois), juntar(dois, um), juntar(dois, feito), juntar(feito, dois)]) expect(s(junto)).toEqual({ ajudas: 0, seg: 900 });
+    expect(lerProgresso(JSON.stringify(dois))).toEqual(dois);
+    expect(lerProgresso('{"cen":{"c":{"v":true,"n":3,"t":1,"s":{"ajudas":"x"}}}}').cen).toEqual({ c: { v: true, n: 3, t: 1 } });
   });
 
   it("junta cenários sem desfazer um concluído", () => {

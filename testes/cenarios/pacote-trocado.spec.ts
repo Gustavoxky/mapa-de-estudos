@@ -4,9 +4,11 @@ import { docker, preparar, terminal } from "./ajuda";
 const { subir, apagar, conferir, sugerido, digitar, maquina } = preparar("pacote-trocado");
 
 test("o pacote é achado, o conteúdo trocado é recusado e não sobra segredo para roubar", async ({ page }) => {
-  const erros = await subir(page, 3);
+  const erros = await subir(page, 3, true);
   const trocar = () => page.getByRole("button", { name: "Trocar os pacotes já publicados" }).click();
   const [pacote, versao] = JSON.parse(docker("exec", maquina("montagem"), "cat", "/dados/ruim")) as [string, string], anterior = versao.replace(/\d+$/, "2");
+  await page.getByRole("button", { name: "Mostrar tudo e sair do modo" }).click();
+  await expect(page.locator(".passos details")).toHaveCount(6);
   await conferir(page, 0, /ainda não registrou/);
   await sugerido(page, 0, 0);
   await expect(terminal(page, "montagem")).toContainText("atacante/receber");
@@ -26,6 +28,7 @@ test("o pacote é achado, o conteúdo trocado é recusado e não sobra segredo p
   await conferir(page, 2, /ainda enxerga/);
   await sugerido(page, 2, 0);
   await conferir(page, 2, /não enxerga nenhum segredo/, 45_000); // a montagem volta quando a troca acaba
+  await expect(page.getByText("Cenário concluído. Ele já conta")).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("fim.png") });
   await apagar(page);
   expect(erros).toEqual([]);

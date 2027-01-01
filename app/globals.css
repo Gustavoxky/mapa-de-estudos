@@ -358,6 +358,17 @@ p .traducao::after { content: ")"; }
 .falar button { margin: 14px 0 4px; padding: 6px 14px; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); font-size: 15.5px; }
 .falar button:hover { border-color: var(--cor); }
 /* cenários */
+.sem-ajuda { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 0; cursor: pointer; }
+.sem-ajuda input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--cor); }
+.sem-ajuda small { display: block; color: var(--suave); font-size: 15px; line-height: 1.45; }
+.desafio { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 0 0 12px; color: var(--suave); font-variant-numeric: tabular-nums; }
+.desafio button, .ajudas button { padding: 6px 14px; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); font-size: 15.5px; }
+.desafio button:hover, .ajudas button:hover { border-color: var(--cor); }
+.ajudas { margin-bottom: 8px; }
+.ajudas button { margin: 0 8px 8px 0; }
+.ajudas ul { margin: 0 0 12px; padding-left: 20px; }
+.ajudas small { color: var(--suave); font-size: 15px; }
+.ajudas pre { margin: 4px 0 12px; padding: 10px 14px; font-size: 14.5px; }
 .cenarios h2 small { color: var(--suave); font: 400 15px var(--f-leitura), sans-serif; }
 .cenarios .pronto { color: var(--menta); }
 .diagnostico, .baixar { margin-top: 32px; padding: clamp(18px, 3vw, 26px); border-radius: 14px; background: var(--painel); }

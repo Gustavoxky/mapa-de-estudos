@@ -40,10 +40,11 @@ export function preparar(id: string) {
         await expect(passo.locator(".veredito")).toHaveText(esperado, { timeout: 3000 });
       }).toPass({ timeout: limite });
     },
-    async subir(page: Page, maquinas: number) {
+    async subir(page: Page, maquinas: number, semAjuda = false) {
       const erros: string[] = [];
       page.on("pageerror", (e) => erros.push(e.message));
       await page.goto(`/cenarios/${id}`);
+      if (semAjuda) await page.getByRole("checkbox", { name: /^Sem ajuda/ }).check();
       await page.getByRole("button", { name: "Subir o cenário" }).click();
       await expect(page.locator('.maquinas li[data-estado="ligada"]')).toHaveCount(maquinas, { timeout: 110_000 });
       // 001 R17: sem portas, sem internet, com limites
