@@ -17,7 +17,7 @@ test("a falha é provada com o mínimo, e os dois buracos são fechados", async 
   await abrir(page, "pessoa");
   await digitar(page, "pessoa", "clear");
   await sugerido(page, 2, 0);
-  await expect(terminal(page, "pessoa")).toContainText(/f [A-Z]/);
+  await expect(terminal(page, "pessoa")).toContainText(/f [A-Z]/, { timeout: 40_000 }); // são 16 pedidos em sequência
   await conferir(page, 2, /muda conforme a senha/);
   await sugerido(page, 2, 1);
   await conferir(page, 2, /Só as ordens da sua lista/);
