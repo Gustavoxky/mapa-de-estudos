@@ -19,8 +19,8 @@ vi.mock("next/navigation", () => ({
 
 const aulas = [{ id: "a-1", nome: "Filas", cartoes: 2 }, { id: "a-2", nome: "Travas", cartoes: 1 }];
 const trilhas = [
-  { id: "a", nome: "Trilha A", grupo: "G1", cor: "ambar" as const, projeto: "Construa algo.", aulas },
-  { id: "b", nome: "Trilha B", grupo: "G2", cor: "menta" as const, projeto: "", aulas: [{ id: "b-1", nome: "Grafos", cartoes: 1 }] },
+  { id: "a", nome: "Trilha A", grupo: "G1", cor: "verde" as const, projeto: "Construa algo.", aulas },
+  { id: "b", nome: "Trilha B", grupo: "G2", cor: "ciano" as const, projeto: "", aulas: [{ id: "b-1", nome: "Grafos", cartoes: 1 }] },
 ];
 const totais = { exercicios: 9, cenarios: 30, plantao: 11 };
 const salvar = (done: string[]) =>

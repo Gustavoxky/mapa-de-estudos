@@ -16,7 +16,7 @@ const contraste = (a: string, b: string) => {
   const [x, y] = [luz(cor(a)), luz(cor(b))];
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 };
-const destaques = ["ambar", "menta", "lilas", "azul", "rosa"];
+const destaques = ["verde", "ciano", "lilas", "ambar", "rosa"];
 
 it("o fundo é escuro", () => expect(luz(cor("fundo"))).toBeLessThan(0.02));
 

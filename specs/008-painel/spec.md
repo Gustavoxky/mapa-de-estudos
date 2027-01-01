@@ -10,3 +10,4 @@ O layout anterior tratava tudo como lista, com o mesmo peso, e escondia a práti
 - **R4.** As telas usam a largura disponível. Só a leitura mantém a linha curta.
 - **R5.** O estado do Docker ocupa uma linha quando está tudo pronto e se abre quando falta algo.
 - **R6.** A cor indica o que fazer ou o estado de algo. O resto é neutro. O contraste mínimo continua 4,5.
+- **R7.** O visual é o de um terminal antigo com néon: fundo preto, verde como cor principal, magenta para o plantão e âmbar para o que pede atenção. Títulos e menu usam a fonte de código; o texto corrido, não. As aulas não têm linhas de varredura, e quem pede menos movimento não vê o cursor piscar.

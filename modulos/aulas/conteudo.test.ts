@@ -95,9 +95,9 @@ describe("conteúdo real", () => {
 
   it("dá a mesma cor às trilhas do mesmo grupo", () => {
     const cores = new Map(trilhas.map((t) => [t.grupo, t.cor]));
-    expect([...cores.values()]).toEqual(["ambar", "menta", "lilas", "azul", "rosa"]);
+    expect([...cores.values()]).toEqual(["verde", "ciano", "lilas", "ambar", "rosa"]);
     expect(trilhas.every((t) => cores.get(t.grupo) === t.cor)).toBe(true);
-    expect(cartoes[0]!.aula.cor).toBe("ambar");
+    expect(cartoes[0]!.aula.cor).toBe("verde");
   });
 
   it("tem aulas em todas as trilhas e ids únicos", () => {

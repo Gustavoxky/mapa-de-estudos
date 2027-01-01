@@ -15,11 +15,11 @@ const chamados: Chamado[] = incidentes.map((i) => {
 
 export default function Pagina() {
   return (
-    <>
+    <div data-cor="rosa">
       <p className="trilho"><Link href="/cenarios">Cenários</Link></p>
       <h1>Plantão</h1>
       <p className="sub">Um incidente sorteado, só com o alerta. O problema precisa passar e não voltar.</p>
       <Plantao chamados={chamados} />
-    </>
+    </div>
   );
 }

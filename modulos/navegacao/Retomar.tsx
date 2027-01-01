@@ -27,11 +27,11 @@ export function Retomar({ trilhas, totais }: { trilhas: TrilhaDoMapa[]; totais: 
             <Regua feitas={proxima.trilha.aulas.filter(feita).length} total={proxima.trilha.aulas.length} />
           </Link>
         )}
-        <Link className="chamada" href="/cenarios/plantao">
+        <Link className="chamada" data-cor="rosa" href="/cenarios/plantao">
           <strong>Assumir um plantão</strong>
           <span>Um sistema real quebrado e só o alerta. Descubra o que houve e conserte.</span>
         </Link>
-        {vencidos > 0 && <Link className="chamada vencidos" href="/revisao"><strong>{vencidos}</strong> <span>{vencidos === 1 ? "cartão" : "cartões"} para revisar</span></Link>}
+        {vencidos > 0 && <Link className="chamada vencidos" data-cor="ambar" href="/revisao"><strong>{vencidos}</strong> <span>{vencidos === 1 ? "cartão" : "cartões"} para revisar</span></Link>}
       </div>
       <ul className="numeros">
         {numeros.map(([nome, n, total, href]) => (

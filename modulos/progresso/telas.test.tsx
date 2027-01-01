@@ -7,7 +7,7 @@ import { Revisao } from "@/modulos/progresso/Revisao";
 import { CHAVE } from "@/modulos/progresso/usar-progresso";
 
 const aulas = [{ id: "a-1", nome: "Filas", cartoes: 2 }, { id: "a-2", nome: "Travas", cartoes: 1 }];
-const cartoes = [1, 2].map((n) => ({ id: `a-1-${n}`, pergunta: `P${n}?`, resposta: `R${n}.`, aula: { ...aulas[0]!, cor: "ambar" as const } }));
+const cartoes = [1, 2].map((n) => ({ id: `a-1-${n}`, pergunta: `P${n}?`, resposta: `R${n}.`, aula: { ...aulas[0]!, cor: "verde" as const } }));
 const salvar = (done: string[]) =>
   localStorage.setItem(CHAVE, JSON.stringify({ done: Object.fromEntries(done.map((d) => [d, { v: true, t: 1 }])), cards: {} }));
 const botao = (name: string | RegExp) => screen.getByRole("button", { name });

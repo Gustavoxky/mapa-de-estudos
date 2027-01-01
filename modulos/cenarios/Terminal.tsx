@@ -17,7 +17,7 @@ export function Terminal({ cenario, servico, visivel }: { cenario: string; servi
       const cor = (nome: string) => getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
       const tela = new Tela({
         fontFamily: `${getComputedStyle(document.documentElement).getPropertyValue("--f-codigo")}, monospace`, fontSize: 14, cursorBlink: true, scrollback: 5000,
-        theme: { background: cor("--codigo"), foreground: cor("--texto"), cursor: cor("--ambar"), selectionBackground: cor("--linha") },
+        theme: { background: cor("--codigo"), foreground: cor("--texto"), cursor: cor("--verde"), selectionBackground: cor("--linha") },
       });
       const medidor = new FitAddon();
       tela.loadAddon(medidor);

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next, Barlow_Semi_Condensed, JetBrains_Mono } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { CampoBusca } from "@/modulos/navegacao/CampoBusca";
@@ -10,7 +10,6 @@ import { AUDIO } from "@/modulos/comum/raiz";
 import "./globals.css";
 
 const leitura = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--f-leitura" });
-const titulo = Barlow_Semi_Condensed({ weight: "600", subsets: ["latin"], variable: "--f-titulo" });
 const codigo = JetBrains_Mono({ subsets: ["latin"], variable: "--f-codigo" });
 
 // Vale também para o código do sandbox: só este site, nada de fora. Fica na página porque o GitHub Pages não aceita cabeçalhos.
@@ -24,7 +23,7 @@ const POLITICA = [
 /** Quantos cartões tem cada aula, na ordem: basta para contar os vencidos sem levar os textos a toda página. */
 const CARTOES = Object.fromEntries(trilhas.map((t) => [t.id, t.aulas.map((a) => a.cartoes.length)]));
 
-export const viewport: Viewport = { themeColor: "#0f1211", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#07090b", colorScheme: "dark" };
 
 export const metadata: Metadata = {
   title: { default: "Mapa de estudos", template: "%s · Mapa de estudos" },
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${leitura.variable} ${titulo.variable} ${codigo.variable}`}>
+    <html lang="pt-BR" className={`${leitura.variable} ${codigo.variable}`}>
       <head><meta httpEquiv="Content-Security-Policy" content={POLITICA} /></head>
       <body>
         <a className="pular" href="#conteudo">Pular para o conteúdo</a>

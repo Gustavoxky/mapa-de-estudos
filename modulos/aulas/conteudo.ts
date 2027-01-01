@@ -5,17 +5,17 @@ import { converter, type Secao } from "@/modulos/aulas/markdown";
 
 export type Cartao = { id: string; pergunta: string; resposta: string };
 /** Cada grupo de trilhas tem uma cor, a mesma em todo o app. */
-export type Cor = "ambar" | "menta" | "lilas" | "azul" | "rosa";
+export type Cor = "verde" | "ciano" | "lilas" | "ambar" | "rosa";
 /** Nestas trilhas, *itálico* é sempre inglês: ganha marcação de idioma e voz própria. */
 export const EM_INGLES = new Set(["ingles"]);
 export type Aula = { id: string; nome: string; html: string; secoes: Secao[]; texto: string; /** Tempo de leitura, a 200 palavras por minuto. */ minutos: number; cartoes: Cartao[] };
 export type Trilha = { id: string; nome: string; projeto: string; /** Quantas das primeiras aulas são só revisão para quem já tem experiência. */ revisao: number; grupo: string; cor: Cor; aulas: Aula[] };
 
 const GRUPOS: [string, Cor, string[]][] = [
-  ["Engenharia, IA e segurança", "ambar", ["engenharia", "arquitetura", "system-design", "solucoes", "ia", "pentest"]],
-  ["Tendências", "menta", ["futuro"]],
+  ["Engenharia, IA e segurança", "verde", ["engenharia", "arquitetura", "system-design", "solucoes", "ia", "pentest"]],
+  ["Tendências", "ciano", ["futuro"]],
   ["Para ir mais fundo", "lilas", ["staff", "especialista", "fundamentos", "pesquisa"]],
-  ["Matemática", "azul", ["matematica", "matematica-ia", "problemas-abertos", "pesquisa-matematica"]],
+  ["Matemática", "ambar", ["matematica", "matematica-ia", "problemas-abertos", "pesquisa-matematica"]],
   ["Idiomas", "rosa", ["ingles"]],
 ];
 

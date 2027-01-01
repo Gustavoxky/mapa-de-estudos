@@ -1,3 +1,4 @@
+import type { Cor } from "@/modulos/aulas/conteudo";
 import { cenario as agenteObediente } from "@/modulos/cenarios/ambientes/agente-obediente/roteiro";
 import { cenario as apagaramOsPedidos } from "@/modulos/cenarios/ambientes/apagaram-os-pedidos/roteiro";
 import { cenario as assistentePiorou } from "@/modulos/cenarios/ambientes/assistente-piorou/roteiro";
@@ -41,12 +42,12 @@ export type Cenario = {
   etapas: Etapa[];
 };
 
-export const grupos: { nome: string; cenarios: Cenario[] }[] = [
-  { nome: "Banco de dados", cenarios: [primarioCaiu, migracaoTravada, duasVersoes, discoCheio, apagaramOsPedidos, copiaVazia, consultaLenta, semConexoes] },
-  { nome: "Concorrência e filas", cenarios: [vendeuDemais, cobrancaDupla, filaTravada, doisLideres] },
-  { nome: "Carga e operação", cenarios: [tempestade, cacheVencido, clienteBarulhento, lentidaoSemDono, processoSome, certificadoVencido, enderecoAntigo] },
-  { nome: "Sistemas com IA", cenarios: [buscaSilenciosa, agenteObediente, assistentePiorou, custoDisparou] },
-  { nome: "Segurança", cenarios: [pedidoAlheio, credencialVazada, buscaInjetada, enderecoInterno, tokenAceito, falhasPequenas, pacoteTrocado] },
+export const grupos: { nome: string; cor: Cor; cenarios: Cenario[] }[] = [
+  { nome: "Banco de dados", cor: "verde", cenarios: [primarioCaiu, migracaoTravada, duasVersoes, discoCheio, apagaramOsPedidos, copiaVazia, consultaLenta, semConexoes] },
+  { nome: "Concorrência e filas", cor: "ciano", cenarios: [vendeuDemais, cobrancaDupla, filaTravada, doisLideres] },
+  { nome: "Carga e operação", cor: "ambar", cenarios: [tempestade, cacheVencido, clienteBarulhento, lentidaoSemDono, processoSome, certificadoVencido, enderecoAntigo] },
+  { nome: "Sistemas com IA", cor: "lilas", cenarios: [buscaSilenciosa, agenteObediente, assistentePiorou, custoDisparou] },
+  { nome: "Segurança", cor: "rosa", cenarios: [pedidoAlheio, credencialVazada, buscaInjetada, enderecoInterno, tokenAceito, falhasPequenas, pacoteTrocado] },
 ];
 
 export const cenarios = grupos.flatMap((g) => g.cenarios);

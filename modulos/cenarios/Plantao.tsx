@@ -156,7 +156,7 @@ export function Plantao({ chamados }: { chamados: Chamado[] }) {
 export function ConvitePlantao({ ids }: { ids: string[] }) {
   const progresso = useProgresso(), n = ids.filter((id) => progresso?.pla?.[id]?.v).length;
   return (
-    <Link className="item plantao" href="/cenarios/plantao" prefetch={false}>
+    <Link className="item plantao" data-cor="rosa" href="/cenarios/plantao" prefetch={false}>
       <b>Plantão</b> <small>{`${ids.length} incidentes, um sorteado por vez`}{n > 0 && <span className="pronto">{` · ${n} de ${ids.length} resolvidos`}</span>}</small>
       <p>Você recebe só o alerta. Descubra o que houve, conserte e mantenha no ar.</p>
     </Link>

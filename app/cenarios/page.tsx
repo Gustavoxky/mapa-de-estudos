@@ -14,7 +14,7 @@ export default function Pagina() {
       <p className="sub">Sistemas de verdade, em contêineres na sua máquina, para você quebrar e consertar.</p>
       <CenariosInicio />
       <ConvitePlantao ids={incidentes.map((i) => i.id)} />
-      {grupos.map((g) => <ListaCenarios key={g.nome} titulo={g.nome} contar cenarios={g.cenarios.map(resumir)} />)}
+      {grupos.map((g) => <ListaCenarios key={g.nome} titulo={g.nome} contar cor={g.cor} cenarios={g.cenarios.map(resumir)} />)}
     </div>
   );
 }
