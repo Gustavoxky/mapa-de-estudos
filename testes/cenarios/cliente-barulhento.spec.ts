@@ -10,6 +10,8 @@ test("quem ocupa é achado, a fila fica justa e só quem exagera é recusado", a
   await page.waitForTimeout(8000);
   await sugerido(page, 0, 0);
   await expect(terminal(page, "servico")).toContainText(new RegExp(`${pesado} +\\d+ +\\d+ +\\d+ ms +\\d{2}`));
+  // o cabeçalho ainda aparece: a tabela inteira cabe na tela, sem quebrar linhas
+  await expect(terminal(page, "servico")).toContainText(/empresa +feitas/);
   await digitar(page, "servico", `relatar ${falante}`);
   await conferir(page, 0, /todas curtas/);
   await digitar(page, "servico", `relatar ${pesado}`);

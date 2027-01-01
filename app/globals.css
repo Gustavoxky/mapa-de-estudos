@@ -488,7 +488,7 @@ p .traducao::after { content: ")"; }
 .mesa-cenario > .acoes { margin: 16px 0; }
 .botao:disabled { opacity: .55; cursor: default; filter: none; }
 .consoles .abas { width: fit-content; margin-bottom: 8px; }
-.registros, .console { height: clamp(260px, calc(100vh - 480px), 640px); margin: 0; border: 1px solid var(--linha); border-radius: 2px; background: var(--codigo); }
+.registros, .console { height: clamp(310px, calc(100vh - 480px), 640px); margin: 0; border: 1px solid var(--linha); border-radius: 2px; background: var(--codigo); }
 .registros { overflow: auto; padding: 12px 14px; font-size: 13.5px; line-height: 1.5; }
 .console { overflow: hidden; }
 .console .xterm-viewport, .console .xterm-scrollable-element { background: var(--codigo) !important; }
