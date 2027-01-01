@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { trilhas } from "@/modulos/aulas/conteudo";
 import { cenarios } from "@/modulos/cenarios/cenarios";
-import { avaliarEtapa, type Banco, type Fatos } from "@/modulos/cenarios/servidor/conferencias";
+import { avaliarEtapa, type Banco, type Fatos } from "@/modulos/cenarios/servidor/conferencias/primario-caiu";
+import { conferencias } from "@/modulos/cenarios/servidor/conferencias";
 import { avaliar, sistemaDe } from "@/modulos/cenarios/servidor/diagnostico";
 import { lerEstado } from "@/modulos/cenarios/servidor/estado";
 import { recusa } from "@/modulos/cenarios/servidor/guarda";
@@ -115,8 +117,12 @@ it("o estado vem da lista do Docker (R14)", () => {
   expect(lerEstado("loja\trunning\tb2\nprimario\texited\ta1\n")).toMatchObject({ existe: true, vez: "a1 b2", servicos: { loja: "ligada", primario: "desligada" } });
 });
 
-it("cada cenário tem ações e comandos sobre máquinas que existem", () => {
+const aulas = trilhas.flatMap((t) => t.aulas.map((a) => a.id));
+it("cada cenário tem conferências, aula, ações e comandos sobre máquinas que existem", () => {
+  expect(new Set(cenarios.map((c) => c.id)).size).toBe(cenarios.length);
   for (const c of cenarios) {
+    expect(conferencias[c.id], c.id).toBeTypeOf("function");
+    expect(aulas).toContain(c.aula);
     const ids = c.servicos.map((s) => s.id);
     for (const a of c.acoes) expect(ids).toContain(a.servico);
     for (const e of c.etapas) for (const x of e.comandos) expect(ids).toContain(x.onde);

@@ -1,0 +1,34 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+x-maquina: &maquina
+  image: python:3.14-slim-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  mem_limit: 256m
+  pids_limit: 100
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 2s
+  environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1" }
+
+services:
+  pagamento:
+    <<: *maquina
+    hostname: pagamento
+    entrypoint: ["python3", "/cenario/pagamento.py"]
+    volumes: ["./:/cenario:ro", "pagamento:/estado"]
+    healthcheck: { test: ["CMD", "test", "-s", "/estado/ligado"], interval: 1s, timeout: 3s, retries: 30 }
+  loja:
+    <<: *maquina
+    hostname: loja
+    entrypoint: ["python3", "/cenario/loja.py"]
+    volumes: ["./:/cenario:ro", "loja:/estado"]
+    depends_on: { pagamento: { condition: service_healthy } }
+
+networks:
+  interna: { internal: true }
+
+volumes:
+  pagamento:
+  loja:

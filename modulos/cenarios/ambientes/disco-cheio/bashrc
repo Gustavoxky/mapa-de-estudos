@@ -1,0 +1,2 @@
+PS1='\h$ '
+ligar() { bash /cenario/ligar.sh "$@"; }

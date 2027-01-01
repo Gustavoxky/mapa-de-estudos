@@ -61,14 +61,18 @@ O campo `revisao`, em `conteudo/trilhas.json`, diz quantas das primeiras aulas a
 
 ## Cenários em contêineres
 
-Só existem no app local: o pacote baixado do site ou, no código, `npm run build && npm run local`. Ele atende em http://localhost:3210. Precisam do Docker. A especificação está em `specs/001-cenarios-locais/`.
+Só existem no app local: o pacote baixado do site ou, no código, `npm run build && npm run local`. Ele atende em http://localhost:3210. Precisam do Docker. As especificações estão em `specs/001-cenarios-locais/` e `specs/003-mais-cenarios/`.
 
 A API local (`modulos/cenarios/servidor/`) só liga com `MAPA_LOCAL=1`, que `npm run local` define junto com `-H 127.0.0.1`. Não a ligue com `npm run dev`, que atende a rede toda. O arquivo da rota se chama `route.local.ts` para ficar fora do site estático.
 
-Para criar um cenário: em `modulos/cenarios/`, uma pasta em `ambientes/` com `compose.yaml`, sem `ports` e com limites; a descrição em `cenarios.ts`; e as conferências em `servidor/conferencias.ts`, que hoje só conhecem o primeiro.
+Para criar um cenário, em `modulos/cenarios/`:
+
+1. Uma pasta em `ambientes/`, com `compose.yaml` (sem `ports` e com limites), `bashrc` e `roteiro.ts`, que tem os textos, as máquinas e os botões. Inclua o roteiro na lista de `cenarios.ts`.
+2. As regras das etapas em `servidor/conferencias/`, e a linha dele em `servidor/conferencias.ts`.
+3. O teste em `testes/cenarios/`. `sugerido` digita os comandos do próprio roteiro, e assim prova que funcionam.
 
 ```bash
-npm run test:cenarios   # roteiro completo no Docker, depois de npm run build
+npm run test:cenarios              # todos, no Docker, depois de npm run build; ou -- tempestade, só um
 ```
 
 ## Pacotes para baixar

@@ -1,5 +1,5 @@
 import { cenarios } from "@/modulos/cenarios/cenarios";
-import { conferir } from "@/modulos/cenarios/servidor/conferencias";
+import { conferencias } from "@/modulos/cenarios/servidor/conferencias";
 import { diagnosticar } from "@/modulos/cenarios/servidor/diagnostico";
 import { compose, rodar, transmitir } from "@/modulos/cenarios/servidor/docker";
 import { estadoDe, ocupados } from "@/modulos/cenarios/servidor/estado";
@@ -49,7 +49,7 @@ export async function responder(pedido: Request, [parte, id, acao, ...sobra]: st
   }
   if (acao === "conferir") {
     if (!Number.isInteger(corpo.etapa) || !cenario.etapas[corpo.etapa as number]) return erro(404, "Não existe.");
-    return Response.json(await conferir(cenario.id, corpo.etapa as number, await estadoDe(cenario.id)));
+    return Response.json(await conferencias[cenario.id]!(cenario.id, corpo.etapa as number, await estadoDe(cenario.id)));
   }
   if (acao === "terminal") {
     const servico = cenario.servicos.find((s) => s.id === corpo.servico);

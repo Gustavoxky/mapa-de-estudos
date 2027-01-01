@@ -126,7 +126,7 @@ test("o teclado pula direto para o conteúdo", async ({ page }) => {
 for (const parte of [0, 1, 2]) {
   test(`nenhuma página estoura a largura (${parte + 1} de 3)`, async ({ page, request }) => {
     const aulas: { id: string }[] = await (await request.get(`${RAIZ}/busca.json`)).json();
-    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados", "/exercicios", "/exercicios/evento-uma-vez", "/sandbox", "/cenarios", "/cenarios/primario-caiu"];
+    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados", "/exercicios", "/exercicios/evento-uma-vez", "/sandbox", "/cenarios", "/cenarios/primario-caiu", "/cenarios/migracao-travada", "/cenarios/tempestade"];
     const largas = [];
     for (const url of [...fixas, ...aulas.filter((_, i) => i % 3 === parte).map((a) => `/aulas/${a.id}`)]) {
       await page.goto(url, { waitUntil: "domcontentloaded" });

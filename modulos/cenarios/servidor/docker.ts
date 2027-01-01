@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { join } from "node:path";
+import { cenarios } from "@/modulos/cenarios/cenarios";
 
 export type Saida = { codigo: number | null; texto: string; erro: string };
 
@@ -19,7 +20,7 @@ export const projeto = (cenario: string) => `mapa-${cenario}`;
 export const compose = (cenario: string, ...args: string[]) =>
   ["compose", "-p", projeto(cenario), "-f", join(/* turbopackIgnore: true */ process.cwd(), "modulos/cenarios/ambientes", cenario, "compose.yaml"), "--progress", "plain", "--ansi", "never", ...args];
 export const dentro = (cenario: string, servico: string, ...comando: string[]) =>
-  compose(cenario, "exec", "-T", "-u", "postgres", servico, ...comando);
+  compose(cenario, "exec", "-T", "-u", cenarios.find((c) => c.id === cenario)?.usuario ?? "nobody", servico, ...comando);
 
 /** Separa o texto do código de saída, que vai na última linha. */
 export const FIM = "\u001e";

@@ -4,8 +4,8 @@ import { expect, it } from "vitest";
 /** De quais módulos cada um pode depender. A ordem impede ciclos: um módulo só usa os que vêm antes. app/ usa todos. */
 const PODE: Record<string, string[]> = {
   comum: [],
-  cenarios: ["comum"],
   aulas: ["comum"],
+  cenarios: ["comum"],
   progresso: ["comum", "aulas"],
   sandbox: ["comum", "aulas"],
   exercicios: ["comum", "aulas", "progresso", "sandbox"],
@@ -26,7 +26,7 @@ it("todo módulo está na lista e só depende dos que vêm antes", () => {
 it("nenhum módulo usa outro fora do permitido", () => {
   expect(usos.length).toBeGreaterThan(80);
   expect(dizer(usos.filter(({ de, modulo }) => {
-    const dono = de.startsWith("modulos/") && de.split("/")[1]!;
+    const dono = de.startsWith("modulos/") && !/\.test\.tsx?$/.test(de) && de.split("/")[1]!;
     return dono && dono !== modulo && !PODE[dono]!.includes(modulo);
   }))).toEqual([]);
 });

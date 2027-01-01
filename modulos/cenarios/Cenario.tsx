@@ -1,11 +1,11 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Baixar } from "@/modulos/cenarios/Baixar";
 import { Diagnostico } from "@/modulos/cenarios/Diagnostico";
 import { Registros } from "@/modulos/cenarios/Registros";
 import { Terminal } from "@/modulos/cenarios/Terminal";
 import type { Cenario as Dados } from "@/modulos/cenarios/cenarios";
-import type { Resposta } from "@/modulos/cenarios/servidor/conferencias";
+import type { Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta";
 import type { Estado } from "@/modulos/cenarios/servidor/estado";
 import { acompanhar, pedir, useLocal } from "@/modulos/cenarios/usar-local";
 
@@ -30,6 +30,10 @@ export function Cenario({ cenario }: { cenario: Dados }) {
   const [respostas, setRespostas] = useState<Record<number, Resposta>>({});
   const [abertos, setAbertos] = useState<string[]>([]);
   const [aba, setAba] = useState(LOGS);
+  const painel = useRef<HTMLDivElement>(null);
+  const [mostrar, setMostrar] = useState(0);
+  // Com várias máquinas, o painel fica abaixo da parte visível: quem abre um terminal precisa vê-lo.
+  useEffect(() => { if (mostrar) painel.current?.scrollIntoView({ block: "nearest" }); }, [mostrar]);
   const local = situacao === "local", { id } = cenario;
 
   const atualizar = useCallback(() => pedir(`cenarios/${id}`).then((r) => r.json()).then(setEstado, () => setEstado(null)), [id]);
@@ -66,7 +70,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
     setFeitas(novas);
     try { localStorage.setItem(chaveDe(id), JSON.stringify(novas)); } catch { /* só não lembra */ }
   });
-  const abrirTerminal = (servico: string) => { setAbertos((a) => (a.includes(servico) ? a : [...a, servico])); setAba(servico); };
+  const abrirTerminal = (servico: string) => { setAbertos((a) => (a.includes(servico) ? a : [...a, servico])); setAba(servico); setMostrar((n) => n + 1); };
 
   const noAr = local && !!estado?.existe;
   const montando = fazendo === "subir" || fazendo === "apagar" || !!estado?.ocupado;
@@ -131,7 +135,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
         {erro && <p role="alert" className="veredito" data-passou={false}>{erro}</p>}
         {saida && <pre className="registros" tabIndex={0} aria-label="Saída do Docker"><code>{saida}</code></pre>}
         {noAr && !montando && (
-          <div className="consoles">
+          <div className="consoles" ref={painel}>
             <div className="abas" role="group" aria-label="Painel">
               <button type="button" aria-pressed={aba === LOGS} onClick={() => setAba(LOGS)}>Logs</button>
               {abertos.map((s) => <button key={s} type="button" aria-pressed={aba === s} onClick={() => setAba(s)}>{s}</button>)}

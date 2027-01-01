@@ -1,0 +1,36 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+# O disco do banco tem 360 MB e fica na memória: assim ele enche sem tocar no disco desta máquina.
+x-maquina: &maquina
+  image: postgres:18-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  pids_limit: 100
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 5s
+  volumes: ["./:/cenario:ro"]
+
+services:
+  banco:
+    <<: *maquina
+    hostname: banco
+    mem_limit: 800m
+    shm_size: 64m
+    user: postgres
+    environment: { PGDATA: /dados/pg, PGUSER: postgres, PGDATABASE: loja, PSQL_PAGER: cat }
+    entrypoint: ["bash", "/cenario/banco.sh"]
+    tmpfs: ["/dados:uid=999,gid=999,mode=700,size=360m"]
+    healthcheck: { test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1"], interval: 2s, timeout: 3s, retries: 40 }
+  loja:
+    <<: *maquina
+    hostname: loja
+    mem_limit: 128m
+    user: postgres
+    environment: { PGHOST: banco, PGUSER: postgres, PGDATABASE: loja, PGCONNECT_TIMEOUT: "2", PSQL_PAGER: cat }
+    entrypoint: ["bash", "/cenario/loja.sh"]
+    tmpfs: ["/loja:uid=999,gid=999,size=16m"]
+    depends_on: { banco: { condition: service_healthy } }
+
+networks:
+  interna: { internal: true }

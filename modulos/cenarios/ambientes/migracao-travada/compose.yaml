@@ -1,0 +1,50 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+x-maquina: &maquina
+  image: postgres:18-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  mem_limit: 128m
+  pids_limit: 100
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 5s
+  volumes: ["./:/cenario:ro"]
+
+x-cliente: &cliente
+  <<: *maquina
+  user: postgres
+  depends_on: { banco: { condition: service_healthy } }
+
+services:
+  banco:
+    <<: *maquina
+    hostname: banco
+    mem_limit: 512m
+    shm_size: 64m
+    environment: { PGDATA: /dados/pg, PGUSER: postgres, PGDATABASE: loja, PSQL_PAGER: cat }
+    entrypoint: ["bash", "/cenario/banco.sh"]
+    volumes: ["./:/cenario:ro", "banco:/dados"]
+    healthcheck: { test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1"], interval: 2s, timeout: 3s, retries: 50 }
+  loja:
+    <<: *cliente
+    hostname: loja
+    environment: { PGHOST: banco, PGUSER: loja, PGDATABASE: loja, PGCONNECT_TIMEOUT: "2", PGOPTIONS: "-c statement_timeout=2s", PSQL_PAGER: cat }
+    entrypoint: ["bash", "/cenario/loja.sh"]
+    tmpfs: ["/loja:uid=999,gid=999,size=16m"]
+  relatorio:
+    <<: *cliente
+    hostname: relatorio
+    environment: { PGHOST: banco, PGUSER: relatorio, PGDATABASE: loja, PSQL_PAGER: cat }
+    entrypoint: ["bash", "/cenario/relatorio.sh"]
+  deploy:
+    <<: *cliente
+    hostname: deploy
+    environment: { PGHOST: banco, PGUSER: postgres, PGDATABASE: loja, PGAPPNAME: deploy, PSQL_PAGER: cat }
+    entrypoint: ["sleep", "infinity"]
+
+networks:
+  interna: { internal: true }
+
+volumes:
+  banco:
