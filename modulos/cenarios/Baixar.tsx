@@ -3,11 +3,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useLocal } from "@/modulos/cenarios/usar-local";
 
-const REPOSITORIO = "https://github.com/Gustavoxky/mapa-de-estudos";
+export const REPOSITORIO = "https://github.com/Gustavoxky/mapa-de-estudos";
 const SITE = "https://gustavoxky.github.io/mapa-de-estudos";
 export type Pacote = "macos-arm64" | "macos-x64" | "windows-x64" | "linux-x64" | "linux-arm64";
 const PACOTES: [Pacote, string][] = [["macos-arm64", "Mac com Apple Silicon"], ["macos-x64", "Mac com Intel"], ["windows-x64", "Windows"], ["linux-x64", "Linux"], ["linux-arm64", "Linux em ARM"]];
-const endereco = (p: Pacote) => `${REPOSITORIO}/releases/latest/download/mapa-de-estudos-${p}.zip`;
+export const enderecoDo = (p: Pacote) => `${REPOSITORIO}/releases/latest/download/mapa-de-estudos-${p}.zip`;
 
 /** null em celular e tablet, que não rodam o app. O iPad se apresenta como Mac, mas tem tela de toque. */
 export function pacoteDoNavegador(agente: string, toques = 0): Pacote | null {
@@ -17,7 +17,8 @@ export function pacoteDoNavegador(agente: string, toques = 0): Pacote | null {
   return /aarch64|arm64/i.test(agente) ? "linux-arm64" : "linux-x64";
 }
 
-function usePacote() {
+/** O sistema desta pessoa: undefined enquanto não se sabe. */
+export function usePacote() {
   const [pacote, setPacote] = useState<Pacote | null | undefined>(undefined);
   useEffect(() => {
     const achado = pacoteDoNavegador(navigator.userAgent, navigator.maxTouchPoints);
@@ -30,6 +31,9 @@ function usePacote() {
 }
 const nomeDe = (p: Pacote) => PACOTES.find(([id]) => id === p)![1];
 
+/** Instala e também atualiza. */
+export const comandoPara = (p?: Pacote | null) => (p?.startsWith("windows") ? `irm ${SITE}/instalar.ps1 | iex` : `curl -fsSL ${SITE}/instalar.sh | sh`);
+
 /** O convite da página inicial. Só aparece no site: dentro do app local não há o que baixar. */
 export function ConviteBaixar() {
   const { situacao } = useLocal(), pacote = usePacote();
@@ -37,7 +41,7 @@ export function ConviteBaixar() {
   return (
     <aside className="convite">
       <p><b>Rode tudo na sua máquina.</b> {pacote ? "O mesmo app, mais servidores de verdade para derrubar e consertar." : "Abra este site no computador para baixar o app e subir servidores de teste."}</p>
-      {pacote && <a className="botao" href={endereco(pacote)}>{`Baixar para ${nomeDe(pacote)}`}</a>}
+      {pacote && <a className="botao" href={enderecoDo(pacote)}>{`Baixar para ${nomeDe(pacote)}`}</a>}
       {pacote && <Link href="/cenarios#baixar">Como abrir e outros sistemas</Link>}
     </aside>
   );
@@ -46,7 +50,7 @@ export function ConviteBaixar() {
 export function Baixar() {
   const pacote = usePacote();
   const mac = pacote?.startsWith("macos"), windows = pacote?.startsWith("windows");
-  const comando = windows ? `irm ${SITE}/instalar.ps1 | iex` : `curl -fsSL ${SITE}/instalar.sh | sh`;
+  const comando = comandoPara(pacote);
   return (
     <section className="baixar" aria-labelledby="baixar">
       <h2 id="baixar">Rode tudo na sua máquina</h2>
@@ -54,7 +58,7 @@ export function Baixar() {
       {pacote && (
         <>
           <p>Baixe o app inteiro, pronto para usar. Ele abre no navegador, como este site, e consegue subir as máquinas de teste. Não precisa instalar mais nada para estudar; para as máquinas, precisa do <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>.</p>
-          <div className="acoes"><a className="botao" href={endereco(pacote)}>{`Baixar para ${nomeDe(pacote)}`}</a></div>
+          <div className="acoes"><a className="botao" href={enderecoDo(pacote)}>{`Baixar para ${nomeDe(pacote)}`}</a></div>
           <ol>
             <li>Extraia o arquivo baixado.</li>
             <li>Abra <code>{windows ? "iniciar.bat" : mac ? "iniciar.command" : "iniciar.sh"}</code>. O app aparece no navegador.</li>
@@ -66,7 +70,7 @@ export function Baixar() {
           <pre tabIndex={0}><code>{comando}</code></pre>
         </>
       )}
-      <p className="outros">Todos os pacotes: {PACOTES.map(([id, nome], i) => <span key={id}>{i > 0 && ", "}<a href={endereco(id)}>{nome}</a></span>)}. <a href={REPOSITORIO}>Ver o código</a>.</p>
+      <p className="outros">Todos os pacotes: {PACOTES.map(([id, nome], i) => <span key={id}>{i > 0 && ", "}<a href={enderecoDo(id)}>{nome}</a></span>)}. <a href={REPOSITORIO}>Ver o código</a>.</p>
       <p className="sub">O progresso deste site não passa sozinho: use Baixar uma cópia, no rodapé, e restaure-a no app.</p>
     </section>
   );

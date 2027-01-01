@@ -394,6 +394,9 @@ kbd { padding: 1px 7px; border: 1px solid var(--linha); border-radius: 5px; back
 .dica { margin: 0 0 12px; padding: 4px 16px; border-left: 3px solid var(--linha); background: var(--painel); }
 .dica p { margin: 6px 0; }
 .ajudas details { margin-top: 18px; }
+.versao { display: flex; align-items: flex-start; gap: 10px; margin-top: 40px; color: var(--suave); font-size: 15px; cursor: pointer; }
+.versao input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--cor); }
+.versao-nova { margin: 16px 0 28px !important; }
 .copia { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 .copia button { padding: 4px 0; border: 0; background: none; color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
 

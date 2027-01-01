@@ -547,3 +547,26 @@ test("o histórico mostra a evolução, e o início sugere o que treinar", async
   await expect(page.getByText(/concluído com 2 ajudas em 34 min/)).toBeVisible();
   await expect(page.getByText(/concluído sem ajuda em 12 min/)).toBeVisible();
 });
+
+test("o app local avisa da versão nova, e dá para desligar a consulta", async ({ page }) => {
+  test.skip(!!RAIZ, "o site é sempre a última versão");
+  let consultas = 0;
+  await page.route("**/api/local/**", async (rota) => {
+    const caminho = new URL(rota.request().url()).pathname;
+    if (caminho.endsWith("/versao/nova")) { consultas++; return rota.fulfill({ json: { nova: "9.1.0" } }); }
+    if (caminho.endsWith("/versao")) return rota.fulfill({ json: { atual: "1.4.0" } });
+    return rota.fulfill({ json: { pronto: true, nomeSistema: "macOS", arquitetura: "arm64", processadores: 8, memoria: 1e10, disco: null, ferramentas: [], avisos: [] } });
+  });
+  await page.goto("/");
+  const aviso = page.getByText("Saiu a versão 9.1.0. Você usa a 1.4.0.");
+  await aviso.click();
+  await expect(page.getByRole("link", { name: "Ver o que mudou" })).toHaveAttribute("href", /releases\/tag\/v9\.1\.0$/);
+  await expect(page.getByText("Feche este app antes")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await page.getByRole("checkbox", { name: /^Versão 1\.4\.0/ }).uncheck();
+  await expect(aviso).toHaveCount(0);
+  const antes = consultas;
+  await page.reload();
+  await expect(page.getByRole("checkbox", { name: /^Versão 1\.4\.0/ })).not.toBeChecked();
+  expect(consultas).toBe(antes);
+});

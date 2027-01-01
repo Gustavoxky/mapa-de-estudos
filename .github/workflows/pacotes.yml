@@ -16,6 +16,8 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm test
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: sh ferramentas/novidades.sh "${GITHUB_REF_NAME#v}"
       - run: npx next typegen && npx tsc --noEmit
       - run: npm run empacotar
       - uses: actions/upload-artifact@v4
@@ -78,7 +80,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: pacotes, path: pacotes }
-      - run: gh release create "$GITHUB_REF_NAME" pacotes/*.zip pacotes/SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "Mapa de estudos ${GITHUB_REF_NAME#v}" --notes "Baixe o arquivo do seu sistema, extraia e abra iniciar. Para os cenários, instale o Docker."
+      - run: sh ferramentas/novidades.sh "${GITHUB_REF_NAME#v}" > notas.md
+      - run: gh release create "$GITHUB_REF_NAME" pacotes/*.zip pacotes/SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "Mapa de estudos ${GITHUB_REF_NAME#v}" --notes-file notas.md
         env: { GH_TOKEN: "${{ github.token }}" }

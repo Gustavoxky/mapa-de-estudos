@@ -5,6 +5,7 @@ import { compose, rodar, transmitir } from "@/modulos/cenarios/servidor/docker";
 import { estadoDe, ocupados } from "@/modulos/cenarios/servidor/estado";
 import { recusa } from "@/modulos/cenarios/servidor/guarda";
 import { abrir, medida, usar } from "@/modulos/cenarios/servidor/terminal";
+import { atual, nova } from "@/modulos/cenarios/servidor/versao";
 
 const erro = (status: number, texto: string) => Response.json({ erro: texto }, { status });
 const TAMANHO = 100_000;
@@ -25,6 +26,10 @@ export async function responder(pedido: Request, [parte, id, acao, ...sobra]: st
   const postar = pedido.method === "POST";
   if (sobra.length) return erro(404, "Não existe.");
   if (parte === "diagnostico" && !id && !postar) return Response.json(await diagnosticar());
+  if (parte === "versao" && !acao && !postar) {
+    if (!id) return Response.json({ atual });
+    if (id === "nova") return Response.json({ nova: await nova() });
+  }
   if (parte === "terminal" && id && !acao && postar) return usar(id, await lerCorpo(pedido));
 
   const cenario = parte === "cenarios" ? cenarios.find((c) => c.id === id) : undefined;

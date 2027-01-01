@@ -37,6 +37,8 @@ try {
   const d = await pedir("/api/local/diagnostico", LOCAL), sistema = { darwin: "macos", win32: "windows", linux: "linux" }[process.platform];
   conferir("diagnóstico", d.status === 200 && JSON.parse(d.texto).sistema === sistema, d.texto);
   console.log(d.texto);
+  const v = await pedir("/api/local/versao", LOCAL);
+  conferir("versão", v.status === 200 && /^\d+\.\d+\.\d+$/.test(JSON.parse(v.texto).atual), v.texto);
   conferir("recusa endereço de fora", (await pedir("/api/local/diagnostico", { ...LOCAL, host: "mal.example" })).status === 403);
 } catch (e) { conferir("início", false, e.message); } finally {
   if (windows) spawnSync("taskkill", ["/pid", String(p.pid), "/t", "/f"]); else try { process.kill(-p.pid, "SIGTERM"); } catch { /* já saiu */ }

@@ -84,7 +84,7 @@ O botão do site baixa de Releases um `.zip` com o Node e o app prontos. A espec
 ```bash
 npm run empacotar                  # todos; ou -- macos-arm64, só um
 node ferramentas/pacote/provar.mjs <pasta>   # inicia um pacote extraído e confere
-git tag v1.0.0 && git push origin v1.0.0   # o GitHub gera, prova nos três sistemas e publica
+git tag v1.0.0 && git push origin v1.0.0   # exige a seção da versão em NOVIDADES.md; o GitHub gera, prova nos três sistemas e publica
 ```
 
 Depois de empacotar, rode `npm run build` antes de `npm start`.

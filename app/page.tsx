@@ -1,3 +1,4 @@
+import { Versao } from "@/modulos/cenarios/Versao";
 import { ConviteBaixar } from "@/modulos/cenarios/Baixar";
 import { Sugerido } from "@/modulos/cenarios/Historico";
 import { assuntos, cenarios } from "@/modulos/cenarios/cenarios";
@@ -22,8 +23,10 @@ export default function Pagina() {
       <Retomar trilhas={mapa} totais={{ exercicios: exercicios.length, cenarios: cenarios.length, plantao: incidentes.length }} />
       <Sugerido assuntos={assuntos} comLink />
       <ConviteBaixar />
-      <h2 id="trilhas">Trilhas</h2>
-      <Mapa trilhas={mapa} />
+      <Versao>
+        <h2 id="trilhas">Trilhas</h2>
+        <Mapa trilhas={mapa} />
+      </Versao>
     </>
   );
 }
