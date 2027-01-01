@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import type { TrilhaDoMapa } from "@/componentes/Mapa";
+import type { TrilhaDoMapa } from "@/componentes/mapa/Mapa";
 import { aulaFeita, paraRevisar, proximaAula, vazio } from "@/lib/progresso";
 import { useProgresso } from "@/lib/usar-progresso";
 

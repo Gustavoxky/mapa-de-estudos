@@ -1,9 +1,9 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { Baixar } from "@/componentes/Baixar";
-import { Diagnostico } from "@/componentes/Diagnostico";
-import { Registros } from "@/componentes/Registros";
-import { Terminal } from "@/componentes/Terminal";
+import { Baixar } from "@/componentes/cenarios/Baixar";
+import { Diagnostico } from "@/componentes/cenarios/Diagnostico";
+import { Registros } from "@/componentes/cenarios/Registros";
+import { Terminal } from "@/componentes/cenarios/Terminal";
 import type { Cenario as Dados } from "@/lib/cenarios";
 import type { Resposta } from "@/lib/local/conferencias";
 import type { Estado } from "@/lib/local/estado";

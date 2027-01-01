@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Executor } from "@/componentes/Executor";
+import { Executor } from "@/componentes/sandbox/Executor";
 import type { Linguagem } from "@/lib/sandbox";
 
 function Copiar({ bloco }: { bloco: HTMLElement }) {

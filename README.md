@@ -1,34 +1,39 @@
 # Mapa de estudos
 
-App Next.js com trilhas em português, busca e revisão espaçada. Todas as páginas são geradas no build.
+App de estudos em português: trilhas, exercícios que rodam no navegador, revisão espaçada e cenários em contêineres.
+
+**Para usar:** abra https://gustavoxky.github.io/mapa-de-estudos/ ou baixe o app pronto pelo botão da página inicial.
+
+## Desenvolver
 
 ```bash
 npm install
 npm run dev          # http://localhost:3000
-npm test             # regras e componentes (Vitest)
+npm test             # unidade (Vitest)
 npm run typecheck
-npm run build && npm run test:e2e   # navegador, contra o build; usa o Google Chrome instalado
+npm run build && npm run test:navegador   # contra o build; usa o Google Chrome instalado
 ```
 
 | Pasta | O que tem |
 |---|---|
-| `conteudo/` | As aulas, em Markdown. Única fonte do texto |
-| `lib/` | Regras: leitura das aulas, progresso, busca, plano |
-| `componentes/` | Partes interativas |
-| `app/` | Páginas |
-| `audio/` | Geração das aulas em áudio |
+| `conteudo/` | As aulas e os exercícios, em Markdown. Única fonte do texto |
+| `app/` | Páginas e a rota da API local |
+| `componentes/` | Partes interativas, uma pasta por área da tela |
+| `lib/` | Regras: leitura das aulas, progresso, busca, plano. `lib/local/` é a API dos cenários |
 | `cenarios/` | Ambientes em contêineres, um por pasta |
-| `local/`, `iniciar.*` | Início do app na máquina de quem baixou |
+| `laboratorios/`, `pesquisa/` | Código em Python que as aulas mandam rodar na máquina |
+| `public/` | Arquivos servidos como estão, com os instaladores de um comando |
+| `ferramentas/` | Empacotar, publicar, gerar os áudios e preparar o sandbox |
+| `testes/` | `unidade/`, `navegador/` e `cenarios/` (este usa o Docker) |
 | `specs/` | Especificação e plano de cada entrega grande |
-| `testes/`, `e2e/` | Testes |
-| `pesquisa/` | O experimento usado na trilha de Pesquisa e criação |
-| `laboratorios/` | Exercícios em Python, que rodam na sua máquina e não vão para o site |
+
+## Conteúdo
 
 O campo `revisao`, em `conteudo/trilhas.json`, diz quantas das primeiras aulas aparecem como revisão opcional.
 
 **Aulas novas entram no fim do arquivo.** O progresso é salvo pela posição (`engenharia-3`), então inserir no meio troca o que já foi concluído.
 
-**Sandbox.** Todo bloco `python` ou `sql` ganha o botão "Executar e editar" e aparece na página `/sandbox`. Se ele não roda sozinho, escreva ` ```python trecho`. Se ele não mostra nada, ponha logo depois um bloco ` ```python saida` com as linhas que imprimem o resultado: elas só aparecem no sandbox. Python (Pyodide) e PostgreSQL (PGlite) executam no navegador, em um worker sem acesso à internet (a política em `app/layout.tsx` bloqueia); `sandbox/preparar.mjs` copia os motores para `public/` antes de `dev` e `build`. As tabelas dos exemplos ficam em `public/sandbox/base.sql`.
+**Sandbox.** Todo bloco `python` ou `sql` ganha o botão "Executar e editar" e aparece na página `/sandbox`. Se ele não roda sozinho, escreva ` ```python trecho`. Se ele não mostra nada, ponha logo depois um bloco ` ```python saida` com as linhas que imprimem o resultado: elas só aparecem no sandbox. Python (Pyodide) e PostgreSQL (PGlite) executam no navegador, em um worker sem acesso à internet (a política em `app/layout.tsx` bloqueia); `ferramentas/preparar-sandbox.mjs` copia os motores para `public/` antes de `dev` e `build`. As tabelas dos exemplos ficam em `public/sandbox/base.sql`.
 
 **Exercícios** ficam em `conteudo/exercicios.md`. Cada um tem o código inicial, uma solução, os testes e as dicas. Em Python, cada linha `chamada → esperado` é um teste (o esperado pode ser um erro, como `ValueError`), e as outras preparam. Em SQL, o resultado é comparado com o da solução em dois bancos: o de exemplo e o mesmo com as linhas de `testes`. Os testes de navegador conferem se o código inicial falha e se a solução passa.
 
@@ -38,7 +43,7 @@ O campo `revisao`, em `conteudo/trilhas.json`, diz quantas das primeiras aulas a
 
 ## Cenários em contêineres
 
-Só existem no app local: o pacote baixado do site ou, no código, `npm run local`. Ele atende em http://localhost:3210. Precisam do Docker. A especificação está em `specs/001-cenarios-locais/`.
+Só existem no app local: o pacote baixado do site ou, no código, `npm run build && npm run local`. Ele atende em http://localhost:3210. Precisam do Docker. A especificação está em `specs/001-cenarios-locais/`.
 
 A API local (`lib/local/`) só liga com `MAPA_LOCAL=1`, que `npm run local` define junto com `-H 127.0.0.1`. Não a ligue com `npm run dev`, que atende a rede toda. O arquivo da rota se chama `route.local.ts` para ficar fora do site estático.
 
@@ -54,7 +59,7 @@ O botão do site baixa de Releases um `.zip` com o Node e o app prontos. A espec
 
 ```bash
 npm run empacotar                  # todos; ou -- macos-arm64, só um
-node local/provar.mjs <pasta>      # inicia um pacote extraído e confere
+node ferramentas/pacote/provar.mjs <pasta>   # inicia um pacote extraído e confere
 git tag v1.0.0 && git push origin v1.0.0   # o GitHub gera, prova nos três sistemas e publica
 ```
 

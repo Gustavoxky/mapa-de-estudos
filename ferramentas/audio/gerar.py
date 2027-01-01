@@ -10,7 +10,7 @@ import argparse, hashlib, json, os, re, subprocess, time, urllib.request
 from multiprocessing import get_context
 from pathlib import Path
 
-DESTINO = Path(__file__).resolve().parent.parent / "public" / "audio"
+DESTINO = Path(__file__).resolve().parents[2] / "public" / "audio"
 MODELOS = Path.home() / ".cache" / "mapa-de-estudos"
 ORIGEM = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 ARQUIVOS = {

@@ -2,11 +2,11 @@
 import { execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
-process.chdir(dirname(dirname(fileURLToPath(import.meta.url))));
+process.chdir(fileURLToPath(new URL("../..", import.meta.url)));
 const SITE = "https://gustavoxky.github.io/mapa-de-estudos";
 const NODE = "v24.19.0";
 // de https://nodejs.org/dist/v24.19.0/SHASUMS256.txt; troque junto com a versão
@@ -51,7 +51,7 @@ const indice = join(MONTAGEM, "audios.json");
 writeFileSync(indice, await fetch(`${SITE}/audio/indice.json`).then(async (r) => (r.ok ? JSON.stringify(await r.json()) : "{}"), () => "{}"));
 const env = { ...process.env, PACOTE: "1", AUDIO: `${SITE}/audio`, AUDIO_INDICE: indice, NEXT_TELEMETRY_DISABLED: "1" };
 delete env.RAIZ;
-executar(process.execPath, ["sandbox/preparar.mjs"]);
+executar(process.execPath, ["ferramentas/preparar-sandbox.mjs"]);
 executar(process.execPath, ["node_modules/next/dist/bin/next", "build"], { env });
 
 const base = join(MONTAGEM, "base");
@@ -62,11 +62,12 @@ cpSync(".next/static", join(base, "app/.next/static"), { recursive: true });
 cpSync("public", join(base, "app/public"), { recursive: true, filter: (f) => !/^public[\\/]audio/.test(f) });
 cpSync("cenarios", join(base, "app/cenarios"), { recursive: true });
 rmSync(join(base, "app/node_modules/@img"), { recursive: true, force: true }); // imagens não são convertidas, e isto só serve ao sistema de quem gerou
-cpSync("local/iniciar.mjs", join(base, "local/iniciar.mjs"));
+cpSync("ferramentas/pacote/iniciar.mjs", join(base, "app/iniciar.mjs"));
+for (const f of ["laboratorios", "pesquisa"]) cpSync(f, join(base, f), { recursive: true, filter: (de) => !de.includes("__pycache__") }); // as aulas mandam abri-las
 
-const leia = (abrir) => `Mapa de estudos\n\n1. Abra ${abrir}.\n2. O app aparece no navegador, em http://localhost:3210.\n3. Deixe a janela preta aberta enquanto usa. Para encerrar, feche-a.\n\nPara subir as maquinas de teste, instale o Docker: https://docs.docker.com/get-started/get-docker/\nCodigo: https://github.com/Gustavoxky/mapa-de-estudos\nO Node.js incluido tem licenca propria: https://github.com/nodejs/node/blob/${NODE}/LICENSE\n`;
-const SH = '#!/bin/sh\ncd "$(dirname "$0")" || exit 1\n./node local/iniciar.mjs "$@" || { [ -t 0 ] && { echo; echo "Aperte Enter para fechar."; read -r _; }; exit 1; }\n';
-const BAT = '@echo off\r\nchcp 65001 >nul\r\ntitle Mapa de estudos\r\ncd /d "%~dp0"\r\nnode.exe local\\iniciar.mjs %*\r\nif errorlevel 1 if "%MAPA_SEM_PAUSA%"=="" pause\r\n';
+const leia = (abrir) => `Mapa de estudos\n\n1. Abra ${abrir}.\n2. O app aparece no navegador, em http://localhost:3210.\n3. Deixe a janela preta aberta enquanto usa. Para encerrar, feche-a.\n\nAs pastas laboratorios e pesquisa sao usadas pelas aulas. Onde a aula diz ~/esturos, use esta pasta.\nPara subir as maquinas de teste, instale o Docker: https://docs.docker.com/get-started/get-docker/\nCodigo: https://github.com/Gustavoxky/mapa-de-estudos\nO Node.js incluido tem licenca propria: https://github.com/nodejs/node/blob/${NODE}/LICENSE\n`;
+const SH = '#!/bin/sh\ncd "$(dirname "$0")" || exit 1\n./node app/iniciar.mjs "$@" || { [ -t 0 ] && { echo; echo "Aperte Enter para fechar."; read -r _; }; exit 1; }\n';
+const BAT = '@echo off\r\nchcp 65001 >nul\r\ntitle Mapa de estudos\r\ncd /d "%~dp0"\r\nnode.exe app\\iniciar.mjs %*\r\nif errorlevel 1 if "%MAPA_SEM_PAUSA%"=="" pause\r\n';
 
 const somas = await Promise.all(alvos.map(async (alvo) => {
   const lugar = join(MONTAGEM, alvo), pasta = join(lugar, "mapa-de-estudos"), zip = `mapa-de-estudos-${alvo}.zip`;

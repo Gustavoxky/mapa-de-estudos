@@ -1,6 +1,6 @@
 "use client";
-import { Baixar } from "@/componentes/Baixar";
-import { Diagnostico } from "@/componentes/Diagnostico";
+import { Baixar } from "@/componentes/cenarios/Baixar";
+import { Diagnostico } from "@/componentes/cenarios/Diagnostico";
 import { useLocal } from "@/lib/usar-local";
 
 export function CenariosInicio() {

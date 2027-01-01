@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BotaoConcluir } from "@/componentes/BotaoConcluir";
-import { ExemplosVivos } from "@/componentes/ExemplosVivos";
-import { FalarIngles } from "@/componentes/FalarIngles";
-import { Indice } from "@/componentes/Indice";
-import { ListaExercicios } from "@/componentes/ListaExercicios";
-import { Ouvir } from "@/componentes/Ouvir";
+import { BotaoConcluir } from "@/componentes/progresso/BotaoConcluir";
+import { ExemplosVivos } from "@/componentes/aula/ExemplosVivos";
+import { FalarIngles } from "@/componentes/aula/FalarIngles";
+import { Indice } from "@/componentes/aula/Indice";
+import { ListaExercicios } from "@/componentes/exercicios/ListaExercicios";
+import { Ouvir } from "@/componentes/aula/Ouvir";
 import { audioDa } from "@/lib/audio";
 import { EM_INGLES, trilhas } from "@/lib/conteudo";
 import { exercicios } from "@/lib/exercicios";

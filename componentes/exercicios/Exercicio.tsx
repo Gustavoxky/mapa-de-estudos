@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Executor } from "@/componentes/Executor";
+import { Executor } from "@/componentes/sandbox/Executor";
 import { conferir } from "@/lib/conferir";
 import type { Exercicio as Dados } from "@/lib/exercicios";
 import { exercicioFeito, guardarExercicio } from "@/lib/progresso";

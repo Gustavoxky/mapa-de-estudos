@@ -25,6 +25,8 @@ Quem entra pelo GitHub Pages baixa o código, inicia o app na própria máquina 
 - **R3** O site estático não contém a API local nem mostra botões que não funcionariam.
 
 ### Início
+Substituído pela 002: o pacote já vem pronto. Vale só o R6.
+
 - **R4** Há um arquivo de início por sistema. Sem Node 20.9 ou mais novo, ele diz isso e onde instalar.
 - **R5** O início instala as dependências e gera o app só quando preciso, e abre o navegador.
 - **R6** O servidor aceita conexões só da própria máquina (`127.0.0.1`).

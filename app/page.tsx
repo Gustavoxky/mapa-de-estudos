@@ -1,6 +1,6 @@
-import { ConviteBaixar } from "@/componentes/Baixar";
-import { Mapa } from "@/componentes/Mapa";
-import { Retomar } from "@/componentes/Retomar";
+import { ConviteBaixar } from "@/componentes/cenarios/Baixar";
+import { Mapa } from "@/componentes/mapa/Mapa";
+import { Retomar } from "@/componentes/progresso/Retomar";
 import { trilhas } from "@/lib/conteudo";
 
 export default function Pagina() {

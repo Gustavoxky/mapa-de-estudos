@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Exercicio } from "@/componentes/Exercicio";
+import { Exercicio } from "@/componentes/exercicios/Exercicio";
 import { exercicios } from "@/lib/exercicios";
 
 type Props = { params: Promise<{ id: string }> };

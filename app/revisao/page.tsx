@@ -1,4 +1,4 @@
-import { Revisao } from "@/componentes/Revisao";
+import { Revisao } from "@/componentes/progresso/Revisao";
 import { cartoes } from "@/lib/conteudo";
 
 export const metadata = { title: "Revisão" };

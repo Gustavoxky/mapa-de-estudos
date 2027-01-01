@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import type { ItemAula } from "@/componentes/ListaAulas";
+import type { ItemAula } from "@/componentes/mapa/ListaAulas";
 import { aulaFeita, proximaAula, vazio } from "@/lib/progresso";
 import { useProgresso } from "@/lib/usar-progresso";
 

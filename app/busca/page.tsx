@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { Resultados } from "@/componentes/Resultados";
+import { Resultados } from "@/componentes/navegacao/Resultados";
 
 export const metadata = { title: "Busca" };
 

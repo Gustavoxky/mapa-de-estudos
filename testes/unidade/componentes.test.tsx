@@ -2,16 +2,16 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { BotaoConcluir } from "@/componentes/BotaoConcluir";
-import { CampoBusca } from "@/componentes/CampoBusca";
-import { FiltroExercicios } from "@/componentes/FiltroExercicios";
-import { ListaAulas } from "@/componentes/ListaAulas";
-import { Mapa } from "@/componentes/Mapa";
-import { Menu } from "@/componentes/Menu";
-import { Ouvir } from "@/componentes/Ouvir";
-import { Retomar } from "@/componentes/Retomar";
-import { Resultados } from "@/componentes/Resultados";
-import { Revisao } from "@/componentes/Revisao";
+import { BotaoConcluir } from "@/componentes/progresso/BotaoConcluir";
+import { CampoBusca } from "@/componentes/navegacao/CampoBusca";
+import { FiltroExercicios } from "@/componentes/exercicios/FiltroExercicios";
+import { ListaAulas } from "@/componentes/mapa/ListaAulas";
+import { Mapa } from "@/componentes/mapa/Mapa";
+import { Menu } from "@/componentes/navegacao/Menu";
+import { Ouvir } from "@/componentes/aula/Ouvir";
+import { Retomar } from "@/componentes/progresso/Retomar";
+import { Resultados } from "@/componentes/navegacao/Resultados";
+import { Revisao } from "@/componentes/progresso/Revisao";
 import { CHAVE } from "@/lib/usar-progresso";
 
 const nav = vi.hoisted(() => ({ caminho: "/", busca: "", push: vi.fn() }));

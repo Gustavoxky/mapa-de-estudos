@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import type { Metadata } from "next";
-import { Sandbox } from "@/componentes/Sandbox";
+import { Sandbox } from "@/componentes/sandbox/Sandbox";
 import { exemplos } from "@/lib/exemplos";
 
 export const metadata: Metadata = { title: "Sandbox", description: "Rode e altere os exemplos das aulas em Python e SQL, sem instalar nada." };

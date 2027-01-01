@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Cenario } from "@/componentes/Cenario";
+import { Cenario } from "@/componentes/cenarios/Cenario";
 import { cenarios } from "@/lib/cenarios";
 import { trilhas } from "@/lib/conteudo";
 

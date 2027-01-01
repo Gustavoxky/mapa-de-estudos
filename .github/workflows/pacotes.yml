@@ -37,12 +37,12 @@ jobs:
         with: { name: pacotes, path: pacotes }
       - name: Extrair e iniciar
         if: runner.os != 'Windows'
-        run: unzip -q pacotes/mapa-de-estudos-${{ matrix.pacote }}.zip -d extraido && node local/provar.mjs extraido/mapa-de-estudos
+        run: unzip -q pacotes/mapa-de-estudos-${{ matrix.pacote }}.zip -d extraido && node ferramentas/pacote/provar.mjs extraido/mapa-de-estudos
       - name: Extrair e iniciar
         if: runner.os == 'Windows'
         run: |
           Expand-Archive pacotes/mapa-de-estudos-${{ matrix.pacote }}.zip -DestinationPath extraido
-          node local/provar.mjs extraido/mapa-de-estudos
+          node ferramentas/pacote/provar.mjs extraido/mapa-de-estudos
       - name: Instalar por um comando
         shell: bash
         env: { MAPA_BASE: "http://127.0.0.1:3300", MAPA_SO_INSTALAR: "1" }
@@ -54,7 +54,7 @@ jobs:
           else
             sh < public/instalar.sh
           fi
-          node local/provar.mjs "$HOME/.mapa-de-estudos/mapa-de-estudos"
+          node ferramentas/pacote/provar.mjs "$HOME/.mapa-de-estudos/mapa-de-estudos"
       - name: Cenário completo no Docker
         if: runner.os == 'Linux'
         run: |

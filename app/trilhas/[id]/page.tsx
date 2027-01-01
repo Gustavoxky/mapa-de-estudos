@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AndamentoTrilha } from "@/componentes/AndamentoTrilha";
-import { ListaAulas } from "@/componentes/ListaAulas";
+import { AndamentoTrilha } from "@/componentes/progresso/AndamentoTrilha";
+import { ListaAulas } from "@/componentes/mapa/ListaAulas";
 import { trilhas } from "@/lib/conteudo";
 
 type Props = { params: Promise<{ id: string }> };

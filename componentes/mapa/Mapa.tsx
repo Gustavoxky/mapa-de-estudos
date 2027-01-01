@@ -1,6 +1,6 @@
 "use client";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { ListaAulas, type ItemAula } from "@/componentes/ListaAulas";
+import { ListaAulas, type ItemAula } from "@/componentes/mapa/ListaAulas";
 import type { Cor } from "@/lib/conteudo";
 import { aulaFeita, proximaAula, vazio } from "@/lib/progresso";
 import { useProgresso } from "@/lib/usar-progresso";

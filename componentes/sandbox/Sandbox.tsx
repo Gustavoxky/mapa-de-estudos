@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Executor } from "@/componentes/Executor";
+import { Executor } from "@/componentes/sandbox/Executor";
 import type { Exemplo } from "@/lib/exemplos";
 import type { Linguagem } from "@/lib/sandbox";
 

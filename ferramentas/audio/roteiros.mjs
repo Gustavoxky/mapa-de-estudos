@@ -1,8 +1,8 @@
-// Escreve em JSON o roteiro falado de cada aula, para audio/gerar.py.
+// Escreve em JSON o roteiro falado de cada aula, para ferramentas/audio/gerar.py.
 import { writeFileSync } from "node:fs";
 import { createServer } from "vite";
 
-const raiz = new URL("..", import.meta.url).pathname;
+const raiz = new URL("../..", import.meta.url).pathname;
 const vite = await createServer({ root: raiz, configFile: false, logLevel: "error", appType: "custom",
   resolve: { alias: { "@": raiz } }, server: { middlewareMode: true, hmr: false, ws: false } });
 const { trilhas, EM_INGLES } = await vite.ssrLoadModule("/lib/conteudo.ts");

@@ -1,4 +1,4 @@
-// Inicia um pacote extraído, como faria a pessoa, e confere que o app inteiro atende: node local/provar.mjs <pasta>
+// Inicia um pacote extraído, como faria a pessoa, e confere que o app inteiro atende: node ferramentas/pacote/provar.mjs <pasta>
 import { spawn, spawnSync } from "node:child_process";
 import { request } from "node:http";
 import { resolve } from "node:path";

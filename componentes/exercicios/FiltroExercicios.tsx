@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { ListaExercicios, type ItemExercicio } from "@/componentes/ListaExercicios";
+import { ListaExercicios, type ItemExercicio } from "@/componentes/exercicios/ListaExercicios";
 import { simplificar } from "@/lib/busca";
 import type { Nivel } from "@/lib/exercicios";
 import { exercicioFeito, vazio } from "@/lib/progresso";
