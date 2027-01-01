@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Plantao, type Chamado } from "@/modulos/cenarios/Plantao";
 import { cenarios } from "@/modulos/cenarios/cenarios";
 import { incidentes } from "@/modulos/cenarios/incidentes";
+import { referencias } from "@/modulos/cenarios/relatorios";
 import { trilhas } from "@/modulos/aulas/conteudo";
 
 export const metadata: Metadata = { title: "Plantão", description: "Um incidente sorteado, só com o alerta, em máquinas de verdade." };
@@ -10,8 +11,9 @@ export const metadata: Metadata = { title: "Plantão", description: "Um incident
 const aulas = trilhas.flatMap((t) => t.aulas);
 const chamados: Chamado[] = incidentes.map((i) => {
   const { nome, servicos, acoes, aula } = cenarios.find((c) => c.id === i.id)!, a = aulas.find((x) => x.id === aula);
-  return { ...i, nome, servicos, botoes: acoes.filter((x) => i.acoes.includes(x.id)), ...(a && { aula: { id: a.id, nome: a.nome } }) };
+  return { ...i, pontos: referencias[i.id]!, nome, servicos, botoes: acoes.filter((x) => i.acoes.includes(x.id)), ...(a && { aula: { id: a.id, nome: a.nome } }) };
 });
+const teoria = aulas.find((a) => a.nome === "Aprender com incidentes");
 
 export default function Pagina() {
   return (
@@ -19,7 +21,7 @@ export default function Pagina() {
       <p className="trilho"><Link href="/cenarios">Cenários</Link></p>
       <h1>Plantão</h1>
       <p className="sub">Um incidente sorteado, só com o alerta. O problema precisa passar e não voltar.</p>
-      <Plantao chamados={chamados} />
+      <Plantao chamados={chamados} teoria={teoria && { id: teoria.id, nome: teoria.nome }} />
     </div>
   );
 }

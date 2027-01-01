@@ -425,6 +425,22 @@ p .traducao::after { content: ")"; }
 .tempo { margin: 0; font-variant-numeric: tabular-nums; }
 .revelacao { margin-top: 24px; }
 .revelacao h3 { margin: 0 0 6px; }
+.revelacao h2:focus { outline: none; }
+.relatorio { margin: 20px 0; }
+.relatorio label[for] { display: block; margin-top: 20px; font-weight: 700; }
+.relatorio small { color: var(--suave); font-size: 15px; }
+.relatorio textarea { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 2px; background: var(--codigo); color: var(--texto); font: 17px/1.55 var(--f-leitura), sans-serif; resize: vertical; }
+.relatorio .acoes { margin-top: 20px; }
+.relatorio h4 { margin: 20px 0 8px; font-size: 16px; }
+.relatorio blockquote { margin: 0 0 12px; padding: 2px 0 2px 14px; border-left: 2px solid var(--cor); white-space: pre-wrap; overflow-wrap: anywhere; }
+.relatorio ul { margin: 0; padding-left: 22px; color: var(--suave); }
+.relatorio li + li { margin-top: 6px; }
+.relatorio .pontos { padding: 0; list-style: none; }
+.pontos label { display: flex; align-items: flex-start; gap: 12px; padding: 4px 0; cursor: pointer; }
+.pontos input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--cor); }
+.pontos label:has(:checked) { color: var(--texto); }
+details.relatorio { margin: 8px 0; padding: 12px 16px; border: 1px solid var(--linha); border-radius: 2px; }
+details.relatorio summary { cursor: pointer; }
 .sem-ajuda { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 0; cursor: pointer; }
 .sem-ajuda input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--cor); }
 .sem-ajuda small { display: block; color: var(--suave); font-size: 15px; line-height: 1.45; }

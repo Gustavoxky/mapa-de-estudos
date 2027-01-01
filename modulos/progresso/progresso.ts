@@ -2,8 +2,10 @@ import type { Cartao, Cor } from "@/modulos/aulas/conteudo";
 
 /** O melhor resultado no modo sem ajuda: quantas ajudas foram pedidas e em quantos segundos. */
 export type SemAjuda = { ajudas: number; seg: number };
-/** v = já foi resolvido, seg = o menor tempo entre os resolvidos, t = a última vez. */
-export type Plantao = { v: boolean; seg: number; t: number };
+/** O que a pessoa escreveu depois de um plantão, quais pontos da referência faltaram e de quantos. */
+export type Relatorio = { causa: string; impacto: string; evitar: string; faltou: string[]; de: number; t: number };
+/** v = já foi resolvido, seg = o menor tempo entre os resolvidos, t = a última vez, r = o último relatório. */
+export type Plantao = { v: boolean; seg: number; t: number; r?: Relatorio };
 /** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento.
  *  `ex` guarda os exercícios: o código escrito e se ele já passou nos testes alguma vez.
  *  `pla` guarda os incidentes do plantão.
@@ -76,6 +78,9 @@ function validos<T>(valor: unknown, campos: Record<string, string>): Record<stri
   ) as Record<string, T>;
 }
 
+const relatorioInteiro = (r?: Partial<Relatorio>) =>
+  [r?.causa, r?.impacto, r?.evitar].every((x) => typeof x === "string") && typeof r!.de === "number" && typeof r!.t === "number" && Array.isArray(r!.faltou) && r!.faltou.every((x) => typeof x === "string");
+
 /** O navegador pode devolver qualquer coisa: aproveita o que estiver íntegro. */
 export function lerProgresso(texto: string | null): Progresso {
   try {
@@ -84,6 +89,7 @@ export function lerProgresso(texto: string | null): Progresso {
     const cen = validos<NonNullable<Progresso["cen"]>[string]>(bruto?.cen, { v: "boolean", n: "number", t: "number" });
     const pla = validos<Plantao>(bruto?.pla, { v: "boolean", seg: "number", t: "number" });
     for (const c of Object.values(cen)) if (typeof c.s?.ajudas !== "number" || typeof c.s.seg !== "number") delete c.s;
+    for (const x of Object.values(pla)) if (!relatorioInteiro(x.r)) delete x.r;
     return {
       ...(Object.keys(ex).length && { ex }),
       ...(Object.keys(cen).length && { cen }),
@@ -123,10 +129,11 @@ export function guardarSemAjuda(p: Progresso, id: string, s: SemAjuda): Progress
   return !c?.v || melhor(c.s, s) === c.s ? p : { ...p, cen: { ...p.cen, [id]: { ...c, s } } };
 }
 
-/** Serve para um plantão que acabou e para o que veio de uma cópia: resolvido continua resolvido, com o menor tempo. */
+/** Serve para um plantão que acabou e para o que veio de uma cópia: resolvido continua resolvido, com o menor tempo e o relatório mais novo. */
 export function guardarPlantao(p: Progresso, id: string, novo: Plantao): Progresso {
   const antes = p.pla?.[id], certos = [antes, novo].filter((x) => x?.v).map((x) => x!.seg);
-  return { ...p, pla: { ...p.pla, [id]: { v: certos.length > 0, seg: certos.length ? Math.min(...certos) : novo.seg, t: Math.max(antes?.t ?? 0, novo.t) } } };
+  const r = antes?.r && (!novo.r || antes.r.t > novo.r.t) ? antes.r : novo.r;
+  return { ...p, pla: { ...p.pla, [id]: { v: certos.length > 0, seg: certos.length ? Math.min(...certos) : novo.seg, t: Math.max(antes?.t ?? 0, novo.t), ...(r && { r }) } } };
 }
 
 function maisNovos<T extends { t: number }>(a: Record<string, T> = {}, b: Record<string, T> = {}): Record<string, T> {

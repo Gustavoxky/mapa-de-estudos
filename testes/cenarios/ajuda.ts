@@ -84,10 +84,15 @@ export function preparar(id: string) {
         });
         await page.getByRole("button", { name: "Acho que resolvi" }).click();
         await expect(page.getByRole("heading", { name: /^Resolvido em/ })).toBeVisible({ timeout: 120_000 });
+        // 009 R2: antes do relatório, nem o nome nem a referência
+        await expect(page.getByText(cenario.nome)).toHaveCount(0);
+        for (const parte of ["O que causou", "Impacto", "Como evitar a próxima"]) await page.getByLabel(parte).fill(`Teste: ${parte}`);
+        await page.getByRole("button", { name: "Comparar com a referência" }).click();
+        await page.getByRole("checkbox").first().check();
         await expect(page.getByRole("heading", { name: cenario.nome })).toBeVisible();
         await page.screenshot({ path: test.info().outputPath("plantao.png") });
         await page.getByRole("button", { name: "Apagar as máquinas e encerrar" }).click();
-        await expect(page.getByRole("link", { name: new RegExp(`${cenario.nome}.*melhor tempo`) })).toBeVisible({ timeout: 30_000 });
+        await expect(page.getByRole("link", { name: new RegExp(`${cenario.nome}.*melhor tempo.*1 de \\d pontos`) })).toBeVisible({ timeout: 30_000 });
         expect(sobras()).toBe("");
       });
     },

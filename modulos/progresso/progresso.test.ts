@@ -136,6 +136,15 @@ describe("exercícios e cópias", () => {
     expect(lerProgresso('{"cen":{"c":{"v":true,"n":3,"t":1,"s":{"ajudas":"x"}}}}').cen).toEqual({ c: { v: true, n: 3, t: 1 } });
   });
 
+  it("plantão: guarda o relatório mais novo, e um estragado não leva o resto", () => {
+    const r = (t: number) => ({ causa: "a", impacto: "b", evitar: "c", faltou: ["x"], de: 6, t });
+    const um = guardarPlantao(vazio, "c", { v: true, seg: 90, t: 1, r: r(1) }), dois = guardarPlantao(um, "c", { v: true, seg: 95, t: 2, r: r(2) });
+    expect(dois.pla!.c).toEqual({ v: true, seg: 90, t: 2, r: r(2) });
+    expect(guardarPlantao(dois, "c", { v: false, seg: 5, t: 3 }).pla!.c!.r).toEqual(r(2));
+    for (const junto of [juntar(um, dois), juntar(dois, um)]) expect(junto.pla!.c!.r).toEqual(r(2));
+    expect(lerProgresso(JSON.stringify(dois))).toEqual(dois);
+    expect(lerProgresso(JSON.stringify({ pla: { c: { v: true, seg: 9, t: 1, r: { causa: 3 } } } })).pla!.c).toEqual({ v: true, seg: 9, t: 1 });
+  });
   it("plantão: resolvido continua resolvido, com o menor tempo", () => {
     const um = guardarPlantao(vazio, "c", { v: false, seg: 10, t: 1 }), dois = guardarPlantao(um, "c", { v: true, seg: 90, t: 2 });
     expect(um.pla!.c).toEqual({ v: false, seg: 10, t: 1 });

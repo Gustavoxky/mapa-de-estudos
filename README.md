@@ -71,7 +71,7 @@ Para criar um cenário, em `modulos/cenarios/`:
 2. As regras das etapas em `servidor/conferencias/`, e a linha dele em `servidor/conferencias.ts`.
 3. O teste em `testes/cenarios/`. `sugerido` digita os comandos do próprio roteiro, e assim prova que funcionam.
 
-Para ele entrar no plantão, acrescente o alerta em `incidentes.ts` e chame `plantao` no mesmo teste. Só serve um cenário cuja conferência olha o resultado, e não uma solução específica (`specs/007-plantao/`).
+Para ele entrar no plantão, acrescente o alerta em `incidentes.ts`, os pontos do relatório em `relatorios.ts` e chame `plantao` no mesmo teste. Só serve um cenário cuja conferência olha o resultado, e não uma solução específica (`specs/007-plantao/`).
 
 ```bash
 npm run test:cenarios              # todos, no Docker, depois de npm run build; ou -- tempestade, só um

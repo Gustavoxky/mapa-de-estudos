@@ -7,6 +7,8 @@ import { Mesa } from "@/modulos/cenarios/Mesa";
 import type { Cenario } from "@/modulos/cenarios/cenarios";
 import { duracao } from "@/modulos/cenarios/feitas";
 import { observar, sortear, type Incidente } from "@/modulos/cenarios/incidentes";
+import { Comparar, Escrever, Guardado, placar, vazios } from "@/modulos/cenarios/Relatorio";
+import { partes, type Parte, type Textos } from "@/modulos/cenarios/relatorios";
 import type { Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta";
 import type { Estado } from "@/modulos/cenarios/servidor/estado";
 import { pedir, useLocal } from "@/modulos/cenarios/usar-local";
@@ -14,9 +16,9 @@ import { useMaquinas } from "@/modulos/cenarios/usar-maquinas";
 import { guardarPlantao } from "@/modulos/progresso/progresso";
 import { mudarProgresso, useProgresso } from "@/modulos/progresso/usar-progresso";
 
-export type Chamado = Incidente & Pick<Cenario, "nome" | "servicos"> & { botoes: Cenario["acoes"]; aula?: { id: string; nome: string } };
-/** O plantão em andamento. `vez` diz de qual subida das máquinas ele conta o tempo. */
-type Turno = { id: string; vez?: string; inicio?: number; fim?: number; resolvido?: boolean };
+export type Chamado = Incidente & Pick<Cenario, "nome" | "servicos"> & { botoes: Cenario["acoes"]; pontos: Record<Parte, string[]>; aula?: { id: string; nome: string } };
+/** O plantão em andamento. `vez` diz de qual subida das máquinas ele conta o tempo. `textos` é o relatório, e `revelado` diz que a causa já apareceu. */
+type Turno = { id: string; vez?: string; inicio?: number; fim?: number; resolvido?: boolean; textos?: Textos; revelado?: "comparado" | "pulado"; citados?: string[] };
 const CHAVE = "mapa-estudos-plantao";
 
 function lerTurno(chamados: Chamado[]): Turno | null {
@@ -26,7 +28,7 @@ function lerTurno(chamados: Chamado[]): Turno | null {
   } catch { return null; }
 }
 
-export function Plantao({ chamados }: { chamados: Chamado[] }) {
+export function Plantao({ chamados, teoria }: { chamados: Chamado[]; teoria?: { id: string; nome: string } }) {
   const { situacao, diagnostico, conferir: diagnosticar } = useLocal();
   const local = situacao === "local", progresso = useProgresso();
   const [turno, setTurno] = useState<Turno | null>(null);
@@ -40,7 +42,7 @@ export function Plantao({ chamados }: { chamados: Chamado[] }) {
     setTurno(t);
     try { if (t) localStorage.setItem(CHAVE, JSON.stringify(t)); else localStorage.removeItem(CHAVE); } catch { /* só não lembra */ }
   };
-  const acabou = !!turno?.fim;
+  const acabou = !!turno?.fim, revelado = acabou && (!turno.resolvido || !!turno.revelado), focar = useRef(false);
 
   // O relógio começa quando as máquinas ficam prontas e o problema foi provocado, e recomeça se forem outras.
   const provocada = useRef("");
@@ -69,6 +71,13 @@ export function Plantao({ chamados }: { chamados: Chamado[] }) {
     if (!turno) return;
     mudar({ ...turno, fim, resolvido });
     mudarProgresso((p) => guardarPlantao(p, turno.id, { v: resolvido, seg: Math.max(0, Math.round((fim - (turno.inicio ?? fim)) / 1000)), t: fim }));
+  };
+  const revelar = (revelado: "comparado" | "pulado", citados: string[] = []) => {
+    if (!turno || !chamado) return;
+    const agora = Date.now(), todos = partes.flatMap((p) => chamado.pontos[p]), fim = turno.fim ?? agora;
+    focar.current = !turno.revelado;
+    mudar({ ...turno, revelado, citados });
+    if (revelado === "comparado") mudarProgresso((p) => guardarPlantao(p, turno.id, { v: true, seg: Math.max(0, Math.round((fim - (turno.inicio ?? fim)) / 1000)), t: fim, r: { ...(turno.textos ?? vazios), faltou: todos.filter((x) => !citados.includes(x)), de: todos.length, t: agora } }));
   };
   const verificar = (c: Chamado) => maquinas.executar("observar", async () => {
     const clique = Date.now();
@@ -107,8 +116,14 @@ export function Plantao({ chamados }: { chamados: Chamado[] }) {
           <section className="cenarios">
             <h2>Resolvidos <small>{`${resolvidos.length} de ${chamados.length}`}</small></h2>
             <div className="lista">
-              {resolvidos.map((c) => <Link key={c.id} className="item" href={`/cenarios/${c.id}`} prefetch={false}><b>{c.nome}</b> <small>{`melhor tempo: ${duracao(progresso!.pla![c.id]!.seg)}`}</small><p>{c.alerta}</p></Link>)}
+              {resolvidos.map((c) => <Link key={c.id} className="item" href={`/cenarios/${c.id}`} prefetch={false}><b>{c.nome}</b> <small>{[`melhor tempo: ${duracao(progresso!.pla![c.id]!.seg)}`, ...(progresso!.pla![c.id]!.r ? [placar(progresso!.pla![c.id]!.r!)] : [])].join(" · ")}</small><p>{c.alerta}</p></Link>)}
             </div>
+            {resolvidos.some((c) => progresso!.pla![c.id]!.r) && (
+              <>
+                <h2>Seus relatórios</h2>
+                {resolvidos.map((c) => { const r = progresso!.pla![c.id]!.r; return r && <Guardado key={c.id} nome={c.nome} r={r} />; })}
+              </>
+            )}
           </section>
         )}
       </>
@@ -132,10 +147,14 @@ export function Plantao({ chamados }: { chamados: Chamado[] }) {
         <div role="status">{aviso && <p className="veredito">{aviso}</p>}</div>
         {acabou && (
           <section className="revelacao">
-            <h2>{turno.resolvido ? `Resolvido em ${duracao((turno.fim! - turno.inicio!) / 1000)}` : "O que era"}</h2>
+            <h2 key={String(revelado)} tabIndex={-1} ref={(h) => { if (h && focar.current) { focar.current = false; h.focus(); } }}>{turno.resolvido ? `Resolvido em ${duracao((turno.fim! - turno.inicio!) / 1000)}` : "O que era"}</h2>
+            {!revelado && <Escrever textos={turno.textos ?? vazios} mudar={(textos) => mudar({ ...turno, textos })} comparar={() => revelar("comparado")} pular={() => revelar("pulado")} aula={teoria} />}
+            {revelado && <>
             <h3>{chamado.nome}</h3>
             <p>{chamado.causa}</p>
+            <Comparar pontos={chamado.pontos} textos={turno.revelado === "comparado" ? turno.textos : undefined} citados={turno.citados ?? []} marcar={(citados) => revelar("comparado", citados)} />
             <p><Link href={`/cenarios/${chamado.id}`}>Continuar pelo roteiro</Link>, com estas mesmas máquinas{chamado.aula && <>, ou ler a teoria em <Link href={`/aulas/${chamado.aula.id}`}>{chamado.aula.nome}</Link></>}.</p>
+            </>}
           </section>
         )}
       </div>
@@ -143,7 +162,7 @@ export function Plantao({ chamados }: { chamados: Chamado[] }) {
         <div className="acoes">
           {montando && <p className="sub" role="status">{fazendo === "apagar" ? "Apagando as máquinas…" : "Subindo as máquinas…"}</p>}
           {!montando && estado && !noAr && !acabou && <button type="button" className="botao" disabled={!diagnostico?.pronto} onClick={() => maquinas.transmitir("subir")}>Subir as máquinas</button>}
-          {!montando && estado && (acabou || !noAr || erro) && <button type="button" className={acabou ? "botao" : "botao leve"} disabled={!!fazendo} onClick={encerrar}>{noAr ? "Apagar as máquinas e encerrar" : "Encerrar o plantão"}</button>}
+          {!montando && estado && (revelado || !noAr || erro) && <button type="button" className={acabou ? "botao" : "botao leve"} disabled={!!fazendo} onClick={encerrar}>{noAr ? "Apagar as máquinas e encerrar" : "Encerrar o plantão"}</button>}
         </div>
         {erro && <p role="alert" className="veredito" data-passou={false}>{erro}</p>}
         {erro && saida && <pre className="registros" tabIndex={0} aria-label="Saída do Docker"><code>{saida}</code></pre>}

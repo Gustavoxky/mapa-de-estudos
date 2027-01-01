@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cenarios } from "@/modulos/cenarios/cenarios";
+import { partes, referencias } from "@/modulos/cenarios/relatorios";
 import { incidentes, observar, sortear } from "@/modulos/cenarios/incidentes";
 
 describe("incidentes", () => {
@@ -12,6 +13,15 @@ describe("incidentes", () => {
     for (const a of [...i.acoes, ...(i.provocar ? [i.provocar] : [])]) expect(c.acoes.map((x) => x.id)).toContain(a);
     expect([i.alerta, i.meta, ...Object.values(i.maquinas)].join(" ").toLowerCase()).not.toContain(c.nome.toLowerCase());
   });
+});
+
+it("todo incidente tem pontos para cada parte do relatório, sem repetir", () => {
+  expect(Object.keys(referencias).sort()).toEqual(incidentes.map((i) => i.id).sort());
+  for (const r of Object.values(referencias)) {
+    const pontos = partes.flatMap((p) => r[p]);
+    for (const p of partes) expect(r[p].length).toBeGreaterThan(1);
+    expect(new Set(pontos).size).toBe(pontos.length);
+  }
 });
 
 describe("sortear", () => {

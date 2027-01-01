@@ -467,3 +467,39 @@ test("o plantão sorteia, recomeça depois de recarregar e conta o que era a que
   await expect(page.getByRole("button", { name: "Assumir o plantão" })).toBeVisible();
   await expect(page.getByRole("heading", { name: /^Resolvidos/ })).toHaveCount(0);
 });
+
+test("o relatório do plantão vem antes da causa, sobrevive à recarga e fica guardado", async ({ page }) => {
+  test.skip(!!RAIZ, "o site público só oferece o download");
+  let noAr = true;
+  await page.route("**/api/local/**", async (rota) => {
+    const [, parte, , acao] = new URL(rota.request().url()).pathname.match(/local\/([^/]+)\/?([^/]*)\/?([^/]*)/)!;
+    if (parte === "diagnostico") return rota.fulfill({ json: { pronto: true, nomeSistema: "macOS", arquitetura: "arm64", processadores: 8, memoria: 1e10, disco: null, ferramentas: [], avisos: [] } });
+    if (acao === "apagar") { noAr = false; return rota.fulfill({ body: "Container mapa-fila-travada-loja-1\u001e0" }); }
+    if (acao) return rota.fulfill({ body: "" });
+    return rota.fulfill({ json: { existe: noAr, vez: noAr ? "a" : "", ocupado: false, servicos: noAr ? { catalogo: "ligada", loja: "ligada" } : {} } });
+  });
+  await page.goto("/cenarios/plantao");
+  await page.evaluate(() => localStorage.setItem("mapa-estudos-plantao", JSON.stringify({ id: "fila-travada", vez: "a", inicio: Date.now() - 300_000, fim: Date.now(), resolvido: true })));
+  await page.reload();
+  const comparar = page.getByRole("button", { name: "Comparar com a referência" }), nome = page.getByRole("heading", { name: "A mensagem que trava a fila" });
+  await expect(comparar).toBeDisabled();
+  await expect(nome).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /encerrar/ })).toHaveCount(0);
+  await page.getByLabel("O que causou").fill("Formato novo do parceiro");
+  await page.getByLabel("Impacto").fill("Preços antigos em uma partição");
+  await page.reload();
+  await expect(page.getByLabel("O que causou")).toHaveValue("Formato novo do parceiro");
+  await page.getByLabel("Como evitar a próxima").fill("Separar a mensagem que falha");
+  await comparar.click();
+  await expect(nome).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Resolvido em 5 min/ })).toBeFocused();
+  await page.getByRole("checkbox", { name: /Um parceiro mudou o formato/ }).check();
+  await page.getByRole("checkbox", { name: /é separada/ }).check();
+  await page.reload();
+  await expect(page.getByText(/2 de 8\.$/)).toBeVisible();
+  await page.getByRole("button", { name: "Apagar as máquinas e encerrar" }).click();
+  await expect(page.getByRole("link", { name: /A mensagem que trava a fila.*2 de 8 pontos/ })).toBeVisible();
+  await page.getByText("2 de 8 pontos no relatório").last().click();
+  await expect(page.getByText("Preços antigos em uma partição")).toBeVisible();
+  await expect(page.getByText(/^O formato é validado na entrada/)).toBeVisible();
+});

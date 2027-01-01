@@ -7,7 +7,7 @@ export type Incidente = {
   /** Segundos de espera até o sintoma passar, e por quanto tempo ele precisa continuar ausente. */ prazo: number; firme: number;
   /** Botão do cenário que o app aperta sozinho para causar o problema. */ provocar?: string;
   /** Quando a pessoa diz que resolveu, e esta etapa passa, o app provoca o problema de novo antes de aceitar. */ repetir?: number;
-  causa: string;
+  /** O resumo que aparece no fim; os pontos do relatório ficam em relatorios.ts. */ causa: string;
 };
 
 export const incidentes: Incidente[] = [
