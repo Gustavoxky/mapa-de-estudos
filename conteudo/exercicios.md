@@ -4879,3 +4879,314 @@ de_pe({"a": []}, set()) → []
 - Construa de baixo para cima: comece sem nada provado e acrescente o que tem uma prova inteira apoiada.
 - Remover o que caiu parece igual, mas deixa de pé um círculo de resultados que só se apoiam entre si.
 - Repita até uma passagem inteira não acrescentar nada.
+
+## [ata-sem-dono] Ações sem dono nem data
+médio · Inglês para tecnologia · ingles-15
+
+Uma ata em inglês tem uma ação por linha, começando com `ACTION:`. Uma ação boa tem a forma `Nome will ... by Mês dia`, como `ACTION: Mei will write the plan by June 12`.
+
+Escreva `problemas(ata)`, que devolve uma lista com um par `(numero_da_linha, faltas)` para cada ação incompleta. As linhas contam a partir de 1, e `faltas` traz, nesta ordem:
+
+- `"dono"`, se quem vem antes de `will` não é uma pessoa. *We*, *someone*, *somebody*, *everyone* e *the team* não são. Sem `will`, também falta o dono;
+- `"data"`, se não há `by` seguido de um mês por extenso e um dia.
+
+Maiúsculas não importam. Linhas que não são ações são ignoradas.
+
+```python inicio
+def problemas(ata):
+    saida = []
+    for i, linha in enumerate(ata.split("\n")):
+        if linha.startswith("ACTION:"):
+            faltas = []
+            if "We" in linha:
+                faltas.append("dono")
+            if " by " not in linha:
+                faltas.append("data")
+            if faltas:
+                saida.append((i, faltas))
+    return saida
+```
+```python solucao
+import re
+
+MESES = "january|february|march|april|may|june|july|august|september|october|november|december"
+NINGUEM = {"", "we", "someone", "somebody", "everyone", "the team"}
+
+def problemas(ata):
+    saida = []
+    for i, linha in enumerate(ata.split("\n"), 1):
+        m = re.match(r"\s*action:(.*)", linha, re.I)
+        if not m:
+            continue
+        texto, faltas = m[1].strip().lower(), []
+        dono, will, _ = (" " + texto).partition(" will ")
+        if not will or dono.strip() in NINGUEM:
+            faltas.append("dono")
+        if not re.search(rf"\bby ({MESES}) \d{{1,2}}\b", texto):
+            faltas.append("data")
+        if faltas:
+            saida.append((i, faltas))
+    return saida
+```
+```python testes
+problemas("ACTION: Mei will write the plan by June 12") → []
+problemas("Notes\nACTION: We will check the reports by June 12") → [(2, ["dono"])]
+problemas("ACTION: Tom will check the reports soon") → [(1, ["data"])]
+problemas("ACTION: check the reports") → [(1, ["dono", "data"])]
+problemas("ACTION: Wendy will call the vendor by May 3") → []
+problemas("ACTION: The team will test it by Friday") → [(1, ["dono", "data"])]
+problemas("action: someone will fix it by July 1\nACTION: Ana will help by JULY 2") → [(1, ["dono"])]
+problemas("DECISION: we will split orders") → []
+problemas("ACTION: Ravi will sort the list by name") → [(1, ["data"])]
+```
+- Separe o que vem antes de `will` e compare o texto inteiro: *Wendy* começa com *We*.
+- `by` sozinho não basta: *sort by name* não é prazo.
+- *Friday* não serve de data. Exija mês e dia.
+
+## [promessa-demais] Promessas que vão cobrar você
+médio · Inglês para tecnologia · ingles-16
+
+Antes de mandar um texto para a diretoria, você quer achar promessas que ninguém pode cumprir.
+
+Escreva `promessas(texto)`, que devolve, na ordem em que aparecem e em minúsculas, as expressões desta lista: `guarantee`, `definitely`, `no risk`, `never`, `100%`, `impossible`.
+
+Uma expressão **negada** não conta: em *we can't guarantee* e *it's not impossible*, ela é honesta. Considere negada a que vem logo depois de *not*, *cannot* ou de uma palavra terminada em *n't*. Ache só palavras inteiras: *guaranteed* não está na lista.
+
+```python inicio
+def promessas(texto):
+    lista = ["guarantee", "definitely", "no risk", "never", "100%", "impossible"]
+    return [p for p in lista if p in texto.lower()]
+```
+```python solucao
+import re
+
+def promessas(texto):
+    t = texto.lower().replace("’", "'")
+    saida = []
+    for m in re.finditer(r"(?<!\w)(guarantee|definitely|no risk|never|100%|impossible)(?!\w)", t):
+        antes = t[:m.start()].split()
+        if antes and (antes[-1] in ("not", "cannot") or antes[-1].endswith("n't")):
+            continue
+        saida.append(m[1])
+    return saida
+```
+```python testes
+promessas("We guarantee there is no risk.") → ["guarantee", "no risk"]
+promessas("We can't guarantee the date.") → []
+promessas("It will never fail. We are 100% sure.") → ["never", "100%"]
+promessas("Never again. It is not impossible, but we will definitely try.") → ["never", "definitely"]
+promessas("The guaranteed rate is low.") → []
+promessas("There is no risky change here.") → []
+promessas("We cannot guarantee it. We don’t guarantee it. I guarantee it.") → ["guarantee"]
+promessas("I do not agree. Definitely late.") → ["definitely"]
+promessas("The main risk is the date.") → []
+```
+- Uma busca só, da esquerda para a direita, já devolve na ordem do texto.
+- *No risk* não pode casar com *no risky*. Verifique o que vem antes e depois.
+- Textos copiados trazem o apóstrofo curvo. Troque pelo reto antes de procurar *n't*.
+
+## [rotulo-ou-fato] Rótulo ou fato
+médio · Inglês para tecnologia · ingles-17
+
+Escreva `rotulos(texto)`, que devolve as frases de um feedback em inglês que julgam a pessoa, na ordem do texto. Uma frase é rótulo quando contém:
+
+- *you always* ou *you never*; ou
+- *you are* ou *you're* seguido de um destes adjetivos, com ou sem *so*, *too* ou *very* no meio: `careless`, `lazy`, `rude`, `slow`, `negative`.
+
+As frases terminam em ponto, exclamação ou interrogação. Devolva cada uma como está no texto, com a pontuação. *You are blocked* fala da situação, e não é rótulo.
+
+```python inicio
+def rotulos(texto):
+    ruins = ["always", "never", "careless", "lazy", "rude", "slow", "negative"]
+    return [f + "." for f in texto.split(". ") if any(r in f for r in ruins)]
+```
+```python solucao
+import re
+
+PADRAO = re.compile(r"\byou (always|never)\b|\byou( are|'re) ((so|too|very) )*(careless|lazy|rude|slow|negative)\b")
+
+def rotulos(texto):
+    frases = re.findall(r"[^.!?]+[.!?]+", texto)
+    return [f.strip() for f in frases if PADRAO.search(f.lower().replace("’", "'"))]
+```
+```python testes
+rotulos("You never answer. I asked on Monday.") → ["You never answer."]
+rotulos("You're so careless! The release had no tests.") → ["You're so careless!"]
+rotulos("The page is slow. You are blocked by the API.") → []
+rotulos("The tests never ran. You always forget them.") → ["You always forget them."]
+rotulos("Why are you late? You are very, very good.") → []
+rotulos("I know you’re lazy. You are too negative.") → ["I know you’re lazy.", "You are too negative."]
+rotulos("You are slowly improving.") → []
+rotulos("In the review, you interrupted Lena three times.") → []
+```
+- *The page is slow* fala da página. O adjetivo só conta depois de *you are*.
+- *Slowly* contém *slow*. Exija o fim da palavra.
+- Procure em uma cópia em minúsculas e devolva a frase original.
+
+## [data-que-engana] Datas e prazos que enganam
+difícil · Inglês para tecnologia · ingles-18
+
+Escreva `ambiguos(texto)`, que devolve, na ordem do texto e como estão escritos, os prazos que pessoas de países diferentes podem ler de outro jeito:
+
+- **datas com barra** em que dia e mês podem trocar: `03/04` e `3/4/2027` enganam. `13/04` não, porque não há mês 13, e `04/04` também não. O que não é data em nenhuma ordem, como `15/20`, é ignorado;
+- **`EOD`** sem fuso logo depois. `EOD UTC` está claro. Aceite `UTC`, `GMT`, `BRT`, `EST` e `PST`;
+- **`next`** seguido de um dia da semana.
+
+Maiúsculas não importam.
+
+```python inicio
+import re
+
+def ambiguos(texto):
+    return re.findall(r"\d+/\d+|EOD|next \w+", texto)
+```
+```python solucao
+import re
+
+DIAS = "monday|tuesday|wednesday|thursday|friday|saturday|sunday"
+PADRAO = re.compile(
+    rf"(?<![\d/])(\d{{1,2}})/(\d{{1,2}})(/\d{{2,4}})?(?![\d/])"
+    rf"|\beod\b(?! (utc|gmt|brt|est|pst)\b)|\bnext ({DIAS})\b", re.I)
+
+def ambiguos(texto):
+    saida = []
+    for m in PADRAO.finditer(texto):
+        if m[1]:
+            a, b = int(m[1]), int(m[2])
+            if a == b or not (1 <= a <= 12 and 1 <= b <= 12):
+                continue
+        saida.append(m[0])
+    return saida
+```
+```python testes
+ambiguos("Please reply by 03/04.") → ["03/04"]
+ambiguos("Due 13/04 or 04/13.") → []
+ambiguos("Due 3/4/2027, not 04/04.") → ["3/4/2027"]
+ambiguos("Send it by EOD. Tests by EOD UTC.") → ["EOD"]
+ambiguos("Let's meet next Friday, in the next sprint.") → ["next Friday"]
+ambiguos("By eod, or Next monday, or 1/2.") → ["eod", "Next monday", "1/2"]
+ambiguos("We passed 15/20 checks and 0/5 retries.") → []
+ambiguos("Path a/b, release 2027/03/04.") → []
+ambiguos("By April 3, 5 pm UTC.") → []
+```
+- Uma única expressão com três alternativas mantém a ordem do texto.
+- Só há dúvida quando os dois números cabem em um mês e são diferentes.
+- `2027/03/04` já diz o ano primeiro. Impeça que o padrão comece no meio dela.
+
+## [numero-em-voz-alta] Um número que a plateia guarda
+médio · Inglês para tecnologia · ingles-19
+
+Ninguém guarda *1,312,408*. No palco, diz-se *about 1.3 million*.
+
+Escreva `dizer(n)`, para n inteiro positivo, que devolve o número como se fala:
+
+- abaixo de mil, o próprio número: `"312"`;
+- a partir de mil, arredonde para **dois algarismos significativos** e use `thousand`, `million` ou `billion`;
+- escreva `about` na frente **só** se o arredondamento mudou o valor;
+- não escreva `.0`: é `2 million`, e não `2.0 million`.
+
+Meio arredonda para cima. O arredondamento pode mudar a unidade: 999.600 vira `about 1 million`. Os testes não passam de 900 bilhões.
+
+```python inicio
+def dizer(n):
+    if n < 1000:
+        return str(n)
+    if n < 1000000:
+        return f"about {n / 1000:.1f} thousand"
+    return f"about {n / 1000000:.1f} million"
+```
+```python solucao
+def dizer(n):
+    if n < 1000:
+        return str(n)
+    passo = 10 ** (len(str(n)) - 2)
+    r = (n + passo // 2) // passo * passo
+    for valor, nome in ((10**9, "billion"), (10**6, "million"), (10**3, "thousand")):
+        if r >= valor:
+            inteiro, resto = divmod(r, valor)
+            decimo = resto * 10 // valor
+            numero = f"{inteiro}.{decimo}" if decimo else str(inteiro)
+            return ("about " if r != n else "") + f"{numero} {nome}"
+```
+```python testes
+dizer(312) → "312"
+dizer(1312408) → "about 1.3 million"
+dizer(2000000) → "2 million"
+dizer(1500) → "1.5 thousand"
+dizer(1250) → "about 1.3 thousand"
+dizer(64288) → "about 64 thousand"
+dizer(999600) → "about 1 million"
+dizer(45000) → "45 thousand"
+dizer(312000) → "about 310 thousand"
+dizer(7950000000) → "about 8 billion"
+```
+- Com inteiros, some meio passo e corte. O arredondamento do Python leva o meio para o par.
+- Escolha a unidade **depois** de arredondar.
+- Compare o arredondado com o original para decidir o *about*.
+
+## [relato-sem-culpa] Culpa disfarçada no relatório
+difícil · Inglês para tecnologia · ingles-20
+
+Escreva `revisar(relato, equipe)`, que examina um relatório de incidente em inglês, com uma frase por linha. Devolva uma lista de pares `(numero_da_linha, motivos)`, contando a partir de 1, só para as linhas com problema. Os motivos vêm nesta ordem:
+
+- `"nome"`: cita alguém da lista `equipe`, como palavra inteira;
+- `"culpa"`: contém *human error*, *careless* ou *mistake by*;
+- `"passado"`: contém *should have* ou *could have*, com ou sem *n't* ou *not*, que comparam com o que não aconteceu;
+- `"vazio"`: contém *any inconvenience*, *some issues* ou *never happen again*.
+
+Maiúsculas não importam, exceto nos **nomes**: *Will* é uma pessoa, e *will* é um verbo.
+
+```python inicio
+def revisar(relato, equipe):
+    saida = []
+    for i, linha in enumerate(relato.split("\n"), 1):
+        t = linha.lower()
+        motivos = []
+        if any(n.lower() in t for n in equipe):
+            motivos.append("nome")
+        if "human error" in t:
+            motivos.append("culpa")
+        if "should have" in t:
+            motivos.append("passado")
+        if "some issues" in t:
+            motivos.append("vazio")
+        if motivos:
+            saida.append((i, motivos))
+    return saida
+```
+```python solucao
+import re
+
+REGRAS = [
+    ("culpa", r"\b(human error|careless|mistake by)\b"),
+    ("passado", r"\b(should|could)(n't| not)? have\b"),
+    ("vazio", r"\b(any inconvenience|some issues|never happen again)\b"),
+]
+
+def revisar(relato, equipe):
+    saida = []
+    for i, linha in enumerate(relato.split("\n"), 1):
+        t = linha.lower().replace("’", "'")
+        motivos = []
+        if any(re.search(rf"\b{re.escape(n)}\b", linha) for n in equipe):
+            motivos.append("nome")
+        motivos += [nome for nome, padrao in REGRAS if re.search(padrao, t)]
+        if motivos:
+            saida.append((i, motivos))
+    return saida
+```
+```python testes
+E = ["Will", "Ana"]
+revisar("Ana changed the limit.", E) → [(1, ["nome"])]
+revisar("We will add an alert.\nWill should have tested it.", E) → [(2, ["nome", "passado"])]
+revisar("Due to human error, some issues occurred.", E) → [(1, ["culpa", "vazio"])]
+revisar("The analysis took a day.", E) → []
+revisar("Analytics was down for an hour.", E) → []
+revisar("It couldn’t have failed.\nIt should not have passed.", E) → [(1, ["passado"]), (2, ["passado"])]
+revisar("Sorry for ANY inconvenience.\nIt will never happen again.", E) → [(1, ["vazio"]), (2, ["vazio"])]
+revisar("A mistake by the vendor.\nThe test had a mistake.", E) → [(1, ["culpa"])]
+revisar("", E) → []
+```
+- Procure os nomes na linha original e o resto em uma cópia em minúsculas.
+- *Analytics* começa com *Ana*. Exija palavra inteira.
+- Um padrão com parte opcional cobre *should have*, *shouldn't have* e *should not have*.

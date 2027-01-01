@@ -1255,3 +1255,647 @@ Let me trace through the example: 3, 6, 6, 4. The answer is 6. {Vou seguir o exe
 
 **P:** Como perguntar se você está no caminho certo?
 **R:** “Am I on the right track?”
+
+## Conduzir uma revisão de arquitetura
+
+Em português, você conduz uma discussão técnica quase sem pensar. Em inglês, a energia vai para as palavras, e a condução some: quem fala mais rápido decide. A saída é ter prontas as frases de **conduzir**, que são poucas e se repetem, e gastar o esforço no conteúdo.
+
+### Abrir dizendo o que se decide
+
+Uma revisão sem pergunta vira aula. Diga na primeira frase qual decisão sai dali e qual não sai:
+
+```en
+Thanks for joining. By the end of this hour, we need to decide whether to split the orders database. {Agradeço a presença. Até o fim desta hora, precisamos decidir se dividimos o banco de pedidos.}
+How we migrate is out of scope today. {Como migrar está fora do escopo de hoje.}
+I'll assume everyone has read the doc. Let's take two minutes for clarifying questions, and then go straight to the risks. {Vou supor que todos leram o documento. Vamos tirar dois minutos para dúvidas de entendimento e depois ir direto aos riscos.}
+```
+
+*Clarifying questions* são dúvidas para entender, e não objeções. Separar as duas coisas evita que a primeira crítica engula a reunião.
+
+### Cortar desvios sem cortar a pessoa
+
+O padrão tem três partes: valor, motivo, destino.
+
+```en
+That's a real problem, and I don't want to lose it. {Esse é um problema de verdade, e não quero que se perca.}
+It doesn't change today's decision, though. {Mas ele não muda a decisão de hoje.}
+Let me put it in the parking lot, and we'll pick it up on Thursday. {Vou anotá-lo para depois, e o retomamos na quinta.}
+```
+
+*Parking lot* é a lista de assuntos adiados. Só funciona se você **voltar** a ela. Da terceira vez que nada volta, as pessoas passam a insistir na hora.
+
+Cuidado com *to table*: nos Estados Unidos, *let's table this* quer dizer "vamos adiar isto". No Reino Unido, é o contrário: "vamos pôr isto em discussão". Prefira *let's postpone this* {vamos adiar isto}.
+
+### Transformar opinião em critério
+
+| O que a pessoa diz | O que você pergunta |
+|---|---|
+| *I don't like it.* {Não gosto disso.} | *What would break first?* {O que quebraria primeiro?} |
+| *It won't scale.* {Não vai escalar.} | *At what load, roughly?* {Com que carga, mais ou menos?} |
+| *We tried that before.* {Já tentamos isso.} | *What was different then?* {O que era diferente na época?} |
+| *Everyone uses this.* {Todo mundo usa isto.} | *Which of our constraints does it solve?* {Qual das nossas restrições ele resolve?} |
+
+São perguntas curtas, sem *why*. Um *why did you* {por que você} soa como cobrança mesmo quando é curiosidade. *What* e *how* pedem o mesmo sem acusar.
+
+### Dar a palavra a quem ficou quieto
+
+Silêncio não é concordância. Mas *Does anyone disagree?* {Alguém discorda?} quase nunca recebe resposta. Pergunte com nome, com aviso e com uma saída:
+
+```en
+Mei, you've run this kind of migration before. I'd like to hear from you in a minute, if you're up for it. {Mei, você já fez esse tipo de migração. Queria ouvir você daqui a pouco, se topar.}
+Before we close, what's the strongest argument against this plan? {Antes de fechar, qual é o argumento mais forte contra este plano?}
+```
+
+A segunda pergunta supõe que o argumento **existe**. Quem responde ajuda o grupo, em vez de atrapalhar.
+
+### Fechar a decisão
+
+A parte mais esquecida. Diga a decisão em voz alta, registre a discordância e combine o que faria mudar:
+
+```en
+Here's what I'm hearing: we split orders by region, starting with Brazil. {O que entendi foi isto: dividimos os pedidos por região, começando pelo Brasil.}
+Tom disagrees, because it makes global reports harder. I'll write that down as a known cost. {Tom discorda, porque isso dificulta os relatórios globais. Vou registrar como um custo conhecido.}
+We'll revisit this if the reports take more than an hour to run. {Vamos rever a decisão se os relatórios passarem de uma hora para rodar.}
+Can everyone live with that? {Todos conseguem conviver com isso?}
+```
+
+*Can everyone live with that?* pede menos que *Does everyone agree?* {Todos concordam?}, e recebe respostas mais honestas. *Revisit* é voltar ao assunto; não quer dizer desfazer.
+
+### A ata que serve para alguma coisa
+
+| Fraca | Boa |
+|---|---|
+| *We should look into reports.* {Deveríamos ver os relatórios.} | *Tom will measure the three slowest reports by June 12.* {Tom vai medir os três relatórios mais lentos até 12 de junho.} |
+| *It was decided to split.* {Foi decidido dividir.} | *Decision: split orders by region. Owner: Mei.* {Decisão: dividir os pedidos por região. Responsável: Mei.} |
+
+Toda ação tem uma pessoa, um verbo e uma data. *We* não é uma pessoa.
+
+### Pratique
+
+Faltam dez minutos. Duas pessoas discutem o nome de uma tabela, e a decisão principal continua aberta. O que você diz, em até quatro frases?
+
+<details><summary>Uma boa resposta</summary>
+
+```en
+I'm going to stop us here, because we have ten minutes left and one decision to make. {Vou parar por aqui, porque temos dez minutos e uma decisão a tomar.}
+Naming is easy to change later. Can you two settle it in the doc by tomorrow? {O nome é fácil de mudar depois. Vocês dois resolvem no documento até amanhã?}
+Back to the main question: do we split by region or by customer? {Voltando à questão principal: dividimos por região ou por cliente?}
+Ana, you were leaning towards region. What would change your mind? {Ana, você tendia para região. O que faria você mudar de ideia?}
+```
+
+Você interrompe com um motivo que vale para todos: o tempo. O desvio ganha dono e prazo. E a retomada é uma pergunta fechada, dirigida a alguém. *I'm going to stop us here* usa *us*, e não *you*: ninguém leva a bronca sozinho. *To lean towards* é tender para.
+
+</details>
+
+### Cartões
+
+**P:** Por que evitar “let's table this” em times internacionais?
+**R:** Nos Estados Unidos é adiar; no Reino Unido é pôr em discussão. Use “let's postpone this”.
+
+**P:** Como fechar uma decisão sem exigir concordância total?
+**R:** “Can everyone live with that?”
+
+**P:** Que pergunta traz objeções melhor que “Does anyone disagree?”?
+**R:** “What's the strongest argument against this plan?”
+
+## Falar com a diretoria
+
+Quem é da área técnica conta a história na ordem em que ela aconteceu. A diretoria quer a ordem inversa: a conclusão, o preço e o que você precisa dela. Em uma segunda língua, começar pelo fim também protege você: se cortarem a sua fala, o essencial já foi dito.
+
+### Os primeiros vinte segundos
+
+```en
+The short version: we need to delay the launch by two weeks, and I need your approval today. {Em resumo: precisamos adiar o lançamento em duas semanas, e preciso da sua aprovação hoje.}
+If we ship on June 1, about one in fifty payments could fail. {Se lançarmos em 1º de junho, cerca de um em cada cinquenta pagamentos pode falhar.}
+I can go into the details, but that's the decision. {Posso entrar nos detalhes, mas a decisão é essa.}
+```
+
+*The short version* avisa que vem a conclusão. Pedido, consequência e oferta de detalhe, nessa ordem.
+
+### Traduzir o técnico em consequência
+
+Não simplifique demais, a ponto de ficar falso. Troque o **mecanismo** pelo **efeito**:
+
+| O que você pensa | O que você diz |
+|---|---|
+| *The queue has no backpressure.* {A fila não tem controle de vazão.} | *On a busy day, orders could pile up for hours.* {Em um dia cheio, os pedidos podem se acumular por horas.} |
+| *We have a lot of tech debt.* {Temos muita dívida técnica.} | *Every new feature takes about twice as long as it did last year.* {Cada função nova leva cerca do dobro do tempo do ano passado.} |
+| *It's a single point of failure.* {É um ponto único de falha.} | *If that one server stops, we can't take orders.* {Se aquele servidor parar, não recebemos pedidos.} |
+
+A segunda coluna precisa ser **verdade medida**. *Twice as long* sem dado por trás é a frase que voltará em três meses para cobrar você.
+
+### Dizer o quanto você sabe
+
+O português resolve incerteza com o tom de voz. No inglês profissional, ela vai no verbo e no número:
+
+| Certeza | Frase |
+|---|---|
+| Medido | *We measured this last week.* {Medimos isso na semana passada.} |
+| Provável | *We expect it to take six weeks.* {Esperamos que leve seis semanas.} |
+| Dividido | *It could go either way.* {Pode ir para qualquer lado.} |
+| Fraco | *This is an early guess, and it will change.* {Este é um palpite inicial, e vai mudar.} |
+
+Evite *probably* {provavelmente} sozinho em decisões caras. Pessoas diferentes leem a mesma palavra com chances bem diferentes. Prefira *about 70%, based on the last four launches* {cerca de 70%, com base nos últimos quatro lançamentos}.
+
+### Prometer só o que você controla
+
+*We'll be done by March* {Terminaremos até março} é um compromisso. *We're aiming for March* {Nossa meta é março} é uma intenção. Quem ouve muitas vezes anota os dois do mesmo jeito, então diga a diferença:
+
+```en
+March 15 is a target, not a commitment. {15 de março é uma meta, e não um compromisso.}
+I can commit to the first region by then. {Consigo me comprometer com a primeira região até lá.}
+I'll tell you by February 20 if the rest is at risk. {Aviso você até 20 de fevereiro se o resto estiver em risco.}
+```
+
+A última linha vale mais que a data. Ela promete um **aviso**, e isso está sob o seu controle.
+
+### Dar uma má notícia
+
+```en
+I have bad news about the migration, and a plan. {Tenho uma má notícia sobre a migração e um plano.}
+We found a problem that adds about $80,000 and one month. {Encontramos um problema que acrescenta cerca de 80 mil dólares e um mês.}
+We should have caught it in the review in April. We didn't. {Deveríamos ter percebido na revisão de abril. Não percebemos.}
+We have two options, and I recommend the first. {Temos duas opções, e recomendo a primeira.}
+```
+
+Não comece com *Unfortunately, due to some unforeseen circumstances* {Infelizmente, devido a circunstâncias imprevistas}. Quem ouve percebe o rodeio e fica esperando a pancada. Dizer *bad news* logo de saída tira a surpresa e deixa atenção para o plano.
+
+### Frases que custam caro
+
+| Evite | Por quê | Diga |
+|---|---|---|
+| *It's impossible.* {É impossível.} | Encerra a conversa, e às vezes é só caro | *It would take a year and four people.* {Levaria um ano e quatro pessoas.} |
+| *As I already said* {Como eu já disse} | Soa como irritação | *The key point is* {O ponto principal é} |
+| *There's no risk.* {Não há risco.} | Nunca é verdade | *The main risk is* {O principal risco é} |
+| *I think maybe we could possibly* {Acho que talvez pudéssemos} | Três dúvidas em uma frase | *I recommend* {Recomendo} |
+
+### Pratique
+
+A diretora financeira pergunta: *Why are we paying for two databases?* {Por que estamos pagando por dois bancos de dados?} A verdade: a migração atrasou, os dois rodam juntos até setembro, custam 9 mil dólares a mais por mês, e desligar antes arriscaria perder pedidos. Responda em até quatro frases.
+
+<details><summary>Uma boa resposta</summary>
+
+```en
+Because we're in the middle of a move, and we need both until September. {Porque estamos no meio de uma mudança, e precisamos dos dois até setembro.}
+It costs an extra $9,000 a month. {Isso custa 9 mil dólares a mais por mês.}
+We planned to finish in June, and we're late. {Planejamos terminar em junho, e estamos atrasados.}
+Turning the old one off now would save about $27,000, but we could lose orders, so I don't recommend it. {Desligar o antigo agora economizaria cerca de 27 mil dólares, mas poderíamos perder pedidos, então não recomendo.}
+```
+
+A resposta começa por *because* e cabe em uma frase. O atraso aparece sem desculpa e sem drama. E a alternativa vem com o valor e o risco, para a decisão ser dela. O número de 27 mil supõe três meses restantes: confira o seu antes de falar.
+
+</details>
+
+### Cartões
+
+**P:** Como anunciar que a conclusão vem primeiro?
+**R:** “The short version: …”
+
+**P:** Qual a diferença entre “a target” e “a commitment”?
+**R:** “Target” é uma meta; “commitment” é um compromisso que será cobrado.
+
+**P:** Que promessa fazer quando a data é incerta?
+**R:** A data em que você avisará se houver risco: “I'll tell you by … if this is at risk.”
+
+## Conversas difíceis: feedback e desempenho
+
+Em uma segunda língua, conversas difíceis dão errado por dois caminhos. Ou você suaviza tanto que a pessoa sai sem saber que havia um problema, ou traduz ao pé da letra e soa muito mais duro do que queria.
+
+### Fato, efeito, pedido
+
+```en
+In yesterday's review, you interrupted Lena three times. {Na revisão de ontem, você interrompeu a Lena três vezes.}
+She stopped sharing her concerns, and we missed a problem she had seen. {Ela parou de dizer o que a preocupava, e deixamos passar um problema que ela tinha visto.}
+Next time, please let her finish before you respond. {Da próxima vez, por favor, deixe ela terminar antes de responder.}
+How did you see it? {Como você viu isso?}
+```
+
+O fato é algo que uma câmera gravaria. O efeito explica por que importa. O pedido diz o que fazer. A pergunta abre espaço para o que você não sabe, e **precisa ser sincera**.
+
+### Troque o rótulo pelo que aconteceu
+
+| Rótulo | O que aconteceu |
+|---|---|
+| *You're careless.* {Você é descuidado.} | *The last three releases went out without tests.* {Os três últimos lançamentos saíram sem testes.} |
+| *You never answer.* {Você nunca responde.} | *I asked on Monday and Wednesday, and I didn't hear back.* {Perguntei na segunda e na quarta, e não tive resposta.} |
+| *You're not a team player.* {Você não joga em equipe.} | *You merged the change while Ravi's comments were still open.* {Você integrou a mudança com os comentários do Ravi ainda abertos.} |
+
+*Always* e *never* convidam a pessoa a procurar a única exceção, e a conversa passa a ser sobre ela.
+
+### Palavras que pesam mais do que parecem
+
+- *You must* {você tem que} soa como ordem ou ameaça. Use *I need you to* {preciso que você}: é firme sem ser hostil.
+- *You should have* {você deveria ter} é uma acusação sobre o passado. Use *next time* {da próxima vez}.
+- *I'm disappointed in you* {você me decepcionou} julga a pessoa. *I expected this to be done on Friday* {eu esperava isto pronto na sexta} fala do trabalho.
+- *With all due respect* {com todo o respeito} costuma anunciar o contrário.
+
+No outro extremo, *it would be nice if you could maybe* {seria bom se você talvez pudesse} apaga o pedido. Se algo é obrigatório, diga: *This isn't optional* {Isto não é opcional}.
+
+### Quando o desempenho está abaixo
+
+A pessoa precisa sair sabendo a gravidade. Diga a palavra:
+
+```en
+I want to be clear, because I'd rather you hear this from me now than be surprised later. {Quero deixar claro, porque prefiro que você ouça isto de mim agora a ter uma surpresa depois.}
+Your work is currently below what we expect at the senior level. {Seu trabalho está, neste momento, abaixo do que esperamos no nível sênior.}
+Specifically, two of your last four projects were a month late, and I found out after the date had passed. {Especificamente, dois dos seus quatro últimos projetos atrasaram um mês, e eu soube depois que a data já tinha passado.}
+By the end of July, I need to see you raise delays at least a week before the date. {Até o fim de julho, preciso ver você avisar sobre atrasos pelo menos uma semana antes da data.}
+What's getting in the way? {O que está atrapalhando?}
+```
+
+Repare em *currently*: "neste momento", e não "atualmente" no sentido de definitivo. *To raise* aqui é trazer o assunto. A pergunta final procura a causa: pode ser saúde, escopo confuso ou um problema que você criou.
+
+Antes de uma conversa que possa afetar o emprego de alguém, fale com o RH da empresa. As regras mudam conforme o país, e frase de aula não substitui orientação.
+
+### Confirmar que foi entendido
+
+*Do you understand?* {Você entendeu?} soa como repreensão e só recebe *yes*. Assuma a responsabilidade pela clareza:
+
+```en
+I want to check that I explained this well. What are you taking away from this conversation? {Quero ver se expliquei bem. O que você está levando desta conversa?}
+```
+
+### Receber crítica sem se defender
+
+```en
+Thank you for telling me. Can you give me an example, so I can recognize it? {Agradeço por me dizer. Você pode me dar um exemplo, para eu reconhecer quando acontecer?}
+I need some time to think about it. Can we talk again on Thursday? {Preciso de um tempo para pensar. Podemos conversar de novo na quinta?}
+I see part of it differently, but you're right about the deadline. {Vejo parte disso de outra forma, mas você tem razão sobre o prazo.}
+```
+
+Pedir tempo é legítimo, ainda mais fora da sua língua. O que quebra a confiança é pedir e não voltar.
+
+### Pratique
+
+Uma pessoa excelente no código responde a colegas com frases como *Did you even read the docs?* {Você ao menos leu a documentação?} Duas pessoas novas pararam de perguntar no canal. Escreva a abertura da conversa.
+
+<details><summary>Uma boa abertura</summary>
+
+```en
+I'd like to talk about how you answer questions in the team channel. {Queria falar sobre como você responde a perguntas no canal do time.}
+On Tuesday, you wrote "Did you even read the docs?" to a new teammate. {Na terça, você escreveu "Você ao menos leu a documentação?" para alguém que acabou de entrar.}
+Since then, two people have stopped asking there, and one of them lost a day on something you could have solved in a minute. {Desde então, duas pessoas pararam de perguntar ali, e uma delas perdeu um dia com algo que você resolveria em um minuto.}
+I need you to answer without judging the question. A link is enough. {Preciso que você responda sem julgar a pergunta. Um link basta.}
+What was going on for you that day? {O que estava acontecendo com você naquele dia?}
+```
+
+Não há *you're rude* {você é grosseiro}, que abriria uma discussão sobre intenção. Não há elogio antes, que esconderia o assunto. O pedido é pequeno e verificável. E a última pergunta às vezes revela o verdadeiro problema: a pessoa pode estar respondendo sozinha por um time inteiro.
+
+</details>
+
+### Cartões
+
+**P:** Quais as três partes de um feedback claro, antes da pergunta?
+**R:** Fato observável, efeito e pedido.
+
+**P:** Como ser firme sem dizer “you must”?
+**R:** “I need you to …”
+
+**P:** O que perguntar no lugar de “Do you understand?”
+**R:** “What are you taking away from this conversation?”
+
+## O que não foi dito: ler e escrever nas entrelinhas
+
+*It might be worth another look.* {Talvez valha a pena olhar de novo.} Para quem escreveu, era "não aprovo". Para quem leu, uma sugestão. Uma semana depois, os dois se sentem traídos.
+
+### Cuidado com o mapa das nacionalidades
+
+Circulam tabelas do tipo "o que os britânicos dizem e o que querem dizer". Elas divertem e ajudam a notar que existe um problema. Mas a média de um país não descreve **uma pessoa**. Pesquisadores chamam esse salto de **falácia ecológica**. Dois colegas da mesma cidade podem ser opostos, e o hábito da empresa costuma pesar tanto quanto o do país.
+
+Use esta aula como lista de **frases ambíguas**, que qualquer pessoa pode dizer, e não como retrato de povos.
+
+### Frases que podem pesar mais do que parecem
+
+| Frase | Pode significar | Como conferir |
+|---|---|---|
+| *I'm a little concerned.* {Isso me preocupa um pouco.} | Preocupação séria | *How big a concern is it?* {Quão grande é a preocupação?} |
+| *It might be worth another look.* {Talvez valha a pena olhar de novo.} | Precisa mudar | *Should I fix this before we merge?* {Devo corrigir antes de integrar?} |
+| *Interesting approach.* {Abordagem interessante.} | Dúvida, ou elogio de verdade | *What would you do differently?* {O que você faria diferente?} |
+| *Let's think about it.* {Vamos pensar nisso.} | Não | *Should I plan for it or leave it out?* {Devo contar com isso ou deixar de fora?} |
+| *I'll try.* {Vou tentar.} | Talvez não aconteça | *What could get in the way?* {O que poderia atrapalhar?} |
+
+A terceira coluna não acusa ninguém de ser indireto. Só pede uma resposta que se possa usar.
+
+### A mesma palavra em lugares diferentes
+
+Aqui a diferença é de vocabulário, e dá para conferir em dicionário:
+
+| Expressão | Atenção |
+|---|---|
+| *quite good* | Nos Estados Unidos, "muito bom". No Reino Unido, muitas vezes "razoável" |
+| *please revert* | Na Índia e em parte da Ásia, "por favor, responda". Em time técnico, parece "desfaça a mudança" |
+| *I have a doubt* | No inglês indiano, "tenho uma pergunta". Em outros lugares, "desconfio disso" |
+| *prepone* | No inglês indiano, "antecipar". Fora dali, diga *move up* {antecipar} |
+| *half five* | No Reino Unido, 5h30. Em outros lugares, ninguém tem certeza |
+
+*I have a doubt* {Tenho uma desconfiança} também é erro comum de brasileiros, porque "tenho uma dúvida" se traduz por *I have a question* {Tenho uma pergunta}.
+
+### O "sim" que quer dizer "ouvi"
+
+*Yes* pode ser "concordo", "entendi" ou "estou acompanhando". Perguntas de sim ou não escondem a diferença. Peça algo que não caiba em um *yes*:
+
+```en
+What's the first thing you'll do? {Qual é a primeira coisa que você vai fazer?}
+What date should I give the client? {Que data devo dar ao cliente?}
+What did I leave out? {O que eu deixei de fora?}
+```
+
+Quando há diferença de cargo, ninguém gosta de dizer *no* em público. Pergunte em particular, ou faça o *no* ser fácil: *If this date doesn't work, I'd rather know today* {Se essa data não funciona, prefiro saber hoje}.
+
+### Como **você** pode estar soando
+
+A ambiguidade também sai da sua boca:
+
+- **Imperativo sem amortecedor.** "Me manda o log" é normal em português. *Send me the log* {Mande-me o log} soa como ordem. *Could you send me the log?* {Você pode me mandar o log?} custa três palavras.
+- **Resposta óbvia demais.** Responder *of course* {é claro} a uma pergunta pode soar como "que pergunta óbvia". Prefira *sure* {claro} ou *yes, it does* {sim, faz isso}.
+- **Correção seca.** *You're wrong* {Você está errado} parece só "acho que não", mas bate bem mais forte. *I don't think that's right* {Acho que não é isso} diz o mesmo.
+- **Resposta de uma palavra.** *Fine.* {Tudo bem.} por escrito pode ser lido como irritação. *Works for me, thanks!* {Por mim, tudo certo, valeu!} não deixa dúvida.
+
+### Combinar em vez de adivinhar
+
+A melhor ferramenta é uma regra do time. Uma proposta curta para o canal:
+
+```en
+Can we agree on a few labels for reviews? {Podemos combinar alguns rótulos para as revisões?}
+"Blocker" means I won't approve until it changes. {"Blocker" quer dizer que não aprovo enquanto não mudar.}
+"Suggestion" means your call. {"Suggestion" quer dizer que a decisão é sua.}
+If there's no label, assume it's a suggestion. {Se não houver rótulo, considere uma sugestão.}
+```
+
+*Your call* é "você decide". Com o rótulo, a pessoa indireta pode continuar gentil, e a direta não precisa suavizar.
+
+### Pratique
+
+Você envia uma proposta. O gerente do cliente responde: *Thanks, this is quite interesting. We might want to think about the timeline a little.* {Agradeço, isto é bem interessante. Talvez queiramos pensar um pouco no cronograma.} Escreva a sua resposta.
+
+<details><summary>Uma boa resposta</summary>
+
+```en
+Thanks for reading it so quickly. {Agradeço por ler tão rápido.}
+I want to make sure I get the timeline right. Is it too long, too short, or is the start date the problem? {Quero acertar o cronograma. Ele está longo demais, curto demais, ou o problema é a data de início?}
+If you have a date you need to hit, tell me, and I'll come back tomorrow with what fits. {Se há uma data que vocês precisam cumprir, me diga, e volto amanhã com o que cabe nela.}
+```
+
+Você não sabe se *a little* é pouco ou se o projeto está em risco, e **não precisa adivinhar**. A pergunta oferece três respostas prontas, o que facilita para quem não quis ser direto. Responder *Great, glad you liked it!* {Que bom que gostou!} ignoraria o único conteúdo da mensagem.
+
+</details>
+
+### Cartões
+
+**P:** O que é a falácia ecológica ao falar de culturas?
+**R:** Aplicar a média de um grupo, como um país, a uma pessoa específica.
+
+**P:** O que “please revert” pode querer dizer em e-mails da Índia?
+**R:** “Por favor, responda”, e não “desfaça a mudança”.
+
+**P:** Por que evitar perguntas de sim ou não para confirmar um acordo?
+**R:** Porque “yes” pode ser só “ouvi”. Pergunte por uma ação ou uma data.
+
+## Apresentar e responder a perguntas hostis
+
+A apresentação você ensaia. As perguntas, não, e é nelas que a plateia decide se confia em você. A boa notícia: as perguntas difíceis são de poucos tipos, e cada tipo tem uma saída.
+
+### Um roteiro que cabe na memória
+
+Decorar o texto inteiro é frágil: uma palavra esquecida derruba o resto. Decore só **três** coisas: a primeira frase, as frases de passagem e a última.
+
+```en
+Two years ago, this page took nine seconds to load. Today it takes one. I'll show you what we changed, and what we got wrong. {Há dois anos, esta página levava nove segundos para abrir. Hoje leva um. Vou mostrar o que mudamos e o que erramos.}
+So that's the problem. Now let's look at what we tried first. {Então esse é o problema. Agora vamos ver o que tentamos primeiro.}
+If you remember one thing, make it this: measure before you cache. {Se você for lembrar de uma coisa, que seja esta: meça antes de usar cache.}
+```
+
+Ao trocar de slide, diga a passagem **antes** de avançar. Isso dá a você um segundo e à plateia um rumo.
+
+### Falar devagar, com pausas
+
+O ritmo faz mais pela clareza que o sotaque. Pause depois de cada número e de cada nome. Em vez de encher o silêncio com sons, encha com nada: para quem ouve, dois segundos de pausa parecem segurança.
+
+Se perder a palavra, descreva e siga: *the thing that sits in front of the servers* {aquilo que fica na frente dos servidores}. Alguém dirá *load balancer*, e você agradece.
+
+### Ganhar tempo com honestidade
+
+```en
+Let me make sure I understand the question. {Deixe-me ver se entendi a pergunta.}
+Are you asking about the cost of the migration, or the cost of running it? {Você está perguntando do custo da migração ou do custo de operação?}
+```
+
+Repetir a pergunta serve a três coisas: dá tempo, confirma o sentido e ajuda quem não ouviu. *That's a great question* {Ótima pergunta} em toda resposta perde o valor e soa como enrolação.
+
+### Dizer que não sabe
+
+```en
+I don't know. I'd have to check the numbers, and I don't want to guess. {Não sei. Eu teria que conferir os números, e não quero chutar.}
+Can I send it to you by tomorrow? {Posso mandar para você até amanhã?}
+```
+
+E mande. Uma variação útil separa o que você sabe do que não sabe: *I know it works for 10,000 users. I haven't tested it beyond that.* {Sei que funciona para 10 mil usuários. Não testei além disso.}
+
+### Quatro perguntas hostis
+
+| Tipo | Exemplo | Saída |
+|---|---|---|
+| Premissa falsa | *Why did you ignore security?* {Por que vocês ignoraram a segurança?} | Corrija a premissa, com um fato, e responda |
+| Falso dilema | *So is it slow or is it expensive?* {Então é lento ou é caro?} | Recuse as duas opções e diga a troca real |
+| Palestra disfarçada | Dois minutos de opinião sem pergunta | Resuma em uma frase e siga |
+| Ataque pessoal | *Have you ever run a real system?* {Você já operou um sistema de verdade?} | Responda à preocupação, e não ao tom |
+
+```en
+I'd put it differently. We did a security review in March, and it found two issues. Both are fixed. {Eu diria de outra forma. Fizemos uma revisão de segurança em março, que achou dois problemas. Os dois foram corrigidos.}
+It's neither. It's fast and cheap to run, but it took us four months to build. {Nem um nem outro. É rápido e barato de operar, mas levamos quatro meses para construir.}
+So your point is that teams should start with the data model. I agree, and it's on the next slide. {Então o seu ponto é que os times deveriam começar pelo modelo de dados. Concordo, e está no próximo slide.}
+It sounds like the worry is whether this survives real traffic. Here's what happened on our busiest day. {Parece que a preocupação é se isto aguenta tráfego real. Vou contar o que aconteceu no nosso dia mais cheio.}
+```
+
+Não repita a acusação para negá-la. *We didn't ignore security* {Não ignoramos a segurança} faz a plateia guardar *ignore* e *security*. Diga o que **fizeram**.
+
+E considere que a pessoa pode ter razão. Se tiver, a melhor resposta é curta: *You're right. We missed that.* {Você tem razão. Deixamos isso passar.}
+
+### Encerrar uma discussão
+
+```en
+I don't think we'll settle this here, and I want to leave time for others. {Acho que não vamos resolver isto aqui, e quero deixar tempo para as outras pessoas.}
+Come find me after the talk. I'd like to hear about your case. {Me procure depois da palestra. Quero ouvir sobre o seu caso.}
+```
+
+Depois disso, olhe para **outro lado** da sala. Manter os olhos em quem perguntou convida à réplica.
+
+### Pratique
+
+Você apresenta uma migração que durou oito meses. Alguém diz: *Honestly, a competent team would have done this in a few weeks. What took you so long?* {Sinceramente, um time competente teria feito isso em poucas semanas. Por que demorou tanto?} Responda em até quatro frases.
+
+<details><summary>Uma boa resposta</summary>
+
+```en
+The code took about five weeks. {O código levou umas cinco semanas.}
+The other seven months or so were spent moving 40 clients one at a time, because none of them could afford downtime. {Os outros sete meses, mais ou menos, foram para mover 40 clientes, um de cada vez, porque nenhum deles podia parar.}
+If you can take a maintenance window, you can go much faster. {Se você puder ter uma janela de manutenção, dá para ir bem mais rápido.}
+Looking back, we could have run two clients in parallel, and that would have saved us about two months. {Olhando para trás, poderíamos ter feito dois clientes em paralelo, e isso teria poupado uns dois meses.}
+```
+
+A palavra *competent* fica sem resposta, e a plateia percebe. O número separa o que era trabalho do que era cautela. A terceira frase dá razão ao caso em que a pessoa estaria certa. A última admite um erro de verdade, por escolha sua, e isso tira a força do próximo ataque.
+
+</details>
+
+### Cartões
+
+**P:** O que decorar de uma apresentação em inglês?
+**R:** A primeira frase, as frases de passagem e a última.
+
+**P:** Como responder a uma pergunta com premissa falsa?
+**R:** Sem repetir a acusação: “I'd put it differently”, um fato e a resposta.
+
+**P:** Como dizer que não sabe sem perder a confiança?
+**R:** “I don't know, and I don't want to guess. Can I send it to you by tomorrow?”
+
+## Caso resolvido: um incidente em cinco textos
+
+Uma empresa fictícia cobra assinaturas. Em 9 de junho, uma mudança na configuração de novas tentativas faz com que alguns clientes sejam **cobrados duas vezes**. Você lidera a resposta. São cinco textos, para cinco leitores, com os mesmos fatos.
+
+| Hora, em UTC | O que aconteceu |
+|---|---|
+| 8h40 | A mudança entra em produção |
+| 9h25 | O suporte avisa, depois de três reclamações iguais |
+| 9h52 | A mudança é desfeita, e as cobranças duplas param |
+| 11h30 | A contagem fecha: 1.312 clientes |
+| 10 de junho, 16h | Todos os reembolsos foram emitidos |
+
+### Texto 1: o aviso interno, às 9h30
+
+**Versão fraca:**
+
+```en
+Guys, we have a big problem with payments!!! Somebody broke the billing. Please help urgently. {Gente, temos um problemão com pagamentos!!! Alguém quebrou a cobrança. Por favor, ajudem com urgência.}
+```
+
+**Versão corrigida:**
+
+```en
+Incident: some customers are being charged twice. {Incidente: alguns clientes estão sendo cobrados duas vezes.}
+Support has three confirmed cases since 9:10 UTC. We don't know the total yet. {O suporte tem três casos confirmados desde as 9h10 UTC. Ainda não sabemos o total.}
+I'm leading the response. Priya, please check what changed in billing this morning. {Eu lidero a resposta. Priya, por favor, veja o que mudou na cobrança hoje de manhã.}
+Please don't issue refunds by hand yet. We need one list first. {Por favor, não façam reembolsos manuais ainda. Precisamos primeiro de uma lista única.}
+Next update at 9:45 UTC, in this channel. {Próximo aviso às 9h45 UTC, neste canal.}
+```
+
+A fraca tem emoção e nenhuma informação. *Somebody broke* {alguém quebrou} já procura culpado. A corrigida diz o efeito, o que **não** se sabe, quem lidera e o que não fazer. Essa última linha é a mais valiosa: reembolso manual, no meio do caos, vira reembolso em dobro. E *guys* pode excluir gente: prefira *everyone* {pessoal} ou *team* {time}.
+
+### Texto 2: a página de status, às 9h40
+
+**Versão fraca:**
+
+```en
+We are experiencing some issues with our payment processing. We apologize for any inconvenience this may have caused. {Estamos enfrentando alguns problemas no processamento de pagamentos. Pedimos desculpas por qualquer inconveniente que isto possa ter causado.}
+```
+
+**Versão corrigida:**
+
+```en
+Some customers have been charged twice for their subscription today. {Alguns clientes foram cobrados duas vezes pela assinatura hoje.}
+We are working to stop this now. If you were charged twice, you will get a full refund, and you don't need to contact us. {Estamos trabalhando para interromper isso agora. Se você foi cobrado duas vezes, receberá o reembolso integral e não precisa nos procurar.}
+Next update by 10:15 UTC. {Próximo aviso até as 10h15 UTC.}
+```
+
+*Some issues* {alguns problemas} não diz ao cliente se é com ele. *Any inconvenience this may have caused* {qualquer inconveniente que isto possa ter causado} põe em dúvida que houve dano, e houve: é dinheiro. A promessa de reembolso só pode sair depois de confirmada com quem responde pelo financeiro. Texto público é compromisso.
+
+### Texto 3: a resposta a um cliente irritado, às 10h20
+
+O cliente escreveu: *You stole my money. I want to talk to a manager.* {Vocês roubaram o meu dinheiro. Quero falar com um gerente.}
+
+**Versão fraca:**
+
+```en
+We are sorry that you feel this way. As stated on our status page, the issue was already resolved. {Lamentamos que você se sinta assim. Como informado na nossa página de status, o problema já foi resolvido.}
+```
+
+**Versão corrigida:**
+
+```en
+You're right to be upset. We charged you twice today, and that was our mistake. {Você tem razão de se irritar. Cobramos você duas vezes hoje, e o erro foi nosso.}
+We stopped the duplicate charges at 9:52 UTC. {Interrompemos as cobranças duplicadas às 9h52 UTC.}
+We'll refund the extra $49 by the end of tomorrow. Your bank may take a few more days to show it. {Vamos reembolsar os 49 dólares cobrados a mais até o fim do dia de amanhã. Seu banco pode levar mais alguns dias para mostrar o valor.}
+I'm the manager on this, and you can reply to me directly. {Sou responsável por este caso, e você pode responder diretamente a mim.}
+```
+
+*Sorry that you feel this way* {lamentamos que você se sinta assim} pede desculpas pelo sentimento do outro, e não pelo erro. *Resolved* é falso para quem ainda está sem o dinheiro. A frase sobre o banco evita a segunda reclamação.
+
+### Texto 4: a mensagem para a presidência, às 11h40
+
+**Versão fraca:**
+
+```en
+The retry logic didn't have an idempotency key, so when the gateway timed out, the worker sent the request again. We rolled back. {A lógica de novas tentativas não tinha chave de idempotência, então, quando o provedor demorava, o worker enviava a requisição de novo. Desfizemos a mudança.}
+```
+
+**Versão corrigida:**
+
+```en
+This morning we charged 1,312 customers twice, for a total of about $64,000. It stopped at 9:52 UTC. {Nesta manhã, cobramos 1.312 clientes duas vezes, em um total de cerca de 64 mil dólares. Parou às 9h52 UTC.}
+All refunds will be issued by the end of tomorrow. {Todos os reembolsos serão emitidos até o fim do dia de amanhã.}
+Our alerts didn't catch it. Customers did. That's the part that worries me most. {Nossos alertas não perceberam. Os clientes perceberam. É a parte que mais me preocupa.}
+I need one decision from you: may we also give these customers a free month? It would cost up to $64,000. {Preciso de uma decisão sua: podemos também dar um mês grátis a esses clientes? Custaria até 64 mil dólares.}
+```
+
+A primeira versão está certa e é inútil para quem lê. A segunda traz tamanho, dinheiro, estado, a preocupação honesta e **um** pedido, com o preço.
+
+### Texto 5: o relatório para os clientes, em 12 de junho
+
+**Versão fraca:**
+
+```en
+Due to human error, an engineer deployed an incorrect configuration. He should have tested it. {Devido a erro humano, um engenheiro publicou uma configuração incorreta. Ele deveria ter testado.}
+We take this very seriously, and it will never happen again. {Levamos isto muito a sério, e nunca mais vai acontecer.}
+```
+
+**Versão corrigida:**
+
+```en
+On June 9, between 8:40 and 9:52 UTC, we charged 1,312 customers twice. {Em 9 de junho, entre 8h40 e 9h52 UTC, cobramos 1.312 clientes duas vezes.}
+A configuration change made our system retry payments that had already gone through. {Uma mudança de configuração fez o nosso sistema repetir pagamentos que já tinham sido concluídos.}
+Our tests did not cover slow responses from the payment provider, and we had no alert for duplicate charges. {Nossos testes não cobriam respostas lentas do provedor de pagamentos, e não tínhamos um alerta para cobranças duplicadas.}
+We issued every refund by June 10, 16:00 UTC. {Emitimos todos os reembolsos até 10 de junho, 16h UTC.}
+Since then, we have added the alert. By June 30, the system will reject a second charge for the same invoice. {Desde então, incluímos o alerta. Até 30 de junho, o sistema recusará uma segunda cobrança da mesma fatura.}
+```
+
+*Human error* {erro humano} encerra a investigação onde ela deveria começar: por que o sistema permitiu? *Should have tested* {deveria ter testado} compara com um passado que não existiu. *Never again* {nunca mais} é promessa que ninguém pode cumprir, e o próximo incidente a transforma em mentira. A versão corrigida diz o que falhou, o que **já** mudou e o que muda até uma data.
+
+Antes de publicar um relatório desses, passe pelo jurídico. Peça que revisem a **precisão** e os compromissos, e resista se a revisão devolver o texto ao *some issues*.
+
+### O que muda e o que não muda
+
+| Leitor | Quer saber | Palavra a evitar |
+|---|---|---|
+| Time | O que fazer agora | *somebody* |
+| Público | É comigo? O que faço? | *inconvenience* |
+| Cliente afetado | Vou receber de volta? Quando? | *resolved* |
+| Presidência | Tamanho, risco e decisão | Nomes de componentes |
+| Leitor do relatório | Por que não se repete | *human error* |
+
+Os números são os mesmos nos cinco. Se dois textos discordam, alguém vai notar, e o assunto deixa de ser o incidente.
+
+### Pratique
+
+Às 12h, descobre-se que a contagem estava errada: são 1.498 clientes, e não 1.312. A página de status e a presidência já receberam o número antigo. Escreva a correção para a página.
+
+<details><summary>Uma boa resposta</summary>
+
+```en
+Correction: 1,498 customers were charged twice, not 1,312 as we said earlier. {Correção: 1.498 clientes foram cobrados duas vezes, e não 1.312, como dissemos antes.}
+Our first count left out customers who pay in euros. {Nossa primeira contagem deixou de fora os clientes que pagam em euros.}
+The refund plan is the same for everyone: a full refund by the end of tomorrow. {O plano de reembolso é o mesmo para todos: reembolso integral até o fim do dia de amanhã.}
+```
+
+A palavra *correction* vem primeiro. Diga o número velho e o novo, o motivo em uma frase e o que continua valendo. Trocar o número em silêncio seria pior: quem guardou a primeira versão descobre sozinho. E avise a presidência **antes** de publicar.
+
+</details>
+
+### Cartões
+
+**P:** Por que evitar “any inconvenience this may have caused”?
+**R:** Porque põe em dúvida o dano. Diga o que aconteceu com o cliente.
+
+**P:** O que há de errado com “human error” em um relatório?
+**R:** Encerra a investigação sem dizer por que o sistema permitiu o erro.
+
+**P:** Como corrigir um número já publicado?
+**R:** Comece por “Correction”, diga o valor antigo e o novo, o motivo e o que continua valendo.

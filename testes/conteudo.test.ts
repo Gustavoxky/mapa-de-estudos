@@ -126,6 +126,7 @@ describe("conteúdo real", () => {
     expect(trilhas.find((t) => t.id === "matematica")!.aulas.length).toBe(14);
     expect(trilhas.find((t) => t.id === "pesquisa-matematica")!.aulas.length).toBe(18);
     expect(trilhas.find((t) => t.id === "problemas-abertos")!.aulas.length).toBe(16);
+    expect(trilhas.find((t) => t.id === "ingles")!.aulas.length).toBe(20);
     expect(trilhas.every((t) => t.revisao < t.aulas.length)).toBe(true);
   });
 
