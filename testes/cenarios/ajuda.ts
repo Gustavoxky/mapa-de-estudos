@@ -69,7 +69,7 @@ export function preparar(id: string) {
         await page.addInitScript((i) => { if (!localStorage.getItem("mapa-estudos-plantao")) localStorage.setItem("mapa-estudos-plantao", JSON.stringify({ id: i })); }, id);
         await page.goto("/cenarios/plantao");
         await page.getByRole("button", { name: "Subir as máquinas" }).click();
-        await expect(page.locator('.maquinas li[data-estado="ligada"]')).toHaveCount(cenario.servicos.length, { timeout: 110_000 });
+        await expect(page.getByRole("button", { name: "Acho que resolvi" })).toBeEnabled({ timeout: 110_000 });
         await expect(page.getByText(incidente.alerta)).toBeVisible();
         await expect(page.getByText(cenario.nome)).toHaveCount(0);
         for (const etapa of incidente.etapas) {

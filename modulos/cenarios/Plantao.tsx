@@ -42,9 +42,16 @@ export function Plantao({ chamados }: { chamados: Chamado[] }) {
   };
   const acabou = !!turno?.fim;
 
-  // O relógio começa quando as máquinas ficam prontas, e recomeça se forem outras.
-  const nova = noAr && !montando && !fazendo && turno && !acabou && turno.vez !== estado!.vez ? estado!.vez : null;
-  useEffect(() => { if (nova !== null && turno) mudar({ id: turno.id, vez: nova, inicio: Date.now() }); }, [nova]); // eslint-disable-line react-hooks/exhaustive-deps
+  // O relógio começa quando as máquinas ficam prontas e o problema foi provocado, e recomeça se forem outras.
+  const provocada = useRef("");
+  const nova = noAr && !montando && !fazendo && turno && !acabou && turno.vez !== estado!.vez && !erro ? estado!.vez : null;
+  useEffect(() => {
+    if (nova === null || !chamado || provocada.current === nova) return;
+    provocada.current = nova;
+    const comecar = () => { if (!saiu.current) mudar({ id: chamado.id, vez: nova, inicio: Date.now() }); };
+    if (chamado.provocar) void maquinas.agir(chamado.provocar).then((certo) => { if (certo) comecar(); });
+    else comecar();
+  }, [nova]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const assumir = async () => {
     setAviso("");
@@ -64,16 +71,22 @@ export function Plantao({ chamados }: { chamados: Chamado[] }) {
     mudarProgresso((p) => guardarPlantao(p, turno.id, { v: resolvido, seg: Math.max(0, Math.round((fim - (turno.inicio ?? fim)) / 1000)), t: fim }));
   };
   const verificar = (c: Chamado) => maquinas.executar("observar", async () => {
+    const clique = Date.now();
     setAviso("Vendo se o sintoma passou…");
-    const bem = async () => {
+    const repete = c.repetir !== undefined && !!c.provocar;
+    const passa = (etapas: number[]) => async () => {
       if (saiu.current) throw new Error("");
-      for (const etapa of c.etapas) if ((await (await pedir(`cenarios/${c.id}/conferir`, { etapa })).json() as Resposta).passou) return true;
+      for (const etapa of etapas) if ((await (await pedir(`cenarios/${c.id}/conferir`, { etapa })).json() as Resposta).passou) return true;
       return false;
     };
     try {
-      const r = await observar(bem, c, (s) => setAviso(s === null ? "Vendo se o sintoma passou…" : `Está bem há ${s} s. Precisa continuar assim por ${c.firme} s.`));
-      setAviso(r.resultado === "continua" ? "O problema continua." : r.resultado === "voltou" ? "Melhorou por alguns segundos, e o problema voltou." : "");
-      if (r.resultado === "resolvido") terminar(true, r.desde);
+      if (repete) {
+        if ((await observar(passa([c.repetir!]), { prazo: 10, firme: 0 }, () => {})).resultado !== "resolvido") return setAviso("O problema continua.");
+        await pedir(`cenarios/${c.id}/acao`, { acao: c.provocar });
+      }
+      const r = await observar(passa(c.etapas), c, (s) => setAviso(s === null ? (repete ? "O sintoma passou. Provoquei o problema de novo e estou vendo se o sistema aguenta…" : "Vendo se o sintoma passou…") : `Está bem há ${s} s. Precisa continuar assim por ${c.firme} s.`));
+      setAviso(r.resultado === "continua" ? (repete ? "O sintoma tinha passado, mas o sistema não aguentou o mesmo problema de novo." : "O problema continua.") : r.resultado === "voltou" ? "Melhorou por alguns segundos, e o problema voltou." : "");
+      if (r.resultado === "resolvido") terminar(true, repete ? clique : r.desde); // a espera da repetição não é da pessoa
     } catch (e) { setAviso(""); throw e; }
   });
   const encerrar = async () => {

@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { preparar, terminal } from "./ajuda";
 
-const { subir, apagar, conferir, sugerido, digitar } = preparar("disco-cheio");
+const { subir, apagar, conferir, sugerido, digitar, plantao } = preparar("disco-cheio");
+
+test.describe.configure({ mode: "default" }); // os dois testes usam as mesmas máquinas
 
 test("o WAL enche o disco, o banco volta pela reserva e ganha um limite", async ({ page }) => {
   const erros = await subir(page, 2);
@@ -27,4 +29,9 @@ test("o WAL enche o disco, o banco volta pela reserva e ganha um limite", async 
   await sugerido(page, 3, 1);
   await apagar(page);
   expect(erros).toEqual([]);
+});
+
+plantao(async (page) => {
+  await expect(page.getByLabel("Logs das máquinas")).toContainText("Não consigo gravar", { timeout: 90_000 });
+  for (const [etapa, n] of [[1, 1], [1, 2], [2, 0], [2, 1]] as const) { await sugerido(page, etapa, n); await page.waitForTimeout(3000); }
 });

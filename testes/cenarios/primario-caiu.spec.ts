@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { docker, preparar, terminal } from "./ajuda";
 
-const { subir, apagar, conferir, digitar, maquina } = preparar("primario-caiu");
+const { subir, apagar, conferir, digitar, maquina, sugerido, plantao } = preparar("primario-caiu");
+
+test.describe.configure({ mode: "default" }); // os dois testes usam as mesmas máquinas
 
 test("o primário cai, a réplica assume e o antigo volta como réplica", async ({ page }) => {
   const erros = await subir(page, 3);
@@ -55,4 +57,10 @@ test("o primário cai, a réplica assume e o antigo volta como réplica", async 
   // R13, e R19 acima: o que foi gravado no servidor errado se perdeu
   await apagar(page);
   expect(erros).toEqual([]);
+});
+
+plantao(async (page) => {
+  await expect(page.locator(".maquinas li").first()).toHaveAttribute("data-estado", "desligada");
+  await expect(page.getByRole("button", { name: /Religar/ })).toHaveCount(0);
+  await sugerido(page, 2, 0);
 });

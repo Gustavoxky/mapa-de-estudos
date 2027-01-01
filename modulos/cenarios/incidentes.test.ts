@@ -7,8 +7,9 @@ describe("incidentes", () => {
     const c = cenarios.find((x) => x.id === id)!;
     expect(Object.keys(i.maquinas).sort()).toEqual(c.servicos.map((s) => s.id).sort());
     expect(i.etapas.length).toBeGreaterThan(0);
-    for (const e of i.etapas) expect(c.etapas[e]).toBeDefined();
-    for (const a of i.acoes) expect(c.acoes.map((x) => x.id)).toContain(a);
+    if (i.repetir !== undefined) expect(i.provocar).toBeDefined();
+    for (const e of [...i.etapas, i.repetir ?? 0]) expect(c.etapas[e]).toBeDefined();
+    for (const a of [...i.acoes, ...(i.provocar ? [i.provocar] : [])]) expect(c.acoes.map((x) => x.id)).toContain(a);
     expect([i.alerta, i.meta, ...Object.values(i.maquinas)].join(" ").toLowerCase()).not.toContain(c.nome.toLowerCase());
   });
 });

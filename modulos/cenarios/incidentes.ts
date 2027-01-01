@@ -5,6 +5,8 @@ export type Incidente = {
   /** Botões do cenário que continuam na tela. */ acoes: string[];
   /** Basta uma destas etapas passar. */ etapas: number[];
   /** Segundos de espera até o sintoma passar, e por quanto tempo ele precisa continuar ausente. */ prazo: number; firme: number;
+  /** Botão do cenário que o app aperta sozinho para causar o problema. */ provocar?: string;
+  /** Quando a pessoa diz que resolveu, e esta etapa passa, o app provoca o problema de novo antes de aceitar. */ repetir?: number;
   causa: string;
 };
 
@@ -56,6 +58,27 @@ export const incidentes: Incidente[] = [
     meta: "Cada cliente vê só os próprios pedidos, e o atendimento continua vendo os de todos.",
     maquinas: { cliente: "o computador de um cliente comum, a conta 7; comando: pedir", loja: "a API, com o código em /loja e o registro em /loja/acessos.log" }, acoes: [], etapas: [1], prazo: 10, firme: 6,
     causa: "A API conferia se a pessoa estava logada, mas não se o pedido era dela. A falha estava em duas rotas: a do pedido, pelo número, e a da lista, pelo filtro de cliente.",
+  },
+  {
+    id: "disco-cheio", alerta: "O banco de pedidos saiu do ar durante um pico de vendas, e ligá-lo de novo não adianta.",
+    meta: "O banco volta sem perder nenhum pedido, a loja grava, e o que o derrubou não está mais lá.",
+    maquinas: { banco: "PostgreSQL 18, com psql e os dados em /dados; comando: ligar", loja: "grava pedidos e publica eventos para outros sistemas" }, acoes: [], etapas: [2], prazo: 20, firme: 10,
+    provocar: "pico",
+    causa: "Um slot de replicação que ninguém lia mais obrigava o PostgreSQL a guardar todo o WAL, até encher o disco. Abrir espaço só religa o banco; é preciso remover o slot e, para não repetir, limitar quanto um slot pode reter.",
+  },
+  {
+    id: "tempestade", alerta: "O pagamento ficou lento por alguns segundos e já voltou ao normal, mas a loja continua sem vender. O número de pedidos é o de sempre.",
+    meta: "A loja volta a vender e aguenta outra lentidão igual, que o app provoca quando você disser que resolveu. Ela ainda precisa tentar de novo quando uma chamada falha.",
+    maquinas: { loja: "12 pedidos por segundo; comando: ajustar; medidas em /estado/medidas", pagamento: "atende 20 pedidos por segundo; comando: ajustar" }, acoes: ["reiniciar"], etapas: [2], prazo: 45, firme: 4,
+    provocar: "engasgar", repetir: 1,
+    causa: "As novas tentativas multiplicaram as chamadas por até cinco, e o pagamento passou a atender só quem já tinha desistido. A sobrecarga se sustenta sozinha. Reiniciar tira a loja dela, mas só um limite às tentativas ou à fila evita a próxima.",
+  },
+  {
+    id: "primario-caiu", alerta: "A loja parou de gravar pedidos. A máquina do banco principal desligou de repente, e a infraestrutura avisa que ela não volta hoje.",
+    meta: "A loja volta a gravar sem a máquina que caiu.",
+    maquinas: { primario: "PostgreSQL 18, o banco principal", replica: "PostgreSQL 18, com psql; recebe uma cópia do principal e só aceita leitura", loja: "grava dois pedidos por segundo; os confirmados ficam em /loja/confirmados" }, acoes: [], etapas: [2], prazo: 20, firme: 10,
+    provocar: "derrubar",
+    causa: "O primário caiu, e ninguém promove a réplica sozinho nesta instalação. A replicação era assíncrona, então pedidos já confirmados podem ter sumido. Antes de religar a máquina antiga, é preciso refazê-la como réplica, ou haverá dois primários.",
   },
 ];
 
