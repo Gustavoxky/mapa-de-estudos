@@ -31,7 +31,7 @@ conteudo/  →  modulos/ (regras e telas de cada assunto)  →  app/ (rotas)  �
 | `sandbox` | Executa Python e SQL no navegador | `aulas` |
 | `exercicios` | Lê, mostra e corrige os exercícios | `aulas`, `progresso`, `sandbox` |
 | `navegacao` | Menu, busca e mapa das trilhas | `aulas`, `progresso` |
-| `cenarios` | Telas, `servidor/` (a API local) e `ambientes/` (os contêineres) | |
+| `cenarios` | Telas, plantão, `servidor/` (a API local) e `ambientes/` (os contêineres) | `aulas`, `progresso` |
 | `comum` | O pouco que todos usam | |
 
 A coluna "Usa" é uma regra: `modulos/fronteiras.test.ts` falha se um módulo usar outro fora dela (`comum` é livre), ou se uma tela chamar o código que controla o Docker.
@@ -70,6 +70,8 @@ Para criar um cenário, em `modulos/cenarios/`:
 1. Uma pasta em `ambientes/`, com `compose.yaml` (sem `ports` e com limites), `bashrc` e `roteiro.ts`, que tem os textos, as máquinas e os botões. Inclua o roteiro na lista de `cenarios.ts`.
 2. As regras das etapas em `servidor/conferencias/`, e a linha dele em `servidor/conferencias.ts`.
 3. O teste em `testes/cenarios/`. `sugerido` digita os comandos do próprio roteiro, e assim prova que funcionam.
+
+Para ele entrar no plantão, acrescente o alerta em `incidentes.ts` e chame `plantao` no mesmo teste. Só serve um cenário cuja conferência olha o resultado, e não uma solução específica (`specs/007-plantao/`).
 
 ```bash
 npm run test:cenarios              # todos, no Docker, depois de npm run build; ou -- tempestade, só um
