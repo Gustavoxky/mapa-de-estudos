@@ -122,3 +122,43 @@ Um relatório abre transações e as esquece. Sua máquina não aparece na tela,
 | 1. Devolver o serviço | a loja já foi recusada e voltou a gravar |
 | 2. Conter o culpado | o papel tem limite e prazo, o relatório ainda funciona e a loja grava |
 | 3. Garantir lugar para a loja | com o banco lotado por um papel sem limite, a loja grava pela reserva |
+
+## Cenário 12: a mensagem que trava a fila
+
+Uma fila em 4 partições, lida em ordem. Um parceiro manda o preço como texto, e a partição dele para.
+
+| Etapa | A conferência passa quando |
+|---|---|
+| 1. Destravar sem perder | as partições andam, há mensagens separadas e nenhuma descartada |
+| 2. Aceitar o formato novo | mensagens novas do parceiro dão certo desde a mudança do código, e todos os preços conferem |
+| 3. Reprocessar sem voltar no tempo | as separadas foram aplicadas, e nenhum produto voltou de versão |
+
+## Cenário 13: dois líderes
+
+Uma trava com validade e um líder que dorme mais do que ela. O remédio fica em quem recebe a gravação, que compara os números das lideranças.
+
+| Etapa | A conferência passa quando |
+|---|---|
+| 1. Ver a garantia falhar | o depósito aceitou uma gravação de quem já tinha sido substituído |
+| 2. Fazer o depósito se defender | depois da mudança, o líder que acordou foi recusado e o atual grava |
+| 3. Diminuir o buraco | a troca deixou no máximo 6 segundos sem gravação, sem trocas além dos congelamentos |
+
+## Cenário 14: o cache venceu inteiro
+
+Todos os preços vencem na mesma virada, a cada 20 segundos, e o banco aguenta 12 dos 100 pedidos por segundo.
+
+| Etapa | A conferência passa quando |
+|---|---|
+| 1. Entender por que não volta | de 4 a 8 segundos depois da virada, menos de 60% dos pedidos dão certo |
+| 2. Conseguir voltar | de 8 a 13 segundos depois de uma virada posterior ao ajuste, pelo menos 98% dão certo |
+| 3. Virar sem ninguém notar | uma virada inteira passa sem erro, com pelo menos 30 consultas ao banco |
+
+## Cenário 15: o processo que some
+
+Um cache sem limite em um contêiner de 96 MB, sem troca em disco. O kernel encerra o processo, e o supervisor liga outro.
+
+| Etapa | A conferência passa quando |
+|---|---|
+| 1. Achar quem encerra e por quê | o kernel registrou a morte, e há um retrato com pelo menos 20 MB |
+| 2. Estancar o vazamento | o processo vive há 25 segundos e cresceu menos de 4 MB nos últimos 15 |
+| 3. Saber sair | uma publicação depois da mudança não perdeu nenhum pedido |

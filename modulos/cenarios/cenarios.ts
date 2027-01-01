@@ -1,11 +1,15 @@
 import { cenario as apagaramOsPedidos } from "@/modulos/cenarios/ambientes/apagaram-os-pedidos/roteiro";
+import { cenario as cacheVencido } from "@/modulos/cenarios/ambientes/cache-vencido/roteiro";
 import { cenario as certificadoVencido } from "@/modulos/cenarios/ambientes/certificado-vencido/roteiro";
 import { cenario as cobrancaDupla } from "@/modulos/cenarios/ambientes/cobranca-dupla/roteiro";
 import { cenario as consultaLenta } from "@/modulos/cenarios/ambientes/consulta-lenta/roteiro";
 import { cenario as credencialVazada } from "@/modulos/cenarios/ambientes/credencial-vazada/roteiro";
 import { cenario as discoCheio } from "@/modulos/cenarios/ambientes/disco-cheio/roteiro";
+import { cenario as doisLideres } from "@/modulos/cenarios/ambientes/dois-lideres/roteiro";
+import { cenario as filaTravada } from "@/modulos/cenarios/ambientes/fila-travada/roteiro";
 import { cenario as migracaoTravada } from "@/modulos/cenarios/ambientes/migracao-travada/roteiro";
 import { cenario as primarioCaiu } from "@/modulos/cenarios/ambientes/primario-caiu/roteiro";
+import { cenario as processoSome } from "@/modulos/cenarios/ambientes/processo-some/roteiro";
 import { cenario as semConexoes } from "@/modulos/cenarios/ambientes/sem-conexoes/roteiro";
 import { cenario as tempestade } from "@/modulos/cenarios/ambientes/tempestade/roteiro";
 import { cenario as vendeuDemais } from "@/modulos/cenarios/ambientes/vendeu-demais/roteiro";
@@ -22,4 +26,7 @@ export type Cenario = {
   etapas: Etapa[];
 };
 
-export const cenarios: Cenario[] = [primarioCaiu, migracaoTravada, discoCheio, apagaramOsPedidos, consultaLenta, semConexoes, vendeuDemais, cobrancaDupla, tempestade, certificadoVencido, credencialVazada];
+export const cenarios: Cenario[] = [
+  primarioCaiu, migracaoTravada, discoCheio, apagaramOsPedidos, consultaLenta, semConexoes, vendeuDemais,
+  cobrancaDupla, filaTravada, doisLideres, tempestade, cacheVencido, processoSome, certificadoVencido, credencialVazada,
+];

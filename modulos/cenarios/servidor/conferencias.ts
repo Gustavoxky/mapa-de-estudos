@@ -1,14 +1,18 @@
-import { conferir as certificadoVencido } from "@/modulos/cenarios/servidor/conferencias/certificado-vencido";
-import { conferir as semConexoes } from "@/modulos/cenarios/servidor/conferencias/sem-conexoes";
-import { conferir as vendeuDemais } from "@/modulos/cenarios/servidor/conferencias/vendeu-demais";
 import { conferir as apagaramOsPedidos } from "@/modulos/cenarios/servidor/conferencias/apagaram-os-pedidos";
+import { conferir as cacheVencido } from "@/modulos/cenarios/servidor/conferencias/cache-vencido";
+import { conferir as certificadoVencido } from "@/modulos/cenarios/servidor/conferencias/certificado-vencido";
 import { conferir as cobrancaDupla } from "@/modulos/cenarios/servidor/conferencias/cobranca-dupla";
 import { conferir as consultaLenta } from "@/modulos/cenarios/servidor/conferencias/consulta-lenta";
 import { conferir as credencialVazada } from "@/modulos/cenarios/servidor/conferencias/credencial-vazada";
 import { conferir as discoCheio } from "@/modulos/cenarios/servidor/conferencias/disco-cheio";
+import { conferir as doisLideres } from "@/modulos/cenarios/servidor/conferencias/dois-lideres";
+import { conferir as filaTravada } from "@/modulos/cenarios/servidor/conferencias/fila-travada";
 import { conferir as migracaoTravada } from "@/modulos/cenarios/servidor/conferencias/migracao-travada";
 import { conferir as primarioCaiu } from "@/modulos/cenarios/servidor/conferencias/primario-caiu";
+import { conferir as processoSome } from "@/modulos/cenarios/servidor/conferencias/processo-some";
+import { conferir as semConexoes } from "@/modulos/cenarios/servidor/conferencias/sem-conexoes";
 import { conferir as tempestade } from "@/modulos/cenarios/servidor/conferencias/tempestade";
+import { conferir as vendeuDemais } from "@/modulos/cenarios/servidor/conferencias/vendeu-demais";
 import type { Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta";
 import type { Estado } from "@/modulos/cenarios/servidor/estado";
 
@@ -25,4 +29,8 @@ export const conferencias: Record<string, (cenario: string, etapa: number, estad
   "certificado-vencido": certificadoVencido,
   "sem-conexoes": semConexoes,
   "vendeu-demais": vendeuDemais,
+  "cache-vencido": cacheVencido,
+  "dois-lideres": doisLideres,
+  "fila-travada": filaTravada,
+  "processo-some": processoSome,
 };

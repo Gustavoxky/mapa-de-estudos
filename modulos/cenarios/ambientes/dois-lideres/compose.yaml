@@ -1,0 +1,39 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+x-maquina: &maquina
+  image: python:3.14-slim-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  mem_limit: 128m
+  pids_limit: 50
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 2s
+  environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1" }
+
+services:
+  deposito:
+    <<: *maquina
+    hostname: deposito
+    entrypoint: ["python3", "/cenario/deposito.py"]
+    volumes: ["./:/cenario:ro", "deposito:/deposito", "sinais:/sinais"]
+  agendador1:
+    <<: *maquina
+    hostname: agendador1
+    entrypoint: ["python3", "/cenario/agendador.py"]
+    volumes: ["./:/cenario:ro", "sinais:/sinais"]
+    depends_on: [deposito]
+  agendador2:
+    <<: *maquina
+    hostname: agendador2
+    entrypoint: ["python3", "/cenario/agendador.py"]
+    volumes: ["./:/cenario:ro", "sinais:/sinais"]
+    depends_on: [deposito]
+
+networks:
+  interna: { internal: true }
+
+volumes:
+  deposito:
+  sinais:

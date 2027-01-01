@@ -1,0 +1,3 @@
+PS1='\h$ '
+retrato() { kill -USR1 "$(cat /app/pid)"; sleep 1; cat /app/retrato.txt; }
+reiniciar() { kill -TERM "$(cat /app/pid)"; }

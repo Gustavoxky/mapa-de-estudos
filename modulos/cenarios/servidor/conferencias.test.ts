@@ -1,3 +1,7 @@
+import { avaliarEtapa as cache, type Fatos as Cache } from "@/modulos/cenarios/servidor/conferencias/cache-vencido";
+import { avaliarEtapa as lideres, type Fatos as Lideres } from "@/modulos/cenarios/servidor/conferencias/dois-lideres";
+import { avaliarEtapa as fila, type Fatos as Fila } from "@/modulos/cenarios/servidor/conferencias/fila-travada";
+import { avaliarEtapa as processo, type Fatos as Processo } from "@/modulos/cenarios/servidor/conferencias/processo-some";
 import { avaliarEtapa as certificado, type Confianca, type Exame } from "@/modulos/cenarios/servidor/conferencias/certificado-vencido";
 import { avaliarEtapa as conexoes, type Fatos as Conexoes } from "@/modulos/cenarios/servidor/conferencias/sem-conexoes";
 import { avaliarEtapa as vendas, type Promocao } from "@/modulos/cenarios/servidor/conferencias/vendeu-demais";
@@ -148,5 +152,59 @@ describe("acabaram as conexões", () => {
   it("nem antes do problema, nem com contenção pela metade", () => {
     expect([passou(0, { faltou: false }), passou(1, { limite: -1 }), passou(1, { limite: 0 }), passou(1, { limite: 25 }), passou(1, { prazo: 0 }), passou(1, { prazo: 90 }), passou(1, { relatorio: 27 }), passou(1, { ultimoRelatorio: 60 }),
       passou(2, { painelEstreou: false }), passou(2, { limitePainel: 3 }), passou(2, { reservadas: 0 }), passou(2, { lojaUsaReserva: false }), passou(2, { painel: 0 })]).not.toContain(true);
+  });
+});
+
+describe("a mensagem que trava a fila", () => {
+  const certo: Fila = { atraso: [0, 1, 2, 0], aoFalhar: "separar", descartadas: 0, separadas: 4, separadasDepois: 0, novasDepois: 2, errados: [], reprocesso: { hora: 1, total: 4, falhas: 0 }, regressoes: 0 };
+  const passou = (etapa: number, f: Partial<Fila> = {}) => fila(etapa, { ...certo, ...f }).passou;
+  it("passa em cada etapa no estado certo", () => {
+    expect([passou(0, { errados: [6], novasDepois: 0, reprocesso: null }), passou(1, { reprocesso: null }), passou(2)]).toEqual([true, true, true]);
+  });
+  it("e não passa com partição parada nem com mensagem descartada", () => {
+    for (const e of [0, 1, 2]) expect([passou(e, { atraso: [0, 0, 30, 0] }), passou(e, { descartadas: 1 })]).toEqual([false, false]);
+  });
+  it("nem com erro engolido, preço velho ou reprocessamento que volta no tempo", () => {
+    expect([passou(0, { aoFalhar: "insistir" }), passou(0, { separadas: 0 }), passou(1, { separadasDepois: 1 }), passou(1, { novasDepois: 0 }), passou(1, { errados: [6] }),
+      passou(2, { reprocesso: null }), passou(2, { reprocesso: { hora: 1, total: 0, falhas: 0 } }), passou(2, { reprocesso: { hora: 1, total: 4, falhas: 1 } }), passou(2, { regressoes: 1 }), passou(2, { errados: [6] })]).not.toContain(true);
+  });
+});
+
+describe("dois líderes", () => {
+  const certo: Lideres = { velhasAceitas: 1, velhasAceitasDesdeRegra: 0, ultimaValida: 1, congelou: 200, regra: 100, ajuste: 150, acordou: true, buraco: 5, trocas: 1, congelamentos: 1 };
+  const passou = (etapa: number, f: Partial<Lideres> = {}) => lideres(etapa, { ...certo, ...f }).passou;
+  it("passa em cada etapa no estado certo", () => {
+    expect([passou(0), passou(1, { ajuste: 0, buraco: 15 }), passou(2)]).toEqual([true, true, true]);
+  });
+  it("e não passa sem congelar depois da mudança, com gravação velha aceita, sem ninguém gravando ou com trocas à toa", () => {
+    expect([passou(0, { velhasAceitas: 0 }), passou(1, { congelou: null }), passou(1, { congelou: 50 }), passou(1, { velhasAceitasDesdeRegra: 1 }), passou(1, { acordou: false }), passou(1, { ultimaValida: 30 }), passou(1, { acordou: false, ultimaValida: 60 }),
+      passou(2, { ajuste: 0 }), passou(2, { congelou: 120 }), passou(2, { buraco: 15 }), passou(2, { trocas: 3 }), passou(2, { velhasAceitasDesdeRegra: 1 }), passou(2, { acordou: false }), passou(2, { ultimaValida: 9 })]).not.toContain(true);
+  });
+});
+
+describe("o cache venceu inteiro", () => {
+  // viradas em 100, 120, 140...; erros(h) diz quantos dos 100 pedidos do segundo falharam
+  const ver = (etapa: number, erros: (s: number) => number, { agora = 139, ajuste = 110 as number | null, consultas = 60 } = {}) => {
+    const contas: Cache["contas"] = Array.from({ length: agora - 90 }, (_, i) => 90 + i).map((h) => [h, 100 - erros(h % 20), erros(h % 20), h % 20 === 1 ? consultas : 0]);
+    return cache(etapa, { contas, agora, ajuste }).passou;
+  };
+  const sempre = () => 80, cinco = (s: number) => (s < 5 ? 60 : 0), nunca = () => 0;
+  it("distingue a loja que não volta, a que volta e a que nem percebe", () => {
+    expect([ver(0, sempre), ver(0, cinco), ver(1, sempre), ver(1, cinco), ver(2, cinco), ver(2, nunca)]).toEqual([true, false, false, true, false, true]);
+  });
+  it("só conta viradas depois do ajuste, e exige que os preços tenham mudado", () => {
+    expect([ver(0, sempre, { agora: 105 }), ver(1, cinco, { ajuste: 125 }), ver(1, cinco, { ajuste: null }), ver(2, nunca, { ajuste: 125 }), ver(2, nunca, { agora: 130, ajuste: 110 }), ver(2, nunca, { consultas: 3 })]).not.toContain(true);
+  });
+});
+
+describe("o processo que some", () => {
+  const certo: Processo = { mortes: 2, retrato: 30, vida: 40, cresceu: 1, memoria: 45, publicou: 200, desligar: 100, agora: 220, mortesPublicando: 0, perdidos: [90, 150], recebe: true };
+  const passou = (etapa: number, f: Partial<Processo> = {}) => processo(etapa, { ...certo, ...f }).passou;
+  it("passa em cada etapa no estado certo", () => {
+    expect([passou(0, { cresceu: 30 }), passou(1, { publicou: null }), passou(2)]).toEqual([true, true, true]);
+  });
+  it("e não passa sem prova, com memória crescendo ou com pedidos perdidos ao publicar", () => {
+    expect([passou(0, { mortes: 0 }), passou(0, { retrato: 0 }), passou(0, { retrato: 8 }), passou(1, { vida: 10 }), passou(1, { cresceu: 20 }), passou(1, { recebe: false }),
+      passou(2, { publicou: null }), passou(2, { publicou: 90 }), passou(2, { agora: 203 }), passou(2, { perdidos: [200] }), passou(2, { mortesPublicando: 1 }), passou(2, { recebe: false })]).not.toContain(true);
   });
 });
