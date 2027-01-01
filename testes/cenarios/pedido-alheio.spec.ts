@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { preparar, terminal } from "./ajuda";
 
-const { subir, apagar, conferir, sugerido, digitar } = preparar("pedido-alheio");
+const { subir, apagar, conferir, sugerido, digitar, plantao } = preparar("pedido-alheio");
+
+test.describe.configure({ mode: "default" }); // os dois testes usam as mesmas máquinas
 
 test("a falha é comprovada, fechada nas duas rotas e medida pelos registros", async ({ page }) => {
   const erros = await subir(page, 2);
@@ -31,4 +33,8 @@ test("a falha é comprovada, fechada nas duas rotas e medida pelos registros", a
   await page.screenshot({ path: test.info().outputPath("fim.png") });
   await apagar(page);
   expect(erros).toEqual([]);
+});
+
+plantao(async (page) => {
+  await sugerido(page, 1, 1);
 });

@@ -358,6 +358,12 @@ p .traducao::after { content: ")"; }
 .falar button { margin: 14px 0 4px; padding: 6px 14px; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); font-size: 15.5px; }
 .falar button:hover { border-color: var(--cor); }
 /* cenários */
+.item.plantao { display: block; margin: 24px 0; border-left: 4px solid var(--rosa); }
+.item.plantao .pronto { color: var(--menta); }
+.alerta { margin: 0 0 16px; padding: 16px 20px; border-left: 4px solid var(--rosa); border-radius: 0 10px 10px 0; background: var(--painel); font-size: 19px; }
+.tempo { margin: 0; font-variant-numeric: tabular-nums; }
+.revelacao { margin-top: 24px; }
+.revelacao h3 { margin: 0 0 6px; }
 .sem-ajuda { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 0; cursor: pointer; }
 .sem-ajuda input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--cor); }
 .sem-ajuda small { display: block; color: var(--suave); font-size: 15px; line-height: 1.45; }
@@ -427,6 +433,7 @@ p .traducao::after { content: ")"; }
 @media (max-width: 900px) {
   .cenario { grid-template-columns: 1fr; }
   .mesa-cenario { position: static; order: -1; }
+  .de-plantao .mesa-cenario { order: 0; }
 }
 @media (max-width: 800px) { body > header nav a, body > header nav a:hover, body > header nav a[aria-current] { font-size: 12.5px; } }
 

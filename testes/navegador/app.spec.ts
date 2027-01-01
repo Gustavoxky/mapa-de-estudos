@@ -126,7 +126,7 @@ test("o teclado pula direto para o conteúdo", async ({ page }) => {
 for (const parte of [0, 1, 2]) {
   test(`nenhuma página estoura a largura (${parte + 1} de 3)`, async ({ page, request }) => {
     const aulas: { id: string }[] = await (await request.get(`${RAIZ}/busca.json`)).json();
-    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados", "/exercicios", "/exercicios/evento-uma-vez", "/sandbox", "/cenarios", "/cenarios/primario-caiu", "/cenarios/migracao-travada", "/cenarios/tempestade", "/cenarios/credencial-vazada", "/cenarios/apagaram-os-pedidos", "/cenarios/cobranca-dupla", "/cenarios/consulta-lenta", "/cenarios/certificado-vencido", "/cenarios/sem-conexoes", "/cenarios/vendeu-demais", "/cenarios/cache-vencido", "/cenarios/dois-lideres", "/cenarios/fila-travada", "/cenarios/processo-some", "/cenarios/duas-versoes", "/cenarios/endereco-antigo", "/cenarios/pedido-alheio", "/cenarios/busca-silenciosa", "/cenarios/agente-obediente", "/cenarios/assistente-piorou", "/cenarios/custo-disparou", "/cenarios/busca-injetada", "/cenarios/endereco-interno", "/cenarios/token-aceito", "/cenarios/falhas-pequenas", "/cenarios/copia-vazia", "/cenarios/cliente-barulhento", "/cenarios/pacote-trocado", "/cenarios/lentidao-sem-dono"];
+    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados", "/exercicios", "/exercicios/evento-uma-vez", "/sandbox", "/cenarios", "/cenarios/plantao", "/cenarios/primario-caiu", "/cenarios/migracao-travada", "/cenarios/tempestade", "/cenarios/credencial-vazada", "/cenarios/apagaram-os-pedidos", "/cenarios/cobranca-dupla", "/cenarios/consulta-lenta", "/cenarios/certificado-vencido", "/cenarios/sem-conexoes", "/cenarios/vendeu-demais", "/cenarios/cache-vencido", "/cenarios/dois-lideres", "/cenarios/fila-travada", "/cenarios/processo-some", "/cenarios/duas-versoes", "/cenarios/endereco-antigo", "/cenarios/pedido-alheio", "/cenarios/busca-silenciosa", "/cenarios/agente-obediente", "/cenarios/assistente-piorou", "/cenarios/custo-disparou", "/cenarios/busca-injetada", "/cenarios/endereco-interno", "/cenarios/token-aceito", "/cenarios/falhas-pequenas", "/cenarios/copia-vazia", "/cenarios/cliente-barulhento", "/cenarios/pacote-trocado", "/cenarios/lentidao-sem-dono"];
     const largas = [];
     for (const url of [...fixas, ...aulas.filter((_, i) => i % 3 === parte).map((a) => `/aulas/${a.id}`)]) {
       await page.goto(url, { waitUntil: "domcontentloaded" });
@@ -424,4 +424,30 @@ test("a aula de inglês fala as frases com a voz do navegador", async ({ page })
   expect(ditas[0]).toBe("en-US 0.65 Yesterday I finished the export endpoint.");
   await page.getByRole("button", { name: "Parar" }).click();
   await expect(page.getByRole("button", { name: "Parar" })).toHaveCount(0);
+});
+
+test("o plantão sorteia, recomeça depois de recarregar e conta o que era a quem desiste", async ({ page }) => {
+  test.skip(!!RAIZ, "o site público só oferece o download");
+  // Docker de mentira: tudo no ar, menos um incidente
+  const livre = "fila-travada";
+  let noAr = false;
+  await page.route("**/api/local/**", async (rota) => {
+    const [, parte, id, acao] = new URL(rota.request().url()).pathname.match(/local\/([^/]+)\/?([^/]*)\/?([^/]*)/)!;
+    if (parte === "diagnostico") return rota.fulfill({ json: { pronto: true, nomeSistema: "macOS", arquitetura: "arm64", processadores: 8, memoria: 1e10, disco: null, ferramentas: [], avisos: [] } });
+    if (acao === "subir" || acao === "apagar") { noAr = acao === "subir"; return rota.fulfill({ body: `Container mapa-${id}-loja-1\u001e0` }); }
+    if (acao) return rota.fulfill({ body: "" });
+    const existe = id !== livre || noAr;
+    return rota.fulfill({ json: { existe, vez: existe ? "a" : "", ocupado: false, servicos: existe ? { catalogo: "ligada", loja: "ligada" } : {} } });
+  });
+  await page.goto("/cenarios");
+  await page.getByRole("link", { name: /^Plantão/ }).click();
+  await page.getByRole("button", { name: "Assumir o plantão" }).click();
+  await expect(page.getByText(/Alguns produtos aparecem com preço antigo/)).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "Desistir e ver o que era" }).click();
+  await expect(page.getByRole("heading", { name: "O que era" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Continuar pelo roteiro" })).toHaveAttribute("href", `/cenarios/${livre}`);
+  await page.getByRole("button", { name: "Apagar as máquinas e encerrar" }).click();
+  await expect(page.getByRole("button", { name: "Assumir o plantão" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Resolvidos/ })).toHaveCount(0);
 });

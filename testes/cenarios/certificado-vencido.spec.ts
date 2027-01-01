@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { preparar, terminal } from "./ajuda";
 
-const { subir, apagar, conferir, sugerido, digitar } = preparar("certificado-vencido");
+const { subir, apagar, conferir, sugerido, digitar, plantao } = preparar("certificado-vencido");
+
+test.describe.configure({ mode: "default" }); // os dois testes usam as mesmas máquinas
 
 test("o certificado do disco chega ao ar, a rotina se conserta e a raiz muda sem perder pagamento", async ({ page }) => {
   const erros = await subir(page, 2);
@@ -43,4 +45,10 @@ test("o certificado do disco chega ao ar, a rotina se conserta e a raiz muda sem
   await page.screenshot({ path: test.info().outputPath("fim.png") });
   await apagar(page);
   expect(erros).toEqual([]);
+});
+
+plantao(async (page, verificar) => {
+  await sugerido(page, 0, 1);
+  await verificar(/O problema continua/); // falta o intermediário
+  await sugerido(page, 0, 2);
 });

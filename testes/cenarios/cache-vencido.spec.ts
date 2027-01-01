@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { preparar } from "./ajuda";
 
-const { subir, apagar, conferir, sugerido, digitar } = preparar("cache-vencido");
+const { subir, apagar, conferir, sugerido, digitar, plantao } = preparar("cache-vencido");
+
+test.describe.configure({ mode: "default" }); // os dois testes usam as mesmas máquinas
 
 test("o cache volta a encher depois da virada, e depois ela passa sem erro", async ({ page }) => {
   test.setTimeout(240_000); // cada conferência espera viradas de 20 segundos
@@ -23,4 +25,8 @@ test("o cache volta a encher depois da virada, e depois ela passa sem erro", asy
   await page.screenshot({ path: test.info().outputPath("fim.png") });
   await apagar(page);
   expect(erros).toEqual([]);
+});
+
+plantao(async (page) => {
+  await sugerido(page, 1, 0);
 });

@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { preparar, terminal } from "./ajuda";
 
-const { subir, apagar, conferir, sugerido, digitar } = preparar("fila-travada");
+const { subir, apagar, conferir, sugerido, digitar, plantao } = preparar("fila-travada");
+
+test.describe.configure({ mode: "default" }); // os dois testes usam as mesmas máquinas
 
 test("a fila anda sem perder mensagens, e o reprocessamento não traz preços antigos", async ({ page }) => {
   const erros = await subir(page, 2);
@@ -28,4 +30,8 @@ test("a fila anda sem perder mensagens, e o reprocessamento não traz preços an
   await page.screenshot({ path: test.info().outputPath("fim.png") });
   await apagar(page);
   expect(erros).toEqual([]);
+});
+
+plantao(async (page) => {
+  await sugerido(page, 0, 1);
 });

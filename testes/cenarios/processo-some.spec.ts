@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { preparar, terminal } from "./ajuda";
 
-const { subir, apagar, conferir, sugerido } = preparar("processo-some");
+const { subir, apagar, conferir, sugerido, plantao } = preparar("processo-some");
+
+test.describe.configure({ mode: "default" }); // os dois testes usam as mesmas máquinas
 
 test("o vazamento é achado e estancado, e publicar deixa de perder pedidos", async ({ page }) => {
   test.setTimeout(180_000);
@@ -30,4 +32,8 @@ test("o vazamento é achado e estancado, e publicar deixa de perder pedidos", as
   await page.screenshot({ path: test.info().outputPath("fim.png") });
   await apagar(page);
   expect(erros).toEqual([]);
+});
+
+plantao(async (page) => {
+  await sugerido(page, 1, 1);
 });

@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { expect, test, type Page } from "@playwright/test";
 import { cenarios } from "@/modulos/cenarios/cenarios";
+import { incidentes } from "@/modulos/cenarios/incidentes";
 
 export const docker = (...args: string[]) => execFileSync("docker", args, { encoding: "utf8" }).trim();
 export const terminal = (page: Page, nome: string) => page.getByRole("group", { name: `Terminal de ${nome}` });
@@ -58,6 +59,37 @@ export function preparar(id: string) {
       const redes = docker("network", "ls", "-q", "--filter", rotulo).split("\n");
       expect(new Set(docker("network", "inspect", ...redes, "--format", "{{.Internal}}").split("\n"))).toEqual(new Set(["true"]));
       return erros;
+    },
+    /** O mesmo cenário pelo plantão: só o alerta na tela, recusado enquanto está quebrado e aceito quando `resolver` termina. */
+    plantao(resolver: (page: Page, verificar: (esperado: RegExp) => Promise<void>) => Promise<void>) {
+      test("no plantão, só o alerta aparece, e o conserto precisa durar", async ({ page }) => {
+        test.setTimeout(240_000);
+        const incidente = incidentes.find((i) => i.id === id)!;
+        // o sorteio tem teste próprio; aqui o incidente já vem escolhido
+        await page.addInitScript((i) => { if (!localStorage.getItem("mapa-estudos-plantao")) localStorage.setItem("mapa-estudos-plantao", JSON.stringify({ id: i })); }, id);
+        await page.goto("/cenarios/plantao");
+        await page.getByRole("button", { name: "Subir as máquinas" }).click();
+        await expect(page.locator('.maquinas li[data-estado="ligada"]')).toHaveCount(cenario.servicos.length, { timeout: 110_000 });
+        await expect(page.getByText(incidente.alerta)).toBeVisible();
+        await expect(page.getByText(cenario.nome)).toHaveCount(0);
+        for (const etapa of incidente.etapas) {
+          const r = await page.request.post(`/api/local/cenarios/${id}/conferir`, { headers: { "x-mapa-local": "1", origin: new URL(page.url()).origin }, data: { etapa } });
+          expect((await r.json()).passou).toBe(false);
+        }
+        const resposta = page.locator(".roteiro .veredito");
+        await resolver(page, async (esperado) => {
+          await page.getByRole("button", { name: "Acho que resolvi" }).click();
+          await expect(page.getByRole("button", { name: "Acho que resolvi" })).toBeVisible({ timeout: 120_000 });
+          await expect(resposta).toHaveText(esperado);
+        });
+        await page.getByRole("button", { name: "Acho que resolvi" }).click();
+        await expect(page.getByRole("heading", { name: /^Resolvido em/ })).toBeVisible({ timeout: 120_000 });
+        await expect(page.getByRole("heading", { name: cenario.nome })).toBeVisible();
+        await page.screenshot({ path: test.info().outputPath("plantao.png") });
+        await page.getByRole("button", { name: "Apagar as máquinas e encerrar" }).click();
+        await expect(page.getByRole("link", { name: new RegExp(`${cenario.nome}.*melhor tempo`) })).toBeVisible({ timeout: 30_000 });
+        expect(sobras()).toBe("");
+      });
     },
     async apagar(page: Page) {
       await page.getByRole("button", { name: "Apagar o cenário" }).click();

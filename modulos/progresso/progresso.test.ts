@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternarAula, aulaFeita, cenarioFeito, contar, exercicioFeito, guardarCenario, guardarExercicio, guardarSemAjuda, juntar, lerProgresso, paraRevisar, proximaAula, responder, vazio } from "@/modulos/progresso/progresso";
+import { alternarAula, aulaFeita, cenarioFeito, contar, exercicioFeito, guardarCenario, guardarExercicio, guardarPlantao, guardarSemAjuda, juntar, lerProgresso, paraRevisar, proximaAula, responder, vazio } from "@/modulos/progresso/progresso";
 
 const AGORA = 1_800_000_000_000;
 const DIA = 86_400_000;
@@ -134,6 +134,17 @@ describe("exercícios e cópias", () => {
     for (const junto of [juntar(um, dois), juntar(dois, um), juntar(dois, feito), juntar(feito, dois)]) expect(s(junto)).toEqual({ ajudas: 0, seg: 900 });
     expect(lerProgresso(JSON.stringify(dois))).toEqual(dois);
     expect(lerProgresso('{"cen":{"c":{"v":true,"n":3,"t":1,"s":{"ajudas":"x"}}}}').cen).toEqual({ c: { v: true, n: 3, t: 1 } });
+  });
+
+  it("plantão: resolvido continua resolvido, com o menor tempo", () => {
+    const um = guardarPlantao(vazio, "c", { v: false, seg: 10, t: 1 }), dois = guardarPlantao(um, "c", { v: true, seg: 90, t: 2 });
+    expect(um.pla!.c).toEqual({ v: false, seg: 10, t: 1 });
+    expect(dois.pla!.c).toEqual({ v: true, seg: 90, t: 2 });
+    expect(guardarPlantao(dois, "c", { v: false, seg: 5, t: 3 }).pla!.c).toEqual({ v: true, seg: 90, t: 3 });
+    expect(guardarPlantao(dois, "c", { v: true, seg: 50, t: 3 }).pla!.c).toEqual({ v: true, seg: 50, t: 3 });
+    for (const junto of [juntar(um, dois), juntar(dois, um), juntar(vazio, dois), juntar(dois, vazio)]) expect(junto.pla!.c).toEqual({ v: true, seg: 90, t: 2 });
+    expect(juntar(vazio, vazio)).toEqual(vazio);
+    expect(lerProgresso(JSON.stringify(dois))).toEqual(dois);
   });
 
   it("junta cenários sem desfazer um concluído", () => {

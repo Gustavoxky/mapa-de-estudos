@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { preparar, terminal } from "./ajuda";
 
-const { subir, apagar, conferir, sugerido } = preparar("sem-conexoes");
+const { subir, apagar, conferir, sugerido, plantao } = preparar("sem-conexoes");
+
+test.describe.configure({ mode: "default" }); // os dois testes usam as mesmas máquinas
 
 test("o vazamento é contido, e a loja tem lugar mesmo com o banco lotado por outro", async ({ page }) => {
   const erros = await subir(page, 2);
@@ -26,4 +28,11 @@ test("o vazamento é contido, e a loja tem lugar mesmo com o banco lotado por ou
   await page.screenshot({ path: test.info().outputPath("fim.png") });
   await apagar(page);
   expect(erros).toEqual([]);
+});
+
+plantao(async (page, verificar) => {
+  await page.waitForTimeout(25_000); // o vazamento ocupa tudo
+  await sugerido(page, 0, 1);
+  await verificar(/o problema voltou/); // só derrubar as sessões não dura
+  await sugerido(page, 1, 0);
 });

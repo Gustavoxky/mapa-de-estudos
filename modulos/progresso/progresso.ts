@@ -2,14 +2,18 @@ import type { Cartao, Cor } from "@/modulos/aulas/conteudo";
 
 /** O melhor resultado no modo sem ajuda: quantas ajudas foram pedidas e em quantos segundos. */
 export type SemAjuda = { ajudas: number; seg: number };
+/** v = já foi resolvido, seg = o menor tempo entre os resolvidos, t = a última vez. */
+export type Plantao = { v: boolean; seg: number; t: number };
 /** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento.
  *  `ex` guarda os exercícios: o código escrito e se ele já passou nos testes alguma vez.
+ *  `pla` guarda os incidentes do plantão.
  *  `cen` guarda os cenários: quantas etapas já passaram em uma mesma subida e se alguma vez passaram todas. */
 export type Progresso = {
   done: Record<string, { v: boolean; t: number }>;
   cards: Record<string, { b: number; due: number; t: number }>;
   ex?: Record<string, { v: boolean; codigo: string; t: number }>;
   cen?: Record<string, { v: boolean; n: number; t: number; s?: SemAjuda }>;
+  pla?: Record<string, Plantao>;
 };
 export type CartaoDeAula = Cartao & { aula: { id: string; nome: string; cor: Cor } };
 
@@ -78,10 +82,12 @@ export function lerProgresso(texto: string | null): Progresso {
     const bruto = JSON.parse(texto ?? "null");
     const ex = validos<NonNullable<Progresso["ex"]>[string]>(bruto?.ex, { v: "boolean", codigo: "string", t: "number" });
     const cen = validos<NonNullable<Progresso["cen"]>[string]>(bruto?.cen, { v: "boolean", n: "number", t: "number" });
+    const pla = validos<Plantao>(bruto?.pla, { v: "boolean", seg: "number", t: "number" });
     for (const c of Object.values(cen)) if (typeof c.s?.ajudas !== "number" || typeof c.s.seg !== "number") delete c.s;
     return {
       ...(Object.keys(ex).length && { ex }),
       ...(Object.keys(cen).length && { cen }),
+      ...(Object.keys(pla).length && { pla }),
       done: validos(bruto?.done, { v: "boolean", t: "number" }),
       cards: validos(bruto?.cards, { b: "number", due: "number", t: "number" }),
     };
@@ -117,6 +123,12 @@ export function guardarSemAjuda(p: Progresso, id: string, s: SemAjuda): Progress
   return !c?.v || melhor(c.s, s) === c.s ? p : { ...p, cen: { ...p.cen, [id]: { ...c, s } } };
 }
 
+/** Serve para um plantão que acabou e para o que veio de uma cópia: resolvido continua resolvido, com o menor tempo. */
+export function guardarPlantao(p: Progresso, id: string, novo: Plantao): Progresso {
+  const antes = p.pla?.[id], certos = [antes, novo].filter((x) => x?.v).map((x) => x!.seg);
+  return { ...p, pla: { ...p.pla, [id]: { v: certos.length > 0, seg: certos.length ? Math.min(...certos) : novo.seg, t: Math.max(antes?.t ?? 0, novo.t) } } };
+}
+
 function maisNovos<T extends { t: number }>(a: Record<string, T> = {}, b: Record<string, T> = {}): Record<string, T> {
   return { ...a, ...Object.fromEntries(Object.entries(b).filter(([id, x]) => !(id in a) || x.t > a[id]!.t)) };
 }
@@ -127,7 +139,8 @@ export function juntar(a: Progresso, b: Progresso): Progresso {
     [id, { ...x, v: exercicioFeito(a, id) || exercicioFeito(b, id) }]));
   const cen = Object.fromEntries(Object.entries(maisNovos(a.cen, b.cen)).map(([id, x]) => [id, { ...x, s: melhor(a.cen?.[id]?.s, b.cen?.[id]?.s) }] as const).map(([id, { s, ...x }]) =>
     [id, { ...x, ...(s && { s }), v: cenarioFeito(a, id) || cenarioFeito(b, id), n: Math.max(a.cen?.[id]?.n ?? 0, b.cen?.[id]?.n ?? 0) }]));
-  return { ...(Object.keys(ex).length && { ex }), ...(Object.keys(cen).length && { cen }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
+  const { pla } = Object.entries(b.pla ?? {}).reduce((p, [id, x]) => guardarPlantao(p, id, x), a);
+  return { ...(Object.keys(ex).length && { ex }), ...(Object.keys(cen).length && { cen }), ...(pla && { pla }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
 }
 
 export const contar = (p: Progresso) => ({

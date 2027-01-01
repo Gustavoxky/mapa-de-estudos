@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { preparar, terminal } from "./ajuda";
 
-const { subir, apagar, conferir, sugerido, digitar } = preparar("credencial-vazada");
+const { subir, apagar, conferir, sugerido, digitar, plantao } = preparar("credencial-vazada");
+
+test.describe.configure({ mode: "default" }); // os dois testes usam as mesmas máquinas
 
 test("o invasor volta por outro endereço e pela porta dos fundos, até não haver mais por onde", async ({ page }) => {
   const erros = await subir(page, 2);
@@ -33,4 +35,8 @@ test("o invasor volta por outro endereço e pela porta dos fundos, até não hav
   await page.screenshot({ path: test.info().outputPath("fim.png") });
   await apagar(page);
   expect(erros).toEqual([]);
+});
+
+plantao(async (page) => {
+  for (const [etapa, n] of [[1, 0], [1, 1], [1, 2], [2, 2]] as const) { await sugerido(page, etapa, n); await page.waitForTimeout(1500); }
 });

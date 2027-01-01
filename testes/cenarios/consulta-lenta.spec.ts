@@ -1,7 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { preparar, terminal } from "./ajuda";
 
-const { subir, apagar, conferir, sugerido } = preparar("consulta-lenta");
+const { subir, apagar, conferir, sugerido, plantao } = preparar("consulta-lenta");
+
+test.describe.configure({ mode: "default" }); // os dois testes usam as mesmas máquinas
 
 test("o índice inválido e as estatísticas velhas são achados pelo plano e corrigidos", async ({ page }) => {
   const erros = await subir(page, 2);
@@ -27,4 +29,8 @@ test("o índice inválido e as estatísticas velhas são achados pelo plano e co
   await page.screenshot({ path: test.info().outputPath("fim.png") });
   await apagar(page);
   expect(erros).toEqual([]);
+});
+
+plantao(async (page) => {
+  await sugerido(page, 0, 2);
 });
