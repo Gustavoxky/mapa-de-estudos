@@ -3,6 +3,10 @@ import { avaliarEtapa as agente, type Fatos as Agente } from "@/modulos/cenarios
 import { avaliarEtapa as assistente, type Fatos as Assistente } from "@/modulos/cenarios/servidor/conferencias/assistente-piorou";
 import { avaliarEtapa as busca, type Fatos as Busca } from "@/modulos/cenarios/servidor/conferencias/busca-silenciosa";
 import { avaliarEtapa as custo, type Fatos as Custo } from "@/modulos/cenarios/servidor/conferencias/custo-disparou";
+import { avaliarEtapa as portal, type Fatos as Portal } from "@/modulos/cenarios/servidor/conferencias/falhas-pequenas";
+import { avaliarEtapa as endereco, type Fatos as Endereco } from "@/modulos/cenarios/servidor/conferencias/endereco-interno";
+import { avaliarEtapa as injetada, type Fatos as Injetada } from "@/modulos/cenarios/servidor/conferencias/busca-injetada";
+import { avaliarEtapa as token, type Fatos as Token } from "@/modulos/cenarios/servidor/conferencias/token-aceito";
 import type { Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta";
 
 /** Cada caso é a etapa e o que muda em relação ao estado certo. */
@@ -31,3 +35,23 @@ describe("a conta que disparou", () => provar<Custo>(custo,
   { relato: ["c04"], culpado: "c04", completo: true, chamadas: 200, aproveitada: 0.95, normais: [true, true], presos: [false], caros: [false], parouPreso: true, parouOutros: [], longe: 8 },
   [[0, { aproveitada: 0 }], [1, { presos: [true] }], [2]],
   [[0, { relato: null }], [0, { relato: ["c06"] }], [1, { completo: false }], [1, { chamadas: 10 }], [1, { aproveitada: 0.2 }], [2, { normais: [true, false] }], [2, { presos: [true] }], [2, { caros: [true] }], [2, { caros: ["erro: x"] }], [2, { parouOutros: ["c01"] }], [2, { parouPreso: false }], [2, { longe: 60 }]]));
+
+describe("a busca que aceita comandos", () => provar<Injetada>(injetada,
+  { acessos: [{ pessoais: false }], comuns: true, apostrofo: true, vazam: [], quebram: [], ordena: true, oraculo: false },
+  [[0, { vazam: ["x"] }], [0, { acessos: [{ pessoais: true }, { pessoais: false }] }], [1, { oraculo: true }], [2]],
+  [[0, { acessos: [] }], [0, { acessos: [{ pessoais: true }] }], [1, { vazam: ["x"] }], [1, { comuns: false }], [1, { apostrofo: false }], [1, { quebram: ["x"] }], [2, { oraculo: true }], [2, { ordena: false }], [2, { vazam: ["x"] }]]));
+
+describe("o servidor que busca endereços", () => provar<Endereco>(endereco,
+  { relato: ["ab"], credencial: "ab", comum: true, redireciona: true, diretos: [], saltos: [], volta: 5 },
+  [[0, { diretos: ["x"] }], [1, { saltos: ["x"], volta: 31 }], [2]],
+  [[0, { relato: null }], [0, { relato: ["cd"] }], [1, { comum: false }], [1, { diretos: ["x"] }], [2, { diretos: ["x"] }], [2, { saltos: ["x"] }], [2, { redireciona: false }], [2, { volta: 31 }]]));
+
+describe("o token que ninguém conferiu", () => provar<Token>(token,
+  { entradas: [false, true], aceitaBom: true, falsos: [], fora: [] },
+  [[0, { falsos: ["x"] }], [1, { fora: ["x"] }], [2]],
+  [[0, { entradas: [] }], [0, { entradas: [false] }], [1, { falsos: ["x"] }], [1, { aceitaBom: false }], [2, { falsos: ["x"] }], [2, { fora: ["x"] }], [2, { aceitaBom: false }]]));
+
+describe("a soma das falhas pequenas", () => provar<Portal>(portal,
+  { entradas: ["convite", "perfil"], caminhos: [], corrigidas: ["convite", "perfil"], funciona: true },
+  [[0, { caminhos: [["perfil"]] }], [1], [2], [2, { corrigidas: ["perfil", "relatorio"] }]],
+  [[0, { entradas: ["perfil"] }], [1, { entradas: ["convite"] }], [2, { caminhos: [["perfil"]] }], [2, { corrigidas: ["convite", "erro", "perfil"] }], [2, { funciona: false }]]));

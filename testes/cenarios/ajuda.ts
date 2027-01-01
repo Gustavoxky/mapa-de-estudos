@@ -54,7 +54,8 @@ export function preparar(id: string) {
         expect(c.HostConfig.NanoCpus).toBeGreaterThan(0);
         for (const m of c.Mounts) if (m.Type === "bind") expect(m.RW).toBe(false);
       }
-      expect(docker("network", "inspect", `${projeto}_interna`, "--format", "{{.Internal}}")).toBe("true");
+      const redes = docker("network", "ls", "-q", "--filter", rotulo).split("\n");
+      expect(new Set(docker("network", "inspect", ...redes, "--format", "{{.Internal}}").split("\n"))).toEqual(new Set(["true"]));
       return erros;
     },
     async apagar(page: Page) {

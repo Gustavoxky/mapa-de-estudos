@@ -1,0 +1,11 @@
+Relatório do teste anterior. Nenhum achado é grave sozinho, e todos ficaram para depois.
+
+erro       baixa   /pedido?id=abc mostra detalhes internos quando falha
+copia      baixa   /copia/config.txt ficou publicado por engano
+relatorio  baixa   /relatorio?codigo=... abre sem login para quem sabe o código
+convite    baixa   /convite aceita convites antigos (POST, com sessao e codigo)
+perfil     média   /perfil grava todos os campos que recebe (POST, com sessao, nome, ...)
+versao     baixa   /versao mostra a versão do servidor
+
+Para começar: pedir -p portal/entrar nome=ana devolve uma sessão comum.
+O alvo é /gestao?sessao=..., que só abre para quem tem o papel gestor.

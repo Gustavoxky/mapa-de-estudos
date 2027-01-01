@@ -1,0 +1,3 @@
+PS1='\h$ '
+pedir() { python3 /comum/web.py "$@"; }
+for c in ver montar; do eval "$c() { python3 /cenario/comandos.py $c \"\$@\"; }"; done

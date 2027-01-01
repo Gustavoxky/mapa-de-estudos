@@ -1,0 +1,32 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+x-maquina: &maquina
+  image: python:3.14-slim-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  mem_limit: 128m
+  pids_limit: 50
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 2s
+  environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1", PYTHONPATH: "/comum" }
+
+services:
+  portal:
+    <<: *maquina
+    hostname: portal
+    entrypoint: ["python3", "/cenario/portal.py"]
+    volumes: ["./:/cenario:ro", "../comum:/comum:ro", "dados:/dados"]
+    healthcheck: { test: ["CMD", "test", "-e", "/dados/pronta"], interval: 1s, timeout: 3s, retries: 60 }
+  pessoa:
+    <<: *maquina
+    hostname: pessoa
+    entrypoint: ["sleep", "infinity"]
+    volumes: ["./:/cenario:ro", "../comum:/comum:ro", "dados:/dados"]
+
+networks:
+  interna: { internal: true }
+
+volumes:
+  dados:

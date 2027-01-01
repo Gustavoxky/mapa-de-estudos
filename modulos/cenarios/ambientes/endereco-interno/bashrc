@@ -1,0 +1,3 @@
+PS1='\h$ '
+pedir() { python3 /comum/web.py "$@"; }
+relatar() { python3 /comum/comum.py relatar /dados "<credencial>" "$@"; }

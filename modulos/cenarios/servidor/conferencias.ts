@@ -1,6 +1,7 @@
 import { conferir as agenteObediente } from "@/modulos/cenarios/servidor/conferencias/agente-obediente";
 import { conferir as apagaramOsPedidos } from "@/modulos/cenarios/servidor/conferencias/apagaram-os-pedidos";
 import { conferir as assistentePiorou } from "@/modulos/cenarios/servidor/conferencias/assistente-piorou";
+import { conferir as buscaInjetada } from "@/modulos/cenarios/servidor/conferencias/busca-injetada";
 import { conferir as buscaSilenciosa } from "@/modulos/cenarios/servidor/conferencias/busca-silenciosa";
 import { conferir as cacheVencido } from "@/modulos/cenarios/servidor/conferencias/cache-vencido";
 import { conferir as certificadoVencido } from "@/modulos/cenarios/servidor/conferencias/certificado-vencido";
@@ -12,6 +13,8 @@ import { conferir as discoCheio } from "@/modulos/cenarios/servidor/conferencias
 import { conferir as doisLideres } from "@/modulos/cenarios/servidor/conferencias/dois-lideres";
 import { conferir as duasVersoes } from "@/modulos/cenarios/servidor/conferencias/duas-versoes";
 import { conferir as enderecoAntigo } from "@/modulos/cenarios/servidor/conferencias/endereco-antigo";
+import { conferir as enderecoInterno } from "@/modulos/cenarios/servidor/conferencias/endereco-interno";
+import { conferir as falhasPequenas } from "@/modulos/cenarios/servidor/conferencias/falhas-pequenas";
 import { conferir as filaTravada } from "@/modulos/cenarios/servidor/conferencias/fila-travada";
 import { conferir as migracaoTravada } from "@/modulos/cenarios/servidor/conferencias/migracao-travada";
 import { conferir as pedidoAlheio } from "@/modulos/cenarios/servidor/conferencias/pedido-alheio";
@@ -19,6 +22,7 @@ import { conferir as primarioCaiu } from "@/modulos/cenarios/servidor/conferenci
 import { conferir as processoSome } from "@/modulos/cenarios/servidor/conferencias/processo-some";
 import { conferir as semConexoes } from "@/modulos/cenarios/servidor/conferencias/sem-conexoes";
 import { conferir as tempestade } from "@/modulos/cenarios/servidor/conferencias/tempestade";
+import { conferir as tokenAceito } from "@/modulos/cenarios/servidor/conferencias/token-aceito";
 import { conferir as vendeuDemais } from "@/modulos/cenarios/servidor/conferencias/vendeu-demais";
 import type { Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta";
 import type { Estado } from "@/modulos/cenarios/servidor/estado";
@@ -47,4 +51,8 @@ export const conferencias: Record<string, (cenario: string, etapa: number, estad
   "agente-obediente": agenteObediente,
   "assistente-piorou": assistentePiorou,
   "custo-disparou": custoDisparou,
+  "busca-injetada": buscaInjetada,
+  "endereco-interno": enderecoInterno,
+  "token-aceito": tokenAceito,
+  "falhas-pequenas": falhasPequenas,
 };
