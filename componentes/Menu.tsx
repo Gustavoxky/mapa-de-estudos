@@ -11,6 +11,7 @@ const PAGINAS = [
   ["/plano", "Plano", "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"],
   ["/exercicios", "Exercícios", "M4 12l5 5L20 6"],
   ["/sandbox", "Sandbox", "M8 7l-5 5 5 5M16 7l5 5-5 5"],
+  ["/cenarios", "Cenários", "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"],
 ] as const;
 
 /** No celular fica no rodapé da tela, ao alcance do polegar; o CSS decide. */

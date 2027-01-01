@@ -126,7 +126,7 @@ test("o teclado pula direto para o conteúdo", async ({ page }) => {
 for (const parte of [0, 1, 2]) {
   test(`nenhuma página estoura a largura (${parte + 1} de 3)`, async ({ page, request }) => {
     const aulas: { id: string }[] = await (await request.get(`${RAIZ}/busca.json`)).json();
-    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados", "/exercicios", "/exercicios/evento-uma-vez", "/sandbox"];
+    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados", "/exercicios", "/exercicios/evento-uma-vez", "/sandbox", "/cenarios", "/cenarios/primario-caiu"];
     const largas = [];
     for (const url of [...fixas, ...aulas.filter((_, i) => i % 3 === parte).map((a) => `/aulas/${a.id}`)]) {
       await page.goto(url, { waitUntil: "domcontentloaded" });
@@ -183,6 +183,15 @@ test("no celular o menu fica no rodapé, e trocar de trilha não tira o tema toc
   await tema.click();
   await expect(tema).toHaveAttribute("aria-expanded", "true");
   expect(Math.abs((await tema.boundingBox())!.y - antes)).toBeLessThan(3);
+});
+
+test("sem o app local, os cenários oferecem o download e a API não atende", async ({ page, request }) => {
+  await page.goto("/cenarios/primario-caiu");
+  await expect(page.getByRole("link", { name: "Baixar o app (.zip)" })).toHaveAttribute("href", /archive\/refs\/heads\/main\.zip$/);
+  await page.getByRole("button", { name: "Windows" }).click();
+  await expect(page.getByText("iniciar.bat")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Subir|Conferir/ })).toHaveCount(0);
+  expect((await request.get(`${RAIZ}/api/local/diagnostico`, { headers: { "x-mapa-local": "1" } })).status()).toBe(404);
 });
 
 test("copia o código sem o texto do botão", async ({ page, context }) => {

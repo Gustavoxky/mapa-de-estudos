@@ -1,0 +1,48 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+x-maquina: &maquina
+  image: postgres:18-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  mem_limit: 384m
+  pids_limit: 200
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 5s
+
+x-banco: &banco
+  <<: *maquina
+  shm_size: 64m
+  environment: { PGDATA: /dados/pg, PGUSER: postgres, PGDATABASE: loja, PSQL_PAGER: cat }
+  entrypoint: ["bash", "/cenario/maquina.sh"]
+
+services:
+  primario:
+    <<: *banco
+    hostname: primario
+    command: ["primario"]
+    volumes: ["./:/cenario:ro", "primario:/dados"]
+    healthcheck: &saude { test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1"], interval: 2s, timeout: 3s, retries: 40 }
+  replica:
+    <<: *banco
+    hostname: replica
+    command: ["replica"]
+    volumes: ["./:/cenario:ro", "replica:/dados"]
+    healthcheck: *saude
+    depends_on: { primario: { condition: service_healthy } }
+  loja:
+    <<: *maquina
+    hostname: loja
+    user: postgres
+    environment: { PGUSER: postgres, PGDATABASE: loja, PGCONNECT_TIMEOUT: "2", PSQL_PAGER: cat }
+    entrypoint: ["bash", "/cenario/loja.sh"]
+    volumes: ["./:/cenario:ro"]
+    tmpfs: ["/loja:uid=999,gid=999,size=16m"]
+    depends_on: { replica: { condition: service_healthy } }
+
+networks:
+  interna: { internal: true }
+
+volumes:
+  primario:
+  replica:

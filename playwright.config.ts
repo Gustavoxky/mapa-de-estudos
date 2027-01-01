@@ -6,6 +6,7 @@ const raiz = process.env.RAIZ; // com ela, testa o site estático de out/
 // Testa o build de produção: rode "npm run build" antes.
 export default defineConfig({
   testDir: "e2e",
+  testIgnore: "cenarios.spec.ts", // precisa do Docker: npm run test:cenarios
   fullyParallel: true,
   workers: 4,
   forbidOnly: !!process.env.CI,

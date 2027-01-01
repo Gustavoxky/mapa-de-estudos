@@ -17,6 +17,9 @@ npm run build && npm run test:e2e   # navegador, contra o build; usa o Google Ch
 | `componentes/` | Partes interativas |
 | `app/` | Páginas |
 | `audio/` | Geração das aulas em áudio |
+| `cenarios/` | Ambientes em contêineres, um por pasta |
+| `local/`, `iniciar.*` | Início do app na máquina de quem baixou |
+| `specs/` | Especificação e plano de cada entrega grande |
 | `testes/`, `e2e/` | Testes |
 | `pesquisa/` | O experimento usado na trilha de Pesquisa e criação |
 | `laboratorios/` | Exercícios em Python, que rodam na sua máquina e não vão para o site |
@@ -32,6 +35,18 @@ O campo `revisao`, em `conteudo/trilhas.json`, diz quantas das primeiras aulas a
 **Inglês.** Na trilha `ingles`, todo `*itálico*` é inglês, e um bloco ` ```en ` é uma fala com botão para ouvir. A tradução vai entre chaves, na mesma linha: `*I agree* {Eu concordo}`. Ela aparece na tela, mas não no áudio. O áudio da aula troca de voz nesses trechos.
 
 **Diagramas** são blocos `mermaid`, desenhados no build. A primeira linha, `%% frase`, é obrigatória: vira a legenda, o texto do leitor de tela e a fala do áudio. Para uma seta que volta, escreva `A <---|motivo| B`, com A em cima; `B --> A` viraria o desenho de cabeça para baixo. Declare os grupos (`subgraph`) antes das setas que entram neles.
+
+## Cenários em contêineres
+
+Só existem no app iniciado localmente, com `npm run local` ou os arquivos `iniciar.*`, em http://localhost:3210. Precisam do Docker. A especificação está em `specs/001-cenarios-locais/`.
+
+A API local (`lib/local/`) só liga com `MAPA_LOCAL=1`, que `npm run local` define junto com `-H 127.0.0.1`. Não a ligue com `npm run dev`, que atende a rede toda. O arquivo da rota se chama `route.local.ts` para ficar fora do site estático.
+
+Para criar um cenário: uma pasta em `cenarios/` com `compose.yaml`, sem `ports` e com limites; a descrição em `lib/cenarios.ts`; e as conferências em `lib/local/conferencias.ts`, que hoje só conhecem o primeiro.
+
+```bash
+npm run test:cenarios   # roteiro completo no Docker, depois de npm run build
+```
 
 ## Publicar
 

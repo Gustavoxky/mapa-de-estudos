@@ -1,0 +1,5 @@
+# O Windows lê .bat com CRLF; os outros rodam em sh e bash, que só aceitam LF, também dentro dos contêineres.
+*.bat text eol=crlf
+*.sh text eol=lf
+*.command text eol=lf
+cenarios/** text eol=lf

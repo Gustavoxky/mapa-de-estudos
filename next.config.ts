@@ -7,6 +7,8 @@ const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: { position: "bottom-right" }, // à esquerda cobriria o player
   env: { RAIZ },
+  // route.local.ts só vira rota fora do site estático, que não aceita POST nem deve conter a API local
+  pageExtensions: RAIZ ? ["tsx", "ts"] : ["local.ts", "tsx", "ts"],
   ...(RAIZ ? { output: "export", basePath: RAIZ, trailingSlash: true } : { headers: async () => [{
     source: "/:caminho*",
     headers: [
