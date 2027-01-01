@@ -1,0 +1,3 @@
+PS1='\h$ '
+empresas() { python3 /cenario/comandos.py; }
+relatar() { python3 /comum/comum.py relatar /dados "<empresa>" "$@"; }

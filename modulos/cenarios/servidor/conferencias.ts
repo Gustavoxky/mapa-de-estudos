@@ -5,8 +5,10 @@ import { conferir as buscaInjetada } from "@/modulos/cenarios/servidor/conferenc
 import { conferir as buscaSilenciosa } from "@/modulos/cenarios/servidor/conferencias/busca-silenciosa";
 import { conferir as cacheVencido } from "@/modulos/cenarios/servidor/conferencias/cache-vencido";
 import { conferir as certificadoVencido } from "@/modulos/cenarios/servidor/conferencias/certificado-vencido";
+import { conferir as clienteBarulhento } from "@/modulos/cenarios/servidor/conferencias/cliente-barulhento";
 import { conferir as cobrancaDupla } from "@/modulos/cenarios/servidor/conferencias/cobranca-dupla";
 import { conferir as consultaLenta } from "@/modulos/cenarios/servidor/conferencias/consulta-lenta";
+import { conferir as copiaVazia } from "@/modulos/cenarios/servidor/conferencias/copia-vazia";
 import { conferir as credencialVazada } from "@/modulos/cenarios/servidor/conferencias/credencial-vazada";
 import { conferir as custoDisparou } from "@/modulos/cenarios/servidor/conferencias/custo-disparou";
 import { conferir as discoCheio } from "@/modulos/cenarios/servidor/conferencias/disco-cheio";
@@ -16,7 +18,9 @@ import { conferir as enderecoAntigo } from "@/modulos/cenarios/servidor/conferen
 import { conferir as enderecoInterno } from "@/modulos/cenarios/servidor/conferencias/endereco-interno";
 import { conferir as falhasPequenas } from "@/modulos/cenarios/servidor/conferencias/falhas-pequenas";
 import { conferir as filaTravada } from "@/modulos/cenarios/servidor/conferencias/fila-travada";
+import { conferir as lentidaoSemDono } from "@/modulos/cenarios/servidor/conferencias/lentidao-sem-dono";
 import { conferir as migracaoTravada } from "@/modulos/cenarios/servidor/conferencias/migracao-travada";
+import { conferir as pacoteTrocado } from "@/modulos/cenarios/servidor/conferencias/pacote-trocado";
 import { conferir as pedidoAlheio } from "@/modulos/cenarios/servidor/conferencias/pedido-alheio";
 import { conferir as primarioCaiu } from "@/modulos/cenarios/servidor/conferencias/primario-caiu";
 import { conferir as processoSome } from "@/modulos/cenarios/servidor/conferencias/processo-some";
@@ -55,4 +59,8 @@ export const conferencias: Record<string, (cenario: string, etapa: number, estad
   "endereco-interno": enderecoInterno,
   "token-aceito": tokenAceito,
   "falhas-pequenas": falhasPequenas,
+  "copia-vazia": copiaVazia,
+  "cliente-barulhento": clienteBarulhento,
+  "pacote-trocado": pacoteTrocado,
+  "lentidao-sem-dono": lentidaoSemDono,
 };

@@ -1,0 +1,39 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+x-maquina: &maquina
+  image: python:3.14-slim-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  mem_limit: 128m
+  pids_limit: 50
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 2s
+  environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1", PYTHONPATH: "/comum" }
+
+services:
+  registro:
+    <<: *maquina
+    hostname: registro
+    entrypoint: ["python3", "/cenario/registro.py"]
+    volumes: ["./:/cenario:ro", "../comum:/comum:ro", "dados:/dados"]
+    healthcheck: { test: ["CMD", "test", "-e", "/dados/pronta"], interval: 1s, timeout: 3s, retries: 60 }
+  atacante:
+    <<: *maquina
+    hostname: atacante
+    entrypoint: ["python3", "/cenario/atacante.py"]
+    volumes: ["./:/cenario:ro", "../comum:/comum:ro", "dados:/dados"]
+  montagem:
+    <<: *maquina
+    hostname: montagem
+    environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1", PYTHONPATH: "/comum", TOKEN_DE_PUBLICACAO: "token-de-mentira", SENHA_DO_BANCO: "senha-de-mentira" }
+    entrypoint: ["python3", "/cenario/montagem.py"]
+    volumes: ["./:/cenario:ro", "../comum:/comum:ro", "dados:/dados"]
+    depends_on: { registro: { condition: service_healthy }, atacante: { condition: service_started } }
+
+networks:
+  interna: { internal: true }
+
+volumes:
+  dados:

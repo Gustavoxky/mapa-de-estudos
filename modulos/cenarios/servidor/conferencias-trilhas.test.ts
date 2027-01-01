@@ -7,6 +7,10 @@ import { avaliarEtapa as portal, type Fatos as Portal } from "@/modulos/cenarios
 import { avaliarEtapa as endereco, type Fatos as Endereco } from "@/modulos/cenarios/servidor/conferencias/endereco-interno";
 import { avaliarEtapa as injetada, type Fatos as Injetada } from "@/modulos/cenarios/servidor/conferencias/busca-injetada";
 import { avaliarEtapa as token, type Fatos as Token } from "@/modulos/cenarios/servidor/conferencias/token-aceito";
+import { avaliarEtapa as barulho, type Fatos as Barulho } from "@/modulos/cenarios/servidor/conferencias/cliente-barulhento";
+import { avaliarEtapa as copia, type Fatos as Copia } from "@/modulos/cenarios/servidor/conferencias/copia-vazia";
+import { avaliarEtapa as lentidao, type Fatos as Lentidao } from "@/modulos/cenarios/servidor/conferencias/lentidao-sem-dono";
+import { avaliarEtapa as pacote, type Fatos as Pacote } from "@/modulos/cenarios/servidor/conferencias/pacote-trocado";
 import type { Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta";
 
 /** Cada caso é a etapa e o que muda em relação ao estado certo. */
@@ -55,3 +59,26 @@ describe("a soma das falhas pequenas", () => provar<Portal>(portal,
   { entradas: ["convite", "perfil"], caminhos: [], corrigidas: ["convite", "perfil"], funciona: true },
   [[0, { caminhos: [["perfil"]] }], [1], [2], [2, { corrigidas: ["perfil", "relatorio"] }]],
   [[0, { entradas: ["perfil"] }], [1, { entradas: ["convite"] }], [2, { caminhos: [["perfil"]] }], [2, { corrigidas: ["convite", "erro", "perfil"] }], [2, { funciona: false }]]));
+
+const ruins = { cortada: false, vazia: false, corrompida: false, "sem-pagamentos": false };
+describe("a cópia que não restaura", () => provar<Copia>(copia,
+  { relato: 8, certa: 8, saiu: true, boa: true, nova: true, avisa: true, limpa: true, provas: { boa: true, ...ruins }, mexeu: false },
+  [[0, { boa: false }], [1, { provas: null }], [2]],
+  [[0, { relato: null }], [0, { relato: 9 }], [0, { relato: 7 }], [1, { boa: false }], [1, { boa: false, saiu: false }], [1, { nova: false }], [1, { avisa: false }], [1, { limpa: false }], [2, { provas: null }], [2, { provas: { boa: false, ...ruins } }], [2, { provas: { boa: true, ...ruins, cortada: true } }], [2, { mexeu: true }]]));
+
+describe("um cliente derruba os outros", () => provar<Barulho>(barulho,
+  { relato: ["c08"], pesado: "c08", falante: "c02", escolhas: [true, true, true, true, true], medidas: 200, p95: 600, aceitaNormal: [true, true], aceitaExcesso: [false, false], recusouPesado: 30, recusouOutros: 0, recentes: 200 },
+  [[0, { escolhas: [false] }], [1, { recusouOutros: 40 }], [2]],
+  [[0, { relato: null }], [0, { relato: ["c02"] }], [0, { relato: ["c03"] }], [1, { escolhas: [true, true, false, true, true] }], [1, { escolhas: [false, true, true, true, true] }], [1, { medidas: 2 }], [1, { p95: 9000 }],
+    [2, { aceitaNormal: [true, false] }], [2, { aceitaExcesso: [true, false] }], [2, { aceitaExcesso: ["erro: x"] }], [2, { escolhas: [false, true, true, true, true] }], [2, { recentes: 5 }], [2, { recusouOutros: 3 }], [2, { recusouPesado: 0 }]]));
+
+describe("a dependência adulterada", () => provar<Pacote>(pacote,
+  { relato: ["cores", "2.9.3"], ruim: ["cores", "2.9.3"], faltam: [], soltos: [], semConta: [], contaErrada: [], travouRuim: false, publicou: true, recusouTroca: true, vazou: 0, passam: ["PATH"], publicouDepois: true },
+  [[0, { soltos: ["cores"] }], [1, { passam: ["PATH", "TOKEN"] }], [2]],
+  [[0, { relato: null }], [0, { relato: ["datas", "1.0.3"] }], [0, { relato: ["cores", "2.9.2"] }], [1, { faltam: ["x"] }], [1, { soltos: ["x"] }], [1, { travouRuim: true }], [1, { semConta: ["x"] }], [1, { contaErrada: ["x"] }], [1, { vazou: 1 }], [1, { publicou: false }], [1, { recusouTroca: false }],
+    [2, { passam: null }], [2, { passam: ["CHAVE_NOVA", "PATH"] }], [2, { passam: [] }], [2, { publicouDepois: false }]]));
+
+describe("a lentidão sem dono", () => provar<Lentidao>(lentidao,
+  { relato: ["frete", "sul"], certo: ["frete", "sul"], calcula: true, idas: 1, comRastro: true, eventos: 90, ligados: 1, pedidos: 8, pior: 50 },
+  [[0, { comRastro: false }], [1, { idas: 7, pior: 540 }], [2]],
+  [[0, { relato: null }], [0, { relato: ["frete", "norte"] }], [0, { relato: ["tabela", "sul"] }], [1, { calcula: false }], [1, { comRastro: false }], [1, { eventos: 2 }], [1, { ligados: 0.4 }], [2, { idas: 7 }], [2, { comRastro: false }], [2, { calcula: false }], [2, { pedidos: 1 }], [2, { pior: 500 }]]));

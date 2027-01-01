@@ -1,0 +1,5 @@
+PS1='\h$ '
+relatar() {
+  if [[ ! "$*" =~ ^[0-9]{1,2}$ ]]; then echo "Use: relatar <dia>"; return 1; fi
+  echo "$((10#$1))" > /dados/relatorio; echo "Registrado: $1"
+}

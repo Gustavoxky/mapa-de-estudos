@@ -1,0 +1,27 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+x-maquina: &maquina
+  image: postgres:18-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  mem_limit: 384m
+  shm_size: 64m
+  pids_limit: 100
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 5s
+
+services:
+  banco:
+    <<: *maquina
+    hostname: banco
+    environment: { PGDATA: /dados/pg, PGUSER: postgres, PGDATABASE: loja, PSQL_PAGER: cat }
+    entrypoint: ["bash", "/cenario/banco.sh"]
+    volumes: ["./:/cenario:ro", "banco:/dados"]
+    healthcheck: { test: ["CMD", "test", "-e", "/dados/pronta"], interval: 1s, timeout: 3s, retries: 90 }
+
+networks:
+  interna: { internal: true }
+
+volumes:
+  banco:

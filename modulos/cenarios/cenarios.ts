@@ -5,8 +5,10 @@ import { cenario as buscaInjetada } from "@/modulos/cenarios/ambientes/busca-inj
 import { cenario as buscaSilenciosa } from "@/modulos/cenarios/ambientes/busca-silenciosa/roteiro";
 import { cenario as cacheVencido } from "@/modulos/cenarios/ambientes/cache-vencido/roteiro";
 import { cenario as certificadoVencido } from "@/modulos/cenarios/ambientes/certificado-vencido/roteiro";
+import { cenario as clienteBarulhento } from "@/modulos/cenarios/ambientes/cliente-barulhento/roteiro";
 import { cenario as cobrancaDupla } from "@/modulos/cenarios/ambientes/cobranca-dupla/roteiro";
 import { cenario as consultaLenta } from "@/modulos/cenarios/ambientes/consulta-lenta/roteiro";
+import { cenario as copiaVazia } from "@/modulos/cenarios/ambientes/copia-vazia/roteiro";
 import { cenario as credencialVazada } from "@/modulos/cenarios/ambientes/credencial-vazada/roteiro";
 import { cenario as custoDisparou } from "@/modulos/cenarios/ambientes/custo-disparou/roteiro";
 import { cenario as discoCheio } from "@/modulos/cenarios/ambientes/disco-cheio/roteiro";
@@ -16,7 +18,9 @@ import { cenario as enderecoAntigo } from "@/modulos/cenarios/ambientes/endereco
 import { cenario as enderecoInterno } from "@/modulos/cenarios/ambientes/endereco-interno/roteiro";
 import { cenario as falhasPequenas } from "@/modulos/cenarios/ambientes/falhas-pequenas/roteiro";
 import { cenario as filaTravada } from "@/modulos/cenarios/ambientes/fila-travada/roteiro";
+import { cenario as lentidaoSemDono } from "@/modulos/cenarios/ambientes/lentidao-sem-dono/roteiro";
 import { cenario as migracaoTravada } from "@/modulos/cenarios/ambientes/migracao-travada/roteiro";
+import { cenario as pacoteTrocado } from "@/modulos/cenarios/ambientes/pacote-trocado/roteiro";
 import { cenario as pedidoAlheio } from "@/modulos/cenarios/ambientes/pedido-alheio/roteiro";
 import { cenario as primarioCaiu } from "@/modulos/cenarios/ambientes/primario-caiu/roteiro";
 import { cenario as processoSome } from "@/modulos/cenarios/ambientes/processo-some/roteiro";
@@ -37,10 +41,12 @@ export type Cenario = {
   etapas: Etapa[];
 };
 
-export const cenarios: Cenario[] = [
-  primarioCaiu, migracaoTravada, duasVersoes, discoCheio, apagaramOsPedidos, consultaLenta, semConexoes, vendeuDemais,
-  cobrancaDupla, filaTravada, doisLideres, tempestade, cacheVencido, processoSome, certificadoVencido, enderecoAntigo,
-  pedidoAlheio, credencialVazada,
-  buscaSilenciosa, agenteObediente, assistentePiorou, custoDisparou,
-  buscaInjetada, enderecoInterno, tokenAceito, falhasPequenas,
+export const grupos: { nome: string; cenarios: Cenario[] }[] = [
+  { nome: "Banco de dados", cenarios: [primarioCaiu, migracaoTravada, duasVersoes, discoCheio, apagaramOsPedidos, copiaVazia, consultaLenta, semConexoes] },
+  { nome: "Concorrência e filas", cenarios: [vendeuDemais, cobrancaDupla, filaTravada, doisLideres] },
+  { nome: "Carga e operação", cenarios: [tempestade, cacheVencido, clienteBarulhento, lentidaoSemDono, processoSome, certificadoVencido, enderecoAntigo] },
+  { nome: "Sistemas com IA", cenarios: [buscaSilenciosa, agenteObediente, assistentePiorou, custoDisparou] },
+  { nome: "Segurança", cenarios: [pedidoAlheio, credencialVazada, buscaInjetada, enderecoInterno, tokenAceito, falhasPequenas, pacoteTrocado] },
 ];
+
+export const cenarios = grupos.flatMap((g) => g.cenarios);

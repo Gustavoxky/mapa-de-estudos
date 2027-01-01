@@ -1,5 +1,5 @@
 """O que os cenários em Python têm em comum. Cada um monta esta pasta em /comum, só para leitura."""
-import asyncio, json, os, shutil, sys, time
+import asyncio, json, os, shutil, sys, threading, time
 
 
 class Codigo:
@@ -53,16 +53,28 @@ def mudou_em(arquivo):
 
 def linhas(arquivo, ultimas=None):
     try:
-        with open(arquivo) as f:
+        with open(arquivo, errors="replace") as f:
             tudo = [l for l in f if l.endswith("\n")]
         return [json.loads(l) for l in (tudo[-ultimas:] if ultimas else tudo)]
     except FileNotFoundError:
         return []
 
 
+trava = threading.Lock()
+
+
 def anotar(arquivo, **dados):
-    with open(arquivo, "a") as f:
-        f.write(json.dumps({"hora": round(time.time(), 2), **dados}, ensure_ascii=False) + "\n")
+    """Acrescenta uma linha. Depois de 8 MB, fica só a metade mais nova, para um cenário esquecido no ar não encher o disco."""
+    with trava:
+        with open(arquivo, "a") as f:
+            f.write(json.dumps({"hora": round(time.time(), 2), **dados}, ensure_ascii=False) + "\n")
+            cheio = f.tell() > 8 * 2**20
+        if cheio:
+            with open(arquivo, errors="replace") as f:
+                f.seek(4 * 2**20)
+                f.readline()
+                resto = f.read()
+            gravar(arquivo, resto)
 
 
 def ler(arquivo, padrao=None):
