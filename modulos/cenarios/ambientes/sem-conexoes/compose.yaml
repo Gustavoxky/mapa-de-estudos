@@ -1,0 +1,49 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+x-maquina: &maquina
+  image: postgres:18-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  mem_limit: 384m
+  shm_size: 64m
+  pids_limit: 100
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 5s
+
+services:
+  banco:
+    <<: *maquina
+    hostname: banco
+    stop_signal: SIGINT # o desligamento rápido; com SIGTERM, o PostgreSQL esperaria todas as sessões saírem
+    environment: { PGDATA: /dados/pg, PGUSER: postgres, PGDATABASE: loja, PSQL_PAGER: cat }
+    entrypoint: ["bash", "/cenario/banco.sh"]
+    volumes: ["./:/cenario:ro", "banco:/dados"]
+    healthcheck: { test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1"], interval: 2s, timeout: 3s, retries: 40 }
+  loja:
+    <<: *maquina
+    hostname: loja
+    mem_limit: 128m
+    user: postgres
+    environment: { PGHOST: banco, PGUSER: loja, PGDATABASE: loja, PGAPPNAME: loja, PGCONNECT_TIMEOUT: "2", PSQL_PAGER: cat }
+    entrypoint: ["bash", "/cenario/loja.sh"]
+    volumes: ["./:/cenario:ro"]
+    tmpfs: ["/loja:uid=999,gid=999,size=16m"]
+    depends_on: { banco: { condition: service_healthy } }
+  relatorio:
+    <<: *maquina
+    image: python:3.14-slim-bookworm
+    hostname: relatorio
+    mem_limit: 128m
+    cap_drop: [ALL]
+    environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1" }
+    entrypoint: ["python3", "/cenario/relatorio.py"]
+    volumes: ["./:/cenario:ro"]
+    tmpfs: ["/estado:size=16m"]
+    depends_on: { banco: { condition: service_healthy } }
+
+networks:
+  interna: { internal: true }
+
+volumes:
+  banco:

@@ -1,0 +1,37 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+# As autoridades e as chaves são criadas na hora e só valem dentro deste cenário.
+x-maquina: &maquina
+  image: python:3.14-slim-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  mem_limit: 128m
+  pids_limit: 50
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 2s
+  environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1" }
+
+services:
+  pagamento:
+    <<: *maquina
+    hostname: pagamento
+    entrypoint: ["bash", "/cenario/pagamento.sh"]
+    volumes: ["./:/cenario:ro", "certs:/certs", "autoridade:/autoridade", "raizes:/raizes"]
+    healthcheck: { test: ["CMD", "test", "-e", "/raizes/pronta"], interval: 1s, timeout: 3s, retries: 40 }
+  loja:
+    <<: *maquina
+    hostname: loja
+    entrypoint: ["python3", "/cenario/loja.py"]
+    volumes: ["./:/cenario:ro", "raizes:/raizes:ro", "loja:/loja"]
+    depends_on: { pagamento: { condition: service_healthy } }
+
+networks:
+  interna: { internal: true }
+
+volumes:
+  certs:
+  autoridade:
+  raizes:
+  loja:

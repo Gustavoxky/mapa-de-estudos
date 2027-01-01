@@ -1,0 +1,5 @@
+PS1='\h$ '
+ajustar() { python3 /cenario/ajustes.py "$@"; }
+extrato() { python3 /cenario/financeiro.py extrato; }
+estornar() { python3 /cenario/financeiro.py estornar "$@"; }
+cobrar() { python3 /cenario/financeiro.py cobrar "$@"; }

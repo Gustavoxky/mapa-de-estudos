@@ -1,0 +1,27 @@
+# Extensões dos certificados e o mínimo que "openssl ca" exige para emitir um com datas no passado.
+[raiz]
+basicConstraints = critical, CA:true
+keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+[intermediaria]
+basicConstraints = critical, CA:true, pathlen:0
+keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid
+[servidor]
+basicConstraints = critical, CA:false
+keyUsage = critical, digitalSignature
+extendedKeyUsage = serverAuth
+subjectAltName = DNS:pagamento
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid
+[ca]
+default_ca = passado
+[passado]
+database = /tmp/emitidos
+new_certs_dir = /tmp
+rand_serial = yes
+default_md = sha256
+policy = nome
+[nome]
+commonName = supplied

@@ -1,3 +1,10 @@
+import { conferir as certificadoVencido } from "@/modulos/cenarios/servidor/conferencias/certificado-vencido";
+import { conferir as semConexoes } from "@/modulos/cenarios/servidor/conferencias/sem-conexoes";
+import { conferir as vendeuDemais } from "@/modulos/cenarios/servidor/conferencias/vendeu-demais";
+import { conferir as apagaramOsPedidos } from "@/modulos/cenarios/servidor/conferencias/apagaram-os-pedidos";
+import { conferir as cobrancaDupla } from "@/modulos/cenarios/servidor/conferencias/cobranca-dupla";
+import { conferir as consultaLenta } from "@/modulos/cenarios/servidor/conferencias/consulta-lenta";
+import { conferir as credencialVazada } from "@/modulos/cenarios/servidor/conferencias/credencial-vazada";
 import { conferir as discoCheio } from "@/modulos/cenarios/servidor/conferencias/disco-cheio";
 import { conferir as migracaoTravada } from "@/modulos/cenarios/servidor/conferencias/migracao-travada";
 import { conferir as primarioCaiu } from "@/modulos/cenarios/servidor/conferencias/primario-caiu";
@@ -10,5 +17,12 @@ export const conferencias: Record<string, (cenario: string, etapa: number, estad
   "primario-caiu": primarioCaiu,
   "migracao-travada": migracaoTravada,
   "disco-cheio": discoCheio,
-  tempestade: tempestade,
+  tempestade,
+  "apagaram-os-pedidos": apagaramOsPedidos,
+  "cobranca-dupla": cobrancaDupla,
+  "consulta-lenta": consultaLenta,
+  "credencial-vazada": credencialVazada,
+  "certificado-vencido": certificadoVencido,
+  "sem-conexoes": semConexoes,
+  "vendeu-demais": vendeuDemais,
 };

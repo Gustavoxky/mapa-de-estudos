@@ -1,0 +1,48 @@
+# Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
+# O "invasor" é um script que só fala com o banco deste cenário. Ler estes arquivos antes de investigar estraga a surpresa.
+x-maquina: &maquina
+  image: postgres:18-bookworm
+  init: true
+  restart: "no"
+  networks: [interna]
+  cpus: 1
+  mem_limit: 128m
+  pids_limit: 100
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 3s
+
+x-invasor: &invasor
+  <<: *maquina
+  entrypoint: ["bash", "/cenario/invasor.sh"]
+  environment: { PGHOST: banco, PGDATABASE: loja, PGAPPNAME: loja, PGCONNECT_TIMEOUT: "2" }
+  volumes: ["./:/cenario:ro", "rota:/rota"]
+  depends_on: { loja: { condition: service_started } }
+
+services:
+  banco:
+    <<: *maquina
+    hostname: banco
+    mem_limit: 384m
+    shm_size: 64m
+    environment: { PGDATA: /dados/pg, PGUSER: postgres, PGDATABASE: loja, PSQL_PAGER: cat }
+    entrypoint: ["bash", "/cenario/banco.sh"]
+    volumes: ["./:/cenario:ro", "banco:/dados"]
+    healthcheck: { test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1"], interval: 2s, timeout: 3s, retries: 40 }
+  loja:
+    <<: *maquina
+    hostname: loja
+    user: postgres
+    environment: { PGHOST: banco, PGUSER: loja, PGDATABASE: loja, PGAPPNAME: loja, PGCONNECT_TIMEOUT: "2", PSQL_PAGER: cat }
+    entrypoint: ["bash", "/cenario/loja.sh"]
+    volumes: ["./:/cenario:ro"]
+    tmpfs: ["/loja:uid=999,gid=999,mode=700,size=16m"]
+    depends_on: { banco: { condition: service_healthy } }
+  externo1: { <<: *invasor, command: ["1"] }
+  externo2: { <<: *invasor, command: ["2"] }
+
+networks:
+  interna: { internal: true }
+
+volumes:
+  banco:
+  rota:

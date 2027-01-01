@@ -1,4 +1,11 @@
+import { avaliarEtapa as certificado, type Confianca, type Exame } from "@/modulos/cenarios/servidor/conferencias/certificado-vencido";
+import { avaliarEtapa as conexoes, type Fatos as Conexoes } from "@/modulos/cenarios/servidor/conferencias/sem-conexoes";
+import { avaliarEtapa as vendas, type Promocao } from "@/modulos/cenarios/servidor/conferencias/vendeu-demais";
+import { avaliarEtapa as apagaram, type Fatos as Apagaram } from "@/modulos/cenarios/servidor/conferencias/apagaram-os-pedidos";
+import { avaliarEtapa as cobranca, type Contas } from "@/modulos/cenarios/servidor/conferencias/cobranca-dupla";
+import { avaliarEtapa as consulta, type Fatos as Consulta } from "@/modulos/cenarios/servidor/conferencias/consulta-lenta";
 import { describe, expect, it } from "vitest";
+import { avaliarEtapa as credencial, type Fatos as Credencial } from "@/modulos/cenarios/servidor/conferencias/credencial-vazada";
 import { avaliarEtapa as disco, type Fatos as Disco } from "@/modulos/cenarios/servidor/conferencias/disco-cheio";
 import { avaliarEtapa as migracao, type Fatos as Migracao } from "@/modulos/cenarios/servidor/conferencias/migracao-travada";
 import { lerLoja } from "@/modulos/cenarios/servidor/conferencias/resposta";
@@ -39,5 +46,107 @@ describe("a tempestade de tentativas", () => {
     for (const e of [0, 1, 2]) for (const desde of [null, -3]) expect(passou(e, { desde, certos: e ? 100 : 0 })).toBe(false);
     expect([passou(0), passou(0, { certos: 0, desde: 2 }), passou(1, { certos: 94 }), passou(1, { certos: null }), passou(2, { tentativas: 0 }), passou(2, { mexeu: true }),
       passou(2, { desde: 10 }), passou(2, { certos: 60 })]).not.toContain(true);
+  });
+});
+
+describe("a credencial vazou", () => {
+  const limpo: Credencial = { loja: "atende", invasor: [null, null], vazada: false, intrusos: [], recria: false, excesso: [], leituras: 9 };
+  const passou = (etapa: number, f: Partial<Credencial> = {}) => credencial(etapa, { ...limpo, ...f }).passou;
+  it("passa em cada etapa no estado certo", () => {
+    expect([passou(0, { vazada: true, invasor: [null, "loja"] }), passou(1, { invasor: [null, "manutencao"], intrusos: ["manutencao"], recria: true }), passou(2, { excesso: ["é superusuário"] }), passou(3)]).toEqual([true, true, true, true]);
+  });
+  it("e não passa com a loja parada nem com uma porta aberta", () => {
+    for (const e of [0, 1, 2, 3]) expect(passou(e, { loja: "parada" })).toBe(false);
+    expect([passou(0, { invasor: ["loja", null] }), passou(1, { vazada: true }), passou(1, { invasor: ["loja", null] }), passou(2, { intrusos: ["manutencao"] }), passou(2, { recria: true }),
+      passou(2, { invasor: [null, "manutencao"] }), passou(2, { vazada: true }), passou(3, { excesso: ["altera clientes"] }), passou(3, { intrusos: ["x"] })]).not.toContain(true);
+  });
+});
+
+describe("apagaram os pedidos", () => {
+  const certo: Apagaram = { loja: "atende", faltam: 0, faltamLa: 0, errados: 0, apagaPagos: false, apagaCancelados: true };
+  const passou = (etapa: number, f: Partial<Apagaram> = {}) => apagaram(etapa, { ...certo, ...f }).passou;
+  it("passa em cada etapa no estado certo", () => {
+    expect([passou(0, { faltam: 18000, faltamLa: null }), passou(1, { faltam: 18000 }), passou(2), passou(3)]).toEqual([true, true, true, true]);
+  });
+  it("e não passa com pedidos faltando, valores trocados, loja parada ou proteção incompleta", () => {
+    expect([passou(0), passou(1, { faltamLa: null }), passou(1, { faltamLa: 3 }), passou(2, { faltam: 1 }), passou(2, { errados: 1 }), passou(2, { loja: "parada" }),
+      passou(3, { apagaPagos: true }), passou(3, { apagaCancelados: false }), passou(3, { loja: "parada" }), passou(3, { faltam: 1 })]).not.toContain(true);
+  });
+});
+
+describe("cobrou duas vezes", () => {
+  // pedidos 1 e 2 são de antes do ajuste (hora 100); 3 e 4, de depois
+  const base: Contas = { pedidos: [[1, 10], [2, 11], [3, 110], [4, 111]], cobrancas: [[1, 1], [2, 2], [3, 1], [4, 3], [5, 4]], estornos: [], queda: 120, ajuste: 100, ligado: true, agora: 200 };
+  const passou = (etapa: number, f: Partial<Contas> = {}) => cobranca(etapa, { ...base, ...f }).passou;
+  it("passa em cada etapa no estado certo", () => {
+    expect([passou(0), passou(1), passou(2, { estornos: [3] })]).toEqual([true, true, true]);
+  });
+  it("não aceita o ajuste sem uma queda depois dele, nem troca cobrança dupla por pedido sem cobrança", () => {
+    expect([passou(1, { ajuste: null }), passou(1, { queda: 105 }), passou(1, { ligado: false }), passou(1, { agora: 130 }), passou(1, { cobrancas: [...base.cobrancas, [6, 4]] }), passou(1, { cobrancas: base.cobrancas.slice(0, 4) })]).not.toContain(true);
+  });
+  it("não aceita estorno de menos, de mais, nem contas que nunca estiveram erradas", () => {
+    expect([passou(2), passou(2, { estornos: [1, 3] }), passou(2, { cobrancas: [[1, 1], [2, 2], [3, 3], [4, 4]] }), passou(0, { cobrancas: [[1, 1]] })]).not.toContain(true);
+  });
+  it("não cobra pressa: um pedido recém-criado ainda pode estar na fila", () => {
+    expect(passou(2, { estornos: [3], pedidos: [...base.pedidos, [5, 195]] })).toBe(true);
+  });
+});
+
+describe("a consulta que ficou lenta", () => {
+  const certo: Consulta = { lista: 1, painel: 5, importados: 6000, indiceValido: true, limites: { pedidos: 5000, envios: 5000 } };
+  const passou = (etapa: number, f: Partial<Consulta> = {}) => consulta(etapa, { ...certo, ...f }).passou;
+  it("passa em cada etapa no estado certo", () => {
+    expect([passou(0, { importados: 0 }), passou(1, { limites: { pedidos: 200_050 } }), passou(2)]).toEqual([true, true, true]);
+  });
+  it("e não passa com tela lenta ou sem medida, sem a importação ou com o autovacuum distante", () => {
+    expect([passou(0, { lista: 50 }), passou(0, { lista: null }), passou(1, { importados: 0 }), passou(1, { painel: 1100 }), passou(1, { painel: null }),
+      passou(2, { limites: { pedidos: 5000, envios: 50_050 } }), passou(2, { limites: { pedidos: null } }), passou(2, { painel: 1100 })]).not.toContain(true);
+  });
+});
+
+describe("o certificado venceu", () => {
+  const semCadeia = "unable to get local issuer certificate";
+  const exame: Exame = { antiga: semCadeia, nova: "", emDia: true, gancho: 50, renovacao: 100, trocas: [[10, "antiga"], [100, "nova"]] };
+  const confianca: Confianca = { confia: ["nova"], outros: 0, ultimo: [200, "ok"], erros: [20, 30], agora: 201 };
+  const passou = (etapa: number, e: Partial<Exame> = {}, c: Partial<Confianca> = {}) => certificado(etapa, { ...exame, ...e }, { ...confianca, ...c }).passou;
+  it("passa em cada etapa no estado certo", () => {
+    expect([passou(0, { antiga: "", nova: semCadeia }, { confia: ["antiga"] }), passou(1, { antiga: "", nova: semCadeia }), passou(2)]).toEqual([true, true, true]);
+  });
+  it("não aceita o certificado vencido, a cadeia incompleta nem a loja que passou a confiar em qualquer coisa", () => {
+    expect([passou(0, { antiga: "certificate has expired", nova: semCadeia }), passou(0, { nova: semCadeia }), passou(0, {}, { ultimo: [200, "erro"] }), passou(0, {}, { agora: 300 }), passou(2, {}, { outros: 1 })]).not.toContain(true);
+  });
+  it("só aceita a rotina provada depois do script, e a raiz trocada sem falhas por perto", () => {
+    expect([passou(1, { gancho: null }), passou(1, { gancho: 101 }), passou(1, { emDia: false }), passou(2, { nova: semCadeia, antiga: "" }), passou(2, {}, { confia: ["antiga", "nova"] }), passou(2, {}, { erros: [99] }), passou(2, {}, { erros: [150] })]).not.toContain(true);
+  });
+  it("conta só a última troca, para a pessoa poder repetir", () => {
+    expect(passou(2, { trocas: [[10, "antiga"], [40, "nova"], [60, "antiga"], [100, "nova"], [120, "nova"]] }, { erros: [41, 42] })).toBe(true);
+  });
+});
+
+describe("vendeu o que não tinha", () => {
+  const p = (f: Partial<Promocao>): Promocao => ({ id: 1, tipo: "unidade", oferta: 100, fim: true, deadlocks: 0, erros: 0, teclados: 100, mouses: 0, ...f });
+  const kit = (f: Partial<Promocao> = {}) => p({ tipo: "kit", mouses: 100, ...f });
+  it("passa em cada etapa no estado certo, olhando a última promoção do tipo", () => {
+    const ruim = p({ teclados: 320 });
+    expect([vendas(0, [ruim, p({})]).passou, vendas(1, [ruim, p({}), kit({ deadlocks: 9 })]).passou, vendas(2, [kit({ deadlocks: 9 }), kit(), ruim]).passou]).toEqual([true, true, true]);
+  });
+  it("e não passa vendendo a mais, a menos, pela metade ou com deadlock", () => {
+    expect([vendas(0, []), vendas(0, [p({})]), vendas(1, [p({}), p({ teclados: 101 })]), vendas(1, [p({ teclados: 60, erros: 40 })]), vendas(1, [p({ fim: false })]),
+      vendas(2, [p({})]), vendas(2, [kit({ deadlocks: 1 })]), vendas(2, [kit({ mouses: 99 })]), vendas(2, [kit({ teclados: 90, mouses: 90 })])].map((r) => r.passou)).not.toContain(true);
+  });
+});
+
+describe("acabaram as conexões", () => {
+  const certo: Conexoes = { loja: "atende", faltou: true, relatorio: 5, painel: 17, limite: 5, prazo: 10, ultimoRelatorio: 3, painelEstreou: true, reservadas: 5, lojaUsaReserva: true, limitePainel: -1 };
+  const passou = (etapa: number, f: Partial<Conexoes> = {}) => conexoes(etapa, { ...certo, ...f }).passou;
+  it("passa em cada etapa no estado certo", () => {
+    expect([passou(0, { limite: -1, prazo: 0 }), passou(1, { reservadas: 0 }), passou(2)]).toEqual([true, true, true]);
+  });
+  it("e não passa com a loja parada", () => {
+    for (const e of [0, 1, 2]) expect(passou(e, { loja: "parada" })).toBe(false);
+  });
+  it("nem antes do problema, nem com contenção pela metade", () => {
+    expect([passou(0, { faltou: false }), passou(1, { limite: -1 }), passou(1, { limite: 0 }), passou(1, { limite: 25 }), passou(1, { prazo: 0 }), passou(1, { prazo: 90 }), passou(1, { relatorio: 27 }), passou(1, { ultimoRelatorio: 60 }),
+      passou(2, { painelEstreou: false }), passou(2, { limitePainel: 3 }), passou(2, { reservadas: 0 }), passou(2, { lojaUsaReserva: false }), passou(2, { painel: 0 })]).not.toContain(true);
   });
 });
