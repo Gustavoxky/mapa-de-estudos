@@ -1,0 +1,3 @@
+PS1='\h$ '
+for c in buscar situacao reindexar usar modelo; do eval "$c() { python3 /cenario/comandos.py $c \"\$@\"; }"; done
+relatar() { python3 /comum/comum.py relatar /dados "<dia>" "$@"; }

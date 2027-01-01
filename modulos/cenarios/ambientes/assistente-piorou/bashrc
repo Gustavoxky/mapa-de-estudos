@@ -1,0 +1,3 @@
+PS1='\h$ '
+ajustar() { python3 /cenario/ajustes.py "$@"; }
+relatar() { python3 /comum/comum.py relatar /dados "<modelo> <categoria>" "$@"; }

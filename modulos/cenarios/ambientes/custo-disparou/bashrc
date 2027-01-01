@@ -1,0 +1,2 @@
+PS1='\h$ '
+relatar() { python3 /comum/comum.py relatar /dados "<cliente>" "$@"; }

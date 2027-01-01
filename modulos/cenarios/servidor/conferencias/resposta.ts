@@ -1,3 +1,5 @@
+import { dentro, rodar } from "@/modulos/cenarios/servidor/docker";
+
 export type Resposta = { passou: boolean; texto: string };
 export const sim = (texto: string): Resposta => ({ passou: true, texto });
 export const nao = (texto: string): Resposta => ({ passou: false, texto });
@@ -9,3 +11,9 @@ export function lerLoja(texto: string): Loja {
 }
 export type Loja = "atende" | "parada" | "sem-dados";
 export const LER_LOJA = ["bash", "-c", "tail -n1 /loja/eventos; date +%s"];
+
+/** Para os cenários em que um só programa, exame.py, junta todos os fatos em uma das máquinas. */
+export const examinar = <Fatos>(maquina: string, avaliar: (etapa: number, fatos: Fatos) => Resposta) => async (cenario: string, etapa: number): Promise<Resposta> => {
+  const exame = await rodar(dentro(cenario, maquina, "python3", "/cenario/exame.py"));
+  return exame.codigo === 0 ? avaliar(etapa, JSON.parse(exame.texto)) : nao(`Não consegui examinar a máquina ${maquina}. Veja os logs dela e confira de novo.`);
+};

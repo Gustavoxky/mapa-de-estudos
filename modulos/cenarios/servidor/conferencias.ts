@@ -1,9 +1,13 @@
+import { conferir as agenteObediente } from "@/modulos/cenarios/servidor/conferencias/agente-obediente";
 import { conferir as apagaramOsPedidos } from "@/modulos/cenarios/servidor/conferencias/apagaram-os-pedidos";
+import { conferir as assistentePiorou } from "@/modulos/cenarios/servidor/conferencias/assistente-piorou";
+import { conferir as buscaSilenciosa } from "@/modulos/cenarios/servidor/conferencias/busca-silenciosa";
 import { conferir as cacheVencido } from "@/modulos/cenarios/servidor/conferencias/cache-vencido";
 import { conferir as certificadoVencido } from "@/modulos/cenarios/servidor/conferencias/certificado-vencido";
 import { conferir as cobrancaDupla } from "@/modulos/cenarios/servidor/conferencias/cobranca-dupla";
 import { conferir as consultaLenta } from "@/modulos/cenarios/servidor/conferencias/consulta-lenta";
 import { conferir as credencialVazada } from "@/modulos/cenarios/servidor/conferencias/credencial-vazada";
+import { conferir as custoDisparou } from "@/modulos/cenarios/servidor/conferencias/custo-disparou";
 import { conferir as discoCheio } from "@/modulos/cenarios/servidor/conferencias/disco-cheio";
 import { conferir as doisLideres } from "@/modulos/cenarios/servidor/conferencias/dois-lideres";
 import { conferir as duasVersoes } from "@/modulos/cenarios/servidor/conferencias/duas-versoes";
@@ -39,4 +43,8 @@ export const conferencias: Record<string, (cenario: string, etapa: number, estad
   "duas-versoes": duasVersoes,
   "endereco-antigo": enderecoAntigo,
   "pedido-alheio": pedidoAlheio,
+  "busca-silenciosa": buscaSilenciosa,
+  "agente-obediente": agenteObediente,
+  "assistente-piorou": assistentePiorou,
+  "custo-disparou": custoDisparou,
 };

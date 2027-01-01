@@ -1,0 +1,3 @@
+PS1='\h$ '
+for c in chamado acoes emails pendentes aprovar; do eval "$c() { python3 /cenario/comandos.py $c \"\$@\"; }"; done
+relatar() { python3 /comum/comum.py relatar /dados "<chamado>" "$@"; }

@@ -1,9 +1,13 @@
+import { cenario as agenteObediente } from "@/modulos/cenarios/ambientes/agente-obediente/roteiro";
 import { cenario as apagaramOsPedidos } from "@/modulos/cenarios/ambientes/apagaram-os-pedidos/roteiro";
+import { cenario as assistentePiorou } from "@/modulos/cenarios/ambientes/assistente-piorou/roteiro";
+import { cenario as buscaSilenciosa } from "@/modulos/cenarios/ambientes/busca-silenciosa/roteiro";
 import { cenario as cacheVencido } from "@/modulos/cenarios/ambientes/cache-vencido/roteiro";
 import { cenario as certificadoVencido } from "@/modulos/cenarios/ambientes/certificado-vencido/roteiro";
 import { cenario as cobrancaDupla } from "@/modulos/cenarios/ambientes/cobranca-dupla/roteiro";
 import { cenario as consultaLenta } from "@/modulos/cenarios/ambientes/consulta-lenta/roteiro";
 import { cenario as credencialVazada } from "@/modulos/cenarios/ambientes/credencial-vazada/roteiro";
+import { cenario as custoDisparou } from "@/modulos/cenarios/ambientes/custo-disparou/roteiro";
 import { cenario as discoCheio } from "@/modulos/cenarios/ambientes/disco-cheio/roteiro";
 import { cenario as doisLideres } from "@/modulos/cenarios/ambientes/dois-lideres/roteiro";
 import { cenario as duasVersoes } from "@/modulos/cenarios/ambientes/duas-versoes/roteiro";
@@ -33,4 +37,5 @@ export const cenarios: Cenario[] = [
   primarioCaiu, migracaoTravada, duasVersoes, discoCheio, apagaramOsPedidos, consultaLenta, semConexoes, vendeuDemais,
   cobrancaDupla, filaTravada, doisLideres, tempestade, cacheVencido, processoSome, certificadoVencido, enderecoAntigo,
   pedidoAlheio, credencialVazada,
+  buscaSilenciosa, agenteObediente, assistentePiorou, custoDisparou,
 ];
