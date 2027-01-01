@@ -503,3 +503,24 @@ test("o relatório do plantão vem antes da causa, sobrevive à recarga e fica g
   await expect(page.getByText("Preços antigos em uma partição")).toBeVisible();
   await expect(page.getByText(/^O formato é validado na entrada/)).toBeVisible();
 });
+
+test("um cenário vencido aparece na revisão e abre no modo sem ajuda", async ({ page }) => {
+  await page.route("**/api/local/**", async (rota) => {
+    const parte = new URL(rota.request().url()).pathname.match(/local\/([^/]+)/)![1];
+    if (parte === "diagnostico") return rota.fulfill({ json: { pronto: true, nomeSistema: "macOS", arquitetura: "arm64", processadores: 8, memoria: 1e10, disco: null, ferramentas: [], avisos: [] } });
+    return rota.fulfill({ json: { existe: false, vez: "", ocupado: false, servicos: {} } });
+  });
+  await page.goto("/revisao");
+  await page.evaluate(() => localStorage.setItem("mapa-estudos-v1", JSON.stringify({ done: {}, cards: {}, cen: { tempestade: { v: true, n: 3, t: 1 }, "disco-cheio": { v: true, n: 4, t: Date.now() } } })));
+  await page.reload();
+  await expect(page.getByRole("heading", { level: 1, name: "Nenhum cartão agora" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /O disco encheu/ })).toHaveCount(0);
+  await page.getByRole("link", { name: /A tempestade de tentativas.*sem ajuda/ }).click();
+  await expect(page.getByText(/^Hora de refazer este cenário/)).toBeVisible();
+  if (RAIZ) return; // o site público não sobe máquinas
+  const modo = page.getByRole("checkbox", { name: /^Sem ajuda/ });
+  await expect(modo).toBeChecked();
+  await expect(page.getByText("Comandos", { exact: true })).toHaveCount(0);
+  await modo.uncheck();
+  await expect(page.getByText("Comandos", { exact: true }).first()).toBeVisible();
+});

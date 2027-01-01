@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { paraRevisar } from "@/modulos/progresso/progresso";
+import { cenariosVencidos, paraRevisar } from "@/modulos/progresso/progresso";
 import { useProgresso } from "@/modulos/progresso/usar-progresso";
 
 /** Os que têm `extra` ficam em "Mais" nas telas estreitas. */
@@ -36,7 +36,7 @@ export function Menu({ cartoes = {} }: { cartoes?: Record<string, number[]> }) {
     const aula = { id: `${trilha}-${i + 1}` };
     return Array.from({ length: n }, (_, j) => ({ id: `${aula.id}-${j + 1}`, aula }));
   })), [cartoes]);
-  const vencidos = progresso ? paraRevisar(todos, progresso, Date.now()).length : 0;
+  const vencidos = progresso ? paraRevisar(todos, progresso, Date.now()).length + cenariosVencidos(progresso, Date.now()).length : 0;
   const noMais = GRUPOS.some((g) => g.paginas.some((p) => p.extra && p.href === atual));
   return (
     <nav aria-label="Principal" data-aberto={aberto || undefined}>

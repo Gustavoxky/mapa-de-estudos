@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { intervalo, paraRevisar, responder, type CartaoDeAula } from "@/modulos/progresso/progresso";
+import { cenariosVencidos, intervalo, paraRevisar, responder, type CartaoDeAula } from "@/modulos/progresso/progresso";
 import { mudarProgresso, useProgresso } from "@/modulos/progresso/usar-progresso";
 
 const conta = (n: number) => `${n} ${n === 1 ? "cartão" : "cartões"}`;
@@ -44,7 +44,7 @@ export function Revisao({ cartoes }: { cartoes: CartaoDeAula[] }) {
   if (!cartao) {
     return (
       <>
-        <h1>Nada para revisar agora</h1>
+        <h1>{cenariosVencidos(progresso, agora).length ? "Nenhum cartão agora" : "Nada para revisar agora"}</h1>
         <p className="sub">
           {respondidos > 0 && `Você respondeu ${conta(respondidos)} nesta sessão. `}
           Conclua uma aula para liberar os cartões dela{todos ? "." : ", ou comece já com todos os cartões."}

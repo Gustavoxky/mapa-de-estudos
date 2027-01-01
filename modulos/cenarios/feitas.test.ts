@@ -10,15 +10,18 @@ it("o resultado sem ajuda só é guardado na última etapa, e conferir de novo n
   f = passarEtapa("c", f, 0, 2, 31_000);
   expect(progresso()).toEqual({ v: false, n: 1, t: 31_000 });
   f = passarEtapa("c", f, 1, 2, 61_000);
-  expect(progresso()).toMatchObject({ v: true, n: 2, s: { ajudas: 1, seg: 60 } });
+  expect(progresso()).toMatchObject({ v: true, n: 2, s: { ajudas: 1, seg: 60 }, rev: { b: 0, t: 61_000 } });
   expect(passarEtapa("c", f, 1, 2, 999_000)).toEqual(f);
   expect(progresso().s).toEqual({ ajudas: 1, seg: 60 });
+  // conferir de novo muito depois não é refazer
+  passarEtapa("c", f, 1, 2, 61_000 + 30 * 86_400_000);
+  expect(progresso().rev.t).toBe(61_000);
 });
 
 it("fora do modo, conclui sem resultado", () => {
   localStorage.clear();
   passarEtapa("c", { vez: "a", etapas: [0] }, 1, 2, 5);
-  expect(progresso()).toEqual({ v: true, n: 2, t: 5 });
+  expect(progresso()).toEqual({ v: true, n: 2, t: 5, rev: { b: 0, due: 5 + 7 * 86_400_000, t: 5 } });
 });
 
 it("lê o formato antigo e descarta um modo estragado", () => {

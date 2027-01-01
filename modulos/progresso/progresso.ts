@@ -4,17 +4,19 @@ import type { Cartao, Cor } from "@/modulos/aulas/conteudo";
 export type SemAjuda = { ajudas: number; seg: number };
 /** O que a pessoa escreveu depois de um plantão, quais pontos da referência faltaram e de quantos. */
 export type Relatorio = { causa: string; impacto: string; evitar: string; faltou: string[]; de: number; t: number };
+/** b = nível, due = vencimento, t = quando mudou. */
+export type Volta = { b: number; due: number; t: number };
 /** v = já foi resolvido, seg = o menor tempo entre os resolvidos, t = a última vez, r = o último relatório. */
 export type Plantao = { v: boolean; seg: number; t: number; r?: Relatorio };
 /** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento.
  *  `ex` guarda os exercícios: o código escrito e se ele já passou nos testes alguma vez.
  *  `pla` guarda os incidentes do plantão.
- *  `cen` guarda os cenários: quantas etapas já passaram em uma mesma subida e se alguma vez passaram todas. */
+ *  `cen` guarda os cenários: quantas etapas já passaram em uma mesma subida, se alguma vez passaram todas e, em `rev`, quando refazer. */
 export type Progresso = {
   done: Record<string, { v: boolean; t: number }>;
   cards: Record<string, { b: number; due: number; t: number }>;
   ex?: Record<string, { v: boolean; codigo: string; t: number }>;
-  cen?: Record<string, { v: boolean; n: number; t: number; s?: SemAjuda }>;
+  cen?: Record<string, { v: boolean; n: number; t: number; s?: SemAjuda; rev?: Volta }>;
   pla?: Record<string, Plantao>;
 };
 export type CartaoDeAula = Cartao & { aula: { id: string; nome: string; cor: Cor } };
@@ -24,6 +26,8 @@ export const vazio: Progresso = { done: {}, cards: {} };
 const DIA = 86_400_000;
 const DEZ_MINUTOS = 600_000;
 const INTERVALOS = [1, 3, 7, 16, 35];
+/** Um cenário toma meia hora, e não segundos: volta bem mais espaçado que um cartão. */
+const INTERVALOS_CENARIO = [7, 21, 45, 90];
 
 export const aulaFeita = (p: Progresso, aula: string) => p.done[aula]?.v === true;
 
@@ -88,6 +92,7 @@ export function lerProgresso(texto: string | null): Progresso {
     const ex = validos<NonNullable<Progresso["ex"]>[string]>(bruto?.ex, { v: "boolean", codigo: "string", t: "number" });
     const cen = validos<NonNullable<Progresso["cen"]>[string]>(bruto?.cen, { v: "boolean", n: "number", t: "number" });
     const pla = validos<Plantao>(bruto?.pla, { v: "boolean", seg: "number", t: "number" });
+    for (const c of Object.values(cen)) if (![c.rev?.b, c.rev?.due, c.rev?.t].every((x) => typeof x === "number")) delete c.rev;
     for (const c of Object.values(cen)) if (typeof c.s?.ajudas !== "number" || typeof c.s.seg !== "number") delete c.s;
     for (const x of Object.values(pla)) if (!relatorioInteiro(x.r)) delete x.r;
     return {
@@ -118,6 +123,30 @@ export function guardarCenario(p: Progresso, id: string, etapas: number, total: 
   return { ...p, cen: { ...p.cen, [id]: { ...antes, v: cenarioFeito(p, id) || etapas >= total, n: etapas, t: agora } } };
 }
 
+/** Quem concluiu antes de existir a revisão recebe o primeiro intervalo, contado da conclusão. */
+function voltaDe(p: Progresso, id: string): Volta | undefined {
+  const c = p.cen?.[id];
+  return c?.v ? c.rev ?? { b: 0, due: c.t + INTERVALOS_CENARIO[0]! * DIA, t: c.t } : undefined;
+}
+
+/** Os cenários que já é hora de refazer, do mais atrasado ao menos. */
+export const cenariosVencidos = (p: Progresso, agora: number) =>
+  Object.keys(p.cen ?? {}).map((id) => ({ id, due: voltaDe(p, id)?.due ?? Infinity })).filter((c) => c.due <= agora).sort((a, b) => a.due - b.due).map((c) => c.id);
+
+/** Em quantos dias o cenário volta; 0 se já venceu, null se ainda não foi concluído. */
+export function diasParaVoltar(p: Progresso, id: string, agora: number): number | null {
+  const volta = voltaDe(p, id);
+  return volta ? Math.max(0, Math.ceil((volta.due - agora) / DIA)) : null;
+}
+
+/** Todas as etapas passaram em uma subida. `ajudas` falta quando as pistas e os comandos estavam à mostra. Antes do prazo, nada muda. */
+export function revisarCenario(p: Progresso, id: string, etapas: number, ajudas: number | undefined, agora: number): Progresso {
+  const c = p.cen?.[id];
+  if (!c?.v || (c.rev && c.rev.due > agora)) return p;
+  const antes = c.rev?.b ?? 0, b = ajudas === undefined || ajudas > etapas ? 0 : ajudas === 0 ? Math.min(antes + 1, INTERVALOS_CENARIO.length - 1) : antes;
+  return { ...p, cen: { ...p.cen, [id]: { ...c, rev: { b, due: agora + INTERVALOS_CENARIO[b]! * DIA, t: agora } } } };
+}
+
 function melhor(a?: SemAjuda, b?: SemAjuda) {
   if (!a || !b) return a ?? b;
   return b.ajudas < a.ajudas || (b.ajudas === a.ajudas && b.seg < a.seg) ? b : a;
@@ -140,12 +169,14 @@ function maisNovos<T extends { t: number }>(a: Record<string, T> = {}, b: Record
   return { ...a, ...Object.fromEntries(Object.entries(b).filter(([id, x]) => !(id in a) || x.t > a[id]!.t)) };
 }
 
+const maisNova = (a?: Volta, b?: Volta) => (a && (!b || a.t >= b.t) ? a : b);
+
 /** Junta duas cópias: em cada item vale a mudança mais recente. */
 export function juntar(a: Progresso, b: Progresso): Progresso {
   const ex = Object.fromEntries(Object.entries(maisNovos(a.ex, b.ex)).map(([id, x]) =>
     [id, { ...x, v: exercicioFeito(a, id) || exercicioFeito(b, id) }]));
-  const cen = Object.fromEntries(Object.entries(maisNovos(a.cen, b.cen)).map(([id, x]) => [id, { ...x, s: melhor(a.cen?.[id]?.s, b.cen?.[id]?.s) }] as const).map(([id, { s, ...x }]) =>
-    [id, { ...x, ...(s && { s }), v: cenarioFeito(a, id) || cenarioFeito(b, id), n: Math.max(a.cen?.[id]?.n ?? 0, b.cen?.[id]?.n ?? 0) }]));
+  const cen = Object.fromEntries(Object.entries(maisNovos(a.cen, b.cen)).map(([id, x]) => [id, { ...x, s: melhor(a.cen?.[id]?.s, b.cen?.[id]?.s), rev: maisNova(a.cen?.[id]?.rev, b.cen?.[id]?.rev) }] as const).map(([id, { s, rev, ...x }]) =>
+    [id, { ...x, ...(s && { s }), ...(rev && { rev }), v: cenarioFeito(a, id) || cenarioFeito(b, id), n: Math.max(a.cen?.[id]?.n ?? 0, b.cen?.[id]?.n ?? 0) }]));
   const { pla } = Object.entries(b.pla ?? {}).reduce((p, [id, x]) => guardarPlantao(p, id, x), a);
   return { ...(Object.keys(ex).length && { ex }), ...(Object.keys(cen).length && { cen }), ...(pla && { pla }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
 }

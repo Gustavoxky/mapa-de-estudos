@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternarAula, aulaFeita, cenarioFeito, contar, exercicioFeito, guardarCenario, guardarExercicio, guardarPlantao, guardarSemAjuda, juntar, lerProgresso, paraRevisar, proximaAula, responder, vazio } from "@/modulos/progresso/progresso";
+import { alternarAula, aulaFeita, cenarioFeito, cenariosVencidos, contar, diasParaVoltar, exercicioFeito, guardarCenario, guardarExercicio, guardarPlantao, guardarSemAjuda, juntar, lerProgresso, paraRevisar, proximaAula, responder, revisarCenario, vazio } from "@/modulos/progresso/progresso";
 
 const AGORA = 1_800_000_000_000;
 const DIA = 86_400_000;
@@ -120,6 +120,29 @@ describe("exercícios e cópias", () => {
     expect(cenarioFeito(guardarCenario(feito, "c", 4, 5, 5), "c")).toBe(true); // o cenário ganhou etapas
     expect(lerProgresso(JSON.stringify(feito))).toEqual(feito);
     expect(lerProgresso('{"cen":{"c":{"v":true},"d":7}}')).toEqual(vazio);
+  });
+
+  it("um cenário volta em 7, 21, 45 e 90 dias, conforme a ajuda usada", () => {
+    const passos: [number | undefined, number][] = [[undefined, 7], [0, 21], [2, 21], [0, 45], [0, 90], [0, 90], [4, 7], [3, 7], [0, 21], [undefined, 7]];
+    let p = guardarCenario(vazio, "c", 3, 3, AGORA), agora = AGORA;
+    for (const [ajudas, dias] of passos) {
+      p = revisarCenario(p, "c", 3, ajudas, agora);
+      expect(diasParaVoltar(p, "c", agora)).toBe(dias);
+      expect(revisarCenario(p, "c", 3, 0, agora + DIA)).toBe(p); // antes do prazo
+      expect(cenariosVencidos(p, agora + dias * DIA - 1)).toEqual([]);
+      agora += dias * DIA;
+      expect(cenariosVencidos(p, agora)).toEqual(["c"]);
+    }
+    expect(lerProgresso(JSON.stringify(p))).toEqual(p);
+  });
+  it("quem concluiu antes da revisão existir recebe 7 dias, e quem não concluiu não recebe nada", () => {
+    const p = guardarCenario(guardarCenario(guardarCenario(vazio, "velho", 3, 3, AGORA - 9 * DIA), "mais-velho", 3, 3, AGORA - 20 * DIA), "meio", 1, 3, AGORA - 90 * DIA);
+    expect(cenariosVencidos(p, AGORA)).toEqual(["mais-velho", "velho"]);
+    expect([diasParaVoltar(p, "velho", AGORA), diasParaVoltar(p, "meio", AGORA)]).toEqual([0, null]);
+    expect(revisarCenario(p, "meio", 3, 0, AGORA)).toBe(p);
+    const feito = revisarCenario(p, "velho", 3, 0, AGORA);
+    for (const junto of [juntar(p, feito), juntar(feito, p)]) expect(junto.cen!.velho).toEqual(feito.cen!.velho);
+    expect(lerProgresso('{"cen":{"c":{"v":true,"n":3,"t":1,"rev":{"b":"x"}}}}').cen).toEqual({ c: { v: true, n: 3, t: 1 } });
   });
 
   it("sem ajuda, guarda o melhor: menos ajudas e, no empate, menos tempo", () => {

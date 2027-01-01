@@ -7,6 +7,8 @@ import { Mesa } from "@/modulos/cenarios/Mesa";
 import type { Cenario as Dados } from "@/modulos/cenarios/cenarios";
 import type { Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta";
 import { comAjudas, duracao, guardarFeitas, guardarPreferencia, lerFeitas, lerPreferencia, passarEtapa, useFeitosAntes, type Feitas } from "@/modulos/cenarios/feitas";
+import { cenariosVencidos, diasParaVoltar } from "@/modulos/progresso/progresso";
+import { useProgresso } from "@/modulos/progresso/usar-progresso";
 import { pedir, useLocal } from "@/modulos/cenarios/usar-local";
 import { useMaquinas } from "@/modulos/cenarios/usar-maquinas";
 
@@ -16,8 +18,11 @@ export function Cenario({ cenario }: { cenario: Dados }) {
   const maquinas = useMaquinas(id, local), { estado, fazendo, saida, erro, noAr, montando } = maquinas;
   const [feitas, setFeitas] = useState<Feitas>({ vez: "", etapas: [] });
   const [respostas, setRespostas] = useState<Record<number, Resposta>>({});
-  const [semAjuda, setSemAjuda] = useState(false);
-  useEffect(() => { setFeitas(lerFeitas(id)); setSemAjuda(lerPreferencia()); }, [id]);
+  // Um cenário vencido já vem no modo sem ajuda, até a pessoa escolher outra coisa.
+  const progresso = useProgresso(), vencido = !!progresso && cenariosVencidos(progresso, Date.now()).includes(id), volta = progresso && diasParaVoltar(progresso, id, Date.now());
+  const [preferencia, setPreferencia] = useState(false), [escolha, setEscolha] = useState<boolean | null>(null);
+  const semAjuda = escolha ?? (preferencia || vencido);
+  useEffect(() => { setFeitas(lerFeitas(id)); setPreferencia(lerPreferencia()); setEscolha(null); }, [id]);
   useFeitosAntes(useMemo(() => [{ id, etapas: cenario.etapas.length }], [id, cenario]));
   const transmitir = (nome: "subir" | "apagar") => { setRespostas({}); return maquinas.transmitir(nome); };
   const mudarFeitas = (novas: Feitas) => { setFeitas(novas); guardarFeitas(id, novas); };
@@ -34,10 +39,10 @@ export function Cenario({ cenario }: { cenario: Dados }) {
   const nova = noAr && !montando && !fazendo && feitas.vez !== estado!.vez ? estado!.vez : null;
   useEffect(() => {
     if (nova === null) return;
-    const novas: Feitas = { vez: nova, etapas: [], ...(lerPreferencia() && { semAjuda: { inicio: Date.now(), ajudas: [] } }) };
+    const novas: Feitas = { vez: nova, etapas: [], ...(semAjuda && { semAjuda: { inicio: Date.now(), ajudas: [] } }) };
     setFeitas(novas);
     guardarFeitas(id, novas);
-  }, [nova, id]);
+  }, [nova, id]); // eslint-disable-line react-hooks/exhaustive-deps
   const desafio = noAr && !montando && feitas.vez === estado?.vez ? feitas.semAjuda : undefined;
   const esconder = local && (desafio !== undefined || (semAjuda && (!noAr || montando || nova !== null)));
   const pedidas = (i: number) => ({ pistas: desafio?.ajudas.filter((a) => a.startsWith(`${i}-p`)).length ?? 0, comandos: !!desafio?.ajudas.includes(`${i}-c`) });
@@ -49,6 +54,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
       <div className="roteiro">
         {situacao === "site" && <Baixar />}
         {local && diagnostico && !diagnostico.pronto && <Diagnostico dados={diagnostico} conferir={diagnosticar} />}
+        {vencido && <p className="veredito">{`Hora de refazer este cenário, agora sem ajuda.${prontas.length === cenario.etapas.length ? " Apague as máquinas e suba de novo para começar do zero." : ""}`}</p>}
         <h2>Etapas</h2>
         {desafio && !desafio.fim && (
           <p className="desafio">
@@ -71,13 +77,13 @@ export function Cenario({ cenario }: { cenario: Dados }) {
             );
           })}
         </ol>
-        {prontas.length === cenario.etapas.length && <p className="veredito" data-passou>{`Cenário concluído${desafio?.fim ? ` ${comAjudas(desafio.ajudas.length)}, em ${duracao((desafio.fim - desafio.inicio) / 1000)}` : ""}.`} Ele já conta no seu progresso, e você pode apagar as máquinas.</p>}
+        {prontas.length === cenario.etapas.length && !vencido && <p className="veredito" data-passou>{`Cenário concluído${desafio?.fim ? ` ${comAjudas(desafio.ajudas.length)}, em ${duracao((desafio.fim - desafio.inicio) / 1000)}` : ""}.`}{` Ele já conta no seu progresso${volta ? ` e volta para a revisão em ${volta} ${volta === 1 ? "dia" : "dias"}` : ""}. Você pode apagar as máquinas.`}</p>}
       </div>
 
       <Mesa id={id} servicos={cenario.servicos} acoes={cenario.acoes} maquinas={maquinas}>
         {local && !noAr && !montando && (
           <label className="sem-ajuda">
-            <input type="checkbox" checked={semAjuda} onChange={(e) => { setSemAjuda(e.target.checked); guardarPreferencia(e.target.checked); }} />
+            <input type="checkbox" checked={semAjuda} onChange={(e) => { setEscolha(e.target.checked); guardarPreferencia(e.target.checked); }} />
             <span><b>Sem ajuda</b><small>Pistas e comandos só aparecem quando você pedir. O tempo e as ajudas ficam anotados.</small></span>
           </label>
         )}

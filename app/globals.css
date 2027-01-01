@@ -487,6 +487,7 @@ details.relatorio summary { cursor: pointer; }
 .passos details pre { margin: 4px 0 12px; padding: 10px 14px; font-size: 14.5px; }
 .passos .botao { margin-top: 6px; }
 .veredito { margin: 12px 0 0 !important; padding: 10px 14px; border-left: 3px solid var(--ambar); background: var(--painel); }
+.roteiro > .veredito:first-child { margin: 0 0 24px !important; }
 .veredito[data-passou="true"] { border-color: var(--verde); }
 .passos .pensar { margin: 12px 0 0; color: var(--suave); }
 .mesa-cenario { position: sticky; top: calc(var(--topo) + 20px); }

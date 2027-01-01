@@ -100,6 +100,18 @@ describe("Retomar", () => {
   });
 });
 
+it("o início e o menu contam os cenários para refazer junto com os cartões", () => {
+  const cen = { x: { v: true, n: 3, t: 1 }, y: { v: true, n: 3, t: 1, rev: { b: 1, due: Date.now() + 1e9, t: 1 } } };
+  localStorage.setItem(CHAVE, JSON.stringify({ done: {}, cards: {}, cen }));
+  render(<><Menu cartoes={{ a: [2, 1] }} /><Retomar trilhas={trilhas} totais={totais} /></>);
+  expect(screen.getByRole("link", { name: "1 cenário para refazer" }).getAttribute("href")).toBe("/revisao");
+  expect(screen.getByRole("link", { name: /Revisão.*para revisar:\s*1/ })).toBeTruthy();
+  cleanup();
+  localStorage.setItem(CHAVE, JSON.stringify({ done: { "a-1": { v: true, t: 1 } }, cards: {}, cen }));
+  render(<Retomar trilhas={trilhas} totais={totais} />);
+  expect(screen.getByRole("link", { name: "2 cartões para revisar e 1 cenário para refazer" })).toBeTruthy();
+});
+
 it("o menu marca o item mais específico, e as aulas ficam no início", () => {
   expect(["/", "/aulas/a-1", "/trilhas/a", "/cenarios", "/cenarios/tempestade", "/cenarios/plantao", "/exercicios/x", "/busca"].map(itemDoMenu))
     .toEqual(["/", "/", "/", "/cenarios", "/cenarios", "/cenarios/plantao", "/exercicios", undefined]);

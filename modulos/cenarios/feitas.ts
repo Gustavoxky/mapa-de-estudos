@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { guardarCenario, guardarSemAjuda } from "@/modulos/progresso/progresso";
+import { guardarCenario, guardarSemAjuda, revisarCenario } from "@/modulos/progresso/progresso";
 import { mudarProgresso } from "@/modulos/progresso/usar-progresso";
 
 /** A subida atual das máquinas: as etapas que passaram e, no modo sem ajuda, o que foi pedido e quando começou.
@@ -24,10 +24,10 @@ export const guardarPreferencia = (semAjuda: boolean) => guardar(PREFERENCIA, se
 
 /** Uma etapa passou: devolve a subida atualizada e leva o avanço para o progresso. */
 export function passarEtapa(id: string, feitas: Feitas, etapa: number, total: number, agora: number): Feitas {
-  const etapas = [...new Set([...feitas.etapas, etapa])], s = feitas.semAjuda, acabou = etapas.length >= total;
+  const etapas = [...new Set([...feitas.etapas, etapa])], s = feitas.semAjuda, acabou = etapas.length >= total, agoraSim = acabou && feitas.etapas.length < total;
   const novas: Feitas = { ...feitas, etapas, ...(s && acabou && { semAjuda: { ...s, fim: s.fim ?? agora } }) };
   mudarProgresso((p) => {
-    const q = guardarCenario(p, id, etapas.length, total, agora), fim = novas.semAjuda?.fim;
+    const r = guardarCenario(p, id, etapas.length, total, agora), q = agoraSim ? revisarCenario(r, id, total, s?.ajudas.length, agora) : r, fim = novas.semAjuda?.fim;
     return fim ? guardarSemAjuda(q, id, { ajudas: novas.semAjuda!.ajudas.length, seg: Math.round((fim - novas.semAjuda!.inicio) / 1000) }) : q;
   });
   return novas;
