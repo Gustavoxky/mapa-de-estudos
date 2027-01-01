@@ -1,7 +1,7 @@
 // Gera pacotes/mapa-de-estudos-<sistema>.zip: o app pronto e o Node dentro, sem nada para instalar. Roda em macOS ou Linux.
 import { execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -57,13 +57,17 @@ executar(process.execPath, ["node_modules/next/dist/bin/next", "build"], { env }
 const base = join(MONTAGEM, "base");
 // Só o que o servidor usa: os caminhos montados em lib/ fazem o Next.js incluir a pasta inteira do projeto.
 for (const f of ["server.js", "package.json", "node_modules", "conteudo", ".next"])
-  cpSync(join(".next/standalone", f), join(base, "app", f), { recursive: true, filter: (de) => !/standalone[\\/]\.next[\\/](cache|dev)([\\/]|$)/.test(de) });
+  cpSync(join(".next/standalone", f), join(base, "app", f), { recursive: true, dereference: true, filter: (de) => !/standalone[\\/]\.next[\\/](cache|dev)([\\/]|$)/.test(de) });
 cpSync(".next/static", join(base, "app/.next/static"), { recursive: true });
 cpSync("public", join(base, "app/public"), { recursive: true, filter: (f) => !/^public[\\/]audio/.test(f) });
 cpSync("cenarios", join(base, "app/cenarios"), { recursive: true });
 rmSync(join(base, "app/node_modules/@img"), { recursive: true, force: true }); // imagens não são convertidas, e isto só serve ao sistema de quem gerou
 cpSync("ferramentas/pacote/iniciar.mjs", join(base, "app/iniciar.mjs"));
 for (const f of ["laboratorios", "pesquisa"]) cpSync(f, join(base, f), { recursive: true, filter: (de) => !de.includes("__pycache__") }); // as aulas mandam abri-las
+
+// Um link simbólico apontaria para a máquina que gerou o pacote, e nem todo sistema consegue extraí-lo.
+const links = readdirSync(base, { recursive: true, withFileTypes: true }).filter((f) => f.isSymbolicLink());
+if (links.length) throw new Error(`O pacote não pode ter links simbólicos: ${links.map((f) => join(f.parentPath, f.name)).join(", ")}`);
 
 const leia = (abrir) => `Mapa de estudos\n\n1. Abra ${abrir}.\n2. O app aparece no navegador, em http://localhost:3210.\n3. Deixe a janela preta aberta enquanto usa. Para encerrar, feche-a.\n\nAs pastas laboratorios e pesquisa sao usadas pelas aulas. Onde a aula diz ~/esturos, use esta pasta.\nPara subir as maquinas de teste, instale o Docker: https://docs.docker.com/get-started/get-docker/\nCodigo: https://github.com/Gustavoxky/mapa-de-estudos\nO Node.js incluido tem licenca propria: https://github.com/nodejs/node/blob/${NODE}/LICENSE\n`;
 const SH = '#!/bin/sh\ncd "$(dirname "$0")" || exit 1\n./node app/iniciar.mjs "$@" || { [ -t 0 ] && { echo; echo "Aperte Enter para fechar."; read -r _; }; exit 1; }\n';
