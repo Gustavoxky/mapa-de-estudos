@@ -172,6 +172,36 @@ test("ao terminar, segue para a próxima aula e continua tocando", async ({ page
   await expect(page.getByRole("button", { name: "Pausar" })).toBeVisible();
 });
 
+test("no celular o menu fica no rodapé, e trocar de trilha não tira o tema tocado do lugar", async ({ page }, info) => {
+  test.skip(info.project.name !== "celular", "no computador o menu fica no alto");
+  await page.goto("/");
+  const menu = (await page.getByRole("navigation", { name: "Principal" }).boundingBox())!;
+  expect(menu.y + menu.height).toBeCloseTo(page.viewportSize()!.height, 0);
+  const tema = page.getByRole("button", { name: /^Pentest/ });
+  await tema.evaluate((e) => e.scrollIntoView({ block: "center" }));
+  const antes = (await tema.boundingBox())!.y;
+  await tema.click();
+  await expect(tema).toHaveAttribute("aria-expanded", "true");
+  expect(Math.abs((await tema.boundingBox())!.y - antes)).toBeLessThan(3);
+});
+
+test("copia o código sem o texto do botão", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/aulas/engenharia-9");
+  const bloco = page.locator(".texto pre").first();
+  await bloco.hover();
+  await page.getByRole("button", { name: "Copiar o código" }).first().click();
+  await expect(page.getByRole("button", { name: "Copiado" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe((await bloco.textContent())!.trimEnd());
+});
+
+test("o índice acompanha a leitura", async ({ page }, info) => {
+  test.skip(info.project.name === "celular", "no celular o índice fica recolhido");
+  await page.goto("/aulas/engenharia-9");
+  await page.getByRole("heading", { name: "Consultas em etapas" }).evaluate((e) => e.scrollIntoView());
+  await expect(page.locator(".indice.largo [aria-current]")).toHaveText("Consultas em etapas");
+});
+
 test("executa e altera o exemplo de uma aula", async ({ page }) => {
   await page.goto("/aulas/problemas-abertos-2");
   await page.getByRole("button", { name: "Executar e editar" }).click();

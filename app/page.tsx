@@ -5,7 +5,7 @@ import { trilhas } from "@/lib/conteudo";
 export default function Pagina() {
   const mapa = trilhas.map(({ id, nome, grupo, cor, projeto, revisao, aulas }) => ({
     id, nome, grupo, cor, projeto,
-    aulas: aulas.map((a, i) => ({ id: a.id, nome: a.nome, cartoes: a.cartoes.length, revisao: i < revisao })),
+    aulas: aulas.map((a, i) => ({ id: a.id, nome: a.nome, minutos: a.minutos, cartoes: a.cartoes.length, revisao: i < revisao })),
   }));
   const total = mapa.reduce((n, t) => n + t.aulas.length, 0);
   return (

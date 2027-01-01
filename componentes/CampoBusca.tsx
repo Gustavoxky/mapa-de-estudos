@@ -23,6 +23,18 @@ export function CampoBusca() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [caminho]);
 
+  // "/" leva à busca de qualquer página, menos quando a pessoa está escrevendo
+  useEffect(() => {
+    const atalho = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || (e.target as Element).closest?.("input, textarea, select, [contenteditable]")) return;
+      e.preventDefault();
+      campo.current?.focus();
+      campo.current?.select();
+    };
+    addEventListener("keydown", atalho);
+    return () => removeEventListener("keydown", atalho);
+  }, []);
+
   const digitar = (novo: string) => {
     setValor(novo);
     if (naBusca) trocarConsulta(novo);
@@ -32,7 +44,7 @@ export function CampoBusca() {
     }
   };
   return (
-    <input ref={campo} type="search" placeholder="Buscar nas aulas" aria-label="Buscar nas aulas"
+    <input ref={campo} type="search" placeholder="Buscar nas aulas" aria-label="Buscar nas aulas" aria-keyshortcuts="/"
       value={valor} onChange={(e) => digitar(e.target.value)} />
   );
 }

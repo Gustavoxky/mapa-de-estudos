@@ -89,7 +89,7 @@ describe("conteúdo real", () => {
     ]);
     const grupos = trilhas.map((t) => t.grupo);
     expect(grupos.filter((g, i) => g !== grupos[i - 1])).toEqual([
-      "Temas que você pediu", "Temas novos que sugiro", "Para ir mais fundo", "Matemática", "Idiomas",
+      "Engenharia, IA e segurança", "Tendências", "Para ir mais fundo", "Matemática", "Idiomas",
     ]);
   });
 

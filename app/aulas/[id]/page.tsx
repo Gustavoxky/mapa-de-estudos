@@ -36,7 +36,7 @@ export default async function Pagina(props: Props) {
   return (
     <article className="aula" data-cor={trilha.cor}>
       <header>
-        <p><Link href={`/trilhas/${trilha.id}`}>{trilha.nome}</Link> <span>{`Aula ${posicao} de ${trilha.aulas.length}${posicao <= trilha.revisao ? " · revisão opcional" : ""}`}</span></p>
+        <p><Link href={`/trilhas/${trilha.id}`}>{trilha.nome}</Link> <span>{`Aula ${posicao} de ${trilha.aulas.length}${posicao <= trilha.revisao ? " · revisão opcional" : ""}`}</span> <span>{`${aula.minutos} min de leitura`}</span></p>
         <h1>{aula.nome}</h1>
         {audio && (
           <Ouvir key={aula.id} aula={{ id: aula.id, nome: aula.nome, trilha: trilha.nome }} audio={audio} secoes={aula.secoes}
@@ -55,7 +55,7 @@ export default async function Pagina(props: Props) {
         </aside>
       )}
       <footer>
-        <BotaoConcluir aula={aula.id} />
+        <BotaoConcluir aula={aula.id} cartoes={aula.cartoes.length} />
         <nav aria-label="Outras aulas da trilha">
           {anterior && <Link href={`/aulas/${anterior.id}`}><small>Anterior</small>{anterior.nome}</Link>}
           {proxima && <Link className="seguinte" href={`/aulas/${proxima.id}`}><small>Próxima</small>{proxima.nome}</Link>}

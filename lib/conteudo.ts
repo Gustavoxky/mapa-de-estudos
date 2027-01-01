@@ -8,12 +8,12 @@ export type Cartao = { id: string; pergunta: string; resposta: string };
 export type Cor = "ambar" | "menta" | "lilas" | "azul" | "rosa";
 /** Nestas trilhas, *itálico* é sempre inglês: ganha marcação de idioma e voz própria. */
 export const EM_INGLES = new Set(["ingles"]);
-export type Aula = { id: string; nome: string; html: string; secoes: Secao[]; texto: string; cartoes: Cartao[] };
+export type Aula = { id: string; nome: string; html: string; secoes: Secao[]; texto: string; /** Tempo de leitura, a 200 palavras por minuto. */ minutos: number; cartoes: Cartao[] };
 export type Trilha = { id: string; nome: string; projeto: string; /** Quantas das primeiras aulas são só revisão para quem já tem experiência. */ revisao: number; grupo: string; cor: Cor; aulas: Aula[] };
 
 const GRUPOS: [string, Cor, string[]][] = [
-  ["Temas que você pediu", "ambar", ["engenharia", "arquitetura", "system-design", "solucoes", "ia", "pentest"]],
-  ["Temas novos que sugiro", "menta", ["futuro"]],
+  ["Engenharia, IA e segurança", "ambar", ["engenharia", "arquitetura", "system-design", "solucoes", "ia", "pentest"]],
+  ["Tendências", "menta", ["futuro"]],
   ["Para ir mais fundo", "lilas", ["staff", "especialista", "fundamentos", "pesquisa"]],
   ["Matemática", "azul", ["matematica", "matematica-ia", "problemas-abertos", "pesquisa-matematica"]],
   ["Idiomas", "rosa", ["ingles"]],
@@ -42,7 +42,7 @@ export function lerAulas(trilha: string, markdown: string): Aula[] {
       pergunta: m[1]!,
       resposta: m[2]!,
     }));
-    return { id, nome: secao.slice(0, fim), ...converter(texto, EM_INGLES.has(trilha)), texto, cartoes };
+    return { id, nome: secao.slice(0, fim), ...converter(texto, EM_INGLES.has(trilha)), texto, minutos: Math.max(1, Math.round(texto.split(/\s+/).length / 200)), cartoes };
   });
 }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AndamentoTrilha } from "@/componentes/AndamentoTrilha";
 import { ListaAulas } from "@/componentes/ListaAulas";
 import { trilhas } from "@/lib/conteudo";
 
@@ -21,13 +22,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function Pagina(props: Props) {
   const trilha = await achar(props);
+  const aulas = trilha.aulas.map((a, i) => ({ id: a.id, nome: a.nome, minutos: a.minutos, cartoes: a.cartoes.length, revisao: i < trilha.revisao }));
   return (
     <div className="coluna trilha" data-cor={trilha.cor}>
-      <p><Link href="/">Voltar ao mapa</Link></p>
+      <p className="trilho"><Link href="/">Mapa</Link> <span>{trilha.grupo}</span></p>
       <h1>{trilha.nome}</h1>
+      <AndamentoTrilha aulas={aulas} />
       {trilha.projeto && <div className="projeto"><b>Projeto da trilha</b><p>{trilha.projeto}</p></div>}
       <h2>Aulas</h2>
-      <ListaAulas aulas={trilha.aulas.map((a, i) => ({ id: a.id, nome: a.nome, cartoes: a.cartoes.length, revisao: i < trilha.revisao }))} />
+      <ListaAulas aulas={aulas} />
     </div>
   );
 }

@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { CampoBusca } from "@/componentes/CampoBusca";
 import { Copia } from "@/componentes/Copia";
 import { Menu } from "@/componentes/Menu";
+import { trilhas } from "@/lib/conteudo";
 import "./globals.css";
 
 const leitura = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--f-leitura" });
@@ -17,6 +19,9 @@ const POLITICA = [
   "style-src 'self' 'unsafe-inline'", "img-src 'self' data:", "worker-src 'self' blob:",
   `connect-src 'self'${DEV ? " ws:" : ""}`, "object-src 'none'", "base-uri 'none'", "form-action 'self'",
 ].join("; ");
+
+/** Quantos cartões tem cada aula, na ordem: basta para contar os vencidos sem levar os textos a toda página. */
+const CARTOES = Object.fromEntries(trilhas.map((t) => [t.id, t.aulas.map((a) => a.cartoes.length)]));
 
 export const viewport: Viewport = { themeColor: "#111922", colorScheme: "dark" };
 
@@ -32,7 +37,11 @@ export default function Layout({ children }: { children: ReactNode }) {
       <body>
         <a className="pular" href="#conteudo">Pular para o conteúdo</a>
         <header>
-          <Menu />
+          <Link className="marca" href="/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9a4 4 0 0 1 4-4h6" /><circle cx="5" cy="19" r="2.5" /><circle cx="18" cy="5" r="2.5" /><path d="M5 14h8" /><circle cx="16" cy="14" r="2.5" /></svg>
+            <span>Mapa de estudos</span>
+          </Link>
+          <Menu cartoes={CARTOES} />
           <Suspense fallback={<input type="search" placeholder="Buscar nas aulas" aria-label="Buscar nas aulas" disabled />}>
             <CampoBusca />
           </Suspense>

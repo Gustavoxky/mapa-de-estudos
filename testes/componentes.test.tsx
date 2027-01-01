@@ -4,8 +4,10 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { BotaoConcluir } from "@/componentes/BotaoConcluir";
 import { CampoBusca } from "@/componentes/CampoBusca";
+import { FiltroExercicios } from "@/componentes/FiltroExercicios";
 import { ListaAulas } from "@/componentes/ListaAulas";
 import { Mapa } from "@/componentes/Mapa";
+import { Menu } from "@/componentes/Menu";
 import { Ouvir } from "@/componentes/Ouvir";
 import { Retomar } from "@/componentes/Retomar";
 import { Resultados } from "@/componentes/Resultados";
@@ -47,6 +49,56 @@ describe("ListaAulas", () => {
     render(<ListaAulas aulas={aulas} />);
     expect(screen.getByRole("link", { name: "Filas" }).getAttribute("href")).toBe("/aulas/a-1");
     expect(screen.getByRole("link", { name: /Travas.*concluída/ })).toBeTruthy();
+  });
+});
+
+describe("ListaAulas, próxima aula", () => {
+  it("destaca a primeira que falta", () => {
+    salvar(["a-1"]);
+    render(<ListaAulas aulas={aulas} />);
+    expect(screen.getByRole("link", { name: "Travas" }).getAttribute("aria-current")).toBe("step");
+    expect(screen.getByRole("link", { name: /Filas/ }).getAttribute("aria-current")).toBeNull();
+  });
+});
+
+describe("Menu", () => {
+  it("conta os cartões vencidos só quando há", () => {
+    render(<Menu cartoes={{ a: [2, 1] }} />);
+    expect(screen.getByRole("link", { name: "Revisão" })).toBeTruthy();
+    cleanup();
+    salvar(["a-1"]);
+    render(<Menu cartoes={{ a: [2, 1] }} />);
+    expect(screen.getByRole("link", { name: /Revisão.*para revisar:\s*2/ })).toBeTruthy();
+  });
+});
+
+describe("FiltroExercicios", () => {
+  const exercicios = [
+    { id: "x", nome: "Árvore", nivel: "fácil" as const, tema: "Grafos" },
+    { id: "y", nome: "Moedas", nivel: "difícil" as const, tema: "Grafos" },
+    { id: "z", nome: "Junções", nivel: "difícil" as const, tema: "SQL" },
+  ];
+  const nomes = () => screen.queryAllByRole("link").map((l) => l.textContent!.split(/[( ]/)[0]);
+  beforeEach(() => sessionStorage.clear());
+  it("combina os filtros, lembra deles e limpa", async () => {
+    render(<FiltroExercicios exercicios={exercicios} />);
+    await userEvent.click(botao("difícil"));
+    expect(nomes()).toEqual(["Moedas", "Junções"]);
+    await userEvent.selectOptions(screen.getByLabelText("Tema"), "SQL");
+    expect(screen.getByRole("status").textContent).toBe("1 de 3 exercícios");
+    cleanup();
+    render(<FiltroExercicios exercicios={exercicios} />);
+    expect(nomes()).toEqual(["Junções"]);
+    await userEvent.click(botao("Limpar filtros"));
+    await userEvent.type(screen.getByRole("searchbox"), "arvore");
+    expect(nomes()).toEqual(["Árvore"]);
+  });
+  it("esconde os resolvidos sem mudar a contagem do tema", async () => {
+    localStorage.setItem(CHAVE, JSON.stringify({ done: {}, cards: {}, ex: { x: { v: true, codigo: "", t: 1 } } }));
+    render(<FiltroExercicios exercicios={exercicios} />);
+    await userEvent.click(screen.getByLabelText("Só os que faltam"));
+    expect(nomes()).toEqual(["Moedas", "Junções"]);
+    expect(screen.getByText("1 de 2")).toBeTruthy();
   });
 });
 
@@ -118,6 +170,17 @@ describe("Revisao", () => {
     await userEvent.keyboard("{Enter}");
     expect(document.activeElement).toBe(botao("Ver resposta"));
   });
+  it("responde pelas teclas 1 e 2 só depois de ver a resposta", async () => {
+    salvar(["a-1"]);
+    render(<Revisao cartoes={cartoes} />);
+    await userEvent.keyboard("2");
+    expect(screen.getByText(/2 cartões para hoje/)).toBeTruthy();
+    await userEvent.keyboard(" ");
+    expect(screen.getByText("volta em 10 min")).toBeTruthy();
+    expect(screen.getByText("volta em 1 dia")).toBeTruthy();
+    await userEvent.keyboard("2");
+    expect(JSON.parse(localStorage.getItem(CHAVE)!).cards["a-1-1"].b).toBe(1);
+  });
   it("permite começar com todos os cartões", async () => {
     render(<Revisao cartoes={cartoes} />);
     await userEvent.click(botao("Revisar todos os cartões"));
@@ -137,6 +200,15 @@ describe("busca", () => {
     await userEvent.type(campo, "l");
     expect(location.search).toBe("?q=fi%26l");
     expect(nav.push).toHaveBeenCalledTimes(1);
+  });
+  it("a tecla / leva ao campo, mas não quando se escreve nele", async () => {
+    render(<CampoBusca />);
+    await userEvent.keyboard("/");
+    const campo = screen.getByRole("searchbox") as HTMLInputElement;
+    expect(document.activeElement).toBe(campo);
+    expect(campo.value).toBe("");
+    await userEvent.keyboard("/");
+    expect(campo.value).toBe("/");
   });
   it("limpa o campo ao sair da busca", async () => {
     nav.caminho = "/busca"; nav.busca = "q=filas";

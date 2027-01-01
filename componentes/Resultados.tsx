@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { buscar, indexar, type Documento, type Indice } from "@/lib/busca";
+import { buscar, indexar, trecho, type Documento, type Indice } from "@/lib/busca";
 import { RAIZ } from "@/lib/raiz";
 
 async function baixar(): Promise<Documento[]> {
@@ -24,18 +24,24 @@ export function Resultados({ carregar = baixar }: { carregar?: () => Promise<Doc
   }, []);
 
   if (indice === "falhou") return <p role="alert">Não foi possível carregar a busca. Recarregue a página para tentar de novo.</p>;
-  if (consulta.trim().length < 2) return <><h1>Busca</h1><p className="sub">Digite ao menos duas letras.</p></>;
-  if (!indice) return <><h1>Busca</h1><p className="sub">Buscando…</p></>;
+  if (consulta.trim().length < 2) return <div className="coluna"><h1>Busca</h1><p className="sub">Digite ao menos duas letras.</p></div>;
+  if (!indice) return <div className="coluna"><h1>Busca</h1><p className="sub">Buscando…</p></div>;
   const achados = buscar(indice, consulta);
   return (
-    <>
+    <div className="coluna">
       <h1 aria-live="polite">{`${achados.length} ${achados.length === 1 ? "resultado" : "resultados"}`}</h1>
-      <p className="sub">Para “{consulta}”</p>
+      <p className="sub">{achados.length ? <>Para “{consulta}”</> : <>Nenhuma aula tem “{consulta}”. Tente menos palavras ou um termo mais geral.</>}</p>
       <div className="lista">
-        {achados.map((a) => (
-          <Link key={a.id} className="item" href={`/aulas/${a.id}`} prefetch={false}><b>{a.nome}</b> (aula de {a.trilha})</Link>
-        ))}
+        {achados.map((a) => {
+          const t = trecho(a, consulta);
+          return (
+            <Link key={a.id} className="item" data-cor={a.cor} href={`/aulas/${a.id}`} prefetch={false}>
+              <b>{a.nome}</b> <small>{a.trilha}</small>
+              {t && <p>{t.antes}<mark>{t.achado}</mark>{t.depois}</p>}
+            </Link>
+          );
+        })}
       </div>
-    </>
+    </div>
   );
 }

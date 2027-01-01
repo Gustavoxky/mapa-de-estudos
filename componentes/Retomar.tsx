@@ -16,12 +16,17 @@ export function Retomar({ trilhas }: { trilhas: TrilhaDoMapa[] }) {
     <div className="retomar">
       {proxima && (
         <Link className="proxima" data-cor={proxima.trilha.cor} href={`/aulas/${proxima.aula.id}`}>
-          <small>{feitas ? "Continue em" : "Comece por aqui:"} {proxima.trilha.nome}</small>
+          <small>{feitas ? "Continue em" : "Comece por aqui:"} {proxima.trilha.nome}{proxima.aula.minutos && ` · ${proxima.aula.minutos} min`}</small>
           <strong>{proxima.aula.nome}</strong>
         </Link>
       )}
-      <p>{`${feitas} de ${aulas.length} aulas concluídas`}</p>
-      {vencidos > 0 && <Link href="/revisao">{`${vencidos} ${vencidos === 1 ? "cartão" : "cartões"} para revisar`}</Link>}
+      {vencidos > 0 && (
+        <Link className="vencidos" href="/revisao"><strong>{vencidos}</strong> {vencidos === 1 ? "cartão" : "cartões"} para revisar</Link>
+      )}
+      <div className="total">
+        <p>{`${feitas} de ${aulas.length} aulas concluídas`}</p>
+        <span className="barra" aria-hidden="true"><i style={{ width: `${(feitas / aulas.length) * 100}%` }} /></span>
+      </div>
     </div>
   );
 }

@@ -21,9 +21,14 @@ export function alternarAula(p: Progresso, aula: string, agora: number): Progres
   return { ...p, done: { ...p.done, [aula]: { v: !aulaFeita(p, aula), t: agora } } };
 }
 
+/** Em quanto tempo o cartão volta, conforme a resposta. */
+export function intervalo(p: Progresso, cartao: string, acertou: boolean): number {
+  return acertou ? INTERVALOS[Math.min(p.cards[cartao]?.b ?? 0, INTERVALOS.length - 1)]! * DIA : DEZ_MINUTOS;
+}
+
 export function responder(p: Progresso, cartao: string, acertou: boolean, agora: number): Progresso {
   const b = acertou ? Math.min((p.cards[cartao]?.b ?? 0) + 1, INTERVALOS.length) : 0;
-  const due = agora + (acertou ? INTERVALOS[b - 1]! * DIA : DEZ_MINUTOS);
+  const due = agora + intervalo(p, cartao, acertou);
   return { ...p, cards: { ...p.cards, [cartao]: { b, due, t: agora } } };
 }
 

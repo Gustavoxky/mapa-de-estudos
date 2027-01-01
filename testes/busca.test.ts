@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buscar, indexar } from "@/lib/busca";
+import { buscar, indexar, trecho } from "@/lib/busca";
 
 const indice = indexar([
   { id: "a-1", nome: "Filas", trilha: "A", texto: "Processar com idempotência." },
@@ -27,4 +27,17 @@ describe("buscar", () => {
     expect(ids(" a ")).toEqual([]);
     expect(ids("")).toEqual([]);
   });
+});
+
+describe("trecho", () => {
+  const um = (texto: string, q: string) => trecho(indexar([{ id: "x", nome: "Ação", trilha: "A", texto }])[0]!, q);
+  it("acha sem acento e devolve como está escrito", () => {
+    expect(um("Uma **árvore** B.", "ARVORE")).toEqual({ antes: "Uma ", achado: "árvore", depois: " B." });
+  });
+  it("corta em palavras inteiras quando o texto é longo", () => {
+    const t = um(`${"antes ".repeat(40)}raft ${"depois ".repeat(40)}`, "raft")!;
+    expect(t.antes).toMatch(/^… (antes )+$/);
+    expect(t.depois).toMatch(/^( depois)+ …$/);
+  });
+  it("não inventa trecho quando a palavra só está no nome", () => expect(um("Outro texto.", "acao")).toBeNull());
 });
