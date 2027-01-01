@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Barlow_Semi_Condensed, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { CampoBusca } from "@/modulos/navegacao/CampoBusca";
@@ -10,7 +10,7 @@ import { AUDIO } from "@/modulos/comum/raiz";
 import "./globals.css";
 
 const leitura = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--f-leitura" });
-const titulo = Bricolage_Grotesque({ subsets: ["latin"], variable: "--f-titulo" });
+const titulo = Barlow_Semi_Condensed({ weight: "600", subsets: ["latin"], variable: "--f-titulo" });
 const codigo = JetBrains_Mono({ subsets: ["latin"], variable: "--f-codigo" });
 
 // Vale também para o código do sandbox: só este site, nada de fora. Fica na página porque o GitHub Pages não aceita cabeçalhos.
@@ -24,7 +24,7 @@ const POLITICA = [
 /** Quantos cartões tem cada aula, na ordem: basta para contar os vencidos sem levar os textos a toda página. */
 const CARTOES = Object.fromEntries(trilhas.map((t) => [t.id, t.aulas.map((a) => a.cartoes.length)]));
 
-export const viewport: Viewport = { themeColor: "#111922", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0f1211", colorScheme: "dark" };
 
 export const metadata: Metadata = {
   title: { default: "Mapa de estudos", template: "%s · Mapa de estudos" },
@@ -42,10 +42,10 @@ export default function Layout({ children }: { children: ReactNode }) {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9a4 4 0 0 1 4-4h6" /><circle cx="5" cy="19" r="2.5" /><circle cx="18" cy="5" r="2.5" /><path d="M5 14h8" /><circle cx="16" cy="14" r="2.5" /></svg>
             <span>Mapa de estudos</span>
           </Link>
-          <Menu cartoes={CARTOES} />
           <Suspense fallback={<input type="search" placeholder="Buscar nas aulas" aria-label="Buscar nas aulas" disabled />}>
             <CampoBusca />
           </Suspense>
+          <Menu cartoes={CARTOES} />
         </header>
         <main id="conteudo" tabIndex={-1}>{children}</main>
         <footer><Copia /></footer>

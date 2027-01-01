@@ -1,5 +1,7 @@
 import { ConviteBaixar } from "@/modulos/cenarios/Baixar";
 import { cenarios } from "@/modulos/cenarios/cenarios";
+import { incidentes } from "@/modulos/cenarios/incidentes";
+import { exercicios } from "@/modulos/exercicios/exercicios";
 import { Mapa } from "@/modulos/navegacao/Mapa";
 import { Retomar } from "@/modulos/navegacao/Retomar";
 import { trilhas } from "@/modulos/aulas/conteudo";
@@ -13,13 +15,12 @@ export default function Pagina() {
   return (
     <>
       <div className="abertura">
-        <div>
-          <h1>Mapa de estudos</h1>
-          <p className="sub">{`${mapa.length} trilhas e ${total} aulas em português, com exercícios comentados.`}</p>
-        </div>
-        <Retomar trilhas={mapa} cenarios={cenarios.length} />
+        <h1>Início</h1>
+        <p className="sub">{`${mapa.length} trilhas e ${total} aulas em português, com exercícios corrigidos na hora e sistemas reais para consertar.`}</p>
       </div>
+      <Retomar trilhas={mapa} totais={{ exercicios: exercicios.length, cenarios: cenarios.length, plantao: incidentes.length }} />
       <ConviteBaixar />
+      <h2 id="trilhas">Trilhas</h2>
       <Mapa trilhas={mapa} />
     </>
   );

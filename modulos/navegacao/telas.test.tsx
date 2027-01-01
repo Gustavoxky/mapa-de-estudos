@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CampoBusca } from "@/modulos/navegacao/CampoBusca";
 import { ListaAulas } from "@/modulos/navegacao/ListaAulas";
 import { Mapa } from "@/modulos/navegacao/Mapa";
-import { Menu } from "@/modulos/navegacao/Menu";
+import { Menu, itemDoMenu } from "@/modulos/navegacao/Menu";
 import { Retomar } from "@/modulos/navegacao/Retomar";
 import { Resultados } from "@/modulos/navegacao/Resultados";
 import { CHAVE } from "@/modulos/progresso/usar-progresso";
@@ -22,6 +22,7 @@ const trilhas = [
   { id: "a", nome: "Trilha A", grupo: "G1", cor: "ambar" as const, projeto: "Construa algo.", aulas },
   { id: "b", nome: "Trilha B", grupo: "G2", cor: "menta" as const, projeto: "", aulas: [{ id: "b-1", nome: "Grafos", cartoes: 1 }] },
 ];
+const totais = { exercicios: 9, cenarios: 30, plantao: 11 };
 const salvar = (done: string[]) =>
   localStorage.setItem(CHAVE, JSON.stringify({ done: Object.fromEntries(done.map((d) => [d, { v: true, t: 1 }])), cards: {} }));
 const botao = (name: string | RegExp) => screen.getByRole("button", { name });
@@ -86,26 +87,28 @@ describe("Mapa aberto na trilha em andamento", () => {
 
 describe("Retomar", () => {
   it("convida a começar e não fala de revisão sem cartões", () => {
-    render(<Retomar trilhas={trilhas} />);
+    render(<Retomar trilhas={trilhas} totais={totais} />);
     expect(screen.getByRole("link", { name: /Comece por aqui.*Filas/ }).getAttribute("href")).toBe("/aulas/a-1");
     expect(screen.queryByRole("link", { name: /revisar/ })).toBeNull();
   });
   it("aponta a próxima aula e quantos cartões venceram", () => {
     salvar(["a-1"]);
-    render(<Retomar trilhas={trilhas} />);
+    render(<Retomar trilhas={trilhas} totais={totais} />);
     expect(screen.getByRole("link", { name: /Continue.*Travas/ }).getAttribute("href")).toBe("/aulas/a-2");
     expect(screen.getByRole("link", { name: /2 cartões para revisar/ }).getAttribute("href")).toBe("/revisao");
-    expect(screen.getByText("1 de 3 aulas concluídas")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Aulas 1 de 3" })).toBeTruthy();
   });
 });
 
-it("o início conta os cenários só quando há algum concluído", () => {
-  render(<Retomar trilhas={trilhas} cenarios={30} />);
-  expect(screen.queryByText(/cenários/)).toBeNull();
-  cleanup();
+it("o menu marca o item mais específico, e as aulas ficam no início", () => {
+  expect(["/", "/aulas/a-1", "/trilhas/a", "/cenarios", "/cenarios/tempestade", "/cenarios/plantao", "/exercicios/x", "/busca"].map(itemDoMenu))
+    .toEqual(["/", "/", "/", "/cenarios", "/cenarios", "/cenarios/plantao", "/exercicios", undefined]);
+});
+
+it("o início conta aulas, exercícios, cenários e plantões", () => {
   localStorage.setItem(CHAVE, JSON.stringify({ done: {}, cards: {}, cen: { x: { v: true, n: 3, t: 1 }, y: { v: false, n: 1, t: 1 } } }));
-  render(<Retomar trilhas={trilhas} cenarios={30} />);
-  expect(screen.getByText("0 de 3 aulas concluídas · 1 de 30 cenários")).toBeTruthy();
+  render(<Retomar trilhas={trilhas} totais={totais} />);
+  expect(["Aulas 0 de 3", "Exercícios 0 de 9", "Cenários 1 de 30", "Plantões 0 de 11"].map((name) => !!screen.queryByRole("link", { name }))).toEqual([true, true, true, true]);
 });
 
 describe("busca", () => {

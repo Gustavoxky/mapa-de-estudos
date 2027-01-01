@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import type { ItemAula } from "@/modulos/navegacao/ListaAulas";
+import { Regua } from "@/modulos/progresso/Regua";
 import { aulaFeita, proximaAula, vazio } from "@/modulos/progresso/progresso";
 import { useProgresso } from "@/modulos/progresso/usar-progresso";
 
@@ -14,7 +15,7 @@ export function AndamentoTrilha({ aulas }: { aulas: ItemAula[] }) {
   return (
     <div className="andamento">
       <p>{`${feitas} de ${aulas.length} aulas concluídas`}{faltam.length > 0 && ` · cerca de ${tempo} de leitura pela frente`}</p>
-      <span className="barra" aria-hidden="true"><i style={{ width: `${(feitas / aulas.length) * 100}%` }} /></span>
+      <Regua feitas={feitas} total={aulas.length} />
       {proxima && <Link className="botao" href={`/aulas/${proxima.id}`}>{`${feitas ? "Continuar" : "Começar"}: ${proxima.nome}`}</Link>}
     </div>
   );

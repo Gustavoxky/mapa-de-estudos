@@ -25,13 +25,14 @@ export default async function Pagina(props: Props) {
   const trilha = await achar(props);
   const aulas = trilha.aulas.map((a, i) => ({ id: a.id, nome: a.nome, minutos: a.minutos, cartoes: a.cartoes.length, revisao: i < trilha.revisao, cenario: cenarios.some((c) => c.aula === a.id) }));
   return (
-    <div className="coluna trilha" data-cor={trilha.cor}>
-      <p className="trilho"><Link href="/">Mapa</Link> <span>{trilha.grupo}</span></p>
+    <div className="trilha" data-cor={trilha.cor}>
+      <p className="trilho"><Link href="/">Início</Link> <span>{trilha.grupo}</span></p>
       <h1>{trilha.nome}</h1>
       <AndamentoTrilha aulas={aulas} />
-      {trilha.projeto && <div className="projeto"><b>Projeto da trilha</b><p>{trilha.projeto}</p></div>}
-      <h2>Aulas</h2>
-      <ListaAulas aulas={aulas} />
+      <div className="lado-a-lado">
+        <section><h2>Aulas</h2><ListaAulas aulas={aulas} /></section>
+        {trilha.projeto && <aside className="projeto"><b>Projeto da trilha</b><p>{trilha.projeto}</p></aside>}
+      </div>
     </div>
   );
 }

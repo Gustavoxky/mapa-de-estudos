@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Cenários", description: "Falhas rea
 
 export default function Pagina() {
   return (
-    <div className="coluna">
+    <div className="larga">
       <h1>Cenários</h1>
       <p className="sub">Sistemas de verdade, em contêineres na sua máquina, para você quebrar e consertar.</p>
       <CenariosInicio />

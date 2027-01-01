@@ -2,6 +2,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ListaAulas, type ItemAula } from "@/modulos/navegacao/ListaAulas";
 import type { Cor } from "@/modulos/aulas/conteudo";
+import { Regua } from "@/modulos/progresso/Regua";
 import { aulaFeita, proximaAula, vazio } from "@/modulos/progresso/progresso";
 import { useProgresso } from "@/modulos/progresso/usar-progresso";
 
@@ -37,14 +38,14 @@ export function Mapa({ trilhas }: { trilhas: TrilhaDoMapa[] }) {
         const estaAberta = t.id === aberta;
         return (
           <Fragment key={t.id}>
-            {t.grupo !== trilhas[i - 1]?.grupo && <h2 className="grupo" data-cor={t.cor}>{t.grupo}</h2>}
+            {t.grupo !== trilhas[i - 1]?.grupo && <h3 className="grupo" data-cor={t.cor}>{t.grupo}</h3>}
             <button className={estaAberta ? "tema on" : "tema"} data-cor={t.cor} aria-expanded={estaAberta} onClick={(e) => {
               if (!estaAberta) tocado.current = { botao: e.currentTarget, topo: e.currentTarget.getBoundingClientRect().top };
               escolher(t.id);
             }}>
               <span>{t.nome}</span>
               <small>{`${feitas} de ${t.aulas.length} aulas`}</small>
-              <span className="barra" aria-hidden="true"><i style={{ width: `${(feitas / t.aulas.length) * 100}%` }} /></span>
+              <Regua feitas={feitas} total={t.aulas.length} />
             </button>
             {estaAberta && (
               <section className="painel" data-cor={t.cor} aria-label={t.nome}>

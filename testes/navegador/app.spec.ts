@@ -34,7 +34,7 @@ test("do mapa à revisão, com o progresso guardado", async ({ page }) => {
   await page.getByRole("button", { name: "Acertei" }).click();
   await expect(page.getByText(/^1 cartão para hoje/)).toBeVisible();
 
-  await page.getByRole("link", { name: "Mapa", exact: true }).click();
+  await page.getByRole("link", { name: "Início", exact: true }).click();
   await expect(page.getByRole("button", { name: /^Pentest/ })).toContainText("1 de 25 aulas");
 });
 
@@ -92,7 +92,22 @@ test("as aulas ficam ao lado das trilhas no computador e abaixo no celular", asy
     await expect(page.locator(".painel li")).toHaveCount(17);
     await expect(page.locator(".painel")).toBeInViewport({ ratio: 0.99 });
     await page.keyboard.press("End");
-    await expect.poll(async () => (await page.locator(".painel h3").boundingBox())!.y).toBeGreaterThan(64);
+    await expect.poll(async () => (await page.locator(".painel h3").boundingBox())!.y).toBeGreaterThan(0);
+  }
+});
+
+test("no celular, Mais abre os outros destinos e fecha ao navegar", async ({ page }, info) => {
+  await page.goto("/");
+  const menu = page.getByRole("navigation", { name: "Principal" }), mais = menu.getByRole("button", { name: "Mais" });
+  if (info.project.name !== "celular") {
+    await expect(mais).toBeHidden();
+    await menu.getByRole("link", { name: "Sandbox" }).click();
+  } else {
+    await expect(menu.getByRole("link", { name: "Plantão" })).toBeHidden();
+    await mais.click();
+    await menu.getByRole("link", { name: "Plantão" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Plantão" })).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Plantão" })).toBeHidden();
   }
 });
 
@@ -112,7 +127,8 @@ test("o índice leva à seção, sem escondê-la sob o cabeçalho", async ({ pag
   const titulo = page.getByRole("heading", { name: "Funções de janela" });
   await expect(titulo).toBeInViewport();
   const topo = (await titulo.boundingBox())!.y, barra = (await page.locator("body > header").boundingBox())!;
-  expect(topo).toBeGreaterThanOrEqual(barra.y + barra.height);
+  // no computador o menu fica na lateral e não cobre nada
+  expect(topo).toBeGreaterThanOrEqual(info.project.name === "celular" ? barra.y + barra.height : 0);
 });
 
 test("o teclado pula direto para o conteúdo", async ({ page }) => {
@@ -173,7 +189,7 @@ test("ao terminar, segue para a próxima aula e continua tocando", async ({ page
 });
 
 test("no celular o menu fica no rodapé, e trocar de trilha não tira o tema tocado do lugar", async ({ page }, info) => {
-  test.skip(info.project.name !== "celular", "no computador o menu fica no alto");
+  test.skip(info.project.name !== "celular", "no computador o menu fica na lateral");
   await page.goto("/");
   const menu = (await page.getByRole("navigation", { name: "Principal" }).boundingBox())!;
   expect(menu.y + menu.height).toBeCloseTo(page.viewportSize()!.height, 0);
@@ -365,7 +381,7 @@ test("da trilha à aula e ao cenário, com o que já foi feito contado e levado 
   await expect(page.getByRole("link", { name: /Dois líderes.*1 de 3 feitas/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Carga e operação 1 de 7" })).toBeVisible();
   await page.goto("/");
-  await expect(page.getByText(/aulas concluídas · 1 de 30 cenários/)).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "Cenários 1 de 30" })).toBeVisible();
 
   const espera = page.waitForEvent("download");
   await page.getByRole("button", { name: "Baixar uma cópia" }).click();
@@ -440,7 +456,7 @@ test("o plantão sorteia, recomeça depois de recarregar e conta o que era a que
     return rota.fulfill({ json: { existe, vez: existe ? "a" : "", ocupado: false, servicos: existe ? { catalogo: "ligada", loja: "ligada" } : {} } });
   });
   await page.goto("/cenarios");
-  await page.getByRole("link", { name: /^Plantão/ }).click();
+  await page.getByRole("main").getByRole("link", { name: /^Plantão/ }).click();
   await page.getByRole("button", { name: "Assumir o plantão" }).click();
   await expect(page.getByText(/Alguns produtos aparecem com preço antigo/)).toBeVisible();
   await page.reload();

@@ -1,33 +1,43 @@
 "use client";
 import Link from "next/link";
 import type { TrilhaDoMapa } from "@/modulos/navegacao/Mapa";
+import { Regua } from "@/modulos/progresso/Regua";
 import { aulaFeita, contar, paraRevisar, proximaAula, vazio } from "@/modulos/progresso/progresso";
 import { useProgresso } from "@/modulos/progresso/usar-progresso";
 
-/** O que fazer agora: a próxima aula e os cartões vencidos. */
-export function Retomar({ trilhas, cenarios = 0 }: { trilhas: TrilhaDoMapa[]; cenarios?: number }) {
+type Totais = { exercicios: number; cenarios: number; plantao: number };
+
+/** O que fazer agora e quanto já foi: a próxima aula, os cartões vencidos, o plantão e os números. */
+export function Retomar({ trilhas, totais }: { trilhas: TrilhaDoMapa[]; totais: Totais }) {
   const progresso = useProgresso() ?? vazio;
   const aulas = trilhas.flatMap((t) => t.aulas);
-  const feitas = aulas.filter((a) => aulaFeita(progresso, a.id)).length;
-  const praticados = contar(progresso).cenarios;
+  const feita = (a: { id: string }) => aulaFeita(progresso, a.id), feitas = aulas.filter(feita).length;
+  const { exercicios, cenarios, plantoes } = contar(progresso);
   const proxima = proximaAula(trilhas, progresso);
   const cartoes = aulas.flatMap((aula) => Array.from({ length: aula.cartoes }, (_, i) => ({ id: `${aula.id}-${i + 1}`, aula })));
   const vencidos = paraRevisar(cartoes, progresso, Date.now()).length;
+  const numeros = [["Aulas", feitas, aulas.length, "#trilhas"], ["Exercícios", exercicios, totais.exercicios, "/exercicios"], ["Cenários", cenarios, totais.cenarios, "/cenarios"], ["Plantões", plantoes, totais.plantao, "/cenarios/plantao"]] as const;
   return (
-    <div className="retomar">
-      {proxima && (
-        <Link className="proxima" data-cor={proxima.trilha.cor} href={`/aulas/${proxima.aula.id}`}>
-          <small>{feitas ? "Continue em" : "Comece por aqui:"} {proxima.trilha.nome}{proxima.aula.minutos && ` · ${proxima.aula.minutos} min`}</small>
-          <strong>{proxima.aula.nome}</strong>
+    <>
+      <div className="agora">
+        {proxima && (
+          <Link className="proxima" data-cor={proxima.trilha.cor} href={`/aulas/${proxima.aula.id}`}>
+            <small>{feitas ? "Continue em" : "Comece por aqui:"} {proxima.trilha.nome}{proxima.aula.minutos && ` · ${proxima.aula.minutos} min`}</small>
+            <strong>{proxima.aula.nome}</strong>
+            <Regua feitas={proxima.trilha.aulas.filter(feita).length} total={proxima.trilha.aulas.length} />
+          </Link>
+        )}
+        <Link className="chamada" href="/cenarios/plantao">
+          <strong>Assumir um plantão</strong>
+          <span>Um sistema real quebrado e só o alerta. Descubra o que houve e conserte.</span>
         </Link>
-      )}
-      {vencidos > 0 && (
-        <Link className="vencidos" href="/revisao"><strong>{vencidos}</strong> {vencidos === 1 ? "cartão" : "cartões"} para revisar</Link>
-      )}
-      <div className="total">
-        <p>{`${feitas} de ${aulas.length} aulas concluídas`}{praticados > 0 && ` · ${praticados} de ${cenarios} cenários`}</p>
-        <span className="barra" aria-hidden="true"><i style={{ width: `${(feitas / aulas.length) * 100}%` }} /></span>
+        {vencidos > 0 && <Link className="chamada vencidos" href="/revisao"><strong>{vencidos}</strong> <span>{vencidos === 1 ? "cartão" : "cartões"} para revisar</span></Link>}
       </div>
-    </div>
+      <ul className="numeros">
+        {numeros.map(([nome, n, total, href]) => (
+          <li key={nome}><Link href={href}><span>{nome}</span> <b>{n}</b>{" "}<small>{`de ${total}`}</small></Link></li>
+        ))}
+      </ul>
+    </>
   );
 }

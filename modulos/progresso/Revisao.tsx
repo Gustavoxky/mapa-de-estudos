@@ -50,7 +50,7 @@ export function Revisao({ cartoes }: { cartoes: CartaoDeAula[] }) {
           Conclua uma aula para liberar os cartões dela{todos ? "." : ", ou comece já com todos os cartões."}
         </p>
         <div className="acoes">
-          <Link className={todos ? "botao" : "botao leve"} href="/">Ir para o mapa</Link>
+          <Link className={todos ? "botao" : "botao leve"} href="/">Ir para o início</Link>
           {!todos && <button className="botao" onClick={() => setTodos(true)}>Revisar todos os cartões</button>}
         </div>
       </>

@@ -57,7 +57,7 @@ export function FiltroExercicios({ exercicios }: { exercicios: ItemExercicio[] }
         <span role="status">{quantos === exercicios.length ? `${quantos} exercícios` : `${quantos} de ${exercicios.length} exercícios`}</span>
         {quantos < exercicios.length && <button type="button" onClick={() => mudar(LIMPO)}>Limpar filtros</button>}
       </p>
-      <ListaExercicios exercicios={exercicios} mostrar={mostrar} />
+      <div className="temas"><ListaExercicios exercicios={exercicios} mostrar={mostrar} /></div>
     </>
   );
 }

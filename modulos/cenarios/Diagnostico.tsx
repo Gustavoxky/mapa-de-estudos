@@ -6,9 +6,8 @@ const gb = (bytes: number) => `${Math.round(bytes / 1e9)} GB`;
 
 export function Diagnostico({ dados, conferir }: { dados: Dados | null; conferir: () => void }) {
   if (!dados) return <p className="sub" role="status">Conferindo a sua máquina…</p>;
-  return (
-    <section className="diagnostico" aria-labelledby="diagnostico">
-      <h2 id="diagnostico">{dados.pronto ? "Sua máquina está pronta" : "Falta preparar a sua máquina"}</h2>
+  const detalhes = (
+    <>
       <p className="sub">{`${dados.nomeSistema} (${dados.arquitetura}), ${dados.processadores} processadores, ${gb(dados.memoria)} de memória${dados.disco === null ? "" : ` e ${gb(dados.disco)} livres no disco`}.`}</p>
       <ul>
         {dados.ferramentas.map((f) => (
@@ -21,6 +20,14 @@ export function Diagnostico({ dados, conferir }: { dados: Dados | null; conferir
       </ul>
       {dados.avisos.map((a) => <p key={a} className="feito">{a}</p>)}
       <button type="button" className="botao leve" onClick={conferir}>Conferir de novo</button>
+    </>
+  );
+  // pronta, basta uma linha; os avisos continuam à vista
+  if (dados.pronto && !dados.avisos.length) return <details className="diagnostico pronta"><summary>Sua máquina está pronta</summary>{detalhes}</details>;
+  return (
+    <section className="diagnostico" aria-labelledby="diagnostico">
+      <h2 id="diagnostico">{dados.pronto ? "Sua máquina está pronta" : "Falta preparar a sua máquina"}</h2>
+      {detalhes}
     </section>
   );
 }

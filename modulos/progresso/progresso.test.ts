@@ -107,7 +107,7 @@ describe("exercícios e cópias", () => {
     expect([aulaFeita(junto, "a"), aulaFeita(junto, "b"), aulaFeita(junto, "c")]).toEqual([true, false, true]);
     expect(junto.ex!.e).toEqual({ v: true, codigo: "novo", t: 9 });
     expect(juntar(junto, la)).toEqual(junto);
-    expect(contar(junto)).toEqual({ aulas: 2, cartoes: 0, exercicios: 1, cenarios: 0 });
+    expect(contar(junto)).toEqual({ aulas: 2, cartoes: 0, exercicios: 1, cenarios: 0, plantoes: 0 });
   });
 
   it("um cenário só avança, e concluir exige todas as etapas da mesma subida", () => {

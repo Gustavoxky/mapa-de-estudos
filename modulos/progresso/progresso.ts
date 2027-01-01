@@ -148,4 +148,5 @@ export const contar = (p: Progresso) => ({
   cartoes: Object.keys(p.cards).length,
   exercicios: Object.values(p.ex ?? {}).filter((x) => x.v).length,
   cenarios: Object.values(p.cen ?? {}).filter((x) => x.v).length,
+  plantoes: Object.values(p.pla ?? {}).filter((x) => x.v).length,
 });
