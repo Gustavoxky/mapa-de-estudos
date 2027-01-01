@@ -358,6 +358,8 @@ p .traducao::after { content: ")"; }
 .falar button { margin: 14px 0 4px; padding: 6px 14px; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); font-size: 15.5px; }
 .falar button:hover { border-color: var(--cor); }
 /* cenários */
+.cenarios h2 small { color: var(--suave); font: 400 15px var(--f-leitura), sans-serif; }
+.cenarios .pronto { color: var(--menta); }
 .diagnostico, .baixar { margin-top: 32px; padding: clamp(18px, 3vw, 26px); border-radius: 14px; background: var(--painel); }
 .diagnostico h2, .baixar h2 { margin: 0 0 8px; font-size: 24px; }
 .diagnostico ul { list-style: none; margin: 0 0 20px; padding: 0; }

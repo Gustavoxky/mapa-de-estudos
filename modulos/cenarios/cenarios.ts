@@ -50,3 +50,6 @@ export const grupos: { nome: string; cenarios: Cenario[] }[] = [
 ];
 
 export const cenarios = grupos.flatMap((g) => g.cenarios);
+
+/** O que as listas mostram, sem levar os roteiros inteiros para o navegador. */
+export const resumir = ({ id, nome, resumo, minutos, etapas }: Cenario) => ({ id, nome, resumo, minutos, etapas: etapas.length });

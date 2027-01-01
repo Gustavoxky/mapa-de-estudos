@@ -1,4 +1,5 @@
 import { ConviteBaixar } from "@/modulos/cenarios/Baixar";
+import { cenarios } from "@/modulos/cenarios/cenarios";
 import { Mapa } from "@/modulos/navegacao/Mapa";
 import { Retomar } from "@/modulos/navegacao/Retomar";
 import { trilhas } from "@/modulos/aulas/conteudo";
@@ -16,7 +17,7 @@ export default function Pagina() {
           <h1>Mapa de estudos</h1>
           <p className="sub">{`${mapa.length} trilhas e ${total} aulas em português, com exercícios comentados.`}</p>
         </div>
-        <Retomar trilhas={mapa} />
+        <Retomar trilhas={mapa} cenarios={cenarios.length} />
       </div>
       <ConviteBaixar />
       <Mapa trilhas={mapa} />

@@ -349,6 +349,37 @@ for (const parte of [0, 1, 2]) {
   });
 }
 
+test("da trilha à aula e ao cenário, com o que já foi feito contado e levado na cópia", async ({ page, browser, baseURL }, info) => {
+  await page.goto("/trilhas/arquitetura");
+  await page.getByRole("link", { name: /Um sistema, muitos clientes.*com cenário/ }).click();
+  await page.getByRole("complementary").getByRole("link", { name: /Um cliente derruba os outros/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Um cliente derruba os outros" })).toBeVisible();
+
+  // o que uma versão anterior guardou entra no progresso ao abrir a lista
+  await page.evaluate(() => {
+    localStorage.setItem("mapa-estudos-cenario-cliente-barulhento", '{"vez":"a","etapas":[0,1,2]}');
+    localStorage.setItem("mapa-estudos-cenario-dois-lideres", '{"vez":"b","etapas":[0]}');
+  });
+  await page.goto("/cenarios");
+  await expect(page.getByRole("link", { name: /Um cliente derruba os outros.*concluído/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Dois líderes.*1 de 3 feitas/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Carga e operação 1 de 7" })).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByText(/aulas concluídas · 1 de 30 cenários/)).toBeVisible();
+
+  const espera = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Baixar uma cópia" }).click();
+  const arquivo = info.outputPath("copia.json");
+  await (await espera).saveAs(arquivo);
+  const outro = await (await browser.newContext({ baseURL })).newPage();
+  await outro.goto(`${RAIZ}/cenarios`);
+  await expect(outro.getByRole("link", { name: /concluído/ })).toHaveCount(0);
+  await outro.getByLabel("Arquivo da cópia").setInputFiles(arquivo);
+  await expect(outro.getByText(/^Cópia restaurada: .* e 1 cenário\./)).toBeVisible();
+  await expect(outro.getByRole("link", { name: /Um cliente derruba os outros.*concluído/ })).toBeVisible();
+  await outro.context().close();
+});
+
 test("resolve um exercício com dica, e a cópia leva o progresso para outro navegador", async ({ page, browser, baseURL }, info) => {
   await page.goto("/aulas/engenharia-2");
   await page.getByRole("link", { name: /Centavos que não somem/ }).click();

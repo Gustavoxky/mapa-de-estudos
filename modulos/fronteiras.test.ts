@@ -5,8 +5,8 @@ import { expect, it } from "vitest";
 const PODE: Record<string, string[]> = {
   comum: [],
   aulas: ["comum"],
-  cenarios: ["comum"],
   progresso: ["comum", "aulas"],
+  cenarios: ["comum", "aulas", "progresso"],
   sandbox: ["comum", "aulas"],
   exercicios: ["comum", "aulas", "progresso", "sandbox"],
   navegacao: ["comum", "aulas", "progresso"],

@@ -99,6 +99,15 @@ describe("Retomar", () => {
   });
 });
 
+it("o início conta os cenários só quando há algum concluído", () => {
+  render(<Retomar trilhas={trilhas} cenarios={30} />);
+  expect(screen.queryByText(/cenários/)).toBeNull();
+  cleanup();
+  localStorage.setItem(CHAVE, JSON.stringify({ done: {}, cards: {}, cen: { x: { v: true, n: 3, t: 1 }, y: { v: false, n: 1, t: 1 } } }));
+  render(<Retomar trilhas={trilhas} cenarios={30} />);
+  expect(screen.getByText("0 de 3 aulas concluídas · 1 de 30 cenários")).toBeTruthy();
+});
+
 describe("busca", () => {
   it("abre a página de busca ao digitar e depois só atualiza o endereço", async () => {
     const { rerender } = render(<CampoBusca />);

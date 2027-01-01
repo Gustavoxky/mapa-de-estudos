@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Baixar } from "@/modulos/cenarios/Baixar";
 import { Diagnostico } from "@/modulos/cenarios/Diagnostico";
 import { Registros } from "@/modulos/cenarios/Registros";
@@ -7,18 +7,10 @@ import { Terminal } from "@/modulos/cenarios/Terminal";
 import type { Cenario as Dados } from "@/modulos/cenarios/cenarios";
 import type { Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta";
 import type { Estado } from "@/modulos/cenarios/servidor/estado";
+import { guardarFeitas, lerFeitas, useFeitosAntes, type Feitas } from "@/modulos/cenarios/feitas";
 import { acompanhar, pedir, useLocal } from "@/modulos/cenarios/usar-local";
 
 const LOGS = "logs";
-type Feitas = { vez: string; etapas: number[] };
-const chaveDe = (id: string) => `mapa-estudos-cenario-${id}`;
-function lerFeitas(id: string): Feitas {
-  try {
-    const g = JSON.parse(localStorage.getItem(chaveDe(id)) ?? "{}");
-    if (typeof g.vez === "string" && Array.isArray(g.etapas)) return g;
-  } catch { /* guardado estragado: começa do zero */ }
-  return { vez: "", etapas: [] };
-}
 
 export function Cenario({ cenario }: { cenario: Dados }) {
   const { situacao, diagnostico, conferir: diagnosticar } = useLocal();
@@ -38,6 +30,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
 
   const atualizar = useCallback(() => pedir(`cenarios/${id}`).then((r) => r.json()).then(setEstado, () => setEstado(null)), [id]);
   useEffect(() => setFeitas(lerFeitas(id)), [id]);
+  useFeitosAntes(useMemo(() => [{ id, etapas: cenario.etapas.length }], [id, cenario]));
   useEffect(() => {
     if (!local) return;
     void atualizar();
@@ -68,7 +61,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
     if (!r.passou || !estado) return;
     const novas = { vez: estado.vez, etapas: [...new Set([...(feitas.vez === estado.vez ? feitas.etapas : []), etapa])] };
     setFeitas(novas);
-    try { localStorage.setItem(chaveDe(id), JSON.stringify(novas)); } catch { /* só não lembra */ }
+    guardarFeitas(id, novas, cenario.etapas.length);
   });
   const abrirTerminal = (servico: string) => { setAbertos((a) => (a.includes(servico) ? a : [...a, servico])); setAba(servico); setMostrar((n) => n + 1); };
 
@@ -102,6 +95,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
             );
           })}
         </ol>
+        {prontas.length === cenario.etapas.length && <p className="veredito" data-passou>Cenário concluído. Ele já conta no seu progresso, e você pode apagar as máquinas.</p>}
       </div>
 
       <section className="mesa-cenario" aria-label="Máquinas do cenário">

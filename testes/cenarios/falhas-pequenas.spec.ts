@@ -20,7 +20,10 @@ test("os dois caminhos são percorridos, e duas correções bastam", async ({ pa
   await conferir(page, 2, /Duas bastam/);
   await digitar(page, "pessoa", "desfazer erro");
   await conferir(page, 2, /Com convite e perfil/);
+  await expect(page.getByText(/^Cenário concluído/)).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("fim.png") });
   await apagar(page);
+  await page.goto("/cenarios");
+  await expect(page.getByRole("link", { name: /A soma das falhas pequenas.*concluído/ })).toBeVisible();
   expect(erros).toEqual([]);
 });

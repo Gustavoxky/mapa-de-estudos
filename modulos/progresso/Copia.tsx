@@ -21,10 +21,10 @@ export function Copia() {
   };
   const restaurar = async (f: File) => {
     const copia = lerProgresso(await f.text());
-    const { aulas, cartoes, exercicios } = contar(copia);
-    if (![copia.done, copia.cards, copia.ex ?? {}].some((x) => Object.keys(x).length)) return setAviso("Não encontrei progresso neste arquivo. Nada mudou.");
+    const { aulas, cartoes, exercicios, cenarios } = contar(copia);
+    if (![copia.done, copia.cards, copia.ex ?? {}, copia.cen ?? {}].some((x) => Object.keys(x).length)) return setAviso("Não encontrei progresso neste arquivo. Nada mudou.");
     mudarProgresso((p) => juntar(p, copia));
-    setAviso(`Cópia restaurada: ${conta(aulas, "aula", "aulas")}, ${conta(cartoes, "cartão", "cartões")} e ${conta(exercicios, "exercício", "exercícios")}. O que já estava aqui foi mantido.`);
+    setAviso(`Cópia restaurada: ${conta(aulas, "aula", "aulas")}, ${conta(cartoes, "cartão", "cartões")}, ${conta(exercicios, "exercício", "exercícios")} e ${conta(cenarios, "cenário", "cenários")}. O que já estava aqui foi mantido.`);
   };
   return (
     <div className="copia">

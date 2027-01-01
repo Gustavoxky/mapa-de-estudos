@@ -6,6 +6,8 @@ import { ExemplosVivos } from "@/modulos/sandbox/ExemplosVivos";
 import { FalarIngles } from "@/modulos/aulas/FalarIngles";
 import { Indice } from "@/modulos/aulas/Indice";
 import { ListaExercicios } from "@/modulos/exercicios/ListaExercicios";
+import { ListaCenarios } from "@/modulos/cenarios/ListaCenarios";
+import { cenarios, resumir } from "@/modulos/cenarios/cenarios";
 import { Ouvir } from "@/modulos/aulas/Ouvir";
 import { audioDa } from "@/modulos/aulas/audio";
 import { EM_INGLES, trilhas } from "@/modulos/aulas/conteudo";
@@ -33,6 +35,7 @@ export default async function Pagina(props: Props) {
   const { aula, trilha, posicao, anterior, proxima } = await achar(props);
   const audio = audioDa(aula.id);
   const praticar = exercicios.filter((e) => e.aula.id === aula.id).map(({ id, nome, nivel, tema }) => ({ id, nome, nivel, tema }));
+  const operar = cenarios.filter((c) => c.aula === aula.id).map(resumir);
   return (
     <article className="aula" data-cor={trilha.cor}>
       <header>
@@ -54,6 +57,7 @@ export default async function Pagina(props: Props) {
           <ListaExercicios exercicios={praticar} porTema={false} />
         </aside>
       )}
+      {operar.length > 0 && <aside className="praticar"><ListaCenarios titulo={operar.length > 1 ? "Cenários para praticar" : "Cenário para praticar"} cenarios={operar} /></aside>}
       <footer>
         <BotaoConcluir aula={aula.id} cartoes={aula.cartoes.length} />
         <nav aria-label="Outras aulas da trilha">

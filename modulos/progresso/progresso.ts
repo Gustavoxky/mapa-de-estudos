@@ -1,11 +1,13 @@
 import type { Cartao, Cor } from "@/modulos/aulas/conteudo";
 
 /** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento.
- *  `ex` guarda os exercícios: o código escrito e se ele já passou nos testes alguma vez. */
+ *  `ex` guarda os exercícios: o código escrito e se ele já passou nos testes alguma vez.
+ *  `cen` guarda os cenários: quantas etapas já passaram em uma mesma subida e se alguma vez passaram todas. */
 export type Progresso = {
   done: Record<string, { v: boolean; t: number }>;
   cards: Record<string, { b: number; due: number; t: number }>;
   ex?: Record<string, { v: boolean; codigo: string; t: number }>;
+  cen?: Record<string, { v: boolean; n: number; t: number }>;
 };
 export type CartaoDeAula = Cartao & { aula: { id: string; nome: string; cor: Cor } };
 
@@ -73,8 +75,10 @@ export function lerProgresso(texto: string | null): Progresso {
   try {
     const bruto = JSON.parse(texto ?? "null");
     const ex = validos<NonNullable<Progresso["ex"]>[string]>(bruto?.ex, { v: "boolean", codigo: "string", t: "number" });
+    const cen = validos<NonNullable<Progresso["cen"]>[string]>(bruto?.cen, { v: "boolean", n: "number", t: "number" });
     return {
       ...(Object.keys(ex).length && { ex }),
+      ...(Object.keys(cen).length && { cen }),
       done: validos(bruto?.done, { v: "boolean", t: "number" }),
       cards: validos(bruto?.cards, { b: "number", due: "number", t: "number" }),
     };
@@ -90,6 +94,15 @@ export function guardarExercicio(p: Progresso, id: string, codigo: string, passo
   return { ...p, ex: { ...p.ex, [id]: { v: passou || exercicioFeito(p, id), codigo, t: agora } } };
 }
 
+export const cenarioFeito = (p: Progresso, id: string) => p.cen?.[id]?.v === true;
+
+/** Só avança: um cenário concluído continua concluído, mesmo que as máquinas sejam apagadas. */
+export function guardarCenario(p: Progresso, id: string, etapas: number, total: number, agora: number): Progresso {
+  const antes = p.cen?.[id];
+  if (antes && etapas <= antes.n) return p;
+  return { ...p, cen: { ...p.cen, [id]: { v: cenarioFeito(p, id) || etapas >= total, n: etapas, t: agora } } };
+}
+
 function maisNovos<T extends { t: number }>(a: Record<string, T> = {}, b: Record<string, T> = {}): Record<string, T> {
   return { ...a, ...Object.fromEntries(Object.entries(b).filter(([id, x]) => !(id in a) || x.t > a[id]!.t)) };
 }
@@ -98,11 +111,14 @@ function maisNovos<T extends { t: number }>(a: Record<string, T> = {}, b: Record
 export function juntar(a: Progresso, b: Progresso): Progresso {
   const ex = Object.fromEntries(Object.entries(maisNovos(a.ex, b.ex)).map(([id, x]) =>
     [id, { ...x, v: exercicioFeito(a, id) || exercicioFeito(b, id) }]));
-  return { ...(Object.keys(ex).length && { ex }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
+  const cen = Object.fromEntries(Object.entries(maisNovos(a.cen, b.cen)).map(([id, x]) =>
+    [id, { ...x, v: cenarioFeito(a, id) || cenarioFeito(b, id), n: Math.max(a.cen?.[id]?.n ?? 0, b.cen?.[id]?.n ?? 0) }]));
+  return { ...(Object.keys(ex).length && { ex }), ...(Object.keys(cen).length && { cen }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
 }
 
 export const contar = (p: Progresso) => ({
   aulas: Object.values(p.done).filter((x) => x.v).length,
   cartoes: Object.keys(p.cards).length,
   exercicios: Object.values(p.ex ?? {}).filter((x) => x.v).length,
+  cenarios: Object.values(p.cen ?? {}).filter((x) => x.v).length,
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternarAula, aulaFeita, contar, exercicioFeito, guardarExercicio, juntar, lerProgresso, paraRevisar, proximaAula, responder, vazio } from "@/modulos/progresso/progresso";
+import { alternarAula, aulaFeita, cenarioFeito, contar, exercicioFeito, guardarCenario, guardarExercicio, juntar, lerProgresso, paraRevisar, proximaAula, responder, vazio } from "@/modulos/progresso/progresso";
 
 const AGORA = 1_800_000_000_000;
 const DIA = 86_400_000;
@@ -107,6 +107,27 @@ describe("exercícios e cópias", () => {
     expect([aulaFeita(junto, "a"), aulaFeita(junto, "b"), aulaFeita(junto, "c")]).toEqual([true, false, true]);
     expect(junto.ex!.e).toEqual({ v: true, codigo: "novo", t: 9 });
     expect(juntar(junto, la)).toEqual(junto);
-    expect(contar(junto)).toEqual({ aulas: 2, cartoes: 0, exercicios: 1 });
+    expect(contar(junto)).toEqual({ aulas: 2, cartoes: 0, exercicios: 1, cenarios: 0 });
+  });
+
+  it("um cenário só avança, e concluir exige todas as etapas da mesma subida", () => {
+    const duas = guardarCenario(vazio, "c", 2, 3, 1);
+    expect([cenarioFeito(duas, "c"), duas.cen!.c!.n]).toEqual([false, 2]);
+    expect(guardarCenario(duas, "c", 1, 3, 2)).toBe(duas); // apagou e recomeçou
+    const feito = guardarCenario(duas, "c", 3, 3, 3);
+    expect(cenarioFeito(feito, "c")).toBe(true);
+    expect(guardarCenario(feito, "c", 1, 3, 4)).toBe(feito);
+    expect(cenarioFeito(guardarCenario(feito, "c", 4, 5, 5), "c")).toBe(true); // o cenário ganhou etapas
+    expect(lerProgresso(JSON.stringify(feito))).toEqual(feito);
+    expect(lerProgresso('{"cen":{"c":{"v":true},"d":7}}')).toEqual(vazio);
+  });
+
+  it("junta cenários sem desfazer um concluído", () => {
+    const feito = guardarCenario(vazio, "c", 3, 3, 1), outro = guardarCenario(guardarCenario(vazio, "c", 1, 3, 9), "d", 2, 4, 9);
+    for (const junto of [juntar(feito, outro), juntar(outro, feito)]) {
+      expect(junto.cen).toEqual({ c: { v: true, n: 3, t: 9 }, d: { v: false, n: 2, t: 9 } });
+      expect(contar(junto).cenarios).toBe(1);
+    }
+    expect(juntar(feito, vazio)).toEqual(feito); // cópia de uma versão sem cenários
   });
 });

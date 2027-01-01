@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AndamentoTrilha } from "@/modulos/navegacao/AndamentoTrilha";
 import { ListaAulas } from "@/modulos/navegacao/ListaAulas";
+import { cenarios } from "@/modulos/cenarios/cenarios";
 import { trilhas } from "@/modulos/aulas/conteudo";
 
 type Props = { params: Promise<{ id: string }> };
@@ -22,7 +23,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function Pagina(props: Props) {
   const trilha = await achar(props);
-  const aulas = trilha.aulas.map((a, i) => ({ id: a.id, nome: a.nome, minutos: a.minutos, cartoes: a.cartoes.length, revisao: i < trilha.revisao }));
+  const aulas = trilha.aulas.map((a, i) => ({ id: a.id, nome: a.nome, minutos: a.minutos, cartoes: a.cartoes.length, revisao: i < trilha.revisao, cenario: cenarios.some((c) => c.aula === a.id) }));
   return (
     <div className="coluna trilha" data-cor={trilha.cor}>
       <p className="trilho"><Link href="/">Mapa</Link> <span>{trilha.grupo}</span></p>
