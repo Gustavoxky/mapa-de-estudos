@@ -142,7 +142,7 @@ test("o teclado pula direto para o conteúdo", async ({ page }) => {
 for (const parte of [0, 1, 2]) {
   test(`nenhuma página estoura a largura (${parte + 1} de 3)`, async ({ page, request }) => {
     const aulas: { id: string }[] = await (await request.get(`${RAIZ}/busca.json`)).json();
-    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados", "/exercicios", "/exercicios/evento-uma-vez", "/sandbox", "/cenarios", "/cenarios/plantao", "/cenarios/primario-caiu", "/cenarios/migracao-travada", "/cenarios/tempestade", "/cenarios/credencial-vazada", "/cenarios/apagaram-os-pedidos", "/cenarios/cobranca-dupla", "/cenarios/consulta-lenta", "/cenarios/certificado-vencido", "/cenarios/sem-conexoes", "/cenarios/vendeu-demais", "/cenarios/cache-vencido", "/cenarios/dois-lideres", "/cenarios/fila-travada", "/cenarios/processo-some", "/cenarios/duas-versoes", "/cenarios/endereco-antigo", "/cenarios/pedido-alheio", "/cenarios/busca-silenciosa", "/cenarios/agente-obediente", "/cenarios/assistente-piorou", "/cenarios/custo-disparou", "/cenarios/busca-injetada", "/cenarios/endereco-interno", "/cenarios/token-aceito", "/cenarios/falhas-pequenas", "/cenarios/copia-vazia", "/cenarios/cliente-barulhento", "/cenarios/pacote-trocado", "/cenarios/lentidao-sem-dono"];
+    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados", "/exercicios", "/exercicios/evento-uma-vez", "/sandbox", "/cenarios", "/cenarios/plantao", "/cenarios/historico", "/cenarios/primario-caiu", "/cenarios/migracao-travada", "/cenarios/tempestade", "/cenarios/credencial-vazada", "/cenarios/apagaram-os-pedidos", "/cenarios/cobranca-dupla", "/cenarios/consulta-lenta", "/cenarios/certificado-vencido", "/cenarios/sem-conexoes", "/cenarios/vendeu-demais", "/cenarios/cache-vencido", "/cenarios/dois-lideres", "/cenarios/fila-travada", "/cenarios/processo-some", "/cenarios/duas-versoes", "/cenarios/endereco-antigo", "/cenarios/pedido-alheio", "/cenarios/busca-silenciosa", "/cenarios/agente-obediente", "/cenarios/assistente-piorou", "/cenarios/custo-disparou", "/cenarios/busca-injetada", "/cenarios/endereco-interno", "/cenarios/token-aceito", "/cenarios/falhas-pequenas", "/cenarios/copia-vazia", "/cenarios/cliente-barulhento", "/cenarios/pacote-trocado", "/cenarios/lentidao-sem-dono"];
     const largas = [];
     for (const url of [...fixas, ...aulas.filter((_, i) => i % 3 === parte).map((a) => `/aulas/${a.id}`)]) {
       await page.goto(url, { waitUntil: "domcontentloaded" });
@@ -523,4 +523,27 @@ test("um cenário vencido aparece na revisão e abre no modo sem ajuda", async (
   await expect(page.getByText("Comandos", { exact: true })).toHaveCount(0);
   await modo.uncheck();
   await expect(page.getByText("Comandos", { exact: true }).first()).toBeVisible();
+});
+
+test("o histórico mostra a evolução, e o início sugere o que treinar", async ({ page }) => {
+  await page.goto("/cenarios/historico");
+  await expect(page.getByText(/^Nada por aqui ainda/)).toBeVisible();
+  await page.goto("/");
+  await expect(page.getByText(/^Para treinar/)).toHaveCount(0);
+  await page.evaluate(() => {
+    const t = Date.now() - 2 * 86_400_000, v = { v: true, n: 3, t };
+    localStorage.setItem("mapa-estudos-v1", JSON.stringify({ done: {}, cards: {}, cen: { "pedido-alheio": v, "consulta-lenta": v }, hist: [
+      { id: "pedido-alheio", tipo: "cenario", t: t - 9, ok: true, seg: 2400 }, { id: "pedido-alheio", tipo: "plantao", t: t - 5, ok: false, seg: 900 },
+      { id: "consulta-lenta", tipo: "cenario", t: t - 4, ok: true, seg: 2040, ajudas: 2 }, { id: "consulta-lenta", tipo: "cenario", t, ok: true, seg: 720, ajudas: 0 },
+    ] }));
+  });
+  await page.reload();
+  await expect(page.getByText("Para treinar Segurança:")).toBeVisible();
+  await expect(page.getByText(/desistiu em 2 das últimas 2 vezes/)).toBeVisible();
+  await page.getByRole("link", { name: "Ver o histórico" }).click();
+  await expect(page.getByRole("heading", { name: /^Banco de dados/ })).toContainText("1 de 2 sem ajuda");
+  const linha = page.getByText(/2 vezes, a última em .*; de 34 min para 12 min/);
+  await linha.click();
+  await expect(page.getByText(/concluído com 2 ajudas em 34 min/)).toBeVisible();
+  await expect(page.getByText(/concluído sem ajuda em 12 min/)).toBeVisible();
 });

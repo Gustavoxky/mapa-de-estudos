@@ -54,3 +54,6 @@ export const cenarios = grupos.flatMap((g) => g.cenarios);
 
 /** O que as listas mostram, sem levar os roteiros inteiros para o navegador. */
 export const resumir = ({ id, nome, resumo, minutos, etapas }: Cenario) => ({ id, nome, resumo, minutos, etapas: etapas.length });
+
+/** O que o histórico e a sugestão precisam saber de cada grupo. */
+export const assuntos = grupos.map(({ nome, cor, cenarios }) => ({ nome, cor, cenarios: cenarios.map((c) => ({ id: c.id, nome: c.nome, minutos: c.minutos, etapas: c.etapas.length })) }));

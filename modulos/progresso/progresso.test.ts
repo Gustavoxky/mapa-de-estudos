@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternarAula, aulaFeita, cenarioFeito, cenariosVencidos, contar, diasParaVoltar, exercicioFeito, guardarCenario, guardarExercicio, guardarPlantao, guardarSemAjuda, juntar, lerProgresso, paraRevisar, proximaAula, responder, revisarCenario, vazio } from "@/modulos/progresso/progresso";
+import { anotar, alternarAula, aulaFeita, cenarioFeito, cenariosVencidos, contar, diasParaVoltar, exercicioFeito, guardarCenario, guardarExercicio, guardarPlantao, guardarSemAjuda, juntar, lerProgresso, paraRevisar, proximaAula, responder, revisarCenario, vazio } from "@/modulos/progresso/progresso";
 
 const AGORA = 1_800_000_000_000;
 const DIA = 86_400_000;
@@ -143,6 +143,18 @@ describe("exercícios e cópias", () => {
     const feito = revisarCenario(p, "velho", 3, 0, AGORA);
     for (const junto of [juntar(p, feito), juntar(feito, p)]) expect(junto.cen!.velho).toEqual(feito.cen!.velho);
     expect(lerProgresso('{"cen":{"c":{"v":true,"n":3,"t":1,"rev":{"b":"x"}}}}').cen).toEqual({ c: { v: true, n: 3, t: 1 } });
+  });
+
+  it("guarda cada tentativa uma vez, as mais novas, e descarta as estragadas", () => {
+    const x = (t: number, id = "c") => ({ id, tipo: "cenario" as const, t, ok: true, seg: 60, ajudas: 1 });
+    const um = anotar(anotar(vazio, x(2)), x(1)), dois = anotar(um, { id: "c", tipo: "plantao", t: 3, ok: false });
+    expect(um.hist!.map((h) => h.t)).toEqual([1, 2]);
+    expect(juntar(um, dois).hist).toEqual(dois.hist);
+    expect(juntar(dois, vazio).hist).toEqual(dois.hist);
+    expect(lerProgresso(JSON.stringify(dois))).toEqual(dois);
+    expect(lerProgresso(JSON.stringify({ hist: [x(1), null, 3, { id: "c", tipo: "x", t: 1, ok: true }, { ...x(2), seg: "9" }] })).hist).toEqual([x(1)]);
+    const muitas = Array.from({ length: 1005 }, (_, i) => x(i)).reduce((p, h) => ({ ...p, hist: [...(p.hist ?? []), h] }), vazio as ReturnType<typeof anotar>);
+    expect([anotar(muitas, x(2000)).hist!.length, anotar(muitas, x(2000)).hist![0]!.t]).toEqual([1000, 6]);
   });
 
   it("sem ajuda, guarda o melhor: menos ajudas e, no empate, menos tempo", () => {

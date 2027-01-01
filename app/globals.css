@@ -441,6 +441,22 @@ p .traducao::after { content: ")"; }
 .pontos label:has(:checked) { color: var(--texto); }
 details.relatorio { margin: 8px 0; padding: 12px 16px; border: 1px solid var(--linha); border-radius: 2px; }
 details.relatorio summary { cursor: pointer; }
+.sugerido { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin: 16px 0; padding: 14px 20px; border: 1px solid var(--linha); border-left: 3px solid var(--cor); border-radius: 0 2px 2px 0; }
+.marca-vez { display: inline-block; width: 11px; height: 11px; border: 1px solid var(--suave); border-radius: 1px; }
+.marca-vez[data-nivel="sozinho"] { border-color: var(--verde); background: var(--verde); }
+.marca-vez[data-nivel="ajuda"] { border-color: var(--ambar); background: linear-gradient(to top, var(--ambar) 50%, transparent 0); }
+.legenda { color: var(--suave); font-size: 15px; }
+.legenda .marca-vez { margin-right: 4px; }
+.legenda .marca-vez:not(:first-child) { margin-left: 16px; }
+.historico h2 { margin: 32px 0 10px; color: var(--cor); }
+.historico h2 small { color: var(--suave); font: 400 15px var(--f-leitura), sans-serif; }
+.historico details { margin: 0; padding: 0 16px; border-top: 1px solid var(--linha); }
+.historico summary { padding: 12px 4px; color: var(--texto); cursor: pointer; }
+.historico summary small { color: var(--suave); font-weight: 400; }
+.vezes { display: inline-flex; gap: 3px; margin: 0 8px; }
+.historico ol { margin: 0 0 8px; padding-left: 24px; list-style: none; color: var(--suave); }
+.historico time { display: inline-block; min-width: 96px; font-family: var(--f-codigo), monospace; font-size: 14px; }
+.historico details p { margin: 0 0 16px; padding-left: 24px; }
 .sem-ajuda { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0 0; cursor: pointer; }
 .sem-ajuda input { flex: none; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--cor); }
 .sem-ajuda small { display: block; color: var(--suave); font-size: 15px; line-height: 1.45; }

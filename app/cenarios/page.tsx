@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CenariosInicio } from "@/modulos/cenarios/CenariosInicio";
 import { ListaCenarios } from "@/modulos/cenarios/ListaCenarios";
 import { ConvitePlantao } from "@/modulos/cenarios/Plantao";
@@ -12,7 +13,7 @@ export default function Pagina() {
   return (
     <div className="larga">
       <h1>Cenários</h1>
-      <p className="sub">Sistemas de verdade, em contêineres na sua máquina, para você quebrar e consertar.</p>
+      <p className="sub">Sistemas de verdade, em contêineres na sua máquina, para você quebrar e consertar. <Link href="/cenarios/historico">Ver o seu histórico</Link></p>
       <CenariosInicio />
       <ConvitePlantao ids={incidentes.map((i) => i.id)} />
       <CenariosVencidos cenarios={cenarios.map(resumir)} />

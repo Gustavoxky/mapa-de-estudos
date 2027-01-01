@@ -4,6 +4,8 @@ import type { Cartao, Cor } from "@/modulos/aulas/conteudo";
 export type SemAjuda = { ajudas: number; seg: number };
 /** O que a pessoa escreveu depois de um plantão, quais pontos da referência faltaram e de quantos. */
 export type Relatorio = { causa: string; impacto: string; evitar: string; faltou: string[]; de: number; t: number };
+/** Um cenário concluído ou um plantão encerrado. Sem `ajudas`, as pistas e os comandos estavam à mostra. */
+export type Tentativa = { id: string; tipo: "cenario" | "plantao"; t: number; ok: boolean; seg?: number; ajudas?: number };
 /** b = nível, due = vencimento, t = quando mudou. */
 export type Volta = { b: number; due: number; t: number };
 /** v = já foi resolvido, seg = o menor tempo entre os resolvidos, t = a última vez, r = o último relatório. */
@@ -18,6 +20,7 @@ export type Progresso = {
   ex?: Record<string, { v: boolean; codigo: string; t: number }>;
   cen?: Record<string, { v: boolean; n: number; t: number; s?: SemAjuda; rev?: Volta }>;
   pla?: Record<string, Plantao>;
+  /** Da mais antiga à mais nova. */ hist?: Tentativa[];
 };
 export type CartaoDeAula = Cartao & { aula: { id: string; nome: string; cor: Cor } };
 
@@ -82,6 +85,14 @@ function validos<T>(valor: unknown, campos: Record<string, string>): Record<stri
   ) as Record<string, T>;
 }
 
+const GUARDAR = 1000;
+/** Junta listas sem repetir tentativas e fica com as mais novas. */
+const unir = (...listas: (Tentativa[] | undefined)[]) =>
+  [...new Map(listas.flatMap((l) => l ?? []).map((x) => [`${x.tipo} ${x.id} ${x.t}`, x])).values()].sort((a, b) => a.t - b.t).slice(-GUARDAR);
+export const anotar = (p: Progresso, x: Tentativa): Progresso => ({ ...p, hist: unir(p.hist, [x]) });
+const numeroOuNada = (x: unknown) => x === undefined || typeof x === "number";
+const tentativaInteira = (x?: Partial<Tentativa> | null) => typeof x?.id === "string" && (x.tipo === "cenario" || x.tipo === "plantao") && typeof x.t === "number" && typeof x.ok === "boolean" && numeroOuNada(x.seg) && numeroOuNada(x.ajudas);
+
 const relatorioInteiro = (r?: Partial<Relatorio>) =>
   [r?.causa, r?.impacto, r?.evitar].every((x) => typeof x === "string") && typeof r!.de === "number" && typeof r!.t === "number" && Array.isArray(r!.faltou) && r!.faltou.every((x) => typeof x === "string");
 
@@ -94,11 +105,13 @@ export function lerProgresso(texto: string | null): Progresso {
     const pla = validos<Plantao>(bruto?.pla, { v: "boolean", seg: "number", t: "number" });
     for (const c of Object.values(cen)) if (![c.rev?.b, c.rev?.due, c.rev?.t].every((x) => typeof x === "number")) delete c.rev;
     for (const c of Object.values(cen)) if (typeof c.s?.ajudas !== "number" || typeof c.s.seg !== "number") delete c.s;
+    const hist: Tentativa[] = Array.isArray(bruto?.hist) ? bruto.hist.filter(tentativaInteira) : [];
     for (const x of Object.values(pla)) if (!relatorioInteiro(x.r)) delete x.r;
     return {
       ...(Object.keys(ex).length && { ex }),
       ...(Object.keys(cen).length && { cen }),
       ...(Object.keys(pla).length && { pla }),
+      ...(hist.length && { hist }),
       done: validos(bruto?.done, { v: "boolean", t: "number" }),
       cards: validos(bruto?.cards, { b: "number", due: "number", t: "number" }),
     };
@@ -177,8 +190,8 @@ export function juntar(a: Progresso, b: Progresso): Progresso {
     [id, { ...x, v: exercicioFeito(a, id) || exercicioFeito(b, id) }]));
   const cen = Object.fromEntries(Object.entries(maisNovos(a.cen, b.cen)).map(([id, x]) => [id, { ...x, s: melhor(a.cen?.[id]?.s, b.cen?.[id]?.s), rev: maisNova(a.cen?.[id]?.rev, b.cen?.[id]?.rev) }] as const).map(([id, { s, rev, ...x }]) =>
     [id, { ...x, ...(s && { s }), ...(rev && { rev }), v: cenarioFeito(a, id) || cenarioFeito(b, id), n: Math.max(a.cen?.[id]?.n ?? 0, b.cen?.[id]?.n ?? 0) }]));
-  const { pla } = Object.entries(b.pla ?? {}).reduce((p, [id, x]) => guardarPlantao(p, id, x), a);
-  return { ...(Object.keys(ex).length && { ex }), ...(Object.keys(cen).length && { cen }), ...(pla && { pla }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
+  const { pla } = Object.entries(b.pla ?? {}).reduce((p, [id, x]) => guardarPlantao(p, id, x), a), hist = unir(a.hist, b.hist);
+  return { ...(Object.keys(ex).length && { ex }), ...(Object.keys(cen).length && { cen }), ...(pla && { pla }), ...(hist.length && { hist }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
 }
 
 export const contar = (p: Progresso) => ({

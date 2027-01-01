@@ -25,5 +25,8 @@ test("os dois caminhos são percorridos, e duas correções bastam", async ({ pa
   await apagar(page);
   await page.goto("/cenarios");
   await expect(page.getByRole("link", { name: /A soma das falhas pequenas.*concluído sem ajuda em/ })).toBeVisible();
+  await page.goto("/cenarios/historico");
+  await page.getByText("A soma das falhas pequenas").click();
+  await expect(page.getByText(/concluído sem ajuda em/)).toBeVisible();
   expect(erros).toEqual([]);
 });

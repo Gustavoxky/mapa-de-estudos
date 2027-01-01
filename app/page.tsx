@@ -1,5 +1,6 @@
 import { ConviteBaixar } from "@/modulos/cenarios/Baixar";
-import { cenarios } from "@/modulos/cenarios/cenarios";
+import { Sugerido } from "@/modulos/cenarios/Historico";
+import { assuntos, cenarios } from "@/modulos/cenarios/cenarios";
 import { incidentes } from "@/modulos/cenarios/incidentes";
 import { exercicios } from "@/modulos/exercicios/exercicios";
 import { Mapa } from "@/modulos/navegacao/Mapa";
@@ -19,6 +20,7 @@ export default function Pagina() {
         <p className="sub">{`${mapa.length} trilhas e ${total} aulas em português, com exercícios corrigidos na hora e sistemas reais para consertar.`}</p>
       </div>
       <Retomar trilhas={mapa} totais={{ exercicios: exercicios.length, cenarios: cenarios.length, plantao: incidentes.length }} />
+      <Sugerido assuntos={assuntos} comLink />
       <ConviteBaixar />
       <h2 id="trilhas">Trilhas</h2>
       <Mapa trilhas={mapa} />

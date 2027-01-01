@@ -18,6 +18,17 @@ it("o resultado sem ajuda só é guardado na última etapa, e conferir de novo n
   expect(progresso().rev.t).toBe(61_000);
 });
 
+it("cada subida concluída vira uma tentativa, com o tempo desde o começo dela", () => {
+  localStorage.clear();
+  const hist = () => JSON.parse(localStorage.getItem(CHAVE) ?? "{}").hist;
+  const f = passarEtapa("c", { vez: "a", etapas: [], inicio: 1_000 }, 0, 2, 31_000);
+  expect(hist()).toBeUndefined();
+  const g = passarEtapa("c", f, 1, 2, 61_000);
+  passarEtapa("c", g, 1, 2, 99_000);
+  passarEtapa("c", { vez: "b", etapas: [0], semAjuda: { inicio: 100_000, ajudas: [] } }, 1, 2, 160_000);
+  expect(hist()).toEqual([{ id: "c", tipo: "cenario", t: 61_000, ok: true, seg: 60 }, { id: "c", tipo: "cenario", t: 160_000, ok: true, seg: 60, ajudas: 0 }]);
+});
+
 it("fora do modo, conclui sem resultado", () => {
   localStorage.clear();
   passarEtapa("c", { vez: "a", etapas: [0] }, 1, 2, 5);

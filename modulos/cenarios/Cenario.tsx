@@ -39,7 +39,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
   const nova = noAr && !montando && !fazendo && feitas.vez !== estado!.vez ? estado!.vez : null;
   useEffect(() => {
     if (nova === null) return;
-    const novas: Feitas = { vez: nova, etapas: [], ...(semAjuda && { semAjuda: { inicio: Date.now(), ajudas: [] } }) };
+    const novas: Feitas = { vez: nova, etapas: [], inicio: Date.now(), ...(semAjuda && { semAjuda: { inicio: Date.now(), ajudas: [] } }) };
     setFeitas(novas);
     guardarFeitas(id, novas);
   }, [nova, id]); // eslint-disable-line react-hooks/exhaustive-deps

@@ -13,7 +13,7 @@ import type { Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta
 import type { Estado } from "@/modulos/cenarios/servidor/estado";
 import { pedir, useLocal } from "@/modulos/cenarios/usar-local";
 import { useMaquinas } from "@/modulos/cenarios/usar-maquinas";
-import { guardarPlantao } from "@/modulos/progresso/progresso";
+import { anotar, guardarPlantao } from "@/modulos/progresso/progresso";
 import { mudarProgresso, useProgresso } from "@/modulos/progresso/usar-progresso";
 
 export type Chamado = Incidente & Pick<Cenario, "nome" | "servicos"> & { botoes: Cenario["acoes"]; pontos: Record<Parte, string[]>; aula?: { id: string; nome: string } };
@@ -70,7 +70,8 @@ export function Plantao({ chamados, teoria }: { chamados: Chamado[]; teoria?: { 
   const terminar = (resolvido: boolean, fim: number) => {
     if (!turno) return;
     mudar({ ...turno, fim, resolvido });
-    mudarProgresso((p) => guardarPlantao(p, turno.id, { v: resolvido, seg: Math.max(0, Math.round((fim - (turno.inicio ?? fim)) / 1000)), t: fim }));
+    const seg = Math.max(0, Math.round((fim - (turno.inicio ?? fim)) / 1000));
+    mudarProgresso((p) => anotar(guardarPlantao(p, turno.id, { v: resolvido, seg, t: fim }), { id: turno.id, tipo: "plantao", t: fim, ok: resolvido, seg }));
   };
   const revelar = (revelado: "comparado" | "pulado", citados: string[] = []) => {
     if (!turno || !chamado) return;
