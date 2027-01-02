@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { preparar, terminal } from "./ajuda";
+import { docker, preparar, terminal } from "./ajuda";
 
-const { subir, apagar, conferir, sugerido, plantao } = preparar("processo-some");
+const { subir, apagar, conferir, sugerido, plantao, maquina } = preparar("processo-some");
 
-test.describe.configure({ mode: "default" }); // os dois testes usam as mesmas máquinas
+test.describe.configure({ mode: "default" }); // os testes usam as mesmas máquinas
 
 test("o vazamento é achado e estancado, e publicar deixa de perder pedidos", async ({ page }) => {
   test.setTimeout(180_000);
@@ -34,6 +34,29 @@ test("o vazamento é achado e estancado, e publicar deixa de perder pedidos", as
   expect(erros).toEqual([]);
 });
 
-plantao(async (page) => {
+// O conserto de cada causa do mesmo alerta. 013 R4: os das outras, juntos, não bastam.
+const recibos = (comando: string) => docker("exec", maquina("recibos"), "bash", "-c", comando);
+const limitar = "sed -i 's/maxsize=None/maxsize=50/' /app/recibos.py", esperar = "[ ! -f /app/vigia.conf ] || echo prazo=5 > /app/vigia.conf", soltar = "[ ! -f /app/fiscal.py ] || sed -i 's/^        mandar_resumo()/        await asyncio.to_thread(mandar_resumo)/' /app/fiscal.py";
+const aplicar = (...consertos: string[]) => recibos([...consertos, "kill $(cat /app/pid)"].join("; "));
+
+plantao(async (page, verificar) => {
+  aplicar(esperar, soltar);
+  await verificar(/O problema continua/);
   await sugerido(page, 1, 1);
 });
+
+plantao(async (page, verificar) => {
+  await page.waitForTimeout(20_000);
+  expect(recibos("tail -n1 /app/saidas; grep -w oom_kill /sys/fs/cgroup/memory.events")).toMatch(/ 137\noom_kill 0$/);
+  aplicar(limitar, soltar);
+  await verificar(/O problema continua/);
+  aplicar(esperar);
+}, "processo-some.vigia");
+
+plantao(async (page, verificar) => {
+  await page.waitForTimeout(25_000);
+  expect(recibos("test ! -e /app/saidas && echo nunca")).toBe("nunca"); // ninguém morreu
+  aplicar(limitar, esperar);
+  await verificar(/O problema continua/);
+  aplicar(soltar);
+}, "processo-some.pausa");

@@ -31,7 +31,7 @@ export function avaliarEtapa(etapa: number, { lista, painel, importados, indiceV
   }
 }
 
-const SQL = `SELECT (SELECT count(*) FROM pedidos WHERE dia = current_date), EXISTS (SELECT FROM pg_index WHERE indrelid = 'pedidos'::regclass AND indisvalid AND indkey[0] = (SELECT attnum FROM pg_attribute WHERE attrelid = 'pedidos'::regclass AND attname = 'cliente')),
+const SQL = `SELECT (SELECT count(*) FROM pedidos WHERE dia = current_date), EXISTS (SELECT FROM pg_index WHERE indrelid = 'pedidos'::regclass AND indisvalid AND indpred IS NULL AND indkey[0] = (SELECT attnum FROM pg_attribute WHERE attrelid = 'pedidos'::regclass AND attname = 'cliente')),
   (SELECT string_agg(c.relname || '=' || CASE WHEN current_setting('autovacuum')::bool AND coalesce(o.ligado, true)
       THEN (coalesce(o.minimo, current_setting('autovacuum_analyze_threshold')::float8) + coalesce(o.fator, current_setting('autovacuum_analyze_scale_factor')::float8) * greatest(c.reltuples, 0))::text ELSE 'desligado' END, ',' ORDER BY c.relname DESC)
     FROM pg_class c, LATERAL (SELECT max(option_value) FILTER (WHERE option_name = 'autovacuum_enabled')::bool AS ligado, max(option_value) FILTER (WHERE option_name = 'autovacuum_analyze_threshold')::float8 AS minimo,

@@ -14,6 +14,16 @@ export const referencias: Record<string, Record<Parte, string[]>> = {
     impacto: ["A lista ficou lenta para todos os clientes, e não só para quem reclamou.", "As vendas continuaram, e nenhum dado se perdeu.", "Quem percebeu foi o atendimento, e não um alerta."],
     evitar: ["Toda migração procura índices inválidos no fim e falha se achar algum.", "Um alerta de tempo por consulta avisa antes do atendimento."],
   },
+  "consulta-lenta.ajuste": {
+    causa: ["O papel da loja tinha enable_indexscan e enable_bitmapscan desligados, e o banco lia a tabela inteira.", "O ajuste valia só para aquele papel: quem testava com outro não via o problema."],
+    impacto: ["Todas as consultas da loja perderam os índices, e não só a lista.", "As vendas continuaram, e nenhum dado se perdeu.", "Quem percebeu foi o atendimento, e não um alerta."],
+    evitar: ["Testes de plano usam SET LOCAL, dentro de uma transação, e nunca ALTER ROLE.", "Os ajustes por papel ficam versionados, e uma diferença gera aviso.", "Investigar com o mesmo papel da aplicação."],
+  },
+  "consulta-lenta.parcial": {
+    causa: ["O índice por cliente era parcial, e a consulta da lista não repete a condição dele.", "Ninguém conferiu o plano da consulta depois de criar o índice."],
+    impacto: ["A lista ficou lenta para todos os clientes, e não só para quem reclamou.", "As vendas continuaram, e nenhum dado se perdeu.", "Quem percebeu foi o atendimento, e não um alerta."],
+    evitar: ["Toda migração de índice traz o EXPLAIN da consulta que ela quer acelerar.", "Índice parcial só quando a consulta sempre traz a mesma condição.", "Um alerta de tempo por consulta avisa antes do atendimento."],
+  },
   "sem-conexoes": {
     causa: ["O relatório abria transações e nunca as fechava, até ocupar todas as conexões.", "Nada limitava as conexões de um papel nem o tempo de uma transação parada."],
     impacto: ["A loja não gravou pedidos enquanto faltou conexão. Os eventos dela dizem por quanto tempo.", "Qualquer outro sistema que precisasse de uma conexão nova também seria recusado.", "O que já estava gravado não se perdeu."],
@@ -43,6 +53,16 @@ export const referencias: Record<string, Record<Parte, string[]>> = {
     causa: ["Um cache sem limite fazia a memória crescer até o máximo do contêiner.", "O kernel encerrava o processo com SIGKILL, sem chance de ele escrever no log."],
     impacto: ["A cada queda, os recibos em andamento se perdiam, e os seguintes esperavam o serviço voltar.", "O religamento automático encurtou cada queda, mas também escondeu o problema."],
     evitar: ["Todo cache tem limite de tamanho.", "Alerta de reinícios e de código de saída 137, mesmo quando o serviço volta sozinho.", "Gráfico de memória do processo: uma subida constante aparece antes da queda."],
+  },
+  "processo-some.vigia": {
+    causa: ["O vigia exigia resposta em 0,4 segundo, e um recibo leva pelo menos meio.", "Bastava uma falha para ele encerrar o serviço, à força e sem aviso no log."],
+    impacto: ["A cada queda, os recibos em andamento se perdiam, e os seguintes esperavam o serviço voltar.", "Nada estava errado com o serviço: a proteção era a causa das quedas."],
+    evitar: ["O prazo do vigia sai do tempo medido do serviço, com folga.", "Encerrar só depois de várias falhas seguidas, e primeiro com SIGTERM.", "A verificação usa uma rota leve, e cada encerramento aparece no log do serviço."],
+  },
+  "processo-some.pausa": {
+    causa: ["Uma chamada bloqueante rodava dentro do laço de eventos e parava todos os pedidos.", "O sistema fiscal demorava a responder, e nada limitava essa espera."],
+    impacto: ["A cada ciclo, a loja ficava cerca de seis segundos sem recibos.", "Nenhum pedido se perdeu: todos esperaram e foram atendidos depois."],
+    evitar: ["Chamadas bloqueantes vão para outra thread ou usam um cliente assíncrono.", "Medir o atraso do laço de eventos e alertar: reinícios e memória não mostravam nada.", "O modo de depuração do asyncio, nos testes, acusa o que prende o laço."],
   },
   "cache-vencido": {
     causa: ["Os preços venciam todos no mesmo instante.", "Muitos pedidos buscavam o mesmo preço ao mesmo tempo, o que multiplicava a carga do banco.", "O banco gastava a capacidade com respostas que ninguém esperava mais, e o cache nunca enchia."],

@@ -1,5 +1,6 @@
 # Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
 x-maquina: &maquina
+  labels: { mapa.variante: "${MAPA_VARIANTE:-}" } # a causa do plantão; vazio é a do roteiro
   image: postgres:18-bookworm
   init: true
   restart: "no"
@@ -15,7 +16,7 @@ services:
     hostname: banco
     mem_limit: 640m
     shm_size: 64m
-    environment: { PGDATA: /dados/pg, PGUSER: postgres, PGDATABASE: loja, PSQL_PAGER: cat }
+    environment: { PGDATA: /dados/pg, PGUSER: postgres, PGDATABASE: loja, PSQL_PAGER: cat, MAPA_VARIANTE: "${MAPA_VARIANTE:-}" }
     entrypoint: ["bash", "/cenario/banco.sh"]
     volumes: ["./:/cenario:ro", "banco:/dados"]
     healthcheck: { test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1"], interval: 2s, timeout: 3s, retries: 55 }

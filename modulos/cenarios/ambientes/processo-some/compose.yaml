@@ -1,5 +1,6 @@
 # Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
 x-maquina: &maquina
+  labels: { mapa.variante: "${MAPA_VARIANTE:-}" } # a causa do plantão; vazio é a do roteiro
   image: python:3.14-slim-bookworm
   init: true
   restart: "no"
@@ -10,7 +11,7 @@ x-maquina: &maquina
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
   stop_grace_period: 2s
-  environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1" }
+  environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1", MAPA_VARIANTE: "${MAPA_VARIANTE:-}" }
 
 services:
   recibos:

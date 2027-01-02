@@ -12,7 +12,7 @@ export type Incidente = {
   /** O resumo que aparece no fim; os pontos do relatório ficam em relatorios.ts. */ causa: string;
 };
 
-/** O mesmo alerta, com três causas. Nada aqui pode mudar de uma para outra. */
+/** Os alertas com três causas cada. Nada aqui pode mudar de uma para outra. */
 const lojaParada = {
   cenario: "sem-conexoes",
   alerta: "A loja parou de gravar pedidos. Ela funcionava há menos de um minuto, e o processador do banco está ocioso.",
@@ -20,12 +20,29 @@ const lojaParada = {
   maquinas: { banco: "PostgreSQL 18, com psql; outros sistemas da empresa também o usam", loja: "grava dois pedidos por segundo" }, acoes: ["reiniciar"], etapas: [0], prazo: 30, firme: 40,
 };
 
+const listaLenta = {
+  cenario: "consulta-lenta",
+  alerta: "O atendimento avisa que a lista de pedidos de um cliente demora para abrir. As vendas continuam, e ninguém publicou nada hoje.",
+  meta: "A lista abre em menos de 20 ms, e as vendas não param.",
+  maquinas: { banco: "PostgreSQL 18, com psql", loja: "abre a lista de pedidos e o painel do dia" }, acoes: [], etapas: [0], prazo: 30, firme: 15,
+};
+
+const semRecibos = {
+  cenario: "processo-some",
+  alerta: "De tempos em tempos, a loja fica alguns segundos sem receber recibos. Depois volta sozinha, e os logs do serviço não mostram nenhum erro.",
+  meta: "O serviço fica no ar, sem reinícios, e a loja recebe os recibos.",
+  maquinas: { recibos: "gera recibos com o código de /app; comandos: retrato, reiniciar", loja: "pede 20 recibos por segundo" }, acoes: [], etapas: [1], prazo: 50, firme: 10,
+};
+
 export const incidentes: Incidente[] = [
+  { id: "consulta-lenta", ...listaLenta, causa: "O índice por cliente existia, mas estava inválido: uma criação com CONCURRENTLY falhou no meio e ninguém viu. O planejador o ignora, e cada lista lia a tabela inteira." },
   {
-    id: "consulta-lenta", cenario: "consulta-lenta", alerta: "O atendimento avisa que a lista de pedidos de um cliente demora para abrir. As vendas continuam, e ninguém publicou nada hoje.",
-    meta: "A lista abre em menos de 20 ms, e as vendas não param.",
-    maquinas: { banco: "PostgreSQL 18, com psql", loja: "abre a lista de pedidos e o painel do dia" }, acoes: [], etapas: [0], prazo: 30, firme: 15,
-    causa: "O índice por cliente existia, mas estava inválido: uma criação com CONCURRENTLY falhou no meio e ninguém viu. O planejador o ignora, e cada lista lia a tabela inteira.",
+    id: "consulta-lenta.ajuste", ...listaLenta, variante: "b", nome: "O ajuste esquecido",
+    causa: "O papel da loja estava com o uso de índices desligado, resto de um teste. O índice existia e era válido, e quem testava a consulta com outro papel via tudo rápido. Só as sessões da loja liam a tabela inteira.",
+  },
+  {
+    id: "consulta-lenta.parcial", ...listaLenta, variante: "c", nome: "O índice pela metade",
+    causa: "O índice por cliente era parcial: só cobria pedidos até uma data. A lista pede todos os pedidos do cliente, então o planejador não podia usá-lo e lia a tabela inteira. Um índice sem a condição resolve.",
   },
   { id: "sem-conexoes", ...lojaParada, causa: "Um relatório abria transações e nunca as fechava, até ocupar todas as conexões do banco. Encerrar as sessões alivia por segundos; o que resolve é limitar o papel dele ou o tempo que uma transação pode ficar parada." },
   {
@@ -48,11 +65,14 @@ export const incidentes: Incidente[] = [
     maquinas: { pagamento: "atende por TLS, com os arquivos em /certs", loja: "paga duas vezes por segundo, com os arquivos em /loja" }, acoes: [], etapas: [0], prazo: 15, firme: 10,
     causa: "O certificado foi renovado no disco, mas o servidor continuava com o vencido na memória. E o arquivo novo vinha sem o intermediário, o que só aparece depois da recarga.",
   },
+  { id: "processo-some", ...semRecibos, causa: "Um cache sem limite fazia a memória crescer até o kernel encerrar o processo. Quem morre assim não escreve nada nos logs; o sinal estava no código de saída 137 e no contador do cgroup." },
   {
-    id: "processo-some", cenario: "processo-some", alerta: "De tempos em tempos, a loja fica alguns segundos sem receber recibos. Depois volta sozinha, e os logs do serviço não mostram nenhum erro.",
-    meta: "O serviço fica no ar, sem reinícios, e a loja recebe os recibos.",
-    maquinas: { recibos: "gera recibos com o código de /app; comandos: retrato, reiniciar", loja: "pede 20 recibos por segundo" }, acoes: [], etapas: [1], prazo: 50, firme: 10,
-    causa: "Um cache sem limite fazia a memória crescer até o kernel encerrar o processo. Quem morre assim não escreve nada nos logs; o sinal estava no código de saída 137 e no contador do cgroup.",
+    id: "processo-some.vigia", ...semRecibos, variante: "b", nome: "O vigia apressado", aula: "solucoes-3",
+    causa: "Um vigia pedia um recibo de tempos em tempos e encerrava o serviço se ele não viesse em 0,4 segundo, mas todo recibo leva pelo menos meio. O código de saída era 137, igual ao da falta de memória; só que o contador do kernel continuava em zero.",
+  },
+  {
+    id: "processo-some.pausa", ...semRecibos, variante: "c", nome: "O serviço que congela", aula: "engenharia-8",
+    causa: "O processo nunca morreu. Uma tarefa periódica esperava a resposta do sistema fiscal com uma chamada bloqueante, e o laço de eventos parava junto: por seis segundos, ninguém era atendido. Levar a chamada para outra thread resolve.",
   },
   {
     id: "cache-vencido", cenario: "cache-vencido", alerta: "A loja ficou quase toda fora do ar de repente e não volta. O número de visitas é o de sempre, e o banco está no limite.",

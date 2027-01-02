@@ -72,7 +72,7 @@ describe("variantes (013 R6)", () => {
   afterEach(() => vi.unstubAllEnvs());
   it("só sobe a que o projeto declara para aquele cenário", async () => {
     const subir = (id: string, variante?: unknown) => responder(pedido({}, { variante }), ["cenarios", id, "subir"]);
-    for (const [id, v] of [["sem-conexoes", "z"], ["sem-conexoes", "b; rm"], ["sem-conexoes", ""], ["sem-conexoes", ["b"]], ["primario-caiu", "b"]] as const) expect((await subir(id, v)).status).toBe(404);
+    for (const [id, v] of [["sem-conexoes", "z"], ["sem-conexoes", "b; rm"], ["sem-conexoes", ""], ["sem-conexoes", ["b"]], ["primario-caiu", "b"], ["processo-some", "a"]] as const) expect((await subir(id, v)).status).toBe(404);
     expect(docker.transmitir).not.toHaveBeenCalled();
     for (const v of ["b", undefined]) {
       expect((await subir("sem-conexoes", v)).status).toBe(200);

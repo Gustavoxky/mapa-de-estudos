@@ -24,7 +24,7 @@ it("as causas de um mesmo ambiente só diferem no que aparece depois de resolver
   const visivel = ({ id: _i, variante: _v, nome: _n, aula: _a, causa: _c, ...resto }: (typeof incidentes)[number]) => resto;
   for (const i of incidentes.filter((x) => x.variante)) {
     expect(i.nome).toBeTruthy();
-    expect(aulas).toContain(i.aula);
+    if (i.aula) expect(aulas).toContain(i.aula);
     expect(i.variante).toMatch(/^[b-z]$/); // não pode dizer a causa a quem rodar env
     expect(visivel(i)).toEqual(visivel(incidentes.find((x) => x.id === i.cenario)!));
     expect(readFileSync(`modulos/cenarios/ambientes/${i.cenario}/compose.yaml`, "utf8")).toContain('labels: { mapa.variante: "${MAPA_VARIANTE:-}" }');

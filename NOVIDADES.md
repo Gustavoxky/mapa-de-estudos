@@ -5,7 +5,8 @@ O trecho de cada versão vira o texto dela em Releases. Escreva para quem usa o 
 ## Próxima
 
 - O app avisa quando sai uma versão nova. Dá para desligar no fim da página inicial.
-- No plantão, o alerta da loja parada agora pode ter três causas, e cada uma pede outro conserto.
+- No plantão, três alertas agora podem ter três causas cada um, e cada causa pede outro conserto. São 17 incidentes.
+- Em O processo que some, a conferência às vezes recusava um conserto certo. Corrigido.
 
 ## 1.4.0
 

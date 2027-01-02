@@ -4,7 +4,7 @@ import { avaliarEtapa as alheio, type Fatos as Alheio } from "@/modulos/cenarios
 import { avaliarEtapa as cache, type Fatos as Cache } from "@/modulos/cenarios/servidor/conferencias/cache-vencido";
 import { avaliarEtapa as lideres, type Fatos as Lideres } from "@/modulos/cenarios/servidor/conferencias/dois-lideres";
 import { avaliarEtapa as fila, type Fatos as Fila } from "@/modulos/cenarios/servidor/conferencias/fila-travada";
-import { avaliarEtapa as processo, type Fatos as Processo } from "@/modulos/cenarios/servidor/conferencias/processo-some";
+import { avaliarEtapa as processo, avaliarVariante as semRecibos, maiorPausa, type Fatos as Processo } from "@/modulos/cenarios/servidor/conferencias/processo-some";
 import { avaliarEtapa as certificado, type Confianca, type Exame } from "@/modulos/cenarios/servidor/conferencias/certificado-vencido";
 import { avaliarEtapa as conexoes, avaliarVariante, type Fatos as Conexoes } from "@/modulos/cenarios/servidor/conferencias/sem-conexoes";
 import { avaliarEtapa as vendas, type Promocao } from "@/modulos/cenarios/servidor/conferencias/vendeu-demais";
@@ -204,11 +204,18 @@ describe("o cache venceu inteiro", () => {
   });
 });
 
+it("nas outras causas da falta de recibos, mede reinícios e pausas", () => {
+  const seguidas = Array.from({ length: 40 }, (_, i) => 60 + i), buraco = seguidas.filter((h) => h < 80 || h > 86);
+  expect([maiorPausa(seguidas, 100), maiorPausa(buraco, 100), maiorPausa(seguidas, 106), maiorPausa([], 100), maiorPausa(buraco, 112)]).toEqual([1, 8, 7, 25, 13]);
+  const certo = { vida: 30, cresceu: 0, pausa: 2 };
+  expect([{}, { vida: 20 }, { cresceu: 20 }, { pausa: 7 }].map((f) => semRecibos({ ...certo, ...f }).passou)).toEqual([true, false, false, false]);
+});
+
 describe("o processo que some", () => {
   const certo: Processo = { mortes: 2, retrato: 30, vida: 40, cresceu: 1, memoria: 45, publicou: 200, desligar: 100, agora: 220, mortesPublicando: 0, perdidos: [90, 150], recebe: true };
   const passou = (etapa: number, f: Partial<Processo> = {}) => processo(etapa, { ...certo, ...f }).passou;
   it("passa em cada etapa no estado certo", () => {
-    expect([passou(0, { cresceu: 30 }), passou(1, { publicou: null }), passou(2)]).toEqual([true, true, true]);
+    expect([passou(0, { cresceu: 30 }), passou(1, { publicou: null }), passou(1, { cresceu: 7 }), passou(2)]).toEqual([true, true, true, true]);
   });
   it("e não passa sem prova, com memória crescendo ou com pedidos perdidos ao publicar", () => {
     expect([passou(0, { mortes: 0 }), passou(0, { retrato: 0 }), passou(0, { retrato: 8 }), passou(1, { vida: 10 }), passou(1, { cresceu: 20 }), passou(1, { recebe: false }),
