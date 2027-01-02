@@ -2,7 +2,7 @@
 
 O trecho de cada versão vira o texto dela em Releases. Escreva para quem usa o app.
 
-## Próxima
+## 1.7.0
 
 - Novo: nove pull requests para revisar. Você comenta nas linhas, decide se a mudança entra e compara com uma revisão de referência.
 
