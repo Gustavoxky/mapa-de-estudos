@@ -14,7 +14,7 @@ import { useProgresso } from "@/modulos/progresso/usar-progresso";
 import { pedir, useLocal } from "@/modulos/cenarios/usar-local";
 import { useMaquinas } from "@/modulos/cenarios/usar-maquinas";
 
-export function Cenario({ cenario, respostas: referencias }: { cenario: Dados; respostas?: Referencia[] }) {
+export function Cenario({ cenario, respostas: referencias }: { cenario: Dados; respostas: Referencia[] }) {
   const { situacao, diagnostico, conferir: diagnosticar } = useLocal();
   const local = situacao === "local", { id } = cenario;
   const maquinas = useMaquinas(id, local), { estado, fazendo, saida, erro, noAr, montando } = maquinas;
@@ -79,7 +79,7 @@ export function Cenario({ cenario, respostas: referencias }: { cenario: Dados; r
                 <Ajuda etapa={e} pedidas={esconder ? pedidas(i) : undefined} pedir={desafio && !desafio.fim ? (qual) => pedirAjuda(i, qual) : undefined} />
                 {local && <button type="button" className={i === atual ? "botao" : "botao leve"} disabled={!noAr || dePlantao || !!fazendo} onClick={() => conferir(i)}>{fazendo === `etapa-${i}` ? "Conferindo…" : "Conferir"}</button>}
                 <div role="status">{r && <p className="veredito" data-passou={r.passou}>{r.texto}</p>}</div>
-                {(feita || reler) && <Pensar id={`pensar:${id}:${i}`} pergunta={e.pensar} referencia={referencias?.[i]} />}
+                {(feita || reler) && <Pensar id={`pensar:${id}:${i}`} pergunta={e.pensar} referencia={referencias[i]!} />}
               </li>
             );
           })}

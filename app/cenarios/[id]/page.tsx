@@ -29,7 +29,7 @@ export default async function Pagina(props: Props) {
       <p className="trilho"><Link href="/cenarios">Cenários</Link> <span>{`cerca de ${cenario.minutos} min`}</span></p>
       <h1>{cenario.nome}</h1>
       <p className="sub">{cenario.resumo}{aula && <> Teoria: <Link href={`/aulas/${aula.id}`}>{aula.nome}</Link>.</>}</p>
-      <Cenario cenario={cenario} respostas={respostas[cenario.id]} />
+      <Cenario cenario={cenario} respostas={respostas[cenario.id]!} />
     </>
   );
 }

@@ -14,6 +14,6 @@ export const idDaPergunta = (cenario: string, etapa: number) => `pensar:${cenari
 export const respostas: Record<string, Referencia[]> = { ...banco, ...filas, ...carga, ...ia, ...seguranca };
 
 /** As perguntas com referência, no formato da revisão. */
-export const cartoesDePensar: CartaoDeAula[] = grupos.flatMap(({ cor, cenarios }) => cenarios.flatMap((c) => (respostas[c.id] ?? []).map((r, i) => ({
+export const cartoesDePensar: CartaoDeAula[] = grupos.flatMap(({ cor, cenarios }) => cenarios.flatMap((c) => respostas[c.id]!.map((r, i) => ({
   id: idDaPergunta(c.id, i), pergunta: c.etapas[i]!.pensar, resposta: [...r.pontos.map((p) => `• ${p}`), `Depende: ${r.depende}`].join("\n"), cenario: true, aula: { id: c.id, nome: c.nome, cor },
 }))));

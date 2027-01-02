@@ -5,14 +5,13 @@ import { guardarPergunta, julgarPergunta } from "@/modulos/progresso/progresso";
 import { mudarProgresso, useProgresso } from "@/modulos/progresso/usar-progresso";
 
 /** A pergunta de uma etapa: a pessoa escreve, compara com a referência e diz se chegou ao essencial. */
-export function Pensar({ id, pergunta, referencia }: { id: string; pergunta: string; referencia?: Referencia }) {
+export function Pensar({ id, pergunta, referencia }: { id: string; pergunta: string; referencia: Referencia }) {
   const guardada = useProgresso()?.pen?.[id], campo = useId();
   const [rascunho, setRascunho] = useState<string | null>(null);
   const texto = rascunho ?? guardada?.texto ?? "", visto = guardada?.visto === true;
   const guardar = (ver: boolean) => mudarProgresso((p) => guardarPergunta(p, id, texto.trim(), ver, Date.now()));
   const julgar = (chegou: boolean) => mudarProgresso((p) => julgarPergunta(p, id, chegou, Date.now()));
 
-  if (!referencia) return <p className="pensar"><b>Para pensar:</b> {pergunta}</p>;
   if (!visto) return (
     <form className="pensar relatorio" onSubmit={(e) => { e.preventDefault(); guardar(true); }}>
       <label htmlFor={campo}>Para pensar: <span>{pergunta}</span></label>
