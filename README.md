@@ -113,3 +113,7 @@ A voz é o modelo aberto Kokoro, que roda na sua máquina: o texto não sai dela
 Os arquivos ficam em `public/audio/`, fora do Git. Sem eles, o app funciona e só não mostra o player.
 
 O progresso fica no navegador de cada pessoa (`localStorage`). Não há conta nem sincronização entre aparelhos; no rodapé dá para baixar uma cópia e restaurá-la em outro, juntando as duas.
+
+## Licença
+
+O código do app usa a PolyForm Strict 1.0.0: dá para usar sem fim comercial, mas não modificar nem redistribuir. O material de estudo (`conteudo/`, `modulos/cenarios/ambientes/` e os áudios) usa a CC BY-NC-ND 4.0: dá para compartilhar sem alterações, com crédito e sem fim comercial. Os textos completos estão em [LICENSE](LICENSE).

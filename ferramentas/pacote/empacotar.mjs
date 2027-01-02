@@ -63,13 +63,14 @@ cpSync("public", join(base, "app/public"), { recursive: true, filter: (f) => !/^
 cpSync("modulos/cenarios/ambientes", join(base, "app/modulos/cenarios/ambientes"), { recursive: true });
 rmSync(join(base, "app/node_modules/@img"), { recursive: true, force: true }); // imagens não são convertidas, e isto só serve ao sistema de quem gerou
 cpSync("ferramentas/pacote/iniciar.mjs", join(base, "app/iniciar.mjs"));
+cpSync("LICENSE", join(base, "LICENSE"));
 for (const f of ["laboratorios", "pesquisa"]) cpSync(join("conteudo", f), join(base, "conteudo", f), { recursive: true, filter: (de) => !de.includes("__pycache__") }); // as aulas mandam abri-las
 
 // Um link simbólico apontaria para a máquina que gerou o pacote, e nem todo sistema consegue extraí-lo.
 const links = readdirSync(base, { recursive: true, withFileTypes: true }).filter((f) => f.isSymbolicLink());
 if (links.length) throw new Error(`O pacote não pode ter links simbólicos: ${links.map((f) => join(f.parentPath, f.name)).join(", ")}`);
 
-const leia = (abrir) => `Mapa de estudos\n\n1. Abra ${abrir}.\n2. O app aparece no navegador, em http://localhost:3210.\n3. Deixe a janela preta aberta enquanto usa. Para encerrar, feche-a.\n\nA pasta conteudo tem os laboratorios e a pesquisa usados pelas aulas. Onde a aula diz ~/esturos, use esta pasta.\nPara subir as maquinas de teste, instale o Docker: https://docs.docker.com/get-started/get-docker/\nCodigo: https://github.com/Gustavoxky/mapa-de-estudos\nO Node.js incluido tem licenca propria: https://github.com/nodejs/node/blob/${NODE}/LICENSE\n`;
+const leia = (abrir) => `Mapa de estudos\n\n1. Abra ${abrir}.\n2. O app aparece no navegador, em http://localhost:3210.\n3. Deixe a janela preta aberta enquanto usa. Para encerrar, feche-a.\n\nA pasta conteudo tem os laboratorios e a pesquisa usados pelas aulas. Onde a aula diz ~/esturos, use esta pasta.\nPara subir as maquinas de teste, instale o Docker: https://docs.docker.com/get-started/get-docker/\nCodigo: https://github.com/Gustavoxky/mapa-de-estudos\nLicencas de uso: arquivo LICENSE.\nO Node.js incluido tem licenca propria: https://github.com/nodejs/node/blob/${NODE}/LICENSE\n`;
 const SH = '#!/bin/sh\ncd "$(dirname "$0")" || exit 1\n./node app/iniciar.mjs "$@" || { [ -t 0 ] && { echo; echo "Aperte Enter para fechar."; read -r _; }; exit 1; }\n';
 const BAT = '@echo off\r\nchcp 65001 >nul\r\ntitle Mapa de estudos\r\ncd /d "%~dp0"\r\nnode.exe app\\iniciar.mjs %*\r\nif errorlevel 1 if "%MAPA_SEM_PAUSA%"=="" pause\r\n';
 

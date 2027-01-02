@@ -2,6 +2,10 @@
 
 O trecho de cada versão vira o texto dela em Releases. Escreva para quem usa o app.
 
+## Próxima
+
+- O app agora tem licença: uso sem fim comercial. O código segue a PolyForm Strict 1.0.0 e o material de estudo, a CC BY-NC-ND 4.0.
+
 ## 1.5.0
 
 - O app avisa quando sai uma versão nova. Dá para desligar no fim da página inicial.
