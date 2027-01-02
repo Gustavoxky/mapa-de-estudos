@@ -9,6 +9,12 @@ const tema = createCssVariablesTheme({ name: "estudos", variablePrefix: "--cod-"
 const realce = await createHighlighter({ themes: [tema], langs: LINGUAGENS });
 
 const escapar = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+/** Uma linha de HTML para cada linha de código. Sem linguagem conhecida, só protege o texto. */
+export function colorir(codigo: string, linguagem: string): string[] {
+  if (!LINGUAGENS.includes(linguagem)) return codigo.split("\n").map(escapar);
+  const html = realce.codeToHtml(codigo, { lang: linguagem, theme: "estudos" });
+  return html.slice(html.indexOf("<code>") + 6, html.lastIndexOf("</code>")).split("\n");
+}
 const ancora = (s: string) =>
   s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 

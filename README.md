@@ -30,6 +30,7 @@ conteudo/  →  modulos/ (regras e telas de cada assunto)  →  app/ (rotas)  �
 | `progresso` | O que foi concluído, a revisão espaçada e o plano | `aulas` |
 | `sandbox` | Executa Python e SQL no navegador | `aulas` |
 | `exercicios` | Lê, mostra e corrige os exercícios | `aulas`, `progresso`, `sandbox` |
+| `prs` | Os pull requests para revisar e a comparação com a referência | `aulas`, `progresso` |
 | `navegacao` | Menu, busca e mapa das trilhas | `aulas`, `progresso` |
 | `cenarios` | Telas, plantão, `servidor/` (a API local) e `ambientes/` (os contêineres) | `aulas`, `progresso` |
 | `comum` | O pouco que todos usam | |
@@ -38,7 +39,7 @@ A coluna "Usa" é uma regra: `modulos/fronteiras.test.ts` falha se um módulo us
 
 | Outras pastas | O que tem |
 |---|---|
-| `conteudo/` | O material de estudo: `aulas/`, `exercicios.md`, e o Python de `laboratorios/` e `pesquisa/`, que roda na máquina de quem estuda |
+| `conteudo/` | O material de estudo: `aulas/`, `exercicios.md`, `prs/`, e o Python de `laboratorios/` e `pesquisa/`, que roda na máquina de quem estuda |
 | `app/` | As rotas, que só juntam os módulos, e o estilo |
 | `public/` | Arquivos servidos como estão, com os instaladores de um comando |
 | `ferramentas/` | Empacotar, publicar, gerar os áudios e preparar o sandbox |

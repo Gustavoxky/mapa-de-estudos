@@ -14,6 +14,7 @@ const GRUPOS: { nome: string; paginas: { href: string; nome: string; desenho: st
   ] },
   { nome: "Praticar", paginas: [
     { href: "/exercicios", nome: "Exercícios", desenho: "M4 12l5 5L20 6" },
+    { href: "/prs", nome: "Revisar PRs", desenho: "M6 9v12M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 15V9a3 3 0 0 0-3-3h-3", extra: true },
     { href: "/cenarios", nome: "Cenários", desenho: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01" },
     { href: "/cenarios/plantao", nome: "Plantão", desenho: "M6 17V11a6 6 0 0 1 12 0v6M4 17h16M10 20h4", extra: true },
     { href: "/sandbox", nome: "Sandbox", desenho: "M8 7l-5 5 5 5M16 7l5 5-5 5", extra: true },

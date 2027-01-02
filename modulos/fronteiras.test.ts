@@ -9,6 +9,7 @@ const PODE: Record<string, string[]> = {
   cenarios: ["comum", "aulas", "progresso"],
   sandbox: ["comum", "aulas"],
   exercicios: ["comum", "aulas", "progresso", "sandbox"],
+  prs: ["comum", "aulas", "progresso"],
   navegacao: ["comum", "aulas", "progresso"],
 };
 const arquivos = ["app", "modulos"].flatMap((pasta) => readdirSync(pasta, { recursive: true, encoding: "utf8" }).map((f) => `${pasta}/${f.replaceAll("\\", "/")}`))

@@ -56,7 +56,7 @@ executar(process.execPath, ["node_modules/next/dist/bin/next", "build"], { env }
 
 const base = join(MONTAGEM, "base");
 // Só o que o servidor usa: os caminhos montados em modulos/ fazem o Next.js incluir a pasta inteira do projeto.
-for (const f of ["server.js", "package.json", "node_modules", "conteudo/aulas", "conteudo/exercicios.md", ".next"])
+for (const f of ["server.js", "package.json", "node_modules", "conteudo/aulas", "conteudo/exercicios.md", "conteudo/prs", ".next"])
   cpSync(join(".next/standalone", f), join(base, "app", f), { recursive: true, dereference: true, filter: (de) => !/standalone[\\/]\.next[\\/](cache|dev)([\\/]|$)/.test(de) });
 cpSync(".next/static", join(base, "app/.next/static"), { recursive: true });
 cpSync("public", join(base, "app/public"), { recursive: true, filter: (f) => !/^public[\\/]audio/.test(f) });

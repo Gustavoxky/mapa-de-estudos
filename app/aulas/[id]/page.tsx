@@ -11,6 +11,8 @@ import { cenarios, resumir } from "@/modulos/cenarios/cenarios";
 import { Ouvir } from "@/modulos/aulas/Ouvir";
 import { audioDa } from "@/modulos/aulas/audio";
 import { EM_INGLES, trilhas } from "@/modulos/aulas/conteudo";
+import { ListaPrs } from "@/modulos/prs/ListaPrs";
+import { prs, resumir as resumirPr } from "@/modulos/prs/prs";
 import { exercicios } from "@/modulos/exercicios/exercicios";
 
 type Props = { params: Promise<{ id: string }> };
@@ -35,6 +37,7 @@ export default async function Pagina(props: Props) {
   const { aula, trilha, posicao, anterior, proxima } = await achar(props);
   const audio = audioDa(aula.id);
   const praticar = exercicios.filter((e) => e.aula.id === aula.id).map(({ id, nome, nivel, tema }) => ({ id, nome, nivel, tema }));
+  const revisar = prs.filter((p) => p.aulas.some((a) => a.id === aula.id)).map(resumirPr);
   const operar = cenarios.filter((c) => c.aula === aula.id).map(resumir);
   return (
     <article className="aula" data-cor={trilha.cor}>
@@ -57,6 +60,7 @@ export default async function Pagina(props: Props) {
           <ListaExercicios exercicios={praticar} porTema={false} />
         </aside>
       )}
+      {revisar.length > 0 && <aside className="praticar"><h2>{revisar.length > 1 ? "PRs para revisar" : "PR para revisar"}</h2><ListaPrs prs={revisar} /></aside>}
       {operar.length > 0 && <aside className="praticar"><ListaCenarios titulo={operar.length > 1 ? "Cenários para praticar" : "Cenário para praticar"} cenarios={operar} /></aside>}
       <footer>
         <BotaoConcluir aula={aula.id} cartoes={aula.cartoes.length} />

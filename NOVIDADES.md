@@ -2,6 +2,10 @@
 
 O trecho de cada versão vira o texto dela em Releases. Escreva para quem usa o app.
 
+## Próxima
+
+- Novo: revisar pull requests. Você comenta nas linhas, decide se a mudança entra e compara com uma revisão de referência.
+
 ## 1.6.0
 
 - As 95 perguntas "Para pensar" dos cenários agora têm uma resposta de referência. Você escreve a sua, compara, e o que faltou volta na revisão.

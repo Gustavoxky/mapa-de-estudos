@@ -142,7 +142,7 @@ test("o teclado pula direto para o conteúdo", async ({ page }) => {
 for (const parte of [0, 1, 2]) {
   test(`nenhuma página estoura a largura (${parte + 1} de 3)`, async ({ page, request }) => {
     const aulas: { id: string }[] = await (await request.get(`${RAIZ}/busca.json`)).json();
-    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados", "/exercicios", "/exercicios/evento-uma-vez", "/sandbox", "/cenarios", "/cenarios/plantao", "/cenarios/historico", "/cenarios/primario-caiu", "/cenarios/migracao-travada", "/cenarios/tempestade", "/cenarios/credencial-vazada", "/cenarios/apagaram-os-pedidos", "/cenarios/cobranca-dupla", "/cenarios/consulta-lenta", "/cenarios/certificado-vencido", "/cenarios/sem-conexoes", "/cenarios/vendeu-demais", "/cenarios/cache-vencido", "/cenarios/dois-lideres", "/cenarios/fila-travada", "/cenarios/processo-some", "/cenarios/duas-versoes", "/cenarios/endereco-antigo", "/cenarios/pedido-alheio", "/cenarios/busca-silenciosa", "/cenarios/agente-obediente", "/cenarios/assistente-piorou", "/cenarios/custo-disparou", "/cenarios/busca-injetada", "/cenarios/endereco-interno", "/cenarios/token-aceito", "/cenarios/falhas-pequenas", "/cenarios/copia-vazia", "/cenarios/cliente-barulhento", "/cenarios/pacote-trocado", "/cenarios/lentidao-sem-dono"];
+    const fixas = parte ? [] : ["/", "/revisao", "/plano", "/trilhas/arquitetura", "/busca?q=dados", "/exercicios", "/exercicios/evento-uma-vez", "/prs", "/prs/estorno-parcial", "/sandbox", "/cenarios", "/cenarios/plantao", "/cenarios/historico", "/cenarios/primario-caiu", "/cenarios/migracao-travada", "/cenarios/tempestade", "/cenarios/credencial-vazada", "/cenarios/apagaram-os-pedidos", "/cenarios/cobranca-dupla", "/cenarios/consulta-lenta", "/cenarios/certificado-vencido", "/cenarios/sem-conexoes", "/cenarios/vendeu-demais", "/cenarios/cache-vencido", "/cenarios/dois-lideres", "/cenarios/fila-travada", "/cenarios/processo-some", "/cenarios/duas-versoes", "/cenarios/endereco-antigo", "/cenarios/pedido-alheio", "/cenarios/busca-silenciosa", "/cenarios/agente-obediente", "/cenarios/assistente-piorou", "/cenarios/custo-disparou", "/cenarios/busca-injetada", "/cenarios/endereco-interno", "/cenarios/token-aceito", "/cenarios/falhas-pequenas", "/cenarios/copia-vazia", "/cenarios/cliente-barulhento", "/cenarios/pacote-trocado", "/cenarios/lentidao-sem-dono"];
     const largas = [];
     for (const url of [...fixas, ...aulas.filter((_, i) => i % 3 === parte).map((a) => `/aulas/${a.id}`)]) {
       await page.goto(url, { waitUntil: "domcontentloaded" });
@@ -565,6 +565,42 @@ test("responde uma pergunta do cenário, compara e a que faltou volta na revisã
   await page.getByRole("main").getByRole("link", { name: "Vendeu o que não tinha" }).click();
   await expect(page.getByRole("blockquote")).toHaveText("Um teste com vários compradores");
   await expect(page.getByLabel(/^Para pensar/)).toHaveCount(3);
+});
+
+test("revisa um PR: comenta nas linhas, decide, compara e recomeça", async ({ page }) => {
+  await page.goto("/aulas/engenharia-10");
+  await page.getByRole("link", { name: /^Estorno parcial no painel/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Estorno parcial no painel" })).toBeVisible();
+  const enviar = page.getByRole("button", { name: "Enviar e comparar" }), referencia = page.getByText("Aceita valor negativo");
+  await expect(enviar).toBeDisabled();
+  await expect(referencia).toHaveCount(0);
+  const comentar = async (linha: string, peso: string, texto: string) => {
+    await page.getByRole("button", { name: linha, exact: true }).click();
+    await page.getByLabel(/^Comentário em/).fill(texto);
+    await page.getByRole("radio", { name: new RegExp(`^${peso}`) }).check();
+    await page.getByRole("button", { name: "Comentar", exact: true }).click();
+  };
+  await comentar("Comentar loja/estornos.py, linha 18", "impede", "E se vier negativo?");
+  await comentar("Comentar migracoes/0142_estornos.sql, linha 8", "impede", "Falta CONCURRENTLY");
+  await page.reload();
+  await expect(page.getByText("E se vier negativo?")).toBeVisible();
+  await expect(page.getByText("2 comentários, 2 que impedem a aprovação.")).toBeVisible();
+  await page.getByRole("radio", { name: "Aprovar" }).check();
+  await enviar.click();
+  await expect(page.getByText("Você decidiu aprovar. A referência decide pedir mudanças. 1 de 6 achados.")).toBeVisible();
+  const marcas = page.getByRole("checkbox", { name: "Eu apontei isto" });
+  await expect(marcas.first()).toBeChecked();
+  await expect(page.getByText(/perto de um destes trechos/)).toBeVisible();
+  await marcas.nth(1).check();
+  await page.reload();
+  await expect(page.getByText(/2 de 6 achados\./)).toBeVisible();
+  await expect(page.getByText("E se vier negativo?")).toBeVisible();
+  await page.goto("/prs");
+  await expect(page.getByRole("link", { name: /Estorno parcial.*revisado, 2 de 6 achados/ })).toBeVisible();
+  await page.getByRole("link", { name: /Estorno parcial/ }).click();
+  await page.getByRole("button", { name: "Revisar de novo, do zero" }).click();
+  await expect(page.getByText("Nenhum comentário até agora.")).toBeVisible();
+  await expect(referencia).toHaveCount(0);
 });
 
 test("o histórico mostra a evolução, e o início sugere o que treinar", async ({ page }) => {

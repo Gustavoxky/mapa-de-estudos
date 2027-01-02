@@ -12,6 +12,10 @@ export type Volta = { b: number; due: number; t: number };
 export type Plantao = { v: boolean; seg: number; t: number; r?: Relatorio };
 /** O que a pessoa respondeu a uma pergunta de cenário, se já viu a referência e se julgou que chegou ao essencial. */
 export type Pergunta = { texto: string; visto: boolean; chegou?: boolean; t: number };
+/** Um comentário em uma linha de um PR. */
+export type Comentario = { peso: string; texto: string };
+/** v = já foi enviada alguma vez, achou = os achados da referência que a pessoa apontou, de = quantos havia. Sem `decisao`, a revisão está aberta. */
+export type RevisaoDePr = { v: boolean; comentarios: Record<string, Comentario>; decisao?: string; achou: string[]; de: number; t: number };
 /** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento.
  *  `ex` guarda os exercícios: o código escrito e se ele já passou nos testes alguma vez.
  *  `pla` guarda os incidentes do plantão.
@@ -24,6 +28,7 @@ export type Progresso = {
   cen?: Record<string, { v: boolean; n: number; t: number; s?: SemAjuda; rev?: Volta }>;
   pla?: Record<string, Plantao>;
   pen?: Record<string, Pergunta>;
+  prs?: Record<string, RevisaoDePr>;
   /** Da mais antiga à mais nova. */ hist?: Tentativa[];
 };
 /** Com `cenario`, `aula` é o cenário da pergunta. */
@@ -79,6 +84,11 @@ export function julgarPergunta(p: Progresso, id: string, chegou: boolean, agora:
   return p.cards[id] ? responder(q, id, true, agora) : q;
 }
 
+/** Muda só os campos recebidos da revisão de um PR. */
+export function mudarPr(p: Progresso, id: string, novo: Partial<Omit<RevisaoDePr, "t">>, agora: number): Progresso {
+  return { ...p, prs: { ...p.prs, [id]: { v: false, comentarios: {}, achou: [], de: 0, ...p.prs?.[id], ...novo, t: agora } } };
+}
+
 /** Segue a trilha da última aula concluída; depois, a primeira que faltar em qualquer trilha. */
 export function proximaAula<T extends { aulas: { id: string }[] }>(
   trilhas: T[], p: Progresso,
@@ -117,6 +127,9 @@ const tentativaInteira = (x?: Partial<Tentativa> | null) => typeof x?.id === "st
 const relatorioInteiro = (r?: Partial<Relatorio>) =>
   [r?.causa, r?.impacto, r?.evitar].every((x) => typeof x === "string") && typeof r!.de === "number" && typeof r!.t === "number" && Array.isArray(r!.faltou) && r!.faltou.every((x) => typeof x === "string");
 
+const prInteiro = (x: RevisaoDePr) => Array.isArray(x.achou) && x.achou.every((a) => typeof a === "string") && ["undefined", "string"].includes(typeof x.decisao)
+  && Object.keys(validos(x.comentarios, { peso: "string", texto: "string" })).length === Object.keys(x.comentarios ?? {}).length;
+
 /** O navegador pode devolver qualquer coisa: aproveita o que estiver íntegro. */
 export function lerProgresso(texto: string | null): Progresso {
   try {
@@ -124,6 +137,7 @@ export function lerProgresso(texto: string | null): Progresso {
     const ex = validos<NonNullable<Progresso["ex"]>[string]>(bruto?.ex, { v: "boolean", codigo: "string", t: "number" });
     const cen = validos<NonNullable<Progresso["cen"]>[string]>(bruto?.cen, { v: "boolean", n: "number", t: "number" });
     const pla = validos<Plantao>(bruto?.pla, { v: "boolean", seg: "number", t: "number" });
+    const prs = Object.fromEntries(Object.entries(validos<RevisaoDePr>(bruto?.prs, { v: "boolean", comentarios: "object", de: "number", t: "number" })).filter(([, x]) => x.comentarios && prInteiro(x)));
     const pen = validos<Pergunta>(bruto?.pen, { texto: "string", visto: "boolean", t: "number" });
     for (const x of Object.values(pen)) if (typeof x.chegou !== "boolean") delete x.chegou;
     for (const c of Object.values(cen)) if (![c.rev?.b, c.rev?.due, c.rev?.t].every((x) => typeof x === "number")) delete c.rev;
@@ -135,6 +149,7 @@ export function lerProgresso(texto: string | null): Progresso {
       ...(Object.keys(cen).length && { cen }),
       ...(Object.keys(pla).length && { pla }),
       ...(Object.keys(pen).length && { pen }),
+      ...(Object.keys(prs).length && { prs }),
       ...(hist.length && { hist }),
       done: validos(bruto?.done, { v: "boolean", t: "number" }),
       cards: validos(bruto?.cards, { b: "number", due: "number", t: "number" }),
@@ -215,7 +230,8 @@ export function juntar(a: Progresso, b: Progresso): Progresso {
   const cen = Object.fromEntries(Object.entries(maisNovos(a.cen, b.cen)).map(([id, x]) => [id, { ...x, s: melhor(a.cen?.[id]?.s, b.cen?.[id]?.s), rev: maisNova(a.cen?.[id]?.rev, b.cen?.[id]?.rev) }] as const).map(([id, { s, rev, ...x }]) =>
     [id, { ...x, ...(s && { s }), ...(rev && { rev }), v: cenarioFeito(a, id) || cenarioFeito(b, id), n: Math.max(a.cen?.[id]?.n ?? 0, b.cen?.[id]?.n ?? 0) }]));
   const { pla } = Object.entries(b.pla ?? {}).reduce((p, [id, x]) => guardarPlantao(p, id, x), a), hist = unir(a.hist, b.hist), pen = maisNovos(a.pen, b.pen);
-  return { ...(Object.keys(ex).length && { ex }), ...(Object.keys(cen).length && { cen }), ...(pla && { pla }), ...(Object.keys(pen).length && { pen }), ...(hist.length && { hist }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
+  const prs = Object.fromEntries(Object.entries(maisNovos(a.prs, b.prs)).map(([id, x]) => [id, { ...x, v: !!a.prs?.[id]?.v || !!b.prs?.[id]?.v }]));
+  return { ...(Object.keys(ex).length && { ex }), ...(Object.keys(cen).length && { cen }), ...(pla && { pla }), ...(Object.keys(pen).length && { pen }), ...(Object.keys(prs).length && { prs }), ...(hist.length && { hist }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
 }
 
 export const contar = (p: Progresso) => ({

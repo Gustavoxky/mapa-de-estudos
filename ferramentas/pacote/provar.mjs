@@ -28,7 +28,7 @@ try {
     await new Promise((r) => setTimeout(r, 200));
   }
   console.log(`Iniciou em ${((Date.now() - comeco) / 1000).toFixed(1)} s`);
-  for (const [caminho, trecho] of [["/", "Mapa de estudos"], ["/aulas/engenharia-9", "Quatro armadilhas"], ["/exercicios", "Exercícios"], ["/cenarios/primario-caiu", "O primário caiu"], ["/busca.json", "engenharia-9"], ["/sandbox/motores/python/pyodide.mjs", "pyodide"]]) {
+  for (const [caminho, trecho] of [["/", "Mapa de estudos"], ["/aulas/engenharia-9", "Quatro armadilhas"], ["/exercicios", "Exercícios"], ["/prs/estorno-parcial", "Estorno parcial"], ["/cenarios/primario-caiu", "O primário caiu"], ["/busca.json", "engenharia-9"], ["/sandbox/motores/python/pyodide.mjs", "pyodide"]]) {
     const r = await pedir(caminho);
     conferir(caminho, r.status === 200 && r.texto.includes(trecho), `resposta ${r.status}`);
   }
