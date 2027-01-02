@@ -16,7 +16,7 @@ export type Pr = {
   descricao: string; arquivos: Arquivo[]; /** Com peso. */ achados: Achado[]; /** Parecem erros e não são. */ iscas: Achado[];
 };
 
-const LINGUAGEM: Record<string, string> = { py: "python", sql: "sql" };
+const LINGUAGEM: Record<string, string> = { py: "python", sql: "sql", ts: "typescript", go: "go" };
 
 function lerArquivo(caminho: string, diff: string, n: number): { arquivo: Arquivo; textos: [string, string, string][] } {
   const linhas: Arquivo["linhas"] = [], brutas: string[] = [], textos: [string, string, string][] = [];

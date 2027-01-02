@@ -4,7 +4,7 @@ import { createCssVariablesTheme, createHighlighter } from "shiki";
 
 export type Secao = { id: string; nome: string };
 
-const LINGUAGENS = ["python", "sql", "bash", "json", "yaml", "c", "dockerfile", "hcl", "markdown", "lean"];
+const LINGUAGENS = ["python", "sql", "bash", "json", "yaml", "c", "dockerfile", "hcl", "markdown", "lean", "go", "typescript"];
 const tema = createCssVariablesTheme({ name: "estudos", variablePrefix: "--cod-", fontStyle: false });
 const realce = await createHighlighter({ themes: [tema], langs: LINGUAGENS });
 

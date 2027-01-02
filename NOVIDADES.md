@@ -4,7 +4,7 @@ O trecho de cada versão vira o texto dela em Releases. Escreva para quem usa o 
 
 ## Próxima
 
-- Novo: revisar pull requests. Você comenta nas linhas, decide se a mudança entra e compara com uma revisão de referência.
+- Novo: nove pull requests para revisar. Você comenta nas linhas, decide se a mudança entra e compara com uma revisão de referência.
 
 ## 1.6.0
 

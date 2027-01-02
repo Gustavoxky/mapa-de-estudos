@@ -556,8 +556,8 @@ details.relatorio summary { cursor: pointer; }
 .arquivo td button, .arquivo td:first-child > span { display: block; width: 100%; padding: 0 12px 0 0; border: 0; background: none; color: var(--suave); font: inherit; text-align: right; }
 .arquivo td:first-child > button:hover, .arquivo td:first-child > button[aria-expanded="true"] { background: var(--cor); color: var(--fundo); }
 .arquivo tr:hover > td:first-child > button:not(:hover, [aria-expanded="true"]) { color: var(--texto); }
-.arquivo code { display: block; padding: 0 14px 0 10px; background: none; font-size: inherit; white-space: pre; }
-.arquivo code > span:first-child { display: inline-block; width: 18px; color: var(--suave); user-select: none; }
+.arquivo code { position: relative; display: block; padding: 0 14px 0 28px; background: none; font-size: inherit; tab-size: 4; white-space: pre; }
+.arquivo code > span:first-child { position: absolute; left: 10px; color: var(--suave); user-select: none; }
 .arquivo tr[data-tipo="mais"] { background: color-mix(in srgb, var(--verde) 9%, var(--codigo)); }
 .arquivo tr[data-tipo="menos"] { background: color-mix(in srgb, var(--rosa) 11%, var(--codigo)); }
 .arquivo tr[data-achado] td:first-child { box-shadow: inset 4px 0 var(--ambar); }

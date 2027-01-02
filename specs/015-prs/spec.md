@@ -1,6 +1,6 @@
 # 015: revisar pull requests
 
-Situação: em andamento. Prontos o formato, a tela e 3 PRs, para avaliar antes de escrever os outros.
+Situação: prontos o formato, a tela e 9 PRs.
 
 Ler código dos outros, e cada vez mais o escrito por IA, é onde alguém sênior passa boa parte do dia. A aula "Revisar código de verdade" ensina, mas só tem um exemplo. Aqui a pessoa revisa um PR inteiro, comenta nas linhas, decide e compara com uma revisão de referência.
 
@@ -20,13 +20,19 @@ Ler código dos outros, e cada vez mais o escrito por IA, é onde alguém sênio
 
 Um arquivo por PR em `conteudo/prs/`: cabeçalho, descrição, um bloco `diff` por arquivo, `## Achados` e `## Iscas`. Cada achado aponta a linha citando um trecho dela, que precisa aparecer uma vez só nas mudanças. Um teste confere isso e a conta de linhas de cada bloco.
 
-## Os três primeiros
+## Os PRs
 
 | PR | Decisão certa | O que treina |
 |---|---|---|
 | Insistir nos avisos que falham | pedir mudanças | espera dentro da transação, identidade da mensagem, falha contada como sucesso |
 | Estorno parcial no painel | pedir mudanças | regra ausente, corrida, chamada externa antes do registro |
 | Paginar os pedidos por cursor | aprovar | reconhecer código incomum que está certo |
+| Guardar a página do produto em cache | pedir mudanças | o que entra na chave, limpar antes de confirmar |
+| Baixar os anexos do chamado | pedir mudanças | acesso ao objeto de dentro, conteúdo de quem enviou, erro fora da rota |
+| Triagem de chamados com IA | pedir mudanças | decisão entregue ao modelo, resposta fora do formato |
+| Simplificar o fechamento do pedido | pedir mudanças | refatoração por IA que muda o comportamento |
+| Tornar obrigatória a moeda do pedido | aprovar | migração longa com travas curtas |
+| Consultar as transportadoras ao mesmo tempo | aprovar | concorrência correta em Go atual |
 
 ## Fora desta etapa
 
