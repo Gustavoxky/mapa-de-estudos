@@ -570,3 +570,38 @@ test("o app local avisa da versão nova, e dá para desligar a consulta", async 
   await expect(page.getByRole("checkbox", { name: /^Versão 1\.4\.0/ })).not.toBeChecked();
   expect(consultas).toBe(antes);
 });
+
+test("outra causa do mesmo alerta: sobe a certa, não oferece o roteiro e não conta nele", async ({ page }) => {
+  test.skip(!!RAIZ, "o site público só oferece o download");
+  let noAr = true, variante: string | undefined = "b", pedida: unknown;
+  await page.route("**/api/local/**", async (rota) => {
+    const [, parte, id, acao] = new URL(rota.request().url()).pathname.match(/local\/([^/]+)\/?([^/]*)\/?([^/]*)/)!;
+    if (parte === "diagnostico") return rota.fulfill({ json: { pronto: true, nomeSistema: "macOS", arquitetura: "arm64", processadores: 8, memoria: 1e10, disco: null, ferramentas: [], avisos: [] } });
+    if (acao === "subir" || acao === "apagar") { noAr = acao === "subir"; if (noAr) pedida = variante = rota.request().postDataJSON().variante; return rota.fulfill({ body: `Container mapa-${id}-loja-1\u001e0` }); }
+    if (acao) return rota.fulfill({ body: "" });
+    return rota.fulfill({ json: { existe: noAr, vez: noAr ? `a${variante}` : "", ocupado: false, servicos: noAr ? { banco: "ligada", loja: "ligada" } : {}, ...(variante && { variante }) } });
+  });
+  await page.goto("/cenarios/sem-conexoes");
+  await expect(page.getByText(/são de um plantão, e não deste roteiro/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Conferir" }).first()).toBeDisabled();
+  await expect(page.getByRole("button", { name: /^Estrear/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Apagar o cenário" }).click();
+  await expect(page.getByRole("button", { name: "Subir o cenário" })).toBeEnabled();
+  expect(await page.evaluate(() => localStorage.getItem("mapa-estudos-v1") ?? "")).not.toContain("sem-conexoes");
+
+  await page.evaluate(() => localStorage.setItem("mapa-estudos-plantao", JSON.stringify({ id: "sem-conexoes.leitura" })));
+  await page.goto("/cenarios/plantao");
+  await page.getByRole("button", { name: "Subir as máquinas" }).click();
+  await expect(page.getByRole("button", { name: "Desistir e ver o que era" })).toBeVisible();
+  expect(pedida).toBe("c");
+  // trocadas pelas do roteiro: não valem para este plantão
+  variante = undefined;
+  await expect(page.getByText(/As máquinas no ar não são as deste plantão/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Acho que resolvi" })).toHaveCount(0);
+  variante = "c";
+  await page.getByRole("button", { name: "Desistir e ver o que era" }).click();
+  await expect(page.getByRole("heading", { name: "Só leitura" })).toBeVisible();
+  await expect(page.getByText(/O mesmo alerta tem outras causas/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Continuar pelo roteiro" })).toHaveCount(0);
+  expect(await page.evaluate(() => { const p = JSON.parse(localStorage.getItem("mapa-estudos-v1")!); return [Object.keys(p.pla), p.hist.map((x: { id: string }) => x.id)]; })).toEqual([["sem-conexoes.leitura"], ["sem-conexoes"]]);
+});

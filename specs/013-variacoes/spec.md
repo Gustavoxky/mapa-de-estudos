@@ -1,6 +1,6 @@
 # 013: o mesmo alerta, outra causa
 
-Situação: especificada, ainda não implementada.
+Situação: `sem-conexoes` está pronto. Faltam `consulta-lenta` e `processo-some`.
 
 Cada incidente do plantão tem sempre o mesmo defeito. Com a revisão espaçada, a pessoa reencontra o alerta e lembra a resposta, em vez de diagnosticar.
 
@@ -9,7 +9,7 @@ Cada incidente do plantão tem sempre o mesmo defeito. Com a revisão espaçada,
 - **R1.** Um alerta pode ter mais de uma causa. O texto do alerta, a meta e as máquinas são idênticos em todas: nada na tela diz qual é.
 - **R2.** As causas de um alerta usam o mesmo ambiente. Ambientes diferentes se denunciariam pelo nome das máquinas.
 - **R3.** Cada causa conta como um incidente: tem conferência, resumo, pontos de relatório e progresso próprios. O sorteio prefere as não resolvidas e evita repetir o ambiente da última vez.
-- **R4.** A solução de uma causa não resolve as outras. Um teste prova isso para cada par.
+- **R4.** O conserto esperado de uma causa não resolve as outras: um teste aplica os das outras, juntos, e o plantão recusa. Medidas mais amplas, como tirar o acesso do relatório, podem servir a mais de uma.
 - **R5.** O roteiro normal do cenário não muda. Se as máquinas no ar são de uma variação, a página do cenário diz isso e pede para apagá-las antes, sem contar a causa.
 - **R6.** Só sobe uma variação declarada no projeto. O pedido escolhe um nome da lista, que nunca vira parte de um comando.
 - **R7.** No fim de uma variação, a tela não oferece "Continuar pelo roteiro", que trata de outra causa. Oferece a aula e o cenário para outra hora.

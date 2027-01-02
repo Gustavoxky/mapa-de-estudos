@@ -35,8 +35,10 @@ export function Cenario({ cenario }: { cenario: Dados }) {
   const prontas = noAr && feitas.vez === estado?.vez ? feitas.etapas : [];
   const atual = cenario.etapas.findIndex((_, i) => !prontas.includes(i));
 
+  // No ar, mas com outra causa: nem as etapas nem as pistas valem para elas.
+  const dePlantao = noAr && !!estado?.variante;
   // Máquinas novas: começa outra subida, no modo escolhido.
-  const nova = noAr && !montando && !fazendo && feitas.vez !== estado!.vez ? estado!.vez : null;
+  const nova = !dePlantao && noAr && !montando && !fazendo && feitas.vez !== estado!.vez ? estado!.vez : null;
   useEffect(() => {
     if (nova === null) return;
     const novas: Feitas = { vez: nova, etapas: [], inicio: Date.now(), ...(semAjuda && { semAjuda: { inicio: Date.now(), ajudas: [] } }) };
@@ -55,6 +57,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
         {situacao === "site" && <Baixar />}
         {local && diagnostico && !diagnostico.pronto && <Diagnostico dados={diagnostico} conferir={diagnosticar} />}
         {vencido && <p className="veredito">{`Hora de refazer este cenário, agora sem ajuda.${prontas.length === cenario.etapas.length ? " Apague as máquinas e suba de novo para começar do zero." : ""}`}</p>}
+        {dePlantao && <p className="veredito">As máquinas no ar são de um plantão, e não deste roteiro. Apague-as e suba o cenário para fazer as etapas.</p>}
         <h2>Etapas</h2>
         {desafio && !desafio.fim && (
           <p className="desafio">
@@ -66,11 +69,11 @@ export function Cenario({ cenario }: { cenario: Dados }) {
           {cenario.etapas.map((e, i) => {
             const r = respostas[i], feita = prontas.includes(i);
             return (
-              <li key={e.titulo} className={feita ? "feita" : undefined} aria-current={noAr && i === atual ? "step" : undefined}>
+              <li key={e.titulo} className={feita ? "feita" : undefined} aria-current={noAr && !dePlantao && i === atual ? "step" : undefined}>
                 <h3>{e.titulo}{feita && <span className="oculto"> (concluída)</span>}</h3>
                 <p>{e.objetivo}</p>
                 <Ajuda etapa={e} pedidas={esconder ? pedidas(i) : undefined} pedir={desafio && !desafio.fim ? (qual) => pedirAjuda(i, qual) : undefined} />
-                {local && <button type="button" className={i === atual ? "botao" : "botao leve"} disabled={!noAr || !!fazendo} onClick={() => conferir(i)}>{fazendo === `etapa-${i}` ? "Conferindo…" : "Conferir"}</button>}
+                {local && <button type="button" className={i === atual ? "botao" : "botao leve"} disabled={!noAr || dePlantao || !!fazendo} onClick={() => conferir(i)}>{fazendo === `etapa-${i}` ? "Conferindo…" : "Conferir"}</button>}
                 <div role="status">{r && <p className="veredito" data-passou={r.passou}>{r.texto}</p>}</div>
                 {feita && <p className="pensar"><b>Para pensar:</b> {e.pensar}</p>}
               </li>
@@ -80,7 +83,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
         {prontas.length === cenario.etapas.length && !vencido && <p className="veredito" data-passou>{`Cenário concluído${desafio?.fim ? ` ${comAjudas(desafio.ajudas.length)}, em ${duracao((desafio.fim - desafio.inicio) / 1000)}` : ""}.`}{` Ele já conta no seu progresso${volta ? ` e volta para a revisão em ${volta} ${volta === 1 ? "dia" : "dias"}` : ""}. Você pode apagar as máquinas.`}</p>}
       </div>
 
-      <Mesa id={id} servicos={cenario.servicos} acoes={cenario.acoes} maquinas={maquinas}>
+      <Mesa id={id} servicos={cenario.servicos} acoes={dePlantao ? [] : cenario.acoes} maquinas={maquinas}>
         {local && !noAr && !montando && (
           <label className="sem-ajuda">
             <input type="checkbox" checked={semAjuda} onChange={(e) => { setEscolha(e.target.checked); guardarPreferencia(e.target.checked); }} />

@@ -61,17 +61,17 @@ export function preparar(id: string) {
       return erros;
     },
     /** O mesmo cenário pelo plantão: só o alerta na tela, recusado enquanto está quebrado e aceito quando `resolver` termina. */
-    plantao(resolver: (page: Page, verificar: (esperado: RegExp) => Promise<void>) => Promise<void>) {
-      test("no plantão, só o alerta aparece, e o conserto precisa durar", async ({ page }) => {
-        test.setTimeout(240_000);
-        const incidente = incidentes.find((i) => i.id === id)!;
+    plantao(resolver: (page: Page, verificar: (esperado: RegExp) => Promise<void>) => Promise<void>, causa = id) {
+      const incidente = incidentes.find((i) => i.id === causa)!, nome = incidente.nome ?? cenario.nome;
+      test(`no plantão ${causa}, só o alerta aparece, e o conserto precisa durar`, async ({ page }) => {
+        test.setTimeout(300_000);
         // o sorteio tem teste próprio; aqui o incidente já vem escolhido
-        await page.addInitScript((i) => { if (!localStorage.getItem("mapa-estudos-plantao")) localStorage.setItem("mapa-estudos-plantao", JSON.stringify({ id: i })); }, id);
+        await page.addInitScript((i) => { if (!localStorage.getItem("mapa-estudos-plantao")) localStorage.setItem("mapa-estudos-plantao", JSON.stringify({ id: i })); }, causa);
         await page.goto("/cenarios/plantao");
         await page.getByRole("button", { name: "Subir as máquinas" }).click();
         await expect(page.getByRole("button", { name: "Acho que resolvi" })).toBeEnabled({ timeout: 110_000 });
         await expect(page.getByText(incidente.alerta)).toBeVisible();
-        await expect(page.getByText(cenario.nome)).toHaveCount(0);
+        for (const n of [nome, cenario.nome]) await expect(page.getByText(n, { exact: true })).toHaveCount(0);
         for (const etapa of incidente.etapas) {
           const r = await page.request.post(`/api/local/cenarios/${id}/conferir`, { headers: { "x-mapa-local": "1", origin: new URL(page.url()).origin }, data: { etapa } });
           expect((await r.json()).passou).toBe(false);
@@ -85,14 +85,14 @@ export function preparar(id: string) {
         await page.getByRole("button", { name: "Acho que resolvi" }).click();
         await expect(page.getByRole("heading", { name: /^Resolvido em/ })).toBeVisible({ timeout: 120_000 });
         // 009 R2: antes do relatório, nem o nome nem a referência
-        await expect(page.getByText(cenario.nome)).toHaveCount(0);
+        for (const n of [nome, cenario.nome]) await expect(page.getByText(n, { exact: true })).toHaveCount(0);
         for (const parte of ["O que causou", "Impacto", "Como evitar a próxima"]) await page.getByLabel(parte).fill(`Teste: ${parte}`);
         await page.getByRole("button", { name: "Comparar com a referência" }).click();
         await page.getByRole("checkbox").first().check();
-        await expect(page.getByRole("heading", { name: cenario.nome })).toBeVisible();
+        await expect(page.getByRole("heading", { name: nome })).toBeVisible();
         await page.screenshot({ path: test.info().outputPath("plantao.png") });
         await page.getByRole("button", { name: "Apagar as máquinas e encerrar" }).click();
-        await expect(page.getByRole("link", { name: new RegExp(`${cenario.nome}.*melhor tempo.*1 de \\d pontos`) })).toBeVisible({ timeout: 30_000 });
+        await expect(page.getByRole("link", { name: new RegExp(`${nome}.*melhor tempo.*1 de \\d pontos`) })).toBeVisible({ timeout: 30_000 });
         expect(sobras()).toBe("");
       });
     },

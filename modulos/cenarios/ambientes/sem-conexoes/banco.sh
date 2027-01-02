@@ -24,7 +24,12 @@ CREATE ROLE loja LOGIN; CREATE ROLE relatorio LOGIN; CREATE ROLE painel LOGIN;
 CREATE TABLE pedidos (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, valor int NOT NULL);
 GRANT INSERT ON pedidos TO loja; GRANT SELECT ON pedidos TO relatorio, painel;
 SQL
+  [ "${MAPA_VARIANTE:-}" != b ] || psql -qc "GRANT MAINTAIN ON pedidos TO relatorio"
   pg_ctl stop -w -m fast >/dev/null
   touch /dados/montada
+fi
+# Variante c: uma só vez, com a loja já vendendo, alguém a deixa em modo de leitura. O processo solto não é filho do postgres.
+if [ "${MAPA_VARIANTE:-}" = c ] && [ ! -f /dados/mudada ]; then
+  ( (sleep 14; until psql -qc "ALTER ROLE loja SET default_transaction_read_only = on" 2>/dev/null; do sleep 1; done; touch /dados/mudada) & )
 fi
 exec postgres

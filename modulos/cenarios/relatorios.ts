@@ -19,6 +19,16 @@ export const referencias: Record<string, Record<Parte, string[]>> = {
     impacto: ["A loja não gravou pedidos enquanto faltou conexão. Os eventos dela dizem por quanto tempo.", "Qualquer outro sistema que precisasse de uma conexão nova também seria recusado.", "O que já estava gravado não se perdeu."],
     evitar: ["Limite de conexões e de tempo parado em todos os papéis, e não só no culpado de hoje.", "Conexões reservadas para a loja.", "Alerta de conexões em uso e de transações paradas: o processador ocioso não mostrava nada."],
   },
+  "sem-conexoes.trava": {
+    causa: ["O relatório travava a tabela inteira e deixava a transação aberta, sem fazer nada.", "O papel dele podia travar a tabela, o que um relatório não precisa.", "A loja esperava sem prazo, e por isso não registrou nenhum erro."],
+    impacto: ["A loja não gravou pedidos enquanto a trava existiu. As leituras continuaram.", "Cada pedido parado era um cliente esperando, e não um erro na tela.", "O que já estava gravado não se perdeu."],
+    evitar: ["Relatórios leem uma foto do banco, com REPEATABLE READ, sem travar ninguém.", "A loja usa lock_timeout: falhar em segundos é melhor que esperar sem fim.", "Alerta de sessões bloqueadas e de transações paradas."],
+  },
+  "sem-conexoes.leitura": {
+    causa: ["O papel da loja ficou com default_transaction_read_only ligado.", "O ajuste era de uma manutenção, e nada obrigava a desfazê-lo no fim."],
+    impacto: ["Toda gravação da loja foi recusada desde a mudança. As leituras continuaram.", "Nenhum outro papel foi afetado, o que fazia o banco parecer saudável.", "O que já estava gravado não se perdeu."],
+    evitar: ["A manutenção termina com uma gravação de teste feita com o papel da aplicação.", "Ajustes de papéis ficam versionados, e uma diferença gera aviso.", "Alerta de pedidos gravados por minuto: a saúde do banco não mostra que a loja parou."],
+  },
   "fila-travada": {
     causa: ["Um parceiro mudou o formato do preço, e a loja não sabia lê-lo.", "A loja insistia na mesma mensagem sem limite, como se a falha fosse passageira, e a partição parava atrás dela."],
     impacto: ["Só os produtos de uma das quatro partições ficaram com preço antigo.", "Clientes viram preço errado durante todo o atraso, e pode haver vendas a conferir.", "Nenhuma mudança de preço se perdeu: todas continuam guardadas na fila."],

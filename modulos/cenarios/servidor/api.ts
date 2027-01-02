@@ -1,4 +1,5 @@
 import { cenarios } from "@/modulos/cenarios/cenarios";
+import { incidentes } from "@/modulos/cenarios/incidentes";
 import { conferencias } from "@/modulos/cenarios/servidor/conferencias";
 import { diagnosticar } from "@/modulos/cenarios/servidor/diagnostico";
 import { compose, rodar, transmitir } from "@/modulos/cenarios/servidor/docker";
@@ -39,13 +40,15 @@ export async function responder(pedido: Request, [parte, id, acao, ...sobra]: st
     if (acao === "logs") return transmitir(compose(cenario.id, "logs", "-f", "--tail", "200"), "parar");
     return erro(404, "Não existe.");
   }
+  const corpo = await lerCorpo(pedido);
   if (acao === "subir" || acao === "apagar") {
+    const variante = incidentes.find((i) => i.cenario === cenario.id && i.variante && i.variante === corpo.variante)?.variante;
+    if (corpo.variante !== undefined && !variante) return erro(404, "Não existe.");
     if (ocupados.has(cenario.id)) return erro(409, "O cenário já está sendo criado ou apagado.");
     ocupados.add(cenario.id);
     const args = acao === "subir" ? ["up", "-d", "--wait", "--wait-timeout", "120"] : ["down", "-v", "--remove-orphans", "-t", "2"];
-    return transmitir(compose(cenario.id, ...args), "continuar", () => ocupados.delete(cenario.id));
+    return transmitir(compose(cenario.id, ...args), "continuar", () => ocupados.delete(cenario.id), variante);
   }
-  const corpo = await lerCorpo(pedido);
   if (acao === "acao") {
     const escolhida = cenario.acoes.find((a) => a.id === corpo.acao);
     if (!escolhida) return erro(404, "Não existe.");

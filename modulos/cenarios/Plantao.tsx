@@ -16,7 +16,7 @@ import { useMaquinas } from "@/modulos/cenarios/usar-maquinas";
 import { anotar, guardarPlantao } from "@/modulos/progresso/progresso";
 import { mudarProgresso, useProgresso } from "@/modulos/progresso/usar-progresso";
 
-export type Chamado = Incidente & Pick<Cenario, "nome" | "servicos"> & { botoes: Cenario["acoes"]; pontos: Record<Parte, string[]>; aula?: { id: string; nome: string } };
+export type Chamado = Omit<Incidente, "nome" | "aula"> & Pick<Cenario, "nome" | "servicos"> & { /** O nome do cenário que sobe. */ roteiro: string; botoes: Cenario["acoes"]; pontos: Record<Parte, string[]>; aula?: { id: string; nome: string } };
 /** O plantão em andamento. `vez` diz de qual subida das máquinas ele conta o tempo. `textos` é o relatório, e `revelado` diz que a causa já apareceu. */
 type Turno = { id: string; vez?: string; inicio?: number; fim?: number; resolvido?: boolean; textos?: Textos; revelado?: "comparado" | "pulado"; citados?: string[] };
 const CHAVE = "mapa-estudos-plantao";
@@ -34,7 +34,7 @@ export function Plantao({ chamados, teoria }: { chamados: Chamado[]; teoria?: { 
   const [turno, setTurno] = useState<Turno | null>(null);
   const [aviso, setAviso] = useState("");
   const chamado = chamados.find((c) => c.id === turno?.id);
-  const maquinas = useMaquinas(chamado?.id ?? null, local), { estado, fazendo, noAr, montando, erro, saida } = maquinas;
+  const maquinas = useMaquinas(chamado?.cenario ?? null, local), { estado, fazendo, noAr, montando, erro, saida } = maquinas;
   const saiu = useRef(false);
   useEffect(() => { saiu.current = false; setTurno(lerTurno(chamados)); return () => { saiu.current = true; }; }, [chamados]);
 
@@ -46,7 +46,9 @@ export function Plantao({ chamados, teoria }: { chamados: Chamado[]; teoria?: { 
 
   // O relógio começa quando as máquinas ficam prontas e o problema foi provocado, e recomeça se forem outras.
   const provocada = useRef("");
-  const nova = noAr && !montando && !fazendo && turno && !acabou && turno.vez !== estado!.vez && !erro ? estado!.vez : null;
+  // As máquinas podem ser de outra causa, ou do roteiro, se a pessoa as trocou no meio do plantão.
+  const trocadas = noAr && !montando && !!chamado && !turno?.fim && estado!.variante !== chamado.variante;
+  const nova = !trocadas && noAr && !montando && !fazendo && turno && !acabou && turno.vez !== estado!.vez && !erro ? estado!.vez : null;
   useEffect(() => {
     if (nova === null || !chamado || provocada.current === nova) return;
     provocada.current = nova;
@@ -57,21 +59,21 @@ export function Plantao({ chamados, teoria }: { chamados: Chamado[]; teoria?: { 
 
   const assumir = async () => {
     setAviso("");
-    let id: string | null;
+    let escolhido: Chamado | null;
     try {
-      const estados: Estado[] = await Promise.all(chamados.map(async (c) => (await pedir(`cenarios/${c.id}`)).json()));
+      const ids = [...new Set(chamados.map((c) => c.cenario))], estados: Estado[] = await Promise.all(ids.map(async (c) => (await pedir(`cenarios/${c}`)).json()));
       const pla = progresso?.pla ?? {}, ultimo = Object.entries(pla).sort(([, a], [, b]) => b.t - a.t)[0]?.[0];
-      id = sortear(chamados.map((c) => c.id), { noAr: chamados.filter((_, i) => estados[i]!.existe || estados[i]!.ocupado).map((c) => c.id), resolvidos: Object.keys(pla).filter((k) => pla[k]!.v), ultimo }, Math.random());
+      escolhido = sortear(chamados, { noAr: ids.filter((_, i) => estados[i]!.existe || estados[i]!.ocupado), resolvidos: Object.keys(pla).filter((k) => pla[k]!.v), ultimo }, Math.random());
     } catch (e) { return setAviso((e as Error).message); }
-    if (!id) return setAviso("Todos os cenários do plantão já estão no ar. Apague um deles para liberar o sorteio.");
-    mudar({ id });
-    await maquinas.transmitir("subir", id);
+    if (!escolhido) return setAviso("Todos os cenários do plantão já estão no ar. Apague um deles para liberar o sorteio.");
+    mudar({ id: escolhido.id });
+    await maquinas.transmitir("subir", escolhido.cenario, escolhido.variante);
   };
   const terminar = (resolvido: boolean, fim: number) => {
-    if (!turno) return;
+    if (!turno || !chamado) return;
     mudar({ ...turno, fim, resolvido });
     const seg = Math.max(0, Math.round((fim - (turno.inicio ?? fim)) / 1000));
-    mudarProgresso((p) => anotar(guardarPlantao(p, turno.id, { v: resolvido, seg, t: fim }), { id: turno.id, tipo: "plantao", t: fim, ok: resolvido, seg }));
+    mudarProgresso((p) => anotar(guardarPlantao(p, turno.id, { v: resolvido, seg, t: fim }), { id: chamado.cenario, tipo: "plantao", t: fim, ok: resolvido, seg }));
   };
   const revelar = (revelado: "comparado" | "pulado", citados: string[] = []) => {
     if (!turno || !chamado) return;
@@ -86,13 +88,13 @@ export function Plantao({ chamados, teoria }: { chamados: Chamado[]; teoria?: { 
     const repete = c.repetir !== undefined && !!c.provocar;
     const passa = (etapas: number[]) => async () => {
       if (saiu.current) throw new Error("");
-      for (const etapa of etapas) if ((await (await pedir(`cenarios/${c.id}/conferir`, { etapa })).json() as Resposta).passou) return true;
+      for (const etapa of etapas) if ((await (await pedir(`cenarios/${c.cenario}/conferir`, { etapa })).json() as Resposta).passou) return true;
       return false;
     };
     try {
       if (repete) {
         if ((await observar(passa([c.repetir!]), { prazo: 10, firme: 0 }, () => {})).resultado !== "resolvido") return setAviso("O problema continua.");
-        await pedir(`cenarios/${c.id}/acao`, { acao: c.provocar });
+        await pedir(`cenarios/${c.cenario}/acao`, { acao: c.provocar });
       }
       const r = await observar(passa(c.etapas), c, (s) => setAviso(s === null ? (repete ? "O sintoma passou. Provoquei o problema de novo e estou vendo se o sistema aguenta…" : "Vendo se o sintoma passou…") : `Está bem há ${s} s. Precisa continuar assim por ${c.firme} s.`));
       setAviso(r.resultado === "continua" ? (repete ? "O sintoma tinha passado, mas o sistema não aguentou o mesmo problema de novo." : "O problema continua.") : r.resultado === "voltou" ? "Melhorou por alguns segundos, e o problema voltou." : "");
@@ -117,7 +119,7 @@ export function Plantao({ chamados, teoria }: { chamados: Chamado[]; teoria?: { 
           <section className="cenarios">
             <h2>Resolvidos <small>{`${resolvidos.length} de ${chamados.length}`}</small></h2>
             <div className="lista">
-              {resolvidos.map((c) => <Link key={c.id} className="item" href={`/cenarios/${c.id}`} prefetch={false}><b>{c.nome}</b> <small>{[`melhor tempo: ${duracao(progresso!.pla![c.id]!.seg)}`, ...(progresso!.pla![c.id]!.r ? [placar(progresso!.pla![c.id]!.r!)] : [])].join(" · ")}</small><p>{c.alerta}</p></Link>)}
+              {resolvidos.map((c) => <Link key={c.id} className="item" href={`/cenarios/${c.cenario}`} prefetch={false}><b>{c.nome}</b> <small>{[`melhor tempo: ${duracao(progresso!.pla![c.id]!.seg)}`, ...(progresso!.pla![c.id]!.r ? [placar(progresso!.pla![c.id]!.r!)] : [])].join(" · ")}</small><p>{c.alerta}</p></Link>)}
             </div>
             {resolvidos.some((c) => progresso!.pla![c.id]!.r) && (
               <>
@@ -136,7 +138,8 @@ export function Plantao({ chamados, teoria }: { chamados: Chamado[]; teoria?: { 
         <h2>Alerta</h2>
         <p className="alerta">{chamado.alerta}</p>
         <p><b>Resolvido quando:</b> {chamado.meta}</p>
-        {!acabou && noAr && turno.inicio && !montando && (
+        {trocadas && <p className="veredito">As máquinas no ar não são as deste plantão. Apague-as para encerrar e assuma outro.</p>}
+        {!acabou && noAr && turno.inicio && !montando && !trocadas && (
           <>
             <p className="sub tempo">{`No ar há ${duracao((Date.now() - turno.inicio) / 1000)}. O sintoma pode levar até um minuto para aparecer.`}</p>
             <div className="acoes">
@@ -154,16 +157,16 @@ export function Plantao({ chamados, teoria }: { chamados: Chamado[]; teoria?: { 
             <h3>{chamado.nome}</h3>
             <p>{chamado.causa}</p>
             <Comparar pontos={chamado.pontos} textos={turno.revelado === "comparado" ? turno.textos : undefined} citados={turno.citados ?? []} marcar={(citados) => revelar("comparado", citados)} />
-            <p><Link href={`/cenarios/${chamado.id}`}>Continuar pelo roteiro</Link>, com estas mesmas máquinas{chamado.aula && <>, ou ler a teoria em <Link href={`/aulas/${chamado.aula.id}`}>{chamado.aula.nome}</Link></>}.</p>
+            <p>{chamado.variante ? <>O mesmo alerta tem outras causas. Uma delas está no cenário <Link href={`/cenarios/${chamado.cenario}`}>{chamado.roteiro}</Link>, com máquinas novas</> : <><Link href={`/cenarios/${chamado.cenario}`}>Continuar pelo roteiro</Link>, com estas mesmas máquinas</>}{chamado.aula && <>, ou ler a teoria em <Link href={`/aulas/${chamado.aula.id}`}>{chamado.aula.nome}</Link></>}.</p>
             </>}
           </section>
         )}
       </div>
-      <Mesa id={chamado.id} servicos={chamado.servicos.map((s) => ({ ...s, papel: chamado.maquinas[s.id]! }))} acoes={chamado.botoes} maquinas={maquinas}>
+      <Mesa id={chamado.cenario} servicos={chamado.servicos.map((s) => ({ ...s, papel: chamado.maquinas[s.id]! }))} acoes={chamado.botoes} maquinas={maquinas}>
         <div className="acoes">
           {montando && <p className="sub" role="status">{fazendo === "apagar" ? "Apagando as máquinas…" : "Subindo as máquinas…"}</p>}
-          {!montando && estado && !noAr && !acabou && <button type="button" className="botao" disabled={!diagnostico?.pronto} onClick={() => maquinas.transmitir("subir")}>Subir as máquinas</button>}
-          {!montando && estado && (revelado || !noAr || erro) && <button type="button" className={acabou ? "botao" : "botao leve"} disabled={!!fazendo} onClick={encerrar}>{noAr ? "Apagar as máquinas e encerrar" : "Encerrar o plantão"}</button>}
+          {!montando && estado && !noAr && !acabou && <button type="button" className="botao" disabled={!diagnostico?.pronto} onClick={() => maquinas.transmitir("subir", chamado.cenario, chamado.variante)}>Subir as máquinas</button>}
+          {!montando && estado && (revelado || !noAr || erro || trocadas) && <button type="button" className={acabou ? "botao" : "botao leve"} disabled={!!fazendo} onClick={encerrar}>{noAr ? "Apagar as máquinas e encerrar" : "Encerrar o plantão"}</button>}
         </div>
         {erro && <p role="alert" className="veredito" data-passou={false}>{erro}</p>}
         {erro && saida && <pre className="registros" tabIndex={0} aria-label="Saída do Docker"><code>{saida}</code></pre>}

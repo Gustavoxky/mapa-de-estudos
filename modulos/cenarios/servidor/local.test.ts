@@ -67,6 +67,22 @@ describe("API (R13, R16)", () => {
   });
 });
 
+describe("variantes (013 R6)", () => {
+  beforeEach(() => { vi.stubEnv("MAPA_LOCAL", "1"); docker.transmitir.mockReset().mockReturnValue(new Response("ok")); });
+  afterEach(() => vi.unstubAllEnvs());
+  it("só sobe a que o projeto declara para aquele cenário", async () => {
+    const subir = (id: string, variante?: unknown) => responder(pedido({}, { variante }), ["cenarios", id, "subir"]);
+    for (const [id, v] of [["sem-conexoes", "z"], ["sem-conexoes", "b; rm"], ["sem-conexoes", ""], ["sem-conexoes", ["b"]], ["primario-caiu", "b"]] as const) expect((await subir(id, v)).status).toBe(404);
+    expect(docker.transmitir).not.toHaveBeenCalled();
+    for (const v of ["b", undefined]) {
+      expect((await subir("sem-conexoes", v)).status).toBe(200);
+      const [args, , soltar, variante] = docker.transmitir.mock.lastCall!;
+      expect([variante, args.includes("b")]).toEqual([v, false]);
+      soltar();
+    }
+  });
+});
+
 describe("diagnóstico (R7, R8)", () => {
   const certo = (texto: string) => ({ codigo: 0, texto, erro: "" }), falha = (erro = "") => ({ codigo: 1, texto: "", erro });
   const cliente = certo("Docker version 29.7.2, build a7dcaa6"), compose = certo("5.4.0");
@@ -115,6 +131,8 @@ describe("conferências (R12, R18)", () => {
 it("o estado vem da lista do Docker (R14)", () => {
   expect(lerEstado("")).toEqual({ existe: false, vez: "", servicos: {}, ocupado: false });
   expect(lerEstado("loja\trunning\tb2\nprimario\texited\ta1\n")).toMatchObject({ existe: true, vez: "a1 b2", servicos: { loja: "ligada", primario: "desligada" } });
+  expect(lerEstado("loja\trunning\tb2\tb\n").variante).toBe("b");
+  expect(lerEstado("loja\trunning\tb2\t\n")).not.toHaveProperty("variante");
 });
 
 const aulas = trilhas.flatMap((t) => t.aulas.map((a) => a.id));

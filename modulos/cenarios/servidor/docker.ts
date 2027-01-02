@@ -27,8 +27,8 @@ export const FIM = "\u001e";
 const SEM_BUFFER = { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store, no-transform", "x-accel-buffering": "no" };
 
 /** A saída do comando em fluxo. Se a página fechar, `soltar` decide se ele para (logs) ou termina sozinho (subir). */
-export function transmitir(args: string[], aoSair: "parar" | "continuar", depois?: () => void): Response {
-  const p = spawn("docker", args, { stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+export function transmitir(args: string[], aoSair: "parar" | "continuar", depois?: () => void, variante = ""): Response {
+  const p = spawn("docker", args, { stdio: ["ignore", "pipe", "pipe"], windowsHide: true, env: { ...process.env, MAPA_VARIANTE: variante } });
   const letras = new TextEncoder();
   let aberto = true;
   const corpo = new ReadableStream<Uint8Array>({

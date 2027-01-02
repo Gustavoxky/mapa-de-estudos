@@ -1,5 +1,6 @@
 # Nada aqui publica portas nem acessa a internet. As pastas do projeto entram só para leitura.
 x-maquina: &maquina
+  labels: { mapa.variante: "${MAPA_VARIANTE:-}" } # a causa do plantão; vazio é a do roteiro
   image: postgres:18-bookworm
   init: true
   restart: "no"
@@ -16,7 +17,7 @@ services:
     <<: *maquina
     hostname: banco
     stop_signal: SIGINT # o desligamento rápido; com SIGTERM, o PostgreSQL esperaria todas as sessões saírem
-    environment: { PGDATA: /dados/pg, PGUSER: postgres, PGDATABASE: loja, PSQL_PAGER: cat }
+    environment: { PGDATA: /dados/pg, PGUSER: postgres, PGDATABASE: loja, PSQL_PAGER: cat, MAPA_VARIANTE: "${MAPA_VARIANTE:-}" }
     entrypoint: ["bash", "/cenario/banco.sh"]
     volumes: ["./:/cenario:ro", "banco:/dados"]
     healthcheck: { test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1"], interval: 2s, timeout: 3s, retries: 40 }
@@ -36,7 +37,7 @@ services:
     hostname: relatorio
     mem_limit: 128m
     cap_drop: [ALL]
-    environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1" }
+    environment: { PYTHONUNBUFFERED: "1", PYTHONDONTWRITEBYTECODE: "1", MAPA_VARIANTE: "${MAPA_VARIANTE:-}" }
     entrypoint: ["python3", "/cenario/relatorio.py"]
     volumes: ["./:/cenario:ro"]
     tmpfs: ["/estado:size=16m"]

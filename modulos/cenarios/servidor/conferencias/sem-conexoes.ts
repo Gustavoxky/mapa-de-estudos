@@ -1,5 +1,6 @@
 import { LER_LOJA, lerLoja, nao, sim, type Loja, type Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta";
 import { compose, dentro, rodar } from "@/modulos/cenarios/servidor/docker";
+import type { Estado } from "@/modulos/cenarios/servidor/estado";
 
 export type Fatos = {
   loja: Loja; /** A loja já foi recusada alguma vez. */ faltou: boolean; /** Sessões abertas de cada papel. */ relatorio: number; painel: number;
@@ -31,13 +32,23 @@ export function avaliarEtapa(etapa: number, f: Fatos): Resposta {
   }
 }
 
+/** Nas outras causas do mesmo alerta, basta a loja gravar depois que o problema apareceu: quem exige que dure é o plantão. */
+export function avaliarVariante({ loja, agiu }: { loja: Loja; agiu: boolean }): Resposta {
+  if (!agiu) return nao("O problema ainda não apareceu. Espere alguns segundos.");
+  return loja === "atende" ? sim("A loja voltou a gravar.") : nao("A loja não está gravando pedidos.");
+}
+
 /** O prazo do papel vem do que foi definido para ele; sem isso, vale o do banco. */
 const SQL = `SELECT (SELECT count(*) FROM pg_stat_activity WHERE usename = 'relatorio'), (SELECT count(*) FROM pg_stat_activity WHERE usename = 'painel'), (SELECT rolconnlimit FROM pg_roles WHERE rolname = 'relatorio'),
   (SELECT extract(epoch FROM (CASE WHEN v ~ '^\\d+$' THEN v || 'ms' ELSE v END)::interval) FROM (SELECT coalesce((SELECT split_part(c, '=', 2) FROM pg_db_role_setting s, unnest(setconfig) c WHERE setrole = 'relatorio'::regrole
     AND c LIKE 'idle_in_transaction_session_timeout=%' ORDER BY setdatabase DESC LIMIT 1), current_setting('idle_in_transaction_session_timeout')) AS v) t),
   current_setting('reserved_connections'), pg_has_role('loja', 'pg_use_reserved_connections', 'usage'), (SELECT rolconnlimit FROM pg_roles WHERE rolname = 'painel')`;
 
-export async function conferir(cenario: string, etapa: number): Promise<Resposta> {
+export async function conferir(cenario: string, etapa: number, { variante }: Pick<Estado, "variante">): Promise<Resposta> {
+  if (variante) {
+    const [loja, erro, trava] = await Promise.all([rodar(dentro(cenario, "loja", ...LER_LOJA)), rodar(dentro(cenario, "loja", "grep", "-qm1", "erro", "/loja/eventos")), rodar(compose(cenario, "exec", "-T", "relatorio", "test", "-e", "/estado/agiu"))]);
+    return avaliarVariante({ loja: lerLoja(loja.texto), agiu: (variante === "b" ? trava : erro).codigo === 0 });
+  }
   const [banco, loja, faltou, relatorio] = await Promise.all([
     rodar(dentro(cenario, "banco", "psql", "-XAtc", SQL)), rodar(dentro(cenario, "loja", ...LER_LOJA)), rodar(dentro(cenario, "loja", "grep", "-qm1", "erro", "/loja/eventos")),
     rodar(compose(cenario, "exec", "-T", "relatorio", "sh", "-c", "tail -n1 /estado/eventos; date +%s; test -e /estado/painel && echo sim || echo nao")),

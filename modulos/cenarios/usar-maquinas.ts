@@ -32,9 +32,9 @@ export function useMaquinas(id: string | null, local: boolean) {
     setFazendo(null);
     return certo;
   };
-  const transmitir = (nome: "subir" | "apagar", alvo = id) => executar(nome, async () => {
+  const transmitir = (nome: "subir" | "apagar", alvo = id, variante?: string) => executar(nome, async () => {
     setSaida("");
-    const certo = await acompanhar(await pedir(`cenarios/${alvo}/${nome}`, {}), (t) => setSaida((s) => (s + t).slice(-20_000)));
+    const certo = await acompanhar(await pedir(`cenarios/${alvo}/${nome}`, { variante }), (t) => setSaida((s) => (s + t).slice(-20_000)));
     if (!certo) throw new Error(nome === "subir" ? "O cenário não subiu. Veja a saída do Docker abaixo." : "O Docker não conseguiu apagar tudo. Veja a saída abaixo.");
     setSaida("");
   }, alvo);

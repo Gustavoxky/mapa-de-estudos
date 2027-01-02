@@ -5,6 +5,7 @@ O trecho de cada versão vira o texto dela em Releases. Escreva para quem usa o 
 ## Próxima
 
 - O app avisa quando sai uma versão nova. Dá para desligar no fim da página inicial.
+- No plantão, o alerta da loja parada agora pode ter três causas, e cada uma pede outro conserto.
 
 ## 1.4.0
 

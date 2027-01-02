@@ -9,7 +9,7 @@ while true; do
     estado=ok
   else
     echo "$(date +%s) erro" >> /loja/eventos
-    [ "$estado" = erro ] || echo "Não consigo gravar: $(sed -n 's/.*FATAL: *//p' /loja/erro | head -n1)"
+    [ "$estado" = erro ] || echo "Não consigo gravar: $(sed -nE 's/.*(FATAL|ERROR): *//p' /loja/erro | head -n1)"
     estado=erro
   fi
   sleep 0.5

@@ -10,8 +10,9 @@ export const metadata: Metadata = { title: "Plantão", description: "Um incident
 
 const aulas = trilhas.flatMap((t) => t.aulas);
 const chamados: Chamado[] = incidentes.map((i) => {
-  const { nome, servicos, acoes, aula } = cenarios.find((c) => c.id === i.id)!, a = aulas.find((x) => x.id === aula);
-  return { ...i, pontos: referencias[i.id]!, nome, servicos, botoes: acoes.filter((x) => i.acoes.includes(x.id)), ...(a && { aula: { id: a.id, nome: a.nome } }) };
+  const { nome, servicos, acoes, aula } = cenarios.find((c) => c.id === i.cenario)!, a = aulas.find((x) => x.id === (i.aula ?? aula));
+  const { aula: _, ...resto } = i;
+  return { ...resto, nome: i.nome ?? nome, roteiro: nome, pontos: referencias[i.id]!, servicos, botoes: acoes.filter((x) => i.acoes.includes(x.id)), ...(a && { aula: { id: a.id, nome: a.nome } }) };
 });
 const teoria = aulas.find((a) => a.nome === "Aprender com incidentes");
 

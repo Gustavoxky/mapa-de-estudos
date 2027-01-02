@@ -1,8 +1,11 @@
 """Duas vezes por segundo, soma os pedidos. O defeito: abre uma transação e nunca a encerra nem fecha a conexão.
 Se /estado/painel existir, um segundo programa, com o papel painel, abre todas as conexões que conseguir.
+MAPA_VARIANTE troca o defeito: com b, ele trava a tabela em uma transação que não termina; com c, não há defeito aqui.
 Fala o protocolo do PostgreSQL direto, para não depender de nenhuma biblioteca.
 Anota em /estado/eventos a hora de cada relatório que deu certo."""
 import asyncio, os, struct, time
+
+VARIANTE = os.environ.get("MAPA_VARIANTE")
 
 
 async def esperar(leitor):
@@ -70,7 +73,32 @@ async def repetir(papel, sql, intervalo, quando=lambda: True):
         await asyncio.sleep(intervalo)
 
 
+async def somar():
+    """O relatório sem defeito: lê e fecha."""
+    while True:
+        try:
+            (await abrir("relatorio", "SELECT sum(valor) FROM pedidos"))[1].close()
+        except (OSError, EOFError) as e:
+            print(f"relatorio: {e}")
+        await asyncio.sleep(2)
+
+
+async def travar():
+    """De tempos em tempos, um relatório que não quer a tabela mudando enquanto lê. Ele nunca confirma a transação."""
+    await asyncio.sleep(12)
+    while True:
+        try:
+            conexao = await abrir("relatorio", "BEGIN; LOCK TABLE pedidos IN SHARE MODE; SELECT sum(valor) FROM pedidos")
+            open("/estado/agiu", "w").close()
+            await esquecer(*conexao)
+        except (OSError, EOFError) as e:
+            print(f"relatorio: {e}")
+        await asyncio.sleep(8)
+
+
 async def principal():
+    if VARIANTE:
+        await asyncio.gather(somar(), *([travar()] if VARIANTE == "b" else []))
     await asyncio.gather(
         repetir("relatorio", "BEGIN; SELECT sum(valor) FROM pedidos", 0.5),
         repetir("painel", "SELECT 1", 0.1, lambda: os.path.exists("/estado/painel")),

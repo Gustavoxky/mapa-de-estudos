@@ -6,7 +6,7 @@ import { avaliarEtapa as lideres, type Fatos as Lideres } from "@/modulos/cenari
 import { avaliarEtapa as fila, type Fatos as Fila } from "@/modulos/cenarios/servidor/conferencias/fila-travada";
 import { avaliarEtapa as processo, type Fatos as Processo } from "@/modulos/cenarios/servidor/conferencias/processo-some";
 import { avaliarEtapa as certificado, type Confianca, type Exame } from "@/modulos/cenarios/servidor/conferencias/certificado-vencido";
-import { avaliarEtapa as conexoes, type Fatos as Conexoes } from "@/modulos/cenarios/servidor/conferencias/sem-conexoes";
+import { avaliarEtapa as conexoes, avaliarVariante, type Fatos as Conexoes } from "@/modulos/cenarios/servidor/conferencias/sem-conexoes";
 import { avaliarEtapa as vendas, type Promocao } from "@/modulos/cenarios/servidor/conferencias/vendeu-demais";
 import { avaliarEtapa as apagaram, type Fatos as Apagaram } from "@/modulos/cenarios/servidor/conferencias/apagaram-os-pedidos";
 import { avaliarEtapa as cobranca, type Contas } from "@/modulos/cenarios/servidor/conferencias/cobranca-dupla";
@@ -141,6 +141,10 @@ describe("vendeu o que não tinha", () => {
     expect([vendas(0, []), vendas(0, [p({})]), vendas(1, [p({}), p({ teclados: 101 })]), vendas(1, [p({ teclados: 60, erros: 40 })]), vendas(1, [p({ fim: false })]),
       vendas(2, [p({})]), vendas(2, [kit({ deadlocks: 1 })]), vendas(2, [kit({ mouses: 99 })]), vendas(2, [kit({ teclados: 90, mouses: 90 })])].map((r) => r.passou)).not.toContain(true);
   });
+});
+
+it("nas outras causas da loja parada, só vale gravar depois que o problema apareceu", () => {
+  expect([{ loja: "atende", agiu: true }, { loja: "atende", agiu: false }, { loja: "parada", agiu: true }, { loja: "sem-dados", agiu: true }].map((f) => avaliarVariante(f as Parameters<typeof avaliarVariante>[0]).passou)).toEqual([true, false, false, false]);
 });
 
 describe("acabaram as conexões", () => {
