@@ -1,6 +1,6 @@
 # 014: respostas comentadas para "Para pensar"
 
-Situação: em andamento. Prontos a tela, a revisão e 40 das 95 perguntas.
+Situação: em andamento. Prontos a tela, a revisão e 61 das 95 perguntas.
 
 Cada etapa de um cenário termina com uma pergunta de decisão. Hoje ela fica sem resposta: a pessoa pensa, mas não tem com o que comparar.
 
@@ -27,6 +27,6 @@ Cada etapa de um cenário termina com uma pergunta de decisão. Hoje ela fica se
 |---|---|---|---|
 | Concorrência e filas | 4 | 12 | pronto |
 | Banco de dados | 8 | 28 | pronto |
-| Carga e operação | 7 | 21 | |
+| Carga e operação | 7 | 21 | pronto |
 | Sistemas com IA | 4 | 12 | |
 | Segurança | 7 | 22 | |
