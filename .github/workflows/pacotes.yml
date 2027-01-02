@@ -61,7 +61,7 @@ jobs:
     needs: gerar
     strategy:
       fail-fast: false
-      matrix: { parte: [1, 2, 3] }
+      matrix: { parte: [1, 2, 3, 4] }
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -73,7 +73,7 @@ jobs:
       - run: npm ci
       - run: unzip -q pacotes/mapa-de-estudos-linux-x64.zip -d extraido
       - name: Percorrer os cenários no Docker
-        run: MAPA_PACOTE="$PWD/extraido/mapa-de-estudos" npm run test:cenarios -- --shard=${{ matrix.parte }}/3
+        run: MAPA_PACOTE="$PWD/extraido/mapa-de-estudos" npm run test:cenarios -- --shard=${{ matrix.parte }}/4
   publicar:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [provar, cenarios]

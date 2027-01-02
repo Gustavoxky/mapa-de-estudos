@@ -2,7 +2,7 @@
 
 O trecho de cada versão vira o texto dela em Releases. Escreva para quem usa o app.
 
-## Próxima
+## 1.5.0
 
 - O app avisa quando sai uma versão nova. Dá para desligar no fim da página inicial.
 - No plantão, três alertas agora podem ter três causas cada um, e cada causa pede outro conserto. São 17 incidentes.
