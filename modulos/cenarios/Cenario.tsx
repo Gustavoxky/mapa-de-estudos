@@ -4,15 +4,17 @@ import { Ajuda } from "@/modulos/cenarios/Ajuda";
 import { Baixar } from "@/modulos/cenarios/Baixar";
 import { Diagnostico } from "@/modulos/cenarios/Diagnostico";
 import { Mesa } from "@/modulos/cenarios/Mesa";
+import { Pensar } from "@/modulos/cenarios/Pensar";
+import type { Referencia } from "@/modulos/cenarios/respostas";
 import type { Cenario as Dados } from "@/modulos/cenarios/cenarios";
 import type { Resposta } from "@/modulos/cenarios/servidor/conferencias/resposta";
 import { comAjudas, duracao, guardarFeitas, guardarPreferencia, lerFeitas, lerPreferencia, passarEtapa, useFeitosAntes, type Feitas } from "@/modulos/cenarios/feitas";
-import { cenariosVencidos, diasParaVoltar } from "@/modulos/progresso/progresso";
+import { cenarioFeito, cenariosVencidos, diasParaVoltar } from "@/modulos/progresso/progresso";
 import { useProgresso } from "@/modulos/progresso/usar-progresso";
 import { pedir, useLocal } from "@/modulos/cenarios/usar-local";
 import { useMaquinas } from "@/modulos/cenarios/usar-maquinas";
 
-export function Cenario({ cenario }: { cenario: Dados }) {
+export function Cenario({ cenario, respostas: referencias }: { cenario: Dados; respostas?: Referencia[] }) {
   const { situacao, diagnostico, conferir: diagnosticar } = useLocal();
   const local = situacao === "local", { id } = cenario;
   const maquinas = useMaquinas(id, local), { estado, fazendo, saida, erro, noAr, montando } = maquinas;
@@ -47,6 +49,8 @@ export function Cenario({ cenario }: { cenario: Dados }) {
   }, [nova, id]); // eslint-disable-line react-hooks/exhaustive-deps
   const desafio = noAr && !montando && feitas.vez === estado?.vez ? feitas.semAjuda : undefined;
   const esconder = local && (desafio !== undefined || (semAjuda && (!noAr || montando || nova !== null)));
+  // As perguntas entregam parte da solução: fora da subida em que a etapa passou, só para quem já concluiu e não vai refazer agora.
+  const reler = !!progresso && cenarioFeito(progresso, id) && !vencido && !esconder && !noAr && !montando;
   const pedidas = (i: number) => ({ pistas: desafio?.ajudas.filter((a) => a.startsWith(`${i}-p`)).length ?? 0, comandos: !!desafio?.ajudas.includes(`${i}-c`) });
   const pedirAjuda = (i: number, qual: "pista" | "comandos") => desafio && mudarFeitas({ ...feitas, semAjuda: { ...desafio, ajudas: [...desafio.ajudas, qual === "pista" ? `${i}-p${pedidas(i).pistas}` : `${i}-c`] } });
   const mostrarTudo = () => { const { semAjuda: _, ...resto } = feitas; mudarFeitas(resto); };
@@ -75,7 +79,7 @@ export function Cenario({ cenario }: { cenario: Dados }) {
                 <Ajuda etapa={e} pedidas={esconder ? pedidas(i) : undefined} pedir={desafio && !desafio.fim ? (qual) => pedirAjuda(i, qual) : undefined} />
                 {local && <button type="button" className={i === atual ? "botao" : "botao leve"} disabled={!noAr || dePlantao || !!fazendo} onClick={() => conferir(i)}>{fazendo === `etapa-${i}` ? "Conferindo…" : "Conferir"}</button>}
                 <div role="status">{r && <p className="veredito" data-passou={r.passou}>{r.texto}</p>}</div>
-                {feita && <p className="pensar"><b>Para pensar:</b> {e.pensar}</p>}
+                {(feita || reler) && <Pensar id={`pensar:${id}:${i}`} pergunta={e.pensar} referencia={referencias?.[i]} />}
               </li>
             );
           })}

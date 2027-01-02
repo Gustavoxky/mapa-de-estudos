@@ -525,6 +525,48 @@ test("um cenário vencido aparece na revisão e abre no modo sem ajuda", async (
   await expect(page.getByText("Comandos", { exact: true }).first()).toBeVisible();
 });
 
+test("responde uma pergunta do cenário, compara e a que faltou volta na revisão", async ({ page }) => {
+  test.skip(!!RAIZ, "o site público só oferece o download");
+  let noAr = true;
+  await page.route("**/api/local/**", async (rota) => {
+    const [, parte, , acao] = new URL(rota.request().url()).pathname.match(/local\/([^/]+)\/?([^/]*)\/?([^/]*)/)!;
+    if (parte === "diagnostico") return rota.fulfill({ json: { pronto: true, nomeSistema: "macOS", arquitetura: "arm64", processadores: 8, memoria: 1e10, disco: null, ferramentas: [], avisos: [] } });
+    if (acao === "conferir") return rota.fulfill({ json: { passou: true, texto: "Certo." } });
+    if (acao) return rota.fulfill({ body: "" });
+    return rota.fulfill({ json: { existe: noAr, vez: noAr ? "a" : "", ocupado: false, servicos: noAr ? { banco: "ligada", loja: "ligada" } : {} } });
+  });
+  await page.goto("/cenarios/vendeu-demais");
+  await expect(page.getByLabel(/^Para pensar/)).toHaveCount(0);
+  await page.getByRole("button", { name: "Conferir" }).first().click();
+  const campo = page.getByRole("textbox", { name: /Que teste o teria reprovado/ }), comparar = page.getByRole("button", { name: "Comparar com a referência" });
+  await expect(comparar).toBeDisabled();
+  await campo.fill("Um teste com vários compradores");
+  await campo.blur();
+  await page.reload();
+  await expect(campo).toHaveValue("Um teste com vários compradores");
+  await expect(page.getByText(/confere um invariante/)).toHaveCount(0);
+  await comparar.click();
+  await expect(page.getByText(/confere um invariante/)).toBeVisible();
+  await expect(page.getByRole("blockquote")).toHaveText("Um teste com vários compradores");
+  await page.getByRole("button", { name: "Faltou o essencial" }).click();
+  await expect(page.getByText("Esta pergunta entrou na revisão.")).toBeVisible();
+  // no dia seguinte, com as máquinas apagadas
+  noAr = false;
+  await page.evaluate(() => {
+    const p = JSON.parse(localStorage.getItem("mapa-estudos-v1")!);
+    p.cards["pensar:vendeu-demais:0"].due = 1;
+    p.cen["vendeu-demais"] = { v: true, n: 3, t: Date.now() };
+    localStorage.setItem("mapa-estudos-v1", JSON.stringify(p));
+  });
+  await page.goto("/revisao");
+  await expect(page.getByText(/1 cartão para hoje/)).toBeVisible();
+  await page.getByRole("button", { name: "Ver resposta" }).click();
+  await expect(page.getByText(/Depende: Passar nesse teste/)).toBeVisible();
+  await page.getByRole("main").getByRole("link", { name: "Vendeu o que não tinha" }).click();
+  await expect(page.getByRole("blockquote")).toHaveText("Um teste com vários compradores");
+  await expect(page.getByLabel(/^Para pensar/)).toHaveCount(3);
+});
+
 test("o histórico mostra a evolução, e o início sugere o que treinar", async ({ page }) => {
   await page.goto("/cenarios/historico");
   await expect(page.getByText(/^Nada por aqui ainda/)).toBeVisible();

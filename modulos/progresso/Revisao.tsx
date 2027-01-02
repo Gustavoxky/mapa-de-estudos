@@ -62,7 +62,7 @@ export function Revisao({ cartoes }: { cartoes: CartaoDeAula[] }) {
       <p className="sub">{`${conta(fila.length)} para hoje. Responda em voz alta antes de ver.`}</p>
       <div className="sessao barra" aria-hidden="true"><i style={{ width: `${(respondidos / (respondidos + fila.length)) * 100}%` }} /></div>
       <div className="cartao" data-cor={cartao.aula.cor}>
-        <Link href={`/aulas/${cartao.aula.id}`}>{cartao.aula.nome}</Link>
+        <Link href={`/${cartao.cenario ? "cenarios" : "aulas"}/${cartao.aula.id}`}>{cartao.aula.nome}</Link>
         <p className="pergunta">{cartao.pergunta}</p>
         <div className="resposta" aria-live="polite">{mostrando && cartao.resposta}</div>
         <div className="julgar">

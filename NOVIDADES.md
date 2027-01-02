@@ -4,6 +4,7 @@ O trecho de cada versão vira o texto dela em Releases. Escreva para quem usa o 
 
 ## Próxima
 
+- As perguntas "Para pensar" dos cenários ganham uma resposta de referência. Você escreve a sua, compara, e o que faltou volta na revisão.
 - O app agora tem licença: uso sem fim comercial. O código segue a PolyForm Strict 1.0.0 e o material de estudo, a CC BY-NC-ND 4.0.
 
 ## 1.5.0

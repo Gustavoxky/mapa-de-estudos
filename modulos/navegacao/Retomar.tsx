@@ -2,7 +2,7 @@
 import Link from "next/link";
 import type { TrilhaDoMapa } from "@/modulos/navegacao/Mapa";
 import { Regua } from "@/modulos/progresso/Regua";
-import { aulaFeita, cenariosVencidos, contar, paraRevisar, proximaAula, vazio } from "@/modulos/progresso/progresso";
+import { aulaFeita, cenariosVencidos, contar, paraRevisar, perguntasVencidas, proximaAula, vazio } from "@/modulos/progresso/progresso";
 import { useProgresso } from "@/modulos/progresso/usar-progresso";
 
 type Totais = { exercicios: number; cenarios: number; plantao: number };
@@ -15,7 +15,7 @@ export function Retomar({ trilhas, totais }: { trilhas: TrilhaDoMapa[]; totais: 
   const { exercicios, cenarios, plantoes } = contar(progresso);
   const proxima = proximaAula(trilhas, progresso);
   const cartoes = aulas.flatMap((aula) => Array.from({ length: aula.cartoes }, (_, i) => ({ id: `${aula.id}-${i + 1}`, aula })));
-  const vencidos = paraRevisar(cartoes, progresso, Date.now()).length;
+  const vencidos = paraRevisar(cartoes, progresso, Date.now()).length + perguntasVencidas(progresso, Date.now()).length;
   const refazer = cenariosVencidos(progresso, Date.now()).length;
   const revisar = [[vencidos, vencidos === 1 ? "cartão para revisar" : "cartões para revisar"], [refazer, refazer === 1 ? "cenário para refazer" : "cenários para refazer"]].filter(([n]) => n);
   const numeros = [["Aulas", feitas, aulas.length, "#trilhas"], ["Exercícios", exercicios, totais.exercicios, "/exercicios"], ["Cenários", cenarios, totais.cenarios, "/cenarios"], ["Plantões", plantoes, totais.plantao, "/cenarios/plantao"]] as const;

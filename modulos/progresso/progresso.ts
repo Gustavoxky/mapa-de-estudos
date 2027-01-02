@@ -10,9 +10,12 @@ export type Tentativa = { id: string; tipo: "cenario" | "plantao"; t: number; ok
 export type Volta = { b: number; due: number; t: number };
 /** v = já foi resolvido, seg = o menor tempo entre os resolvidos, t = a última vez, r = o último relatório. */
 export type Plantao = { v: boolean; seg: number; t: number; r?: Relatorio };
+/** O que a pessoa respondeu a uma pergunta de cenário, se já viu a referência e se julgou que chegou ao essencial. */
+export type Pergunta = { texto: string; visto: boolean; chegou?: boolean; t: number };
 /** Mesmo formato que o site antigo gravava: v = concluída, t = quando mudou, b = nível, due = vencimento.
  *  `ex` guarda os exercícios: o código escrito e se ele já passou nos testes alguma vez.
  *  `pla` guarda os incidentes do plantão.
+ *  `pen` guarda as perguntas dos cenários; as que voltam para a revisão ficam em `cards`, com o mesmo id.
  *  `cen` guarda os cenários: quantas etapas já passaram em uma mesma subida, se alguma vez passaram todas e, em `rev`, quando refazer. */
 export type Progresso = {
   done: Record<string, { v: boolean; t: number }>;
@@ -20,9 +23,11 @@ export type Progresso = {
   ex?: Record<string, { v: boolean; codigo: string; t: number }>;
   cen?: Record<string, { v: boolean; n: number; t: number; s?: SemAjuda; rev?: Volta }>;
   pla?: Record<string, Plantao>;
+  pen?: Record<string, Pergunta>;
   /** Da mais antiga à mais nova. */ hist?: Tentativa[];
 };
-export type CartaoDeAula = Cartao & { aula: { id: string; nome: string; cor: Cor } };
+/** Com `cenario`, `aula` é o cenário da pergunta. */
+export type CartaoDeAula = Cartao & { cenario?: boolean; aula: { id: string; nome: string; cor: Cor } };
 
 export const vazio: Progresso = { done: {}, cards: {} };
 
@@ -49,13 +54,29 @@ export function responder(p: Progresso, cartao: string, acertou: boolean, agora:
   return { ...p, cards: { ...p.cards, [cartao]: { b, due, t: agora } } };
 }
 
-export function paraRevisar<C extends { id: string; aula: { id: string } }>(
+export function paraRevisar<C extends { id: string; cenario?: boolean; aula: { id: string } }>(
   cartoes: C[], p: Progresso, agora: number, todos = false,
 ): C[] {
   return cartoes.filter((c) => {
     const visto = p.cards[c.id];
-    return visto ? visto.due <= agora : todos || aulaFeita(p, c.aula.id);
+    return visto ? visto.due <= agora : !c.cenario && (todos || aulaFeita(p, c.aula.id));
   });
+}
+
+/** As perguntas de cenário que já é hora de rever. Só entra na revisão a que faltou o essencial. */
+export const perguntasVencidas = (p: Progresso, agora: number) => Object.keys(p.cards).filter((id) => id.startsWith("pensar:") && p.cards[id]!.due <= agora);
+
+/** Guarda o texto. Voltar a responder desfaz o julgamento, mas não tira a pergunta da revisão. */
+export const guardarPergunta = (p: Progresso, id: string, texto: string, visto: boolean, agora: number): Progresso =>
+  ({ ...p, pen: { ...p.pen, [id]: { texto, visto, t: agora } } });
+
+/** Quem chegou ao essencial de primeira não ganha mais um cartão; quem não chegou revê no dia seguinte. */
+export function julgarPergunta(p: Progresso, id: string, chegou: boolean, agora: number): Progresso {
+  const antes = p.pen?.[id];
+  if (!antes) return p;
+  const q = { ...p, pen: { ...p.pen, [id]: { ...antes, chegou, t: agora } } };
+  if (!chegou) return { ...q, cards: { ...p.cards, [id]: { b: 0, due: agora + DIA, t: agora } } };
+  return p.cards[id] ? responder(q, id, true, agora) : q;
 }
 
 /** Segue a trilha da última aula concluída; depois, a primeira que faltar em qualquer trilha. */
@@ -103,6 +124,8 @@ export function lerProgresso(texto: string | null): Progresso {
     const ex = validos<NonNullable<Progresso["ex"]>[string]>(bruto?.ex, { v: "boolean", codigo: "string", t: "number" });
     const cen = validos<NonNullable<Progresso["cen"]>[string]>(bruto?.cen, { v: "boolean", n: "number", t: "number" });
     const pla = validos<Plantao>(bruto?.pla, { v: "boolean", seg: "number", t: "number" });
+    const pen = validos<Pergunta>(bruto?.pen, { texto: "string", visto: "boolean", t: "number" });
+    for (const x of Object.values(pen)) if (typeof x.chegou !== "boolean") delete x.chegou;
     for (const c of Object.values(cen)) if (![c.rev?.b, c.rev?.due, c.rev?.t].every((x) => typeof x === "number")) delete c.rev;
     for (const c of Object.values(cen)) if (typeof c.s?.ajudas !== "number" || typeof c.s.seg !== "number") delete c.s;
     const hist: Tentativa[] = Array.isArray(bruto?.hist) ? bruto.hist.filter(tentativaInteira) : [];
@@ -111,6 +134,7 @@ export function lerProgresso(texto: string | null): Progresso {
       ...(Object.keys(ex).length && { ex }),
       ...(Object.keys(cen).length && { cen }),
       ...(Object.keys(pla).length && { pla }),
+      ...(Object.keys(pen).length && { pen }),
       ...(hist.length && { hist }),
       done: validos(bruto?.done, { v: "boolean", t: "number" }),
       cards: validos(bruto?.cards, { b: "number", due: "number", t: "number" }),
@@ -190,8 +214,8 @@ export function juntar(a: Progresso, b: Progresso): Progresso {
     [id, { ...x, v: exercicioFeito(a, id) || exercicioFeito(b, id) }]));
   const cen = Object.fromEntries(Object.entries(maisNovos(a.cen, b.cen)).map(([id, x]) => [id, { ...x, s: melhor(a.cen?.[id]?.s, b.cen?.[id]?.s), rev: maisNova(a.cen?.[id]?.rev, b.cen?.[id]?.rev) }] as const).map(([id, { s, rev, ...x }]) =>
     [id, { ...x, ...(s && { s }), ...(rev && { rev }), v: cenarioFeito(a, id) || cenarioFeito(b, id), n: Math.max(a.cen?.[id]?.n ?? 0, b.cen?.[id]?.n ?? 0) }]));
-  const { pla } = Object.entries(b.pla ?? {}).reduce((p, [id, x]) => guardarPlantao(p, id, x), a), hist = unir(a.hist, b.hist);
-  return { ...(Object.keys(ex).length && { ex }), ...(Object.keys(cen).length && { cen }), ...(pla && { pla }), ...(hist.length && { hist }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
+  const { pla } = Object.entries(b.pla ?? {}).reduce((p, [id, x]) => guardarPlantao(p, id, x), a), hist = unir(a.hist, b.hist), pen = maisNovos(a.pen, b.pen);
+  return { ...(Object.keys(ex).length && { ex }), ...(Object.keys(cen).length && { cen }), ...(pla && { pla }), ...(Object.keys(pen).length && { pen }), ...(hist.length && { hist }), done: maisNovos(a.done, b.done), cards: maisNovos(a.cards, b.cards) };
 }
 
 export const contar = (p: Progresso) => ({
