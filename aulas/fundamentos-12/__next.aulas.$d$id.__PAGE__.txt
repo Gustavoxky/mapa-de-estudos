@@ -1,0 +1,105 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T287a,<p>O sistema operacional faz três mágicas: finge que cada programa tem a CPU, finge que cada um tem a memória inteira e finge que o disco é um conjunto de arquivos.</p>
+<h3 id="dividir-a-cpu">Dividir a CPU</h3>
+<p>Um <strong>processo</strong> é um programa em execução, com memória própria. <strong>Threads</strong> dividem a memória de um processo. O núcleo troca quem executa muitas vezes por segundo. A troca custa alguns microssegundos, mais o preço de aquecer os caches de novo.</p>
+<p>Entrar no núcleo, por uma <strong>chamada de sistema</strong>, custa em torno de cem nanossegundos ou mais. Por isso se lê e grava em blocos, com buffer, e não byte a byte.</p>
+<p>Para um servidor com dez mil conexões, uma thread para cada uma desperdiça memória e trocas. O caminho usual é perguntar ao núcleo <em>quais estão prontas?</em> (<code>epoll</code> no Linux, <code>kqueue</code> no macOS) e atender só essas. É o que há por baixo de <code>async</code>. Consequência: um cálculo longo dentro de <code>async</code> <strong>para todo mundo</strong>.</p>
+<h3 id="memoria-virtual">Memória virtual</h3>
+<p>Cada processo vê endereços próprios, traduzidos por tabelas em páginas, em geral de 4 KB (16 KB nos Macs com Apple Silicon). Isso explica muito:</p>
+<ul>
+<li>Um processo não lê a memória do outro.</li>
+<li>Pedir memória é barato; ela só é entregue no <strong>primeiro uso</strong> de cada página.</li>
+<li><code>fork</code> copia só as tabelas; as páginas são duplicadas quando alguém escreve.</li>
+<li>Memória &quot;livre&quot; baixa é normal: o núcleo usa a sobra como cache de arquivos.</li>
+<li>Se falta de verdade, o Linux escolhe um processo e o mata. Ele some sem registro no próprio log.</li>
+</ul>
+<h3 id="concorrencia">Concorrência</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-foreground)">saldo </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)"> 100</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> sacar</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">v</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    global</span><span style="color:var(--cod-foreground)"> saldo</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    if</span><span style="color:var(--cod-foreground)"> saldo </span><span style="color:var(--cod-token-keyword)">>=</span><span style="color:var(--cod-foreground)"> v</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-comment)">        # duas threads passam aqui juntas</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        saldo </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> saldo </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-foreground)"> v</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<div class="demonstracao" hidden>sacar(70)
+print("depois de sacar 70:", saldo)
+sacar(70)
+print("segundo saque de 70:", saldo, "(recusado)")
+
+# A mesma disputa, passo a passo: as duas conferem antes de qualquer uma gravar
+saldo = 100
+a_pode, b_pode = saldo &gt;= 70, saldo &gt;= 70
+if a_pode: saldo -= 70
+if b_pode: saldo -= 70
+print("com as duas juntas:", saldo)</div>
+<p>Uma <strong>trava</strong> torna o trecho exclusivo. Um <strong>impasse</strong> surge quando A tem a trava 1 e espera a 2, e B tem a 2 e espera a 1. A defesa mais simples: todos pegam as travas <strong>na mesma ordem</strong>. Nunca chame a rede segurando uma trava.</p>
+<h3 id="arquivos">Arquivos</h3>
+<p><code>write</code> devolve sucesso quando os dados estão na memória do núcleo, <strong>não no disco</strong>. Para sobreviver a uma queda de energia, é preciso <code>fsync</code>. Para trocar um arquivo sem risco de ficar pela metade:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">import</span><span style="color:var(--cod-foreground)"> os</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> gravar_inteiro</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">caminho</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> dados</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    temporario </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> caminho </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-string-expression)"> ".tmp"</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    with</span><span style="color:var(--cod-token-function)"> open</span><span style="color:var(--cod-token-punctuation)">(temporario, </span><span style="color:var(--cod-token-string-expression)">"wb"</span><span style="color:var(--cod-token-punctuation)">)</span><span style="color:var(--cod-token-keyword)"> as</span><span style="color:var(--cod-foreground)"> f</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        f</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">write</span><span style="color:var(--cod-token-punctuation)">(dados)</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        f</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">flush</span><span style="color:var(--cod-token-punctuation)">()</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        os</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">fsync</span><span style="color:var(--cod-token-punctuation)">(f.</span><span style="color:var(--cod-token-function)">fileno</span><span style="color:var(--cod-token-punctuation)">())</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    os</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">replace</span><span style="color:var(--cod-token-punctuation)">(temporario, caminho)</span><span style="color:var(--cod-token-comment)">              # troca atômica</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    pasta </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> os</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">open</span><span style="color:var(--cod-token-punctuation)">(os.path.</span><span style="color:var(--cod-token-function)">dirname</span><span style="color:var(--cod-token-punctuation)">(caminho) </span><span style="color:var(--cod-token-keyword)">or</span><span style="color:var(--cod-token-string-expression)"> "."</span><span style="color:var(--cod-token-punctuation)">, os.O_RDONLY)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    try</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        os</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">fsync</span><span style="color:var(--cod-token-punctuation)">(pasta)</span><span style="color:var(--cod-token-comment)">                          # torna a troca durável</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    finally</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        os</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">close</span><span style="color:var(--cod-token-punctuation)">(pasta)</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<div class="demonstracao" hidden>gravar_inteiro("config.json", b'{"versao": 1}')
+gravar_inteiro("config.json", b'{"versao": 2}')
+print(open("config.json").read())
+print("sobrou temporário?", os.path.exists("config.json.tmp"))</div>
+<p>Quem lê vê o velho ou o novo, nunca um pedaço. No macOS, o <code>fsync</code> comum não garante que o próprio disco esvaziou o cache; existe uma opção específica, <code>F_FULLFSYNC</code>. O laboratório 1 parte daqui.</p>
+<h3 id="um-arquivo-apagado-que-ocupa-espaco">Um arquivo apagado que ocupa espaço</h3>
+<p>O nome é só uma ligação para o arquivo. Se um processo ainda o tem aberto, apagar o nome não libera o espaço. É o mistério do disco cheio sem arquivos grandes: <code>lsof +L1</code> mostra os culpados.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Um serviço em Python com <code>async</code> atende bem 2 mil conexões. Após acrescentar a geração de um PDF que leva 800 ms de CPU, <strong>todas</strong> as respostas ficaram lentas. Explique e corrija.</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Há uma thread atendendo todas as conexões. Enquanto calcula o PDF, ela não pergunta ao núcleo quem está pronto, e todos esperam 800 ms. Mudar a função para <code>async</code> não ajuda, porque ela não espera nada, ela <strong>calcula</strong>. Uma thread separada pode ajudar pouco, pois na versão padrão do Python só uma executa código Python por vez. Corrija com um <strong>processo</strong> separado, ou melhor, uma fila: responda &quot;em preparo&quot; e avise quando estiver pronto. Limite quantos são gerados ao mesmo tempo ao número de núcleos disponíveis.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/fundamentos","children":"Artigos e fundamentos explicados"}]," ",["$","span",null,{"children":"Aula 12 de 19"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"O sistema operacional que você usa sem ver"}],["$","$L13","fundamentos-12",{"aula":{"id":"fundamentos-12","nome":"O sistema operacional que você usa sem ver","trilha":"Artigos e fundamentos explicados"},"audio":{"versao":"2804b2557856","duracao":215.2,"capitulos":[{"secao":"dividir-a-cpu","inicio":17.65},{"secao":"memoria-virtual","inicio":61.09},{"secao":"concorrencia","inicio":97.29},{"secao":"arquivos","inicio":115.71},{"secao":"um-arquivo-apagado-que-ocupa-espaco","inicio":143.43},{"secao":"pratique","inicio":158.55}]},"secoes":[{"id":"dividir-a-cpu","nome":"Dividir a CPU"},{"id":"memoria-virtual","nome":"Memória virtual"},{"id":"concorrencia","nome":"Concorrência"},{"id":"arquivos","nome":"Arquivos"},{"id":"um-arquivo-apagado-que-ocupa-espaco","nome":"Um arquivo apagado que ocupa espaço"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"fundamentos-13","nome":"Investigar desempenho com método"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,"$L17","$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"fundamentos-12","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"O sistema operacional que você usa sem ver · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Artigos e fundamentos explicados, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[58407,["$2","$3"],"ListaCenarios"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","aside",null,{"className":"praticar","children":["$","$L24",null,{"titulo":"Cenário para praticar","cenarios":[{"id":"processo-some","nome":"O processo que some","resumo":"De tempos em tempos o serviço de recibos desaparece sem deixar nenhum erro no log, e leva junto os pedidos em andamento. Descubra quem o encerra, ache o vazamento e faça o serviço saber sair.","minutos":30,"etapas":3}]}]}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"fundamentos-12","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/fundamentos-11","children":[["$","small",null,{"children":"Anterior"}],"Modelos de consistência"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/fundamentos-13","children":[["$","small",null,{"children":"Próxima"}],"Investigar desempenho com método"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

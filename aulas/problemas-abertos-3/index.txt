@@ -1,0 +1,78 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"problemas-abertos-3","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","problemas-abertos-3",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Te47,<p>Os primos nascem da multiplicação. Pergunte algo sobre <strong>somas</strong> e as ferramentas quase desaparecem.</p>
+<h3 id="os-enunciados">Os enunciados</h3>
+<ul>
+<li><strong>Goldbach, 1742</strong>: todo número par maior que 2 é soma de dois primos.</li>
+<li><strong>Primos gêmeos</strong>: há infinitos pares de primos com diferença 2, como 11 e 13, ou 17 e 19.</li>
+</ul>
+<p>Os dois seguem em aberto.</p>
+<h3 id="goldbach-fica-mais-folgado-e-nao-mais-apertado">Goldbach fica mais folgado, e não mais apertado</h3>
+<pre tabindex="0"><code>10  = 3+7 = 5+5                                              2 formas
+100 = 3+97 = 11+89 = 17+83 = 29+71 = 41+59 = 47+53           6 formas</code></pre>
+<p>Perto de n, a chance de um número ser primo é cerca de <code>1/ln n</code>. Há n/2 pares possíveis, então o número esperado de formas cresce como <code>n/(2 ln² n)</code>, com correções. Para números grandes, seriam bilhões. Uma falha exigiria que <strong>todas</strong> desaparecessem juntas. Já foi verificado até <code>4 × 10¹⁸</code>.</p>
+<p>O que está provado:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Resultado</th>
+<th>Autoria e ano</th>
+</tr>
+</thead><tbody><tr>
+<td>Todo par grande é primo mais um número com no máximo dois fatores primos</td>
+<td>Chen, 1973</td>
+</tr>
+<tr>
+<td>Todo ímpar maior que 5 é soma de três primos</td>
+<td>Helfgott, 2013</td>
+</tr>
+</tbody></table></div>
+<h3 id="gemeos-de-infinito-a-246">Gêmeos: de infinito a 246</h3>
+<p>Até 2013, não se sabia sequer se alguma diferença fixa se repetia infinitas vezes. <strong>Yitang Zhang</strong> provou que sim, com diferença de no máximo 70 milhões. James Maynard e o projeto colaborativo Polymath baixaram o limite para <strong>246</strong>.</p>
+<p>Em 2026 surgiram manuscritos que afirmam limites menores, como 212 e 186. Quando esta aula foi escrita, não tinham revisão por pares, e 246 era o valor estabelecido.</p>
+<h3 id="a-barreira-da-paridade">A barreira da paridade</h3>
+<p>Crivos são o método natural: riscar múltiplos e contar o que sobra. Mas, sozinhos, eles não distinguem números com quantidade <strong>par</strong> de fatores primos dos com quantidade <strong>ímpar</strong>. Um primo tem um fator; um produto de dois, dois. O crivo para em &quot;primo ou produto de dois primos&quot;, como no teorema de Chen. Para chegar a 2, é preciso algo que rompa a paridade.</p>
+<h3 id="a-conjectura-quantitativa">A conjectura quantitativa</h3>
+<p>Hardy e Littlewood propuseram não só que os gêmeos são infinitos, mas <strong>quantos</strong> há:</p>
+<pre tabindex="0"><code>pares até x  ≈  1,3203 × ∫₂ˣ dt / ln² t
+até 1.000.000:   previsto 8.248      contado 8.169</code></pre>
+<p>Erro de 1% em uma quantidade que ninguém provou ser infinita. É um bom retrato da área: a previsão é excelente, a prova não existe.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Há infinitos trios de primos da forma <code>p, p + 2, p + 4</code>? E da forma <code>p, p + 2, p + 6</code>?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O primeiro só ocorre <strong>uma vez</strong>: 3, 5, 7. Entre <code>p</code>, <code>p + 2</code> e <code>p + 4</code>, os restos por 3 são todos diferentes, logo um deles é múltiplo de 3. O segundo não tem essa obstrução: 5, 7, 11; 11, 13, 17; 17, 19, 23. Acredita-se que sejam infinitos, e está <strong>em aberto</strong>. A diferença resume a conjectura geral das k-uplas: um padrão se repete infinitas vezes a menos que um primo pequeno o proíba. Provar que não há obstrução é uma conta curta. Provar a repetição é que ninguém consegue.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/problemas-abertos","children":"Problemas matemáticos em aberto"}]," ",["$","span",null,{"children":"Aula 3 de 16"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Goldbach e os primos gêmeos"}],["$","$L19","problemas-abertos-3",{"aula":{"id":"problemas-abertos-3","nome":"Goldbach e os primos gêmeos","trilha":"Problemas matemáticos em aberto"},"audio":{"versao":"148ac71eac05","duracao":197.6,"capitulos":[{"secao":"os-enunciados","inicio":13.08},{"secao":"goldbach-fica-mais-folgado-e-nao-mais-apertado","inicio":30.12},{"secao":"gemeos-de-infinito-a-246","inicio":70.94},{"secao":"a-barreira-da-paridade","inicio":104.96},{"secao":"a-conjectura-quantitativa","inicio":128.67},{"secao":"pratique","inicio":147.18}]},"secoes":[{"id":"os-enunciados","nome":"Os enunciados"},{"id":"goldbach-fica-mais-folgado-e-nao-mais-apertado","nome":"Goldbach fica mais folgado, e não mais apertado"},{"id":"gemeos-de-infinito-a-246","nome":"Gêmeos: de infinito a 246"},{"id":"a-barreira-da-paridade","nome":"A barreira da paridade"},{"id":"a-conjectura-quantitativa","nome":"A conjectura quantitativa"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"problemas-abertos-4","nome":"P contra NP"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"problemas-abertos-3","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/problemas-abertos-2","children":[["$","small",null,{"children":"Anterior"}],"Collatz: a armadilha simples"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/problemas-abertos-4","children":[["$","small",null,{"children":"Próxima"}],"P contra NP"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Goldbach e os primos gêmeos · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Problemas matemáticos em aberto, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

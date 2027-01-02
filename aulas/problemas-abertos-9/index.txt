@@ -1,0 +1,90 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"problemas-abertos-9","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","problemas-abertos-9",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T120b,<p>Os modelos funcionam melhor do que a teoria consegue explicar. Estas perguntas são matemáticas, têm experimentos baratos e estão em aberto na forma geral. É a área em que alguém que programa entra mais depressa.</p>
+<h3 id="por-que-redes-enormes-generalizam">Por que redes enormes generalizam</h3>
+<p>Uma rede capaz de decorar rótulos sorteados aprende, com rótulos reais, algo que vale fora do treino. Entre as infinitas soluções com perda zero, por que o treino acha uma <strong>boa</strong>?</p>
+<p>Há respostas em casos simples: na regressão linear, a descida do gradiente a partir do zero escolhe a solução de menor norma; em classificadores lineares com dados separáveis, tende à de maior margem. Para redes profundas de uso real, não há teorema que preveja o erro de teste com precisão útil a partir da arquitetura e dos dados.</p>
+<h3 id="por-que-a-descida-do-gradiente-funciona">Por que a descida do gradiente funciona</h3>
+<p>A perda não é convexa, e achar o melhor ajuste de uma rede é NP-difícil no pior caso. Mesmo assim, o treino raramente fica preso em algo ruim. Há provas para redes <strong>muito</strong> largas, que se comportam quase como modelos lineares. Mas esse regime não aprende representações novas, que é justamente o que torna as redes úteis.</p>
+<h3 id="leis-de-escala">Leis de escala</h3>
+<p>A perda cai como uma potência do tamanho, dos dados e do cálculo:</p>
+<pre tabindex="0"><code>perda(N) ≈ L∞ + a × N^(−b)</code></pre>
+<p>O ajuste vale por várias ordens de grandeza. Existem modelos teóricos que <strong>produzem</strong> potências, em geral supondo dados com espectro também em potência. Prever o expoente b de um modelo de linguagem antes de treiná-lo, a partir de propriedades do texto, segue sem solução geral.</p>
+<h3 id="compreensao-tardia">Compreensão tardia</h3>
+<p>Em certas tarefas pequenas, como soma modular, a rede decora o treino e fica muito tempo errando no teste. Depois, de repente, acerta tudo. É o <em>grokking</em>. Há boas explicações para casos específicos, com o circuito interno identificado. Não há uma teoria geral que diga <strong>quando</strong> vai ocorrer em uma tarefa nova.</p>
+<h3 id="os-limites-de-calcular-em-profundidade-fixa">Os limites de calcular em profundidade fixa</h3>
+<p>Transformers de profundidade fixa, com precisão logarítmica, cabem na classe TC⁰. Supõe-se que ela seja estritamente menor que NC¹, e daí viriam limites reais ao que eles fazem sem passos intermediários. A suposição é parente de P ≠ NP e, até onde encontrei, <strong>não está provada</strong>. Assim, boa parte dos resultados do tipo &quot;transformers não conseguem X&quot; é condicional.</p>
+<h3 id="um-mapa-para-escolher">Um mapa para escolher</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Pergunta</th>
+<th>Experimento mínimo</th>
+<th>Matemática</th>
+</tr>
+</thead><tbody><tr>
+<td>Viés do otimizador</td>
+<td>Regressão com mais parâmetros que dados</td>
+<td>Álgebra linear, otimização</td>
+</tr>
+<tr>
+<td>Compreensão tardia</td>
+<td>Soma módulo 97 em uma rede pequena</td>
+<td>Fourier, grupos</td>
+</tr>
+<tr>
+<td>Leis de escala</td>
+<td>Regressão com espectro controlado</td>
+<td>Probabilidade, matrizes aleatórias</td>
+</tr>
+<tr>
+<td>Borda da estabilidade</td>
+<td>Rede pequena com lote completo</td>
+<td>Sistemas dinâmicos</td>
+</tr>
+<tr>
+<td>Superposição</td>
+<td>Autocodificador com mais conceitos que neurônios</td>
+<td>Geometria em alta dimensão</td>
+</tr>
+</tbody></table></div>
+<p>Quase todos rodam em um computador comum. A trilha Pesquisa e criação mostra como transformar um deles em resultado publicável.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Um artigo prova que redes de largura infinita treinadas por gradiente chegam à perda zero e conclui: &quot;isso explica o sucesso do aprendizado profundo&quot;. O que falta?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Três coisas. <strong>Largura</strong>: a prova pede larguras muito acima das usadas, e nada garante que o comportamento seja o mesmo. <strong>Aprendizado de representações</strong>: no limite usual, os pesos mal se movem e a rede equivale a um método de núcleo fixo; se isso bastasse, esses métodos empatariam com as redes em imagens e texto, e em geral perdem. <strong>Generalização</strong>: perda zero no <strong>treino</strong> não diz nada sobre o teste; a mesma prova vale para rótulos sorteados. Um teste útil para toda explicação: ela também &quot;explicaria&quot; um caso em que o fenômeno não ocorre? Se sim, não é a explicação.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/problemas-abertos","children":"Problemas matemáticos em aberto"}]," ",["$","span",null,{"children":"Aula 9 de 16"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"O que não sabemos sobre IA"}],["$","$L19","problemas-abertos-9",{"aula":{"id":"problemas-abertos-9","nome":"O que não sabemos sobre IA","trilha":"Problemas matemáticos em aberto"},"audio":{"versao":"6d61a76ff7db","duracao":262.6,"capitulos":[{"secao":"por-que-redes-enormes-generalizam","inicio":19.08},{"secao":"por-que-a-descida-do-gradiente-funciona","inicio":53.52},{"secao":"leis-de-escala","inicio":77.04},{"secao":"compreensao-tardia","inicio":105.87},{"secao":"os-limites-de-calcular-em-profundidade-fixa","inicio":127.45},{"secao":"um-mapa-para-escolher","inicio":157.41},{"secao":"pratique","inicio":205.72}]},"secoes":[{"id":"por-que-redes-enormes-generalizam","nome":"Por que redes enormes generalizam"},{"id":"por-que-a-descida-do-gradiente-funciona","nome":"Por que a descida do gradiente funciona"},{"id":"leis-de-escala","nome":"Leis de escala"},{"id":"compreensao-tardia","nome":"Compreensão tardia"},{"id":"os-limites-de-calcular-em-profundidade-fixa","nome":"Os limites de calcular em profundidade fixa"},{"id":"um-mapa-para-escolher","nome":"Um mapa para escolher"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"problemas-abertos-10","nome":"Trabalhar em um problema sem solução"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"problemas-abertos-9","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/problemas-abertos-8","children":[["$","small",null,{"children":"Anterior"}],"Hodge e Yang-Mills"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/problemas-abertos-10","children":[["$","small",null,{"children":"Próxima"}],"Trabalhar em um problema sem solução"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"O que não sabemos sobre IA · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Problemas matemáticos em aberto, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

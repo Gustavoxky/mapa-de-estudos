@@ -1,0 +1,98 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"futuro-3","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","futuro-3",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Te67,<p>A maior parte do código que você publica foi escrita por outros. No OWASP Top 10 de 2025, falhas na cadeia de suprimentos ocupam o <strong>terceiro lugar</strong>, e o tema vai além de bibliotecas desatualizadas: inclui CI/CD e distribuição.</p>
+<h3 id="por-onde-o-ataque-entra">Por onde o ataque entra</h3>
+<pre tabindex="0"><code>autor → repositório → dependências → build (CI) → registro → produção
+  │          │              │             │           │
+conta     revisão       pacote falso   segredo     artefato
+roubada   burlada       ou invadido    exposto     trocado</code></pre>
+<ul>
+<li><strong>Typosquatting</strong>: nome quase igual ao de um pacote famoso.</li>
+<li><strong>Confusão de dependência</strong>: pacote público com o nome de um interno e versão maior.</li>
+<li><strong>Mantenedor comprometido</strong>: versão maliciosa de um projeto legítimo.</li>
+<li><strong>Build comprometido</strong>: o código está limpo, o resultado não.</li>
+</ul>
+<h3 id="tres-pecas-que-se-completam">Três peças que se completam</h3>
+<ul>
+<li><strong>SBOM</strong>: a lista do que há dentro do software, em SPDX ou CycloneDX. Responde &quot;usamos a biblioteca afetada?&quot; em minutos.</li>
+<li><strong>Assinatura e proveniência</strong>: prova de <strong>quem</strong> construiu, <strong>onde</strong> e a partir de <strong>qual código</strong>. O Sigstore permite assinar com a identidade da CI, sem guardar chave longa.</li>
+<li><strong>SLSA</strong>: níveis de garantia sobre o build. No nível 1 existe proveniência; no 2, ela é assinada por uma plataforma hospedada; no 3, o build é protegido contra adulteração.</li>
+</ul>
+<p>Assinar sem <strong>verificar na entrada</strong> da produção não protege nada.</p>
+<h3 id="controles-por-esforco">Controles por esforço</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Esforço</th>
+<th>Controle</th>
+</tr>
+</thead><tbody><tr>
+<td>Uma hora</td>
+<td>Arquivo de trava versionado e instalação que o respeite, como <code>npm ci</code></td>
+</tr>
+<tr>
+<td>Uma hora</td>
+<td>MFA para todos e proteção da branch principal</td>
+</tr>
+<tr>
+<td>Um dia</td>
+<td>Ações da CI fixadas por hash de commit, não por etiqueta</td>
+</tr>
+<tr>
+<td>Um dia</td>
+<td>Token da CI só com leitura por padrão</td>
+</tr>
+<tr>
+<td>Um dia</td>
+<td>Esperar alguns dias antes de adotar versões recém-publicadas</td>
+</tr>
+<tr>
+<td>Uma semana</td>
+<td>SBOM em cada build e consulta central</td>
+</tr>
+<tr>
+<td>Um mês</td>
+<td>Proveniência assinada e verificada na publicação</td>
+</tr>
+</tbody></table></div>
+<h3 id="priorizar-vulnerabilidades">Priorizar vulnerabilidades</h3>
+<p>A gravidade isolada gera filas impossíveis. Combine: está sendo <strong>explorada</strong> (catálogo KEV da CISA)? É <strong>provável</strong> que seja (EPSS)? O código vulnerável é <strong>alcançável</strong> no seu uso? O sistema está <strong>exposto</strong>?</p>
+<h3 id="pratique">Pratique</h3>
+<p>Sai o aviso de que uma biblioteca popular teve uma versão maliciosa publicada por seis horas. Quais são seus primeiros passos?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>(1) Procure a versão exata em SBOMs, arquivos de trava e registros da CI, inclusive máquinas de desenvolvimento. (2) Se instalou, trate o ambiente como comprometido: remover o pacote não desfaz o que ele executou. (3) Troque <strong>todos</strong> os segredos acessíveis ali, a partir de uma máquina limpa. (4) Reconstrua a partir de uma versão conhecida. (5) Procure nos registros o uso dos segredos antigos. Só então discuta prevenção, começando pelo prazo de espera para versões novas.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ciano","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/futuro","children":"Temas para 2027 em diante"}]," ",["$","span",null,{"children":"Aula 3 de 20"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Cadeia de suprimentos de software"}],["$","$L19","futuro-3",{"aula":{"id":"futuro-3","nome":"Cadeia de suprimentos de software","trilha":"Temas para 2027 em diante"},"audio":{"versao":"091f655bf60f","duracao":179.2,"capitulos":[{"secao":"por-onde-o-ataque-entra","inicio":22.64},{"secao":"tres-pecas-que-se-completam","inicio":44.08},{"secao":"controles-por-esforco","inicio":81.56},{"secao":"priorizar-vulnerabilidades","inicio":113.47},{"secao":"pratique","inicio":129.59}]},"secoes":[{"id":"por-onde-o-ataque-entra","nome":"Por onde o ataque entra"},{"id":"tres-pecas-que-se-completam","nome":"Três peças que se completam"},{"id":"controles-por-esforco","nome":"Controles por esforço"},{"id":"priorizar-vulnerabilidades","nome":"Priorizar vulnerabilidades"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"futuro-4","nome":"Criptografia pós-quântica"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"futuro-3","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/futuro-2","children":[["$","small",null,{"children":"Anterior"}],"Segurança de agentes de IA"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/futuro-4","children":[["$","small",null,{"children":"Próxima"}],"Criptografia pós-quântica"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Cadeia de suprimentos de software · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Temas para 2027 em diante, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

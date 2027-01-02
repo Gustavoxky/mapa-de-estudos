@@ -1,0 +1,104 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"solucoes-10","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","solucoes-10",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T280e,<p>Toda empresa tem cópias de segurança. Poucas têm <strong>restaurações</strong>.</p>
+<h3 id="fazer-a-conta-da-disponibilidade">Fazer a conta da disponibilidade</h3>
+<p>Se um pedido depende de cinco serviços em sequência, cada um com 99,9%:</p>
+<pre tabindex="0"><code>0,999⁵ = 99,5%   → 3,6 horas fora por mês, e não 43 minutos</code></pre>
+<p>Dependências obrigatórias <strong>multiplicam</strong> a indisponibilidade. Tornar uma delas opcional, com resposta alternativa, melhora mais que contratar um nível superior.</p>
+<p>Com duas cópias independentes de 99%, a chance de as duas falharem juntas seria de 0,01%. A palavra que decide é <strong>independentes</strong>: mesma versão, mesma configuração, mesmo certificado e mesma equipe falham juntas.</p>
+<h3 id="dois-numeros-por-processo-de-negocio">Dois números por processo de negócio</h3>
+<p>Pergunte à área, e não à TI: <em>parado por quanto tempo, antes de doer? Quanto de dado pode ser refeito à mão?</em> Depois mostre o preço:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Processo</th>
+<th>Voltar em</th>
+<th>Perder até</th>
+<th>Solução</th>
+</tr>
+</thead><tbody><tr>
+<td>Venda no balcão</td>
+<td>15 min</td>
+<td>0</td>
+<td>Modo local, que sincroniza depois</td>
+</tr>
+<tr>
+<td>Site</td>
+<td>1 h</td>
+<td>5 min</td>
+<td>Duas zonas, réplica</td>
+</tr>
+<tr>
+<td>Folha</td>
+<td>2 dias, exceto dia 28</td>
+<td>1 dia</td>
+<td>Cópia diária</td>
+</tr>
+<tr>
+<td>Relatórios</td>
+<td>1 semana</td>
+<td>Refazível</td>
+<td>Recriar a partir da origem</td>
+</tr>
+</tbody></table></div>
+<p>Quem ouve o preço costuma mudar a resposta. A primeira linha também mostra que a melhor solução pode não ser de infraestrutura.</p>
+<h3 id="copias-que-sobrevivem">Cópias que sobrevivem</h3>
+<p>Réplica <strong>não é</strong> cópia de segurança: ela repete o <code>DELETE</code> errado em milissegundos. Um ataque de sequestro de dados procura as cópias <strong>primeiro</strong>. Então:</p>
+<ul>
+<li>Três cópias, em dois tipos de armazenamento, uma fora do alcance.</li>
+<li>Uma <strong>imutável</strong>, que nem o administrador apaga antes do prazo, em conta separada, com outras credenciais.</li>
+<li>Restauração a um <strong>ponto no tempo</strong>, para voltar a um minuto antes do erro.</li>
+<li>Cópia também das configurações, chaves e do código da infraestrutura. Dados cifrados sem a chave são lixo.</li>
+</ul>
+<h3 id="restaurar-e-o-produto">Restaurar é o produto</h3>
+<p>Todo mês, restaure um sistema sorteado em ambiente isolado, automaticamente, e verifique: abre? As somas batem? Quanto demorou? Compare com o prometido. 8 TB a 200 MB/s levam <strong>11 horas</strong>; se a promessa é de 4, a cópia não serve, por melhor que seja.</p>
+<h3 id="a-ordem-de-voltar">A ordem de voltar</h3>
+<p>Desenhe quem depende de quem. Identidade, DNS e rede vêm antes de tudo. Procure <strong>ciclos</strong>: o cofre de senhas precisa do login, que precisa de um certificado guardado no cofre. Quem descobre isso em um desastre fica preso. Guarde um roteiro mínimo fora dos sistemas, inclusive impresso, com telefones.</p>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 384.81366666666673 302.40000000000003" width="443" role="img" aria-label="Um ciclo que só aparece no desastre: o cofre precisa do login, que precisa de um certificado guardado no cofre."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="A" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="precisa de" points="177.81800000000004,40.900000000000006 177.81800000000004,129.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="L" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="precisa do certificado" points="158.80900000000003,166.10000000000002 158.80900000000003,188.10000000000002 60,188.10000000000002 60,242.40000000000003 95.02233333333335,242.40000000000003 95.02233333333335,254.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="L" data-to="C" data-style="solid" data-arrow-start="true" data-arrow-end="false" data-label="precisa entrar pelo" points="177.81800000000004,166.10000000000002 177.81800000000004,242.40000000000003 141.1156666666667,242.40000000000003 141.1156666666667,254.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#arrowhead-start)" /><polyline class="edge" data-from="L" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="precisa de" points="196.82700000000006,166.10000000000002 196.82700000000006,188.10000000000002 285.24366666666674,188.10000000000002 285.24366666666674,254.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="edge-label" data-from="A" data-to="L" data-label="precisa de"><rect x="143.31800000000004" y="69.9" width="68.14" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="177.38800000000003" y="85.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">precisa de</text></g><g class="edge-label" data-from="L" data-to="C" data-label="precisa do certificado"><rect x="0" y="195.10000000000002" width="119.81800000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="59.90900000000002" y="210.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">precisa do certificado</text></g><g class="edge-label" data-from="L" data-to="C" data-label="precisa entrar pelo"><rect x="123.81800000000004" y="195.10000000000002" width="107.93800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="177.78700000000006" y="210.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">precisa entrar pelo</text></g><g class="edge-label" data-from="L" data-to="D" data-label="precisa de"><rect x="250.74366666666674" y="195.10000000000002" width="68.14" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="284.81366666666673" y="210.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">precisa de</text></g><g class="node" data-id="A" data-label="Sistema de pedidos" data-shape="rectangle"><rect x="100.52700000000004" y="4" width="154.582" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="177.81800000000004" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Sistema de pedidos</text></g><g class="node" data-id="L" data-label="Login" data-shape="rectangle"><rect x="139.80000000000004" y="129.2" width="76.036" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="177.81800000000004" y="147.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Login</text></g><g class="node" data-id="C" data-label="Cofre de senhas" data-shape="rectangle"><rect x="48.92900000000001" y="254.40000000000003" width="138.28" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="118.06900000000002" y="272.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Cofre de senhas</text></g><g class="node" data-id="D" data-label="DNS e rede" data-shape="rectangle"><rect x="230.92366666666675" y="254.40000000000003" width="108.64" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="285.24366666666674" y="272.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">DNS e rede</text></g></svg></div><figcaption>Um ciclo que só aparece no desastre: o cofre precisa do login, que precisa de um certificado guardado no cofre.</figcaption></figure>
+<h3 id="ensaiar">Ensaiar</h3>
+<ul>
+<li><strong>Mesa</strong>, a cada trimestre: duas horas, um cenário, e perguntas. &quot;O provedor de identidade caiu. Quem avisa os clientes, por qual canal?&quot;</li>
+<li><strong>Parcial</strong>: derrubar uma zona em horário combinado.</li>
+<li><strong>Completo</strong>, anual: operar um dia no ambiente reserva <strong>e voltar</strong>. A volta costuma ser a parte mais difícil.</li>
+</ul>
+<h3 id="pratique">Pratique</h3>
+<p>A empresa sofreu sequestro de dados na sexta à noite. As cópias diárias dos últimos 30 dias existem e estão intactas. Por que restaurar a de quinta-feira pode ser um erro?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O invasor costuma estar dentro <strong>semanas</strong> antes de agir. A cópia de quinta traz os acessos dele de volta, e tudo se repete. Primeiro: isolar, preservar evidências e descobrir quando e por onde entrou. Depois: reconstruir os sistemas a partir de <strong>código e imagens limpas</strong>, e restaurar apenas os <strong>dados</strong>, verificados. Trocar todas as credenciais antes de religar. Em paralelo, tratar das obrigações legais: se houver dados pessoais afetados, avaliar com o jurídico a comunicação à ANPD e aos titulares, que tem prazo curto. O que separa as empresas nesse dia é ter infraestrutura como código, porque sem ela não há &quot;a partir de limpo&quot;.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/solucoes","children":"Arquitetura de soluções"}]," ",["$","span",null,{"children":"Aula 10 de 17"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Continuidade: quando tudo dá errado"}],["$","$L19","solucoes-10",{"aula":{"id":"solucoes-10","nome":"Continuidade: quando tudo dá errado","trilha":"Arquitetura de soluções"},"audio":{"versao":"160f28f88727","duracao":254.5,"capitulos":[{"secao":"fazer-a-conta-da-disponibilidade","inicio":11.05},{"secao":"dois-numeros-por-processo-de-negocio","inicio":48.59},{"secao":"copias-que-sobrevivem","inicio":90.77},{"secao":"restaurar-e-o-produto","inicio":124.33},{"secao":"a-ordem-de-voltar","inicio":143.86},{"secao":"ensaiar","inicio":173.2},{"secao":"pratique","inicio":193.08}]},"secoes":[{"id":"fazer-a-conta-da-disponibilidade","nome":"Fazer a conta da disponibilidade"},{"id":"dois-numeros-por-processo-de-negocio","nome":"Dois números por processo de negócio"},{"id":"copias-que-sobrevivem","nome":"Cópias que sobrevivem"},{"id":"restaurar-e-o-produto","nome":"Restaurar é o produto"},{"id":"a-ordem-de-voltar","nome":"A ordem de voltar"},{"id":"ensaiar","nome":"Ensaiar"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"solucoes-11","nome":"Proposta resolvida: portal de pedidos"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,"$L1d","$L1e"]}]
+1f:I[96332,["$2","$3"],"ExemplosVivos"]
+20:I[58407,["$2","$3"],"ListaCenarios"]
+21:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1f",null,{}]
+1d:["$","aside",null,{"className":"praticar","children":["$","$L20",null,{"titulo":"Cenários para praticar","cenarios":[{"id":"copia-vazia","nome":"A cópia que não restaura","resumo":"Há 14 noites de cópias, e todas dizem ok. Descubra qual é a última que serve, conserte o programa que mente e escreva a prova que deveria rodar toda manhã.","minutos":35,"etapas":3},{"id":"endereco-antigo","nome":"Metade no endereço antigo","resumo":"O pagamento mudou de servidor, e o DNS já aponta para o novo. Uma loja demora a perceber, e a outra não percebe nunca. Descubra quem segura o endereço antigo e prepare uma troca que funcione em segundos.","minutos":25,"etapas":3}]}]}]
+1e:["$","footer",null,{"children":[["$","$L21",null,{"aula":"solucoes-10","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/solucoes-9","children":[["$","small",null,{"children":"Anterior"}],"Migrar para a nuvem"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/solucoes-11","children":[["$","small",null,{"children":"Próxima"}],"Proposta resolvida: portal de pedidos"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+22:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Continuidade: quando tudo dá errado · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Arquitetura de soluções, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L22","3",{}]]

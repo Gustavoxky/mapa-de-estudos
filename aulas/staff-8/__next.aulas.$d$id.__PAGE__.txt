@@ -1,0 +1,98 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:Tcd0,<p>Experiência sem retorno vira hábito, não julgamento. Decisões de arquitetura mostram o resultado anos depois, então é preciso <strong>fabricar</strong> o retorno.</p>
+<h3 id="diario-de-decisoes">Diário de decisões</h3>
+<p>Para cada decisão relevante, registre <strong>antes</strong> do resultado:</p>
+<pre tabindex="0"><code>Data: 2027-01-12
+Decisão: manter um único banco em 2027.
+Previsão: 80% de chance de o pico ficar abaixo de 60% da capacidade até dezembro.
+O que me faria mudar: dois meses seguidos acima de 50%.
+Revisar em: 2027-07-01</code></pre>
+<p>Sem registro, a memória reescreve a história a seu favor. Julgue também o <strong>processo</strong>: uma boa decisão pode acabar mal, e o contrário também.</p>
+<h3 id="calibracao">Calibração</h3>
+<p>Quando você diz 80%, deve acertar perto de 80% das vezes. A <strong>pontuação de Brier</strong> é a média de (previsão − resultado)², com resultado 1 ou 0; menor é melhor:</p>
+<pre tabindex="0"><code>Disse 90% e aconteceu:      (0,9 − 1)² = 0,01
+Disse 90% e não aconteceu:  (0,9 − 0)² = 0,81
+Sempre 50%:                            0,25</code></pre>
+<p>Com 30 previsões já aparece o padrão. Engenheiros costumam ser confiantes demais em <strong>prazos</strong>.</p>
+<h3 id="ler-artigos">Ler artigos</h3>
+<ol>
+<li><strong>Dez minutos</strong>: título, resumo, introdução, conclusão, figuras. Vale continuar?</li>
+<li><strong>Uma hora</strong>: o argumento, sem as provas. Anote o que não entendeu.</li>
+<li><strong>Horas, para poucos</strong>: reconstrua. Que problema? Que premissas? O que quebra se uma delas for falsa?</li>
+</ol>
+<p>Encerre com três frases suas: a ideia central, <strong>a premissa que não vale no meu contexto</strong> e uma decisão que eu mudaria. A segunda separa quem leu de quem entendeu.</p>
+<h3 id="um-ano-de-pratica">Um ano de prática</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Ritmo</th>
+<th>Prática</th>
+</tr>
+</thead><tbody><tr>
+<td>Semanal</td>
+<td>Um artigo, com as três frases</td>
+</tr>
+<tr>
+<td>Quinzenal</td>
+<td>Uma análise pública de incidente: pare antes da causa e tente adivinhar</td>
+</tr>
+<tr>
+<td>Mensal</td>
+<td>Um projeto criticado por alguém melhor que você na área</td>
+</tr>
+<tr>
+<td>Trimestral</td>
+<td>Revisão do diário e da calibração</td>
+</tr>
+<tr>
+<td>Semestral</td>
+<td>Uma publicação: artigo, palestra ou contribuição</td>
+</tr>
+</tbody></table></div>
+<h3 id="o-que-nenhum-curso-entrega">O que nenhum curso entrega</h3>
+<p>Material forma repertório. O nível staff ou principal é reconhecido por <strong>impacto repetido em problemas ambíguos</strong>, visto por outras pessoas. Use os exercícios em problemas reais do seu trabalho; feitos no vazio, valem uma fração.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Registre hoje cinco previsões sobre seu trabalho que se resolvam em 90 dias, com percentual. Marque a revisão na agenda.</p>
+<details><summary>Boas previsões</summary>
+
+<p>São verificáveis por outra pessoa e têm data: &quot;o projeto X entra em produção até 31 de março: 60%&quot;. Evite &quot;a migração vai bem&quot;. Varie as probabilidades; se todas ficarem entre 70% e 90%, você está se protegendo. Inclua ao menos uma em que discorda do time.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/staff","children":"Staff e principal"}]," ",["$","span",null,{"children":"Aula 8 de 15"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Julgamento: artigos, previsões e revisão"}],["$","$L13","staff-8",{"aula":{"id":"staff-8","nome":"Julgamento: artigos, previsões e revisão","trilha":"Staff e principal"},"audio":{"versao":"0610b3151fe7","duracao":160.8,"capitulos":[{"secao":"diario-de-decisoes","inicio":15.94},{"secao":"calibracao","inicio":33.55},{"secao":"ler-artigos","inicio":56.26},{"secao":"um-ano-de-pratica","inicio":84.59},{"secao":"o-que-nenhum-curso-entrega","inicio":106.55},{"secao":"pratique","inicio":123.33}]},"secoes":[{"id":"diario-de-decisoes","nome":"Diário de decisões"},{"id":"calibracao","nome":"Calibração"},{"id":"ler-artigos","nome":"Ler artigos"},{"id":"um-ano-de-pratica","nome":"Um ano de prática"},{"id":"o-que-nenhum-curso-entrega","nome":"O que nenhum curso entrega"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"staff-9","nome":"Aprender com incidentes"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"staff-8","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Julgamento: artigos, previsões e revisão · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Staff e principal, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"staff-8","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/staff-7","children":[["$","small",null,{"children":"Anterior"}],"Segurança como propriedade da arquitetura"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/staff-9","children":[["$","small",null,{"children":"Próxima"}],"Aprender com incidentes"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

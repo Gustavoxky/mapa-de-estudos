@@ -1,0 +1,111 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"problemas-abertos-1","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","problemas-abertos-1",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T1412,<p>Um problema está em aberto quando ninguém tem uma prova nem uma refutação <strong>aceita</strong>. Essa última palavra pesa, e em 2026 ela passou a pesar mais.</p>
+<p><strong>As situações descritas nesta trilha foram conferidas em 31 de dezembro de 2026.</strong> Esta é a parte do app que envelhece mais depressa: confira antes de citar.</p>
+<h3 id="os-degraus-ate-a-certeza">Os degraus até a certeza</h3>
+<ol>
+<li><strong>Evidência</strong>: funciona em todos os casos testados. Não é prova.</li>
+<li><strong>Anúncio</strong>: alguém publicou um manuscrito.</li>
+<li><strong>Conferência</strong>: especialistas leram ou um verificador formal, como o Lean, aceitou.</li>
+<li><strong>Aceitação</strong>: a comunidade usa o resultado sem ressalvas.</li>
+<li><strong>Compreensão</strong>: sabe-se explicar a ideia e aplicá-la a outros problemas.</li>
+</ol>
+<p>A ordem costumava ser essa. Provas geradas com IA podem chegar ao degrau 3 sem que ninguém esteja perto do 5.</p>
+<h3 id="por-que-testar-nao-basta">Por que testar não basta</h3>
+<p>A conjectura de Pólya, de 1919, dizia que, até qualquer n, os números com quantidade ímpar de fatores primos são pelo menos metade. O primeiro contraexemplo é <strong>906.150.257</strong>. A desigualdade <code>π(x) &lt; Li(x)</code> vale em todo caso já calculado, e Littlewood provou em 1914 que ela falha infinitas vezes, em números gigantescos.</p>
+<h3 id="o-que-mudou-em-2025-e-2026">O que mudou em 2025 e 2026</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Problema</th>
+<th>Situação encontrada</th>
+</tr>
+</thead><tbody><tr>
+<td>Kakeya em dimensão 3</td>
+<td>Prova de Hong Wang e Joshua Zahl, de 2025</td>
+</tr>
+<tr>
+<td>Distâncias unitárias, de Erdős</td>
+<td>Conjectura <strong>refutada</strong> por um modelo da OpenAI, em maio de 2026, com prova conferida por especialistas externos</td>
+</tr>
+<tr>
+<td>Conjectura jacobiana</td>
+<td><strong>Refutada</strong> a partir de 3 variáveis por um contraexemplo explícito, de julho de 2026. Em 2 variáveis, segue aberta</td>
+</tr>
+<tr>
+<td>Hipótese de Riemann</td>
+<td>Prova formal anunciada em novembro de 2026. Tem aula própria, adiante</td>
+</tr>
+<tr>
+<td>Conjectura abc</td>
+<td>Prova da OpenAI, de dezembro de 2026, com limite explícito. O código em Lean passou na conferência de Andrew Sutherland, do MIT. Falta a revisão por pares</td>
+</tr>
+<tr>
+<td>Birch e Swinnerton-Dyer</td>
+<td>Forma fraca em 19 de dezembro de 2026 e fórmula completa em 27, da OpenAI. O código das duas passou na conferência do MIT. Falta a revisão por pares. Tem aula própria</td>
+</tr>
+<tr>
+<td>Navier e Stokes</td>
+<td>Dois anúncios de singularidade: um com força externa, em Lean, e outro sem, com um certificado numérico ainda não publicado. Tem aula própria</td>
+</tr>
+<tr>
+<td>Multiplicação de matrizes</td>
+<td>Expoente no máximo 9/4: refeito em exposições independentes. Exatamente 9/4: sem confirmação externa. Tem aula própria</td>
+</tr>
+<tr>
+<td>Jogos únicos</td>
+<td>Prova da OpenAI, publicada em outubro de 2026, com Lean. Em novembro, Dana Moshkovitz, especialista da área, escreveu uma exposição que a trata como provada</td>
+</tr>
+<tr>
+<td>Hipótese do Tempo Exponencial</td>
+<td>Anunciada como <strong>falsa</strong> em outubro de 2026. Um grupo de especialistas ficou de examinar a prova; não encontrei a conclusão</td>
+</tr>
+</tbody></table></div>
+<p>Dos sete Problemas do Milênio, só a conjectura de Poincaré foi oficialmente premiada. As regras do Instituto Clay pedem publicação, dois anos e aceitação geral. No fim de dezembro, o site dele marcava como &quot;ativos&quot; os problemas de Riemann, de Navier e Stokes e de Birch e Swinnerton-Dyer, e como &quot;não resolvidos&quot; os de Hodge, de Yang-Mills e P contra NP.</p>
+<h3 id="o-que-um-verificador-formal-garante">O que um verificador formal garante</h3>
+<p>Que a conclusão <strong>escrita no código</strong> segue dos axiomas. Não garante que o enunciado formal seja o mesmo que a pessoa tinha em mente. Diante de uma prova formal, pergunte: o enunciado foi conferido por gente de fora? Que axiomas usa? Outro verificador a aceita?</p>
+<h3 id="pratique">Pratique</h3>
+<p>Um artigo anuncia: &quot;Provamos a conjectura X. Verificada por computador até 10¹⁸ e formalizada em Lean&quot;. Que perguntas você faz, e em que ordem?</p>
+<details><summary>Resposta comentada</summary>
+
+<ol>
+<li><strong>O enunciado em Lean é a conjectura X?</strong> Uma definição um pouco diferente, ou uma hipótese a mais, prova outra coisa. É a parte curta do código, e a que exige leitura humana.</li>
+<li><strong>Há buracos?</strong> Axiomas extras ou passos deixados em branco aparecem ao listar as dependências do teorema.</li>
+<li><strong>Alguém de fora compilou e conferiu?</strong></li>
+<li><strong>Qual é a ideia nova?</strong> Se não há resposta, o resultado pode estar certo, mas ainda não ensina.</li>
+</ol>
+<p>A verificação até 10¹⁸ é irrelevante para a prova: ou ela vale para todos os números, ou não é prova. Citá-la como reforço é um pequeno sinal de alerta.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/problemas-abertos","children":"Problemas matemáticos em aberto"}]," ",["$","span",null,{"children":"Aula 1 de 16"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"O que significa estar em aberto"}],["$","$L19","problemas-abertos-1",{"aula":{"id":"problemas-abertos-1","nome":"O que significa estar em aberto","trilha":"Problemas matemáticos em aberto"},"audio":{"versao":"6baedf280c10","duracao":294,"capitulos":[{"secao":"os-degraus-ate-a-certeza","inicio":27.53},{"secao":"por-que-testar-nao-basta","inicio":60.46},{"secao":"o-que-mudou-em-2025-e-2026","inicio":89.29},{"secao":"o-que-um-verificador-formal-garante","inicio":215.28},{"secao":"pratique","inicio":233.83}]},"secoes":[{"id":"os-degraus-ate-a-certeza","nome":"Os degraus até a certeza"},{"id":"por-que-testar-nao-basta","nome":"Por que testar não basta"},{"id":"o-que-mudou-em-2025-e-2026","nome":"O que mudou em 2025 e 2026"},{"id":"o-que-um-verificador-formal-garante","nome":"O que um verificador formal garante"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"problemas-abertos-2","nome":"Collatz: a armadilha simples"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"problemas-abertos-1","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":["$undefined",["$","$L4",null,{"className":"seguinte","href":"/aulas/problemas-abertos-2","children":[["$","small",null,{"children":"Próxima"}],"Collatz: a armadilha simples"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"O que significa estar em aberto · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Problemas matemáticos em aberto, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

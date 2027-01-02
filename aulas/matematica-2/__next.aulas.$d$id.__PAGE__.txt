@@ -1,0 +1,68 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:Te59,<p>Uma matriz é a descrição de uma transformação em certas coordenadas. Mude as coordenadas e a matriz muda, mas a transformação não. A álgebra linear avançada estuda o que <strong>não depende</strong> da escolha.</p>
+<h3 id="espacos-e-nao-listas-de-numeros">Espaços, e não listas de números</h3>
+<p>Um espaço vetorial é qualquer conjunto em que se pode somar e multiplicar por escalares: polinômios, sinais de áudio, soluções de uma equação diferencial linear. Derivar polinômios de grau até 2 é uma transformação linear. Na base <code>1, x, x²</code>:</p>
+<pre tabindex="0"><code>D = | 0 1 0 |
+    | 0 0 2 |
+    | 0 0 0 |</code></pre>
+<p>Todo teorema sobre espaços de dimensão finita vale para ela. O <strong>núcleo</strong>, o que vai a zero, são as constantes. A <strong>imagem</strong> são os polinômios de grau até 1. As dimensões fecham, como sempre:</p>
+<pre tabindex="0"><code>dim(núcleo) + dim(imagem) = dim(espaço)        1 + 2 = 3</code></pre>
+<h3 id="autovetores-as-direcoes-que-nao-giram">Autovetores: as direções que não giram</h3>
+<p>Se <code>Av = λv</code>, a transformação só estica <code>v</code>. Em uma base de autovetores, a matriz é diagonal, e potências ficam triviais: <code>Aᵏ = P Dᵏ P⁻¹</code>. É por isso que os autovalores decidem o comportamento de longo prazo: com todos menores que 1 em módulo, <code>Aᵏ → 0</code>.</p>
+<p>Fibonacci é a matriz <code>[[1,1],[1,0]]</code> repetida. Seus autovalores são <code>(1 ± √5)/2</code>. O maior, cerca de 1,618, é a razão entre termos vizinhos no limite.</p>
+<p>Nem toda matriz tem base de autovetores. A matriz <code>D</code> acima só tem o autovalor 0 e uma única direção própria.</p>
+<h3 id="o-teorema-espectral">O teorema espectral</h3>
+<blockquote>
+<p>Toda matriz real <strong>simétrica</strong> tem uma base <strong>ortonormal</strong> de autovetores, com autovalores reais.</p>
+</blockquote>
+<p>Simetria aparece em covariâncias, matrizes de segundas derivadas e grafos sem direção. Nesses casos a transformação é só esticar em eixos perpendiculares.</p>
+<p>A ideia da prova: o vetor unitário que maximiza <code>xᵀAx</code> existe, porque a esfera é compacta. No máximo, o gradiente é paralelo a <code>x</code>, o que dá <code>Ax = λx</code>. Depois, a simetria garante que o espaço perpendicular a <code>x</code> é preservado, e repete-se o argumento com uma dimensão a menos.</p>
+<h3 id="valores-singulares-para-qualquer-matriz">Valores singulares, para qualquer matriz</h3>
+<p>Toda matriz, mesmo retangular, se escreve como <code>A = U Σ Vᵀ</code>: gira, estica e gira. Os valores em Σ são as raízes dos autovalores de <code>AᵀA</code>. Cortar os menores dá a <strong>melhor aproximação</strong> de posto k (teorema de Eckart e Young). Compressão, componentes principais e ajuste fino de modelos usam esse fato.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Uma matriz simétrica 2×2 tem traço 5 e determinante 4. Sem conhecer as entradas, diga qual o maior valor de <code>xᵀAx</code> com <code>x</code> unitário.</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O traço é a soma dos autovalores e o determinante é o produto. Então <code>λ₁ + λ₂ = 5</code> e <code>λ₁λ₂ = 4</code>, o que dá 4 e 1. Pelo teorema espectral, em coordenadas próprias <code>xᵀAx = 4a² + b²</code> com <code>a² + b² = 1</code>. O máximo é <strong>4</strong>, na direção do primeiro autovetor. Traço e determinante não dependem da base, e por isso bastam: há infinitas matrizes com esses dados, e todas são a mesma transformação vista de ângulos diferentes.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/matematica","children":"Matemática avançada"}]," ",["$","span",null,{"children":"Aula 2 de 14"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Álgebra linear além das matrizes"}],["$","$L13","matematica-2",{"aula":{"id":"matematica-2","nome":"Álgebra linear além das matrizes","trilha":"Matemática avançada"},"audio":{"versao":"898dfe214afc","duracao":210.8,"capitulos":[{"secao":"espacos-e-nao-listas-de-numeros","inicio":18.22},{"secao":"autovetores-as-direcoes-que-nao-giram","inicio":52},{"secao":"o-teorema-espectral","inicio":95.26},{"secao":"valores-singulares-para-qualquer-matriz","inicio":132.35},{"secao":"pratique","inicio":155.8}]},"secoes":[{"id":"espacos-e-nao-listas-de-numeros","nome":"Espaços, e não listas de números"},{"id":"autovetores-as-direcoes-que-nao-giram","nome":"Autovetores: as direções que não giram"},{"id":"o-teorema-espectral","nome":"O teorema espectral"},{"id":"valores-singulares-para-qualquer-matriz","nome":"Valores singulares, para qualquer matriz"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"matematica-3","nome":"Análise: o infinito com rigor"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"matematica-2","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Álgebra linear além das matrizes · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Matemática avançada, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"matematica-2","cartoes":4}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/matematica-1","children":[["$","small",null,{"children":"Anterior"}],"Ler e escrever provas"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/matematica-3","children":[["$","small",null,{"children":"Próxima"}],"Análise: o infinito com rigor"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

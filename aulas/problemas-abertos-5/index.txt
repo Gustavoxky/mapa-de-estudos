@@ -1,0 +1,81 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"problemas-abertos-5","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","problemas-abertos-5",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T16ab,<p>Esta aula não é sobre um problema sem solução. É sobre um que está <strong>mudando de estado</strong>, e por isso ensina o que &quot;resolvido&quot; quer dizer. A matemática da função zeta está em Matemática avançada, na aula sobre os primos.</p>
+<h3 id="o-enunciado">O enunciado</h3>
+<p>Todos os zeros não triviais de ζ(s) têm parte real 1/2. Bernhard Riemann escreveu isso em 1859, de passagem. Desde então, trilhões de zeros foram calculados, todos sobre a linha, e centenas de teoremas começam com &quot;supondo a hipótese de Riemann&quot;.</p>
+<h3 id="o-que-aconteceu-em-2026">O que aconteceu em 2026</h3>
+<ul>
+<li><strong>20 de novembro.</strong> Levent Alpöge, da Anthropic, publicou uma prova formal em Lean, desenvolvida com o modelo Claude. Ela trata das funções L de Dirichlet, um caso mais geral, que inclui o de Riemann. Eram cerca de <strong>17 milhões de linhas</strong>, sem uma prova em linguagem natural.</li>
+<li><strong>21 de novembro.</strong> Os responsáveis pelo Lean e por sua biblioteca, a Mathlib, certificaram o enunciado e a prova.</li>
+<li><strong>25 de novembro.</strong> Uma reescrita muito menor virou a versão principal mantida pela comunidade: 802 arquivos e cerca de 479 mil linhas. Um estudo comparou as duas e concluiu que não foi poda: quase tudo foi escrito <strong>de novo</strong>.</li>
+<li><strong>Dezembro.</strong> Surgiram as leituras humanas. William Banks publicou uma exposição da ideia e cita ao menos uma prova escrita completa que segue a reescrita e não depende da formalização. São textos recentes, alguns de centenas de páginas, que circulam como prévias.</li>
+<li><strong>31 de dezembro.</strong> O Instituto Clay lista o problema como <strong>ativo</strong>, e não como resolvido. As regras do prêmio pedem publicação, dois anos e aceitação geral.</li>
+</ul>
+<p>Este app também foi escrito com ajuda do Claude. Leia o relato com essa informação e confira em outras fontes.</p>
+<h3 id="a-ideia-em-um-paragrafo">A ideia, em um parágrafo</h3>
+<p>Segundo a exposição de Banks, a prova mede um mesmo objeto de dois jeitos. É um <strong>reticulado</strong>, uma grade regular de pontos, formado por funções muito simétricas. De um lado, constroem-se tantos vetores curtos que o volume de sua célula tem de ser pequeno. Do outro, um princípio de divisibilidade impede que ele seja pequeno demais. Os primos entram nessa divisibilidade. As partes grandes das duas contas se cancelam, e o que sobra é um limite para uma soma sobre primos, com erro do tamanho de <code>1/√x</code>. Um argumento clássico, de Landau, traduz esse limite em &quot;não há zeros à direita de 1/2&quot;.</p>
+<h3 id="o-que-a-maquina-certificou">O que a máquina certificou</h3>
+<p>O verificador garante que <strong>cinco enunciados</strong> seguem de três axiomas usuais. Ele não garante que os enunciados dizem o que queremos. Isso alguém precisa ler, e aqui dá: o arquivo que os define tem <strong>vinte linhas</strong> e usa a definição de ζ que já existia na Mathlib. Repare na proporção: meio milhão de linhas em que não é preciso confiar, e vinte, mais as definições que elas citam, que é preciso entender.</p>
+<p>As exposições em linguagem natural <strong>não</strong> são verificadas. Se uma delas errar ao explicar um passo, o Lean não avisa.</p>
+<h3 id="certeza-sem-entendimento">Certeza sem entendimento</h3>
+<p>Uma prova faz três trabalhos: <strong>convence</strong> que é verdade, <strong>explica</strong> por quê e <strong>ensina</strong> um método. O verificador entrega o primeiro. Os outros dois dependem de gente lendo, resumindo e reconstruindo, e é isso que começou em dezembro. Outro artigo examinou 58 passos da prova e achou, em todos, ao menos uma técnica já conhecida; em 48, o argumento inteiro já existia para um fim parecido. A novidade parece estar mais na <strong>combinação</strong> do que nas peças.</p>
+<p>Há precedentes menores. O teorema das quatro cores, de 1976, dependeu de um computador para conferir centenas de casos. A conjectura de Kepler foi provada em 1998 e só teve a verificação formal concluída em 2014. Nos dois, a discussão sobre o que conta como prova durou anos.</p>
+<h3 id="o-que-muda-e-o-que-nao-muda">O que muda, e o que não muda</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Pergunta</th>
+<th>Resposta</th>
+</tr>
+</thead><tbody><tr>
+<td>A criptografia RSA cai?</td>
+<td>Não. A hipótese fala da distribuição dos primos e não dá um método de fatorar. Muitos algoritmos já a supunham</td>
+</tr>
+<tr>
+<td>Teoremas condicionais ficam provados?</td>
+<td>Os que dependem das versões cobertas, sim, se a prova for aceita</td>
+</tr>
+<tr>
+<td>Acabou o assunto?</td>
+<td>Não. Falta entender, simplificar e generalizar para outras funções L</td>
+</tr>
+</tbody></table></div>
+<h3 id="pratique">Pratique</h3>
+<p>Você precisa usar a hipótese de Riemann generalizada em um algoritmo que testa se um número é primo de forma determinística. Em dezembro de 2026, como descreveria a garantia na documentação?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Algo como: &quot;Correto supondo a hipótese de Riemann generalizada para funções L de Dirichlet. Há uma prova formal em Lean, de novembro de 2026, certificada por mantenedores da linguagem e ainda não avaliada pelo Instituto Clay&quot;. A frase separa a <strong>dependência</strong> do <strong>estado</strong> dela e pode ser atualizada sem reescrever o resto. Na prática, há uma saída melhor: existe um teste determinístico polinomial que não supõe nada, o AKS, de 2002, e, para números de 64 bits, um conjunto fixo de bases de Miller e Rabin já foi conferido por completo. Se a garantia incondicional custa pouco, prefira-a.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/problemas-abertos","children":"Problemas matemáticos em aberto"}]," ",["$","span",null,{"children":"Aula 5 de 16"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Riemann: provado por máquina, entendido aos poucos"}],["$","$L19","problemas-abertos-5",{"aula":{"id":"problemas-abertos-5","nome":"Riemann: provado por máquina, entendido aos poucos","trilha":"Problemas matemáticos em aberto"},"audio":{"versao":"02f7695e5f39","duracao":321.6,"capitulos":[{"secao":"o-enunciado","inicio":20.38},{"secao":"o-que-aconteceu-em-2026","inicio":39.31},{"secao":"a-ideia-em-um-paragrafo","inicio":114.23},{"secao":"o-que-a-maquina-certificou","inicio":152.97},{"secao":"certeza-sem-entendimento","inicio":186.27},{"secao":"o-que-muda-e-o-que-nao-muda","inicio":235.98},{"secao":"pratique","inicio":259.59}]},"secoes":[{"id":"o-enunciado","nome":"O enunciado"},{"id":"o-que-aconteceu-em-2026","nome":"O que aconteceu em 2026"},{"id":"a-ideia-em-um-paragrafo","nome":"A ideia, em um parágrafo"},{"id":"o-que-a-maquina-certificou","nome":"O que a máquina certificou"},{"id":"certeza-sem-entendimento","nome":"Certeza sem entendimento"},{"id":"o-que-muda-e-o-que-nao-muda","nome":"O que muda, e o que não muda"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"problemas-abertos-6","nome":"Ramsey e outros enigmas finitos"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"problemas-abertos-5","cartoes":4}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/problemas-abertos-4","children":[["$","small",null,{"children":"Anterior"}],"P contra NP"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/problemas-abertos-6","children":[["$","small",null,{"children":"Próxima"}],"Ramsey e outros enigmas finitos"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Riemann: provado por máquina, entendido aos poucos · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Problemas matemáticos em aberto, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

@@ -1,0 +1,97 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"futuro-1","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","futuro-1",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T1038,<p>Agentes já escrevem, testam e corrigem código. Quando produzir código fica barato, o trabalho difícil muda de lugar: <strong>especificar bem</strong> e <strong>verificar de verdade</strong>.</p>
+<h3 id="o-ciclo-de-trabalho">O ciclo de trabalho</h3>
+<ol>
+<li><strong>Especifique o resultado</strong>: objetivo, limites, o que não mudar e como saber que ficou pronto.</li>
+<li><strong>Peça um plano</strong> quando a mudança tocar várias partes. Corrigir um plano custa minutos; corrigir 40 arquivos custa horas.</li>
+<li><strong>Dê um meio de verificação</strong> que o agente possa executar sozinho: teste, compilador, captura de tela.</li>
+<li><strong>Revise o diff</strong>, com atenção proporcional ao risco.</li>
+<li><strong>Registre o aprendizado</strong> no arquivo de instruções do projeto, para o erro não se repetir.</li>
+</ol>
+<h3 id="uma-especificacao-que-funciona">Uma especificação que funciona</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-foreground)">Objetivo: permitir que o cliente troque o e-mail da conta.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">Comportamento</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">- O novo e-mail só vale depois de confirmado por link.</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">- O link expira em 1 hora e serve uma única vez.</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">- O e-mail antigo recebe um aviso.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">Limites</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">- Não alterar o fluxo de login.</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">- Não adicionar dependências.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">Pronto quando</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">- Há testes para link expirado, reutilizado e e-mail já cadastrado.</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">- </span><span style="color:var(--cod-token-string)">`make test`</span><span style="color:var(--cod-foreground)"> passa.</span></span></code></pre><p>A seção &quot;Pronto quando&quot; é a que mais muda o resultado: transforma opinião em verificação.</p>
+<h3 id="onde-a-revisao-humana-rende-mais">Onde a revisão humana rende mais</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Área</th>
+<th>Por quê</th>
+</tr>
+</thead><tbody><tr>
+<td>Autorização</td>
+<td>O código parece certo e funciona para o usuário certo</td>
+</tr>
+<tr>
+<td>Migração de dados</td>
+<td>O erro pode ser irreversível</td>
+</tr>
+<tr>
+<td>Testes alterados</td>
+<td>O agente pode ter ajustado o teste, não o defeito</td>
+</tr>
+<tr>
+<td>Dependências novas</td>
+<td>O nome pode ser inventado e registrado por um atacante</td>
+</tr>
+<tr>
+<td>Tratamento de erro</td>
+<td>Exceções engolidas escondem falhas</td>
+</tr>
+</tbody></table></div>
+<h3 id="o-risco-para-quem-esta-aprendendo">O risco para quem está aprendendo</h3>
+<p>Aceitar código que você não sabe explicar cria uma dívida em <strong>você</strong>. Regra prática: nos assuntos que está estudando, escreva a primeira versão sozinho e use o agente como revisor. Nos assuntos que domina, delegue.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Escolha uma tarefa real sua, escreva a especificação no formato acima e entregue a um agente. Anote toda correção que precisou fazer e descubra qual linha da especificação a teria evitado.</p>
+<details><summary>O que observar</summary>
+
+<p>As correções costumam cair em três grupos: uma regra que você sabia e não escreveu, uma convenção do projeto (vai para o arquivo de instruções) e um erro que um teste pegaria (vira verificação). Se quase tudo cair no primeiro grupo, pratique escrever limites e casos de borda.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ciano","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/futuro","children":"Temas para 2027 em diante"}]," ",["$","span",null,{"children":"Aula 1 de 20"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Desenvolver com agentes de código"}],["$","$L19","futuro-1",{"aula":{"id":"futuro-1","nome":"Desenvolver com agentes de código","trilha":"Temas para 2027 em diante"},"audio":{"versao":"71857bcc9db1","duracao":143,"capitulos":[{"secao":"o-ciclo-de-trabalho","inicio":18.05},{"secao":"uma-especificacao-que-funciona","inicio":51.05},{"secao":"onde-a-revisao-humana-rende-mais","inicio":62.26},{"secao":"o-risco-para-quem-esta-aprendendo","inicio":87.16},{"secao":"pratique","inicio":103.39}]},"secoes":[{"id":"o-ciclo-de-trabalho","nome":"O ciclo de trabalho"},{"id":"uma-especificacao-que-funciona","nome":"Uma especificação que funciona"},{"id":"onde-a-revisao-humana-rende-mais","nome":"Onde a revisão humana rende mais"},{"id":"o-risco-para-quem-esta-aprendendo","nome":"O risco para quem está aprendendo"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"futuro-2","nome":"Segurança de agentes de IA"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,"$L1d",false,"$L1e"]}]
+1f:I[96332,["$2","$3"],"ExemplosVivos"]
+20:I[70148,["$2","$3"],"ListaPrs"]
+21:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1f",null,{}]
+1d:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"PR para revisar"}],["$","$L20",null,{"prs":[{"id":"simplificar-fechamento","nome":"Simplificar o fechamento do pedido","minutos":18,"linhas":75}]}]]}]
+1e:["$","footer",null,{"children":[["$","$L21",null,{"aula":"futuro-1","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":["$undefined",["$","$L4",null,{"className":"seguinte","href":"/aulas/futuro-2","children":[["$","small",null,{"children":"Próxima"}],"Segurança de agentes de IA"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+22:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Desenvolver com agentes de código · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Temas para 2027 em diante, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L22","3",{}]]

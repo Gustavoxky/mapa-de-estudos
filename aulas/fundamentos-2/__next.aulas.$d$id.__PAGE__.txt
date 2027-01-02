@@ -1,0 +1,71 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:Td3c,<h3 id="o-problema">O problema</h3>
+<p>Um banco espalhado pelo mundo quer que a ordem das transações respeite a realidade: se T1 terminou <strong>antes</strong> de T2 começar, ninguém pode ver T2 sem T1. Isso se chama <strong>consistência externa</strong>. Relógios de máquinas diferentes divergem, então carimbar com a hora local não garante nada.</p>
+<h3 id="a-ideia">A ideia</h3>
+<p>Não fingir que o relógio é exato. <strong>Expor o erro.</strong> A interface TrueTime não devolve um instante, e sim um intervalo que contém a hora verdadeira:</p>
+<pre tabindex="0"><code>TT.now() → [cedo, tarde]</code></pre>
+<p>GPS e relógios atômicos em cada centro de dados mantinham a incerteza em poucos milissegundos.</p>
+<h3 id="a-espera">A espera</h3>
+<p>Ao confirmar, o líder escolhe o carimbo <code>s = TT.now().tarde</code> e <strong>espera</strong> até que <code>TT.now().cedo &gt; s</code>. Só então libera o resultado. A incerteza vira latência.</p>
+<h3 id="por-que-funciona">Por que funciona</h3>
+<p>Quatro passos bastam para a prova:</p>
+<ol>
+<li>T1 só termina depois da espera, então a hora real do fim de T1 é maior que <code>s1</code>.</li>
+<li>T2 começa depois do fim de T1.</li>
+<li>T2 escolhe <code>s2 = tarde</code>, que nunca é menor que a hora real daquele momento.</li>
+<li>Logo <code>s1 &lt; fim de T1 ≤ início de T2 ≤ s2</code>. A ordem dos carimbos segue a ordem real.</li>
+</ol>
+<p>Repare onde a prova usa cada peça: o passo 1 usa a espera, e o 3 usa a garantia do intervalo. Se um relógio mentir sobre a própria incerteza, tudo cai em silêncio.</p>
+<h3 id="o-que-se-ganha">O que se ganha</h3>
+<p>Leituras de uma fotografia global, sem travas, em qualquer réplica atualizada até o carimbo escolhido. Transações entre partições usam confirmação em duas fases, mas cada participante é um <strong>grupo Paxos</strong>, e não uma máquina. O defeito clássico das duas fases, a queda do coordenador, deixa de ser fatal.</p>
+<h3 id="a-licao-de-projeto">A lição de projeto</h3>
+<p>Quase todo sistema esconde a incerteza. O Spanner a colocou no <strong>tipo de retorno</strong>, e com isso ela pôde ser usada em uma prova. Procure outras incertezas escondidas: a idade de um cache, a confiança de um modelo, o atraso de uma réplica.</p>
+<h3 id="a-suposicao-que-nao-vale-para-voce">A suposição que não vale para você</h3>
+<p>Relógios com erro garantido e pequeno. Sem essa infraestrutura, bancos como o CockroachDB usam relógios híbridos e limites de desvio configurados, com garantias um pouco diferentes. Serviços de tempo dos provedores de nuvem vêm reduzindo essa distância.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Se a incerteza média for de 4 ms, qual o limite de transações por segundo que alteram <strong>a mesma linha</strong>?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O carimbo fica no fim do intervalo, e é preciso que o começo o ultrapasse: a espera é de cerca de <strong>duas vezes</strong> a incerteza, 8 ms. Se a trava é mantida durante a espera, são no máximo por volta de 125 transações por segundo naquela linha. Na prática, parte da espera se sobrepõe à comunicação do Paxos. A vazão <strong>total</strong> não sofre o mesmo limite, porque linhas diferentes esperam em paralelo. Uma linha muito disputada é um problema de modelagem, não de máquina.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/fundamentos","children":"Artigos e fundamentos explicados"}]," ",["$","span",null,{"children":"Aula 2 de 19"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Spanner: usar o tempo como prova"}],["$","$L13","fundamentos-2",{"aula":{"id":"fundamentos-2","nome":"Spanner: usar o tempo como prova","trilha":"Artigos e fundamentos explicados"},"audio":{"versao":"6fe027b31044","duracao":201.5,"capitulos":[{"secao":"o-problema","inicio":6.61},{"secao":"a-ideia","inicio":26.06},{"secao":"a-espera","inicio":46.41},{"secao":"por-que-funciona","inicio":58.99},{"secao":"o-que-se-ganha","inicio":97.5},{"secao":"a-licao-de-projeto","inicio":118.25},{"secao":"a-suposicao-que-nao-vale-para-voce","inicio":135.05},{"secao":"pratique","inicio":153.92}]},"secoes":[{"id":"o-problema","nome":"O problema"},{"id":"a-ideia","nome":"A ideia"},{"id":"a-espera","nome":"A espera"},{"id":"por-que-funciona","nome":"Por que funciona"},{"id":"o-que-se-ganha","nome":"O que se ganha"},{"id":"a-licao-de-projeto","nome":"A lição de projeto"},{"id":"a-suposicao-que-nao-vale-para-voce","nome":"A suposição que não vale para você"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"fundamentos-3","nome":"Por que o Raft é seguro"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"fundamentos-2","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Spanner: usar o tempo como prova · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Artigos e fundamentos explicados, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"fundamentos-2","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/fundamentos-1","children":[["$","small",null,{"children":"Anterior"}],"Dynamo e DynamoDB: quinze anos de lições"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/fundamentos-3","children":[["$","small",null,{"children":"Próxima"}],"Por que o Raft é seguro"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

@@ -1,0 +1,137 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T45b5,<p>Daqui até o fim da trilha, o nível é <strong>avançado</strong>: cada aula parte de uma decisão de projeto e chega à conta que a sustenta. A primeira trata de fórmulas certas no papel que falham no processador.</p>
+<h3 id="o-que-cabe-em-cada-formato">O que cabe em cada formato</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Formato</th>
+<th>Maior valor</th>
+<th>Menor valor acima de zero</th>
+<th>Próximo número depois de 1</th>
+</tr>
+</thead><tbody><tr>
+<td>fp32</td>
+<td>cerca de 3 × 10³⁸</td>
+<td>cerca de 10⁻⁴⁵</td>
+<td>1 + 10⁻⁷</td>
+</tr>
+<tr>
+<td>fp16</td>
+<td><strong>65.504</strong></td>
+<td>6 × 10⁻⁸</td>
+<td>1 + 0,001</td>
+</tr>
+<tr>
+<td>bf16</td>
+<td>cerca de 3 × 10³⁸</td>
+<td>cerca de 10⁻⁴⁰</td>
+<td>1 + <strong>0,008</strong></td>
+</tr>
+</tbody></table></div>
+<p>O fp16 perde nos extremos. O bf16 tem o alcance do fp32 e perde na precisão. Cada um quebra de um jeito, e o <code>NaN</code> quase sempre é o <strong>segundo</strong> defeito: antes dele houve um infinito, ou um zero onde não devia.</p>
+<h3 id="quatro-quebras-em-vinte-linhas">Quatro quebras em vinte linhas</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">import</span><span style="color:var(--cod-foreground)"> numpy </span><span style="color:var(--cod-token-keyword)">as</span><span style="color:var(--cod-foreground)"> np</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">np</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">seterr</span><span style="color:var(--cod-token-punctuation)">(all</span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-string-expression)">"ignore"</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">meia </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> np</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">float16</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> ingenuo</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">z</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    e </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> np</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">exp</span><span style="color:var(--cod-token-punctuation)">(z)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> e </span><span style="color:var(--cod-token-keyword)">/</span><span style="color:var(--cod-foreground)"> e</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">sum</span><span style="color:var(--cod-token-punctuation)">()</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> log_softmax</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">z</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    z </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> z </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-foreground)"> z</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">max</span><span style="color:var(--cod-token-punctuation)">()</span><span style="color:var(--cod-token-comment)">                          # não muda o resultado; o maior expoente vira zero</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> z </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-foreground)"> np</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">log</span><span style="color:var(--cod-token-punctuation)">(np.</span><span style="color:var(--cod-token-function)">exp</span><span style="color:var(--cod-token-punctuation)">(z).</span><span style="color:var(--cod-token-function)">sum</span><span style="color:var(--cod-token-punctuation)">())</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">z </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> np</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">array</span><span style="color:var(--cod-token-punctuation)">([</span><span style="color:var(--cod-token-constant)">12</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">10</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-constant)">8</span><span style="color:var(--cod-token-punctuation)">], dtype</span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-punctuation)">meia)</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"softmax ingênuo:      "</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-function)">ingenuo</span><span style="color:var(--cod-token-punctuation)">(z))</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"log depois do softmax:"</span><span style="color:var(--cod-token-punctuation)">, np.</span><span style="color:var(--cod-token-function)">log</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">ingenuo</span><span style="color:var(--cod-token-punctuation)">(z </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-punctuation)"> z.</span><span style="color:var(--cod-token-function)">max</span><span style="color:var(--cod-token-punctuation)">())))</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"log_softmax direto:   "</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-function)">log_softmax</span><span style="color:var(--cod-token-punctuation)">(z))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"1e-8 em fp16:"</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-function)">meia</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">1e-8</span><span style="color:var(--cod-token-punctuation)">), </span><span style="color:var(--cod-token-string-expression)">"  0 / (0 + 1e-8):"</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-function)">meia</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-token-punctuation)">) </span><span style="color:var(--cod-token-keyword)">/</span><span style="color:var(--cod-token-punctuation)"> (</span><span style="color:var(--cod-token-function)">meia</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-token-punctuation)">) </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-function)"> meia</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">1e-8</span><span style="color:var(--cod-token-punctuation)">)))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">peso </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> meia</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-foreground)"> _ </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">1_000</span><span style="color:var(--cod-token-punctuation)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    peso </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> peso </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-function)"> meia</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">0.0004</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"1 mais mil passos de 0,0004:"</span><span style="color:var(--cod-token-punctuation)">, peso)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">x </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> np</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">random</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">default_rng</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-token-punctuation)">).</span><span style="color:var(--cod-token-function)">normal</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">10_000</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">100_000</span><span style="color:var(--cod-token-punctuation)">).</span><span style="color:var(--cod-token-function)">astype</span><span style="color:var(--cod-token-punctuation)">(np.float32)</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"variância por E[x²] − E[x]²:"</span><span style="color:var(--cod-token-punctuation)">, (x </span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-token-punctuation)"> x).</span><span style="color:var(--cod-token-function)">mean</span><span style="color:var(--cod-token-punctuation)">() </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-punctuation)"> x.</span><span style="color:var(--cod-token-function)">mean</span><span style="color:var(--cod-token-punctuation)">() </span><span style="color:var(--cod-token-keyword)">**</span><span style="color:var(--cod-token-constant)"> 2</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-string-expression)">"  pela diferença:"</span><span style="color:var(--cod-token-punctuation)">, ((x </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-punctuation)"> x.</span><span style="color:var(--cod-token-function)">mean</span><span style="color:var(--cod-token-punctuation)">()) </span><span style="color:var(--cod-token-keyword)">**</span><span style="color:var(--cod-token-constant)"> 2</span><span style="color:var(--cod-token-punctuation)">).</span><span style="color:var(--cod-token-function)">mean</span><span style="color:var(--cod-token-punctuation)">())</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<ol>
+<li><strong>Estouro.</strong> <code>e¹²</code> passa de 65.504 e vira infinito; infinito dividido por infinito é <code>NaN</code>. Um logit de 12 é comum.</li>
+<li><strong>Sumiço.</strong> A probabilidade pequena vira zero, e o log dela, menos infinito. Basta essa classe ser a certa para a perda ser infinita.</li>
+<li><strong>Proteção que não protege.</strong> O <code>1e-8</code> do Adam <strong>é zero</strong> em fp16. A divisão que ele deveria salvar vira <code>NaN</code>.</li>
+<li><strong>Passo engolido.</strong> Cada soma arredonda de volta para 1. Depois de mil passos, o peso não andou, e nada avisa.</li>
+</ol>
+<p>A variância em fp32 mostra a quinta, o <strong>cancelamento</strong>: subtrair dois números enormes e quase iguais apaga os dígitos que interessavam. Saiu até negativa, e a raiz disso é <code>NaN</code>.</p>
+<h3 id="a-regra-do-deslocamento">A regra do deslocamento</h3>
+<p>Para qualquer constante <code>m</code>:</p>
+<pre tabindex="0"><code>log Σ e^(zᵢ) = m + log Σ e^(zᵢ − m)</code></pre>
+<p>Com <code>m</code> igual ao maior <code>z</code>, todo expoente fica em zero ou abaixo, e a soma fica entre 1 e n. Não há estouro possível. Blanchard e Higham analisaram o arredondamento: a versão deslocada é tão exata quanto a original. E mostram um detalhe útil: para obter o <strong>softmax</strong>, dividir pela soma deslocada costuma ser mais exato que calcular <code>exp(z − logsoma)</code>.</p>
+<p>O princípio vale além dela: <strong>fique no logaritmo até o fim</strong>. Funções que recebem logits existem por isso. Aplicar softmax e depois log é jogar fora a informação e pedi-la de volta.</p>
+<h3 id="escalar-a-perda">Escalar a perda</h3>
+<p>Gradientes pequenos somem em fp16: abaixo de 2⁻²⁴, viram zero. Como o gradiente é linear na perda, multiplique a perda por S, calcule, e divida o gradiente por S <strong>já em fp32</strong>. O artigo <em>Mixed Precision Training</em> mostra um detector de objetos que diverge sem isso e treina com S = 8.</p>
+<p>A receita tem três peças, cada uma para uma quebra:</p>
+<ul>
+<li>Contas da rede em meia precisão.</li>
+<li>Pesos e somas do otimizador em fp32, contra o passo engolido.</li>
+<li>Escala da perda, contra o sumiço. A versão dinâmica dobra S de tempos em tempos e, ao ver infinito, pula o passo e divide S por dois.</li>
+</ul>
+<p>Com bf16, a terceira é quase sempre dispensável. A segunda, <strong>não</strong>: com degraus de 0,008 perto de 1, ele engole passos ainda maiores.</p>
+<h3 id="cortar-o-gradiente-nao-cura">Cortar o gradiente não cura</h3>
+<p>Cortar pela norma limita um gradiente grande. Se um valor já é infinito, a norma é infinita, e o corte produz <code>inf / inf</code>. Todos os pesos viram <code>NaN</code> de uma vez. Verifique se a norma é finita <strong>antes</strong> de cortar.</p>
+<h3 id="achar-a-primeira-quebra">Achar a primeira quebra</h3>
+<ol>
+<li>Guarde a semente, o lote e os pesos do passo anterior. Sem reproduzir, não há diagnóstico.</li>
+<li>Rode só esse passo em fp32. Se passar, é representação; se falhar, é a conta ou o dado.</li>
+<li>Procure o primeiro tensor não finito <strong>na ida</strong>. Se a ida estiver limpa, procure na volta.</li>
+<li>Suspeite de <code>log</code>, <code>sqrt</code>, <code>exp</code>, divisão e de máscaras com linha inteira vazia: o softmax de só menos infinitos é <code>0/0</code>.</li>
+<li>Olhe a semana anterior: a maior ativação e a escala S costumam mudar horas antes.</li>
+</ol>
+<h3 id="pratique">Pratique</h3>
+<p>Para evitar a raiz de negativos, alguém escreve <code>onde(x &gt; 0, raiz(x), 0)</code>. A saída está sempre certa, mas o gradiente vira <code>NaN</code> quando algum <code>x</code> é zero. Por quê, e como corrigir?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>A derivação automática percorre <strong>os dois ramos</strong>. Em <code>x = 0</code>, a derivada da raiz é infinita, e a máscara multiplica esse ramo por zero: <code>0 × ∞ = NaN</code>. O valor escolhido na ida não apaga a conta da volta.</p>
+<p>A correção é tornar a <strong>entrada</strong> segura antes da função: <code>seguro = onde(x &gt; 0, x, 1)</code> e depois <code>onde(x &gt; 0, raiz(seguro), 0)</code>. Agora o ramo descartado tem derivada finita, e zero vezes finito é zero. Somar um épsilon dentro da raiz também evita o <code>NaN</code>, mas muda o resultado de todos os valores pequenos, e perto de zero produz um gradiente enorme, em vez de nenhum.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/matematica-ia","children":"Matemática para IA"}]," ",["$","span",null,{"children":"Aula 9 de 14"}]," ",["$","span",null,{"children":"5 min de leitura"}]]}],["$","h1",null,{"children":"Por que o treino vira NaN"}],["$","$L13","matematica-ia-9",{"aula":{"id":"matematica-ia-9","nome":"Por que o treino vira NaN","trilha":"Matemática para IA"},"audio":{"versao":"ef590a40432e","duracao":334.2,"capitulos":[{"secao":"o-que-cabe-em-cada-formato","inicio":17.48},{"secao":"quatro-quebras-em-vinte-linhas","inicio":71.92},{"secao":"a-regra-do-deslocamento","inicio":122.46},{"secao":"escalar-a-perda","inicio":166.41},{"secao":"cortar-o-gradiente-nao-cura","inicio":219.57},{"secao":"achar-a-primeira-quebra","inicio":235.07},{"secao":"pratique","inicio":271.69}]},"secoes":[{"id":"o-que-cabe-em-cada-formato","nome":"O que cabe em cada formato"},{"id":"quatro-quebras-em-vinte-linhas","nome":"Quatro quebras em vinte linhas"},{"id":"a-regra-do-deslocamento","nome":"A regra do deslocamento"},{"id":"escalar-a-perda","nome":"Escalar a perda"},{"id":"cortar-o-gradiente-nao-cura","nome":"Cortar o gradiente não cura"},{"id":"achar-a-primeira-quebra","nome":"Achar a primeira quebra"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"matematica-ia-10","nome":"Quantizar: quanto custa cada bit"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,"$L17",false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"matematica-ia-9","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Por que o treino vira NaN · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Matemática para IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[21921,["$2","$3"],"ListaExercicios"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L24",null,{"exercicios":[{"id":"soma-no-log","nome":"Somar sem estourar","nivel":"médio","tema":"Matemática para IA"}],"porTema":false}]]}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"matematica-ia-9","cartoes":4}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/matematica-ia-8","children":[["$","small",null,{"children":"Anterior"}],"Generalizar: o que se pode garantir"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/matematica-ia-10","children":[["$","small",null,{"children":"Próxima"}],"Quantizar: quanto custa cada bit"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

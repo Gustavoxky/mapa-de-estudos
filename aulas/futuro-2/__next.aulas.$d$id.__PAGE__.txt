@@ -1,0 +1,128 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T1f3d,<p>Um agente lê conteúdo de estranhos, tem acesso a dados e executa ações. Juntar essas capacidades cria uma classe nova de risco.</p>
+<h3 id="a-combinacao-perigosa">A combinação perigosa</h3>
+<p>O perigo cresce quando o mesmo agente tem as três:</p>
+<ol>
+<li>acesso a <strong>dados privados</strong>;</li>
+<li>contato com <strong>conteúdo não confiável</strong> (e-mails, páginas, documentos);</li>
+<li>um <strong>canal de saída</strong> (enviar mensagem, abrir URL, gravar em local público).</li>
+</ol>
+<p>Com as três, um texto escondido em um documento pode levar o agente a buscar um dado e enviá-lo para fora. Isso se chama <strong>injeção indireta de prompt</strong>. A defesa mais sólida é <strong>retirar uma das três</strong> em cada tarefa.</p>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 344.351 264.70000000000005" width="397" role="img" aria-label="As três condições juntas abrem o caminho do vazamento. Tirar qualquer uma o fecha."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="D" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="72.0285,40.900000000000006 72.0285,57.900000000000006 161.61624999999998,57.900000000000006 161.61624999999998,74.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="C" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="251.204,40.900000000000006 251.204,57.900000000000006 161.61624999999998,57.900000000000006 161.61624999999998,74.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="A" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="161.61624999999998,111.80000000000001 161.61624999999998,145.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="S" data-to="V" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="161.61624999999998,182.70000000000002 161.61624999999998,216.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="node" data-id="D" data-label="Dados privados" data-shape="rectangle"><rect x="4" y="4" width="136.057" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="72.0285" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Dados privados</text></g><g class="node" data-id="A" data-label="Agente" data-shape="rectangle"><rect x="119.89325" y="74.9" width="83.446" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="161.61624999999998" y="93.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Agente</text></g><g class="node" data-id="C" data-label="Conteúdo não confiável" data-shape="rectangle"><rect x="162.05700000000002" y="4" width="178.29399999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="251.204" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Conteúdo não confiável</text></g><g class="node" data-id="S" data-label="Canal de saída" data-shape="rectangle"><rect x="95.44025" y="145.8" width="132.35199999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="161.61624999999998" y="164.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Canal de saída</text></g><g class="node" data-id="V" data-label="Vazamento" data-shape="stadium"><rect x="108.03724999999999" y="216.70000000000002" width="107.158" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="161.61624999999998" y="235.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Vazamento</text></g></svg></div><figcaption>As três condições juntas abrem o caminho do vazamento. Tirar qualquer uma o fecha.</figcaption></figure>
+<h3 id="os-dez-riscos-do-owasp-para-aplicacoes-com-agentes">Os dez riscos do OWASP para aplicações com agentes</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Código</th>
+<th>Risco</th>
+<th>Defesa principal</th>
+</tr>
+</thead><tbody><tr>
+<td>ASI01</td>
+<td>Sequestro do objetivo</td>
+<td>Tratar conteúdo externo como dado; aprovar ações sensíveis</td>
+</tr>
+<tr>
+<td>ASI02</td>
+<td>Uso indevido de ferramentas</td>
+<td>Ferramentas estreitas, limites por argumento</td>
+</tr>
+<tr>
+<td>ASI03</td>
+<td>Abuso de identidade e privilégio</td>
+<td>Credencial própria, curta e mínima</td>
+</tr>
+<tr>
+<td>ASI04</td>
+<td>Cadeia de suprimentos do agente</td>
+<td>Fixar versões, revisar servidores e plugins</td>
+</tr>
+<tr>
+<td>ASI05</td>
+<td>Execução inesperada de código</td>
+<td>Ambiente isolado, sem segredos</td>
+</tr>
+<tr>
+<td>ASI06</td>
+<td>Envenenamento de memória e contexto</td>
+<td>Registrar origem, expirar, separar por usuário</td>
+</tr>
+<tr>
+<td>ASI07</td>
+<td>Comunicação insegura entre agentes</td>
+<td>Autenticar e validar mensagens</td>
+</tr>
+<tr>
+<td>ASI08</td>
+<td>Falhas em cascata</td>
+<td>Tetos de passos e gasto, interrupção</td>
+</tr>
+<tr>
+<td>ASI09</td>
+<td>Exploração da confiança humana</td>
+<td>Mostrar a ação real, não um resumo do agente</td>
+</tr>
+<tr>
+<td>ASI10</td>
+<td>Agentes fora de controle</td>
+<td>Inventário, monitoramento, desligamento</td>
+</tr>
+</tbody></table></div>
+<h3 id="identidade">Identidade</h3>
+<p>O agente não deve usar a sessão completa da pessoa. Ele precisa de identidade própria <strong>e</strong> da indicação de por quem age. A permissão efetiva é a <strong>interseção</strong>: o que a pessoa pode <em>e</em> o que o agente pode. Assim, os registros mostram quem fez o quê.</p>
+<h3 id="isolamento">Isolamento</h3>
+<ul>
+<li>Sistema de arquivos restrito à pasta da tarefa.</li>
+<li><strong>Saída de rede bloqueada por padrão</strong>, com lista de destinos permitidos.</li>
+<li>Segredos fora do ambiente: um proxy acrescenta a credencial na saída.</li>
+<li>Ambiente descartável, criado por tarefa.</li>
+</ul>
+<h3 id="filtros-ajudam-mas-nao-bastam">Filtros ajudam, mas não bastam</h3>
+<p>Um classificador que barra 99% das tentativas ainda perde para quem pode tentar mil vezes. Use filtros para reduzir ruído e limites de permissão para conter o dano.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Um agente lê a caixa de entrada, consulta o CRM e responde clientes. Faça o modelo de ameaças em quatro linhas.</p>
+<details><summary>Resposta comentada</summary>
+
+<p><strong>Entrada não confiável</strong>: qualquer e-mail recebido. <strong>Ativo</strong>: dados de todos os clientes no CRM. <strong>Saída</strong>: a resposta por e-mail. <strong>Pior caso</strong>: uma mensagem convence o agente a responder com dados de outro cliente. Controles: a consulta ao CRM fica restrita, em código, ao remetente verificado; a resposta só pode ir a esse remetente; links e anexos ficam bloqueados; mensagens com dados sensíveis viram rascunho para uma pessoa. O texto do e-mail pode dizer o que quiser: o dano possível continua pequeno.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ciano","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/futuro","children":"Temas para 2027 em diante"}]," ",["$","span",null,{"children":"Aula 2 de 20"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Segurança de agentes de IA"}],["$","$L13","futuro-2",{"aula":{"id":"futuro-2","nome":"Segurança de agentes de IA","trilha":"Temas para 2027 em diante"},"audio":{"versao":"f803701e4b8c","duracao":229.8,"capitulos":[{"secao":"a-combinacao-perigosa","inicio":15.49},{"secao":"os-dez-riscos-do-owasp-para-aplicacoes-com-agentes","inicio":53.5},{"secao":"identidade","inicio":130.13},{"secao":"isolamento","inicio":146.85},{"secao":"filtros-ajudam-mas-nao-bastam","inicio":164.24},{"secao":"pratique","inicio":179}]},"secoes":[{"id":"a-combinacao-perigosa","nome":"A combinação perigosa"},{"id":"os-dez-riscos-do-owasp-para-aplicacoes-com-agentes","nome":"Os dez riscos do OWASP para aplicações com agentes"},{"id":"identidade","nome":"Identidade"},{"id":"isolamento","nome":"Isolamento"},{"id":"filtros-ajudam-mas-nao-bastam","nome":"Filtros ajudam, mas não bastam"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"futuro-3","nome":"Cadeia de suprimentos de software"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,"$L17","$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"futuro-2","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Segurança de agentes de IA · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Temas para 2027 em diante, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[58407,["$2","$3"],"ListaCenarios"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","aside",null,{"className":"praticar","children":["$","$L24",null,{"titulo":"Cenário para praticar","cenarios":[{"id":"agente-obediente","nome":"O agente que obedece ao documento","resumo":"Um agente lê chamados, responde clientes e faz reembolsos. Alguém escondeu uma ordem no meio de um texto, e ele cumpriu. Ache o vazamento e ponha o controle onde a conversa não alcança. O modelo é simulado.","minutos":35,"etapas":3}]}]}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"futuro-2","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/futuro-1","children":[["$","small",null,{"children":"Anterior"}],"Desenvolver com agentes de código"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/futuro-3","children":[["$","small",null,{"children":"Próxima"}],"Cadeia de suprimentos de software"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

@@ -1,0 +1,164 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"engenharia-4","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","engenharia-4",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T41d2,<p>Você raramente vai escrever uma árvore balanceada. Vai, sim, escolher a estrutura errada e derrubar um serviço quando os dados crescerem.</p>
+<h3 id="crescimento">Crescimento</h3>
+<p>Com um milhão de itens, a cerca de 100 milhões de passos simples por segundo:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Custo</th>
+<th>Passos</th>
+<th>Tempo</th>
+</tr>
+</thead><tbody><tr>
+<td>log n</td>
+<td>20</td>
+<td>Instantâneo</td>
+</tr>
+<tr>
+<td>n</td>
+<td>10⁶</td>
+<td>10 ms</td>
+</tr>
+<tr>
+<td>n log n</td>
+<td>2 × 10⁷</td>
+<td>0,2 s</td>
+</tr>
+<tr>
+<td>n²</td>
+<td>10¹²</td>
+<td>Quase 3 horas</td>
+</tr>
+</tbody></table></div>
+<p>A tabela de ordem de grandeza evita a maioria dos desastres. O caso clássico é <code>if x in lista</code> dentro de um laço: parece uma linha, é n².</p>
+<h3 id="escolher-a-estrutura">Escolher a estrutura</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Preciso</th>
+<th>Use</th>
+<th>Custo</th>
+</tr>
+</thead><tbody><tr>
+<td>Saber se existe, buscar por chave</td>
+<td>Tabela de espalhamento</td>
+<td>Constante, em média</td>
+</tr>
+<tr>
+<td>Percorrer em ordem, buscar por faixa</td>
+<td>Árvore ou vetor ordenado</td>
+<td>log n</td>
+</tr>
+<tr>
+<td>Sempre o menor</td>
+<td>Heap</td>
+<td>log n para inserir e retirar</td>
+</tr>
+<tr>
+<td>Primeiro a entrar, primeiro a sair</td>
+<td>Fila (<code>deque</code>)</td>
+<td>Constante</td>
+</tr>
+<tr>
+<td>Relações entre coisas</td>
+<td>Grafo em listas de vizinhos</td>
+<td>Depende da busca</td>
+</tr>
+</tbody></table></div>
+<h3 id="cinco-tecnicas-que-cobrem-muito">Cinco técnicas que cobrem muito</h3>
+<ol>
+<li><strong>Espalhamento</strong>: guarde o que já viu para não procurar de novo.</li>
+<li><strong>Dois ponteiros e janela deslizante</strong>: percorra uma sequência uma vez, com início e fim que só avançam.</li>
+<li><strong>Busca binária</strong>, inclusive na <strong>resposta</strong>: &quot;qual a menor capacidade que atende?&quot; funciona sempre que, se x serve, x + 1 também serve.</li>
+<li><strong>Busca em grafo</strong>: em largura para o menor número de passos; em profundidade para ciclos e ordem de dependências.</li>
+<li><strong>Programação dinâmica</strong>: se subproblemas se repetem, guarde as respostas.</li>
+</ol>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> menor_capacidade</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">pesos</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> dias</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)">    """Menor carga diária que transporta tudo, em ordem, em até `dias`."""</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    def</span><span style="color:var(--cod-token-function)"> cabe</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">cap</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        usados</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> carga </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        for</span><span style="color:var(--cod-foreground)"> p </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> pesos</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            if</span><span style="color:var(--cod-foreground)"> carga </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-foreground)"> p </span><span style="color:var(--cod-token-keyword)">></span><span style="color:var(--cod-foreground)"> cap</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">                usados</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> carga </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> usados </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            carga </span><span style="color:var(--cod-token-keyword)">+=</span><span style="color:var(--cod-foreground)"> p</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        return</span><span style="color:var(--cod-foreground)"> usados </span><span style="color:var(--cod-token-keyword)">&#x3C;=</span><span style="color:var(--cod-foreground)"> dias</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">    baixo</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> alto </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> max</span><span style="color:var(--cod-token-punctuation)">(pesos),</span><span style="color:var(--cod-token-function)"> sum</span><span style="color:var(--cod-token-punctuation)">(pesos)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    while</span><span style="color:var(--cod-foreground)"> baixo </span><span style="color:var(--cod-token-keyword)">&#x3C;</span><span style="color:var(--cod-foreground)"> alto</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        meio </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> (baixo </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-foreground)"> alto) </span><span style="color:var(--cod-token-keyword)">//</span><span style="color:var(--cod-token-constant)"> 2</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-token-function)"> cabe</span><span style="color:var(--cod-token-punctuation)">(meio):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            alto </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> meio</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        else</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            baixo </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> meio </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> baixo</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">assert</span><span style="color:var(--cod-token-function)"> menor_capacidade</span><span style="color:var(--cod-token-punctuation)">([</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">4</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">5</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">6</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">7</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">8</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">9</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">10</span><span style="color:var(--cod-token-punctuation)">], </span><span style="color:var(--cod-token-constant)">5</span><span style="color:var(--cod-token-punctuation)">)</span><span style="color:var(--cod-token-keyword)"> ==</span><span style="color:var(--cod-token-constant)"> 15</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<div class="demonstracao" hidden>pesos = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+for dias in (1, 2, 5, 10):
+    print(dias, "dias -&gt; capacidade", menor_capacidade(pesos, dias))</div>
+<h3 id="metodo-para-resolver">Método para resolver</h3>
+<ol>
+<li>Refaça o enunciado com um exemplo pequeno, à mão.</li>
+<li>Escreva a solução óbvia e seu custo. Ela também serve para testar a boa.</li>
+<li>Pergunte: <em>que trabalho estou repetindo?</em> A resposta costuma apontar a técnica.</li>
+<li>Escreva a <strong>invariante</strong> do laço em uma frase.</li>
+<li>Teste vazio, um elemento, repetidos e extremos.</li>
+</ol>
+<p>Prefira refazer o mesmo problema depois de três dias a resolver três novos no mesmo dia.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Resolva sem consultar: dada uma lista de inteiros e um alvo, devolva os índices de dois números que somem o alvo, percorrendo a lista <strong>uma vez</strong>. Depois: a maior sequência de um texto sem caracteres repetidos.</p>
+<details><summary>Resposta comentada</summary>
+
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> dois_que_somam</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">nums</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> alvo</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    vistos </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-punctuation)"> {}</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    for</span><span style="color:var(--cod-foreground)"> i</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> n </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> enumerate</span><span style="color:var(--cod-token-punctuation)">(nums):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> alvo </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-foreground)"> n </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> vistos</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            return</span><span style="color:var(--cod-foreground)"> vistos</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-foreground)">alvo </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-foreground)"> n</span><span style="color:var(--cod-token-punctuation)">],</span><span style="color:var(--cod-foreground)"> i</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        vistos</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-foreground)">n</span><span style="color:var(--cod-token-punctuation)">]</span><span style="color:var(--cod-token-keyword)"> =</span><span style="color:var(--cod-foreground)"> i</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> maior_sem_repetir</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">s</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    ultimo</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> inicio</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> melhor </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-punctuation)"> {},</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    for</span><span style="color:var(--cod-foreground)"> i</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> c </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> enumerate</span><span style="color:var(--cod-token-punctuation)">(s):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> ultimo</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">get</span><span style="color:var(--cod-token-punctuation)">(c, </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">)</span><span style="color:var(--cod-token-keyword)"> >=</span><span style="color:var(--cod-foreground)"> inicio</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            inicio </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> ultimo</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-foreground)">c</span><span style="color:var(--cod-token-punctuation)">]</span><span style="color:var(--cod-token-keyword)"> +</span><span style="color:var(--cod-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        ultimo</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-foreground)">c</span><span style="color:var(--cod-token-punctuation)">]</span><span style="color:var(--cod-token-keyword)"> =</span><span style="color:var(--cod-foreground)"> i</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        melhor </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> max</span><span style="color:var(--cod-token-punctuation)">(melhor, i </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-punctuation)"> inicio </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> melhor</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<div class="demonstracao" hidden>print("posições que somam 9:", dois_que_somam([2, 7, 11, 15], 9))
+print("maior trecho sem repetir em 'abcabcbb':", maior_sem_repetir("abcabcbb"))</div>
+<p>No primeiro, a consulta vem <strong>antes</strong> de guardar, para não usar o mesmo número duas vezes. No segundo, a invariante é &quot;o trecho de <code>inicio</code> a <code>i</code> não tem repetidos&quot;. O início nunca volta: por isso é linear, mesmo parecendo ter dois laços.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/engenharia","children":"Engenharia de software"}]," ",["$","span",null,{"children":"Aula 4 de 19 · revisão opcional"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Algoritmos para o dia a dia"}],["$","$L19","engenharia-4",{"aula":{"id":"engenharia-4","nome":"Algoritmos para o dia a dia","trilha":"Engenharia de software"},"audio":{"versao":"0cbc2d4da4b9","duracao":184.5,"capitulos":[{"secao":"crescimento","inicio":14.79},{"secao":"escolher-a-estrutura","inicio":47.83},{"secao":"cinco-tecnicas-que-cobrem-muito","inicio":76.17},{"secao":"metodo-para-resolver","inicio":114.04},{"secao":"pratique","inicio":144.18}]},"secoes":[{"id":"crescimento","nome":"Crescimento"},{"id":"escolher-a-estrutura","nome":"Escolher a estrutura"},{"id":"cinco-tecnicas-que-cobrem-muito","nome":"Cinco técnicas que cobrem muito"},{"id":"metodo-para-resolver","nome":"Método para resolver"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"engenharia-5","nome":"Bancos de dados e índices"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,"$L1d",false,false,"$L1e"]}]
+1f:I[96332,["$2","$3"],"ExemplosVivos"]
+20:I[21921,["$2","$3"],"ListaExercicios"]
+21:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1f",null,{}]
+1d:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L20",null,{"exercicios":[{"id":"maior-soma","nome":"A melhor sequência de dias","nivel":"fácil","tema":"Algoritmos"},{"id":"parenteses","nome":"Tudo que abre, fecha","nivel":"fácil","tema":"Algoritmos"},{"id":"anagramas","nome":"Palavras com as mesmas letras","nivel":"fácil","tema":"Algoritmos"},{"id":"mesclar-intervalos","nome":"Horários que se cruzam","nivel":"médio","tema":"Algoritmos"},{"id":"primeira-posicao","nome":"Busca binária sem errar por um","nivel":"médio","tema":"Algoritmos"},{"id":"ilhas","nome":"Contar ilhas","nivel":"médio","tema":"Algoritmos"},{"id":"ordem-de-tarefas","nome":"O que fazer primeiro","nivel":"médio","tema":"Algoritmos"},{"id":"troco","nome":"O menor número de moedas","nivel":"difícil","tema":"Algoritmos"}],"porTema":false}]]}]
+1e:["$","footer",null,{"children":[["$","$L21",null,{"aula":"engenharia-4","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/engenharia-3","children":[["$","small",null,{"children":"Anterior"}],"Design de código e refatoração"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/engenharia-5","children":[["$","small",null,{"children":"Próxima"}],"Bancos de dados e índices"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+22:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Algoritmos para o dia a dia · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L22","3",{}]]

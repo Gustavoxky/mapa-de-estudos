@@ -1,0 +1,85 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T1559,<p>Daqui até o fim da trilha, o formato muda. São <strong>casos</strong>: situações fictícias, montadas com problemas comuns nesse nível. Quase nenhuma tem resposta única. Em cada parada, escreva a sua decisão antes de continuar; ler direto dá a sensação de concordar com tudo.</p>
+<h3 id="a-situacao">A situação</h3>
+<p>Uma empresa com 14 equipes tem 14 jeitos de publicar. Marina, principal, passa dois meses conversando e escreve a estratégia: uma <strong>plataforma única</strong> de publicação. O documento é bom. Tem diagnóstico com dados, política que exclui alternativas e ações com dono. A diretoria aprova em uma reunião. Quatro pessoas são realocadas.</p>
+<p>Dezoito meses depois, 3 das 14 equipes usam a plataforma. Uma delas é a que a construiu. O orçamento seguinte corta o time.</p>
+<details><summary>Pare aqui: escreva três causas possíveis, da mais para a menos provável</summary>
+
+<p>Se a primeira foi &quot;faltou apoio da diretoria&quot; ou &quot;as equipes resistiram&quot;, guarde a lista. São as explicações que surgem primeiro, e as duas põem a causa <strong>fora</strong> de quem escreveu a estratégia.</p>
+</details>
+
+<h3 id="o-que-as-equipes-diziam">O que as equipes diziam</h3>
+<p>Uma pessoa de fora entrevistou as onze equipes que não migraram. Ninguém era contra. As respostas se repetiam:</p>
+<ul>
+<li>&quot;Vamos migrar no próximo trimestre.&quot; Dito em quatro trimestres seguidos.</li>
+<li>&quot;Falta suportar o nosso caso.&quot; Eram sete casos diferentes, e três nunca tinham sido comunicados.</li>
+<li>&quot;O nosso jeito funciona.&quot;</li>
+</ul>
+<p>A terceira é a que importa. A dor que a estratégia descrevia, <strong>14 jeitos de publicar</strong>, era da empresa. Nenhuma equipe a sentia: para cada uma, havia um jeito só, o dela, e ele funcionava.</p>
+<h3 id="o-diagnostico-errado-dentro-do-certo">O diagnóstico errado dentro do certo</h3>
+<p>Os dados do documento estavam corretos: publicações manuais, falhas, tempo perdido. O erro estava em uma frase que ninguém contestou: <em>&quot;a causa é a falta de um padrão&quot;</em>. A distribuição mostrava outra coisa. Duas equipes concentravam 70% das falhas de publicação. As outras doze iam razoavelmente bem.</p>
+<p>Uma estratégia para <strong>duas</strong> equipes teria custado seis semanas e provado a ideia. A escolhida pedia esforço de doze que não tinham o problema.</p>
+<h3 id="os-sinais-que-apareceram-cedo">Os sinais que apareceram cedo</h3>
+<ol>
+<li><strong>Mês 2.</strong> Perguntada sobre quem seria a primeira usuária, Marina respondeu &quot;todas&quot;. Quem serve a todos não tem com quem conferir.</li>
+<li><strong>Mês 5.</strong> A equipe de pagamentos pediu um recurso, recebeu &quot;está no plano&quot; e fez o próprio.</li>
+<li><strong>Mês 7.</strong> O relatório mensal passou a contar <strong>recursos entregues</strong>, e não equipes usando.</li>
+<li><strong>Mês 9.</strong> A meta mudou de &quot;14 equipes até dezembro&quot; para &quot;plataforma pronta em dezembro&quot;.</li>
+</ol>
+<p>O quarto é o mais claro. Quando uma meta deixa de falar do resultado e passa a falar do trabalho, a estratégia já acabou, e só falta alguém dizer.</p>
+<h3 id="o-que-daria-para-fazer-no-mes-7">O que daria para fazer no mês 7</h3>
+<details><summary>Pare aqui: você assume no mês 7. O que faz nos próximos 30 dias?</summary>
+
+<p>Uma sequência defensável: parar de construir por duas semanas. Sentar com as duas equipes que mais sofrem e publicar <strong>com</strong> elas, à mão se preciso. Escolher uma, resolver o caso dela inteiro e medir. Então levar à diretoria uma escolha, e não um pedido de desculpas: reduzir a plataforma ao que essas duas usam, com duas pessoas, ou encerrar. Se a reação foi &quot;convencer a diretoria a tornar obrigatório&quot;, considere o que aconteceria: onze migrações sem vontade, sobre algo que ainda não atende a sete casos. A obrigação funciona no <strong>fim</strong> de uma adoção, para a cauda, e não no começo.</p>
+</details>
+
+<h3 id="a-licao-incomoda">A lição incômoda</h3>
+<p>A aprovação veio cedo e fácil demais. Marina apresentou a quem não teria de migrar. Todos concordaram com uma despesa que seria de outros. Um documento que ninguém contesta costuma não ter sido lido por quem paga o preço.</p>
+<p>Antes de pedir aprovação, faça o exercício do <strong>fracasso antecipado</strong>: reúna quem vai executar e quem vai sofrer a mudança e diga: <em>estamos daqui a um ano, e deu errado. O que houve?</em> As pessoas contam no passado o que não ousam prever no futuro.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Escolha uma estratégia ou grande iniciativa que você apoia hoje. Escreva a história do fracasso dela, no passado, em dez linhas. Depois, ponha uma data e um número em cada sinal que apareceria primeiro.</p>
+<details><summary>Como avaliar</summary>
+
+<p>A história é boa se dá desconforto e se <strong>você</strong> aparece nela com alguma responsabilidade. &quot;O mercado mudou&quot; não vale. Verifique se os sinais são observáveis por qualquer um: &quot;até março, duas equipes fora da nossa usam toda semana&quot; é um sinal; &quot;o engajamento cai&quot; não é. Mostre a lista a quem patrocina a iniciativa, agora, enquanto vai bem. Combinar o critério de fracasso no começo custa uma conversa de meia hora. No mês 9, a mesma conversa custa a relação.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/staff","children":"Staff e principal"}]," ",["$","span",null,{"children":"Aula 10 de 15"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Caso: a estratégia que fracassou"}],["$","$L13","staff-10",{"aula":{"id":"staff-10","nome":"Caso: a estratégia que fracassou","trilha":"Staff e principal"},"audio":{"versao":"ec78d3c573bc","duracao":308,"capitulos":[{"secao":"a-situacao","inicio":21.44},{"secao":"o-que-as-equipes-diziam","inicio":75.43},{"secao":"o-diagnostico-errado-dentro-do-certo","inicio":109.41},{"secao":"os-sinais-que-apareceram-cedo","inicio":140.89},{"secao":"o-que-daria-para-fazer-no-mes-7","inicio":178.76},{"secao":"a-licao-incomoda","inicio":227.92},{"secao":"pratique","inicio":257.72}]},"secoes":[{"id":"a-situacao","nome":"A situação"},{"id":"o-que-as-equipes-diziam","nome":"O que as equipes diziam"},{"id":"o-diagnostico-errado-dentro-do-certo","nome":"O diagnóstico errado dentro do certo"},{"id":"os-sinais-que-apareceram-cedo","nome":"Os sinais que apareceram cedo"},{"id":"o-que-daria-para-fazer-no-mes-7","nome":"O que daria para fazer no mês 7"},{"id":"a-licao-incomoda","nome":"A lição incômoda"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"staff-11","nome":"Caso: duas equipes, uma fronteira"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"staff-10","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Caso: a estratégia que fracassou · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Staff e principal, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"staff-10","cartoes":4}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/staff-9","children":[["$","small",null,{"children":"Anterior"}],"Aprender com incidentes"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/staff-11","children":[["$","small",null,{"children":"Próxima"}],"Caso: duas equipes, uma fronteira"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

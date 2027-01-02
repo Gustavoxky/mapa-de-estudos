@@ -1,0 +1,110 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T1abd,<p>A entrevista comportamental avalia como você trabalha. As perguntas se repetem, então prepare <strong>histórias</strong>, e não respostas.</p>
+<h3 id="apresentar-se-em-um-minuto">Apresentar-se em um minuto</h3>
+<p><em lang="en">Tell me about yourself</em> <small class="traducao">Fale sobre você</small> não pede a sua biografia. Use presente, passado e futuro:</p>
+<div class="ingles"><div lang="en"><p>I'm a backend engineer with six years of experience, mostly in payments.</p><p class="traducao" lang="pt-BR">Trabalho com engenharia de backend há seis anos, a maior parte em pagamentos.</p><p>At my current company, I led the move to a new provider, which cut failed payments by a third.</p><p class="traducao" lang="pt-BR">Na minha empresa atual, liderei a mudança para um novo provedor, que reduziu em um terço os pagamentos com falha.</p><p>Now I'm looking for a team where I can work on larger systems, and that's what caught my attention here.</p><p class="traducao" lang="pt-BR">Agora procuro um time em que eu possa trabalhar com sistemas maiores, e foi isso que me chamou a atenção aqui.</p></div><div class="falar"></div></div>
+<p><em lang="en">Cut by a third</em> é reduzir em um terço. <em lang="en">Cut to a third</em> seria reduzir <strong>a</strong> um terço.</p>
+<h3 id="o-metodo-star">O método STAR</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Parte</th>
+<th>O que dizer</th>
+<th>Tempo</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">Situation</em></td>
+<td>O contexto, em duas frases</td>
+<td>15%</td>
+</tr>
+<tr>
+<td><em lang="en">Task</em></td>
+<td>A sua responsabilidade</td>
+<td>10%</td>
+</tr>
+<tr>
+<td><em lang="en">Action</em></td>
+<td>O que <strong>você</strong> fez</td>
+<td>60%</td>
+</tr>
+<tr>
+<td><em lang="en">Result</em></td>
+<td>O resultado, com número, e o que aprendeu</td>
+<td>15%</td>
+</tr>
+</tbody></table></div>
+<h3 id="eu-ou-nos">Eu ou nós</h3>
+<p>Brasileiros costumam dizer <em lang="en">we</em> por modéstia, e o entrevistador fica sem saber o que você fez. Separe os papéis:</p>
+<div class="ingles"><div lang="en"><p>We decided as a team to split the service.</p><p class="traducao" lang="pt-BR">Decidimos, como time, dividir o serviço.</p><p>I designed the migration, and I wrote the script that compared both versions.</p><p class="traducao" lang="pt-BR">Eu projetei a migração e escrevi o script que comparava as duas versões.</p></div><div class="falar"></div></div>
+<h3 id="verbos-fortes-no-passado">Verbos fortes no passado</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Em vez de</th>
+<th>Diga</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">I helped with</em> <small class="traducao">Ajudei com</small></td>
+<td><em lang="en">I built</em> <small class="traducao">Construí</small>, <em lang="en">I designed</em> <small class="traducao">Projetei</small></td>
+</tr>
+<tr>
+<td><em lang="en">I was responsible for</em> <small class="traducao">Eu era responsável por</small></td>
+<td><em lang="en">I led</em> <small class="traducao">Liderei</small>, <em lang="en">I owned</em> <small class="traducao">Era minha responsabilidade</small></td>
+</tr>
+<tr>
+<td><em lang="en">I did a change that improved</em> <small class="traducao">Fiz uma mudança que melhorou</small></td>
+<td><em lang="en">I reduced</em> <small class="traducao">Reduzi</small>, <em lang="en">I increased</em> <small class="traducao">Aumentei</small></td>
+</tr>
+</tbody></table></div>
+<p>Use só o que for verdade. Uma pergunta de aprofundamento desmonta o exagero em segundos.</p>
+<h3 id="a-pergunta-sobre-falhas">A pergunta sobre falhas</h3>
+<div class="ingles"><div lang="en"><p>I once shipped a change without checking how it behaved with old data, and it broke reports for two days.</p><p class="traducao" lang="pt-BR">Uma vez lancei uma mudança sem conferir como ela se comportava com dados antigos, e ela quebrou os relatórios por dois dias.</p><p>I told the team right away, fixed the data, and wrote a check that runs before every release.</p><p class="traducao" lang="pt-BR">Avisei o time na hora, corrigi os dados e escrevi uma verificação que roda antes de cada lançamento.</p><p>Since then, we haven't had that problem again.</p><p class="traducao" lang="pt-BR">Desde então, não tivemos mais esse problema.</p></div><div class="falar"></div></div>
+<p>Escolha uma falha real, assuma a sua parte e termine com o que mudou.</p>
+<h3 id="perguntar-no-final">Perguntar no final</h3>
+<div class="ingles"><div lang="en"><p>What does success look like in the first six months?</p><p class="traducao" lang="pt-BR">O que é ter sucesso nos primeiros seis meses?</p><p>How does the team decide what to work on?</p><p class="traducao" lang="pt-BR">Como o time decide no que trabalhar?</p><p>What's the hardest part of this job?</p><p class="traducao" lang="pt-BR">Qual é a parte mais difícil deste trabalho?</p></div><div class="falar"></div></div>
+<h3 id="pratique">Pratique</h3>
+<p>Responda em voz alta, em até dois minutos: <em lang="en">Tell me about a time you disagreed with a teammate.</em> <small class="traducao">Conte uma vez em que você discordou de um colega.</small> Grave e marque o tempo de cada parte.</p>
+<details><summary>Um exemplo completo</summary>
+
+<div class="ingles"><div lang="en"><p>Last year, a teammate wanted to cache customer balances to speed up the home page.</p><p class="traducao" lang="pt-BR">No ano passado, um colega queria guardar o saldo dos clientes em cache para acelerar a página inicial.</p><p>I owned the billing service, so an old balance would have been my problem.</p><p class="traducao" lang="pt-BR">Eu era responsável pelo serviço de cobrança, então um saldo desatualizado seria problema meu.</p><p>I was worried about showing wrong numbers, but I didn't want to just say no. So I measured it. The slow part was actually a missing index.</p><p class="traducao" lang="pt-BR">Eu tinha receio de mostrar números errados, mas não queria só dizer não. Então medi. Na verdade, a parte lenta era um índice que faltava.</p><p>I shared the numbers with him and suggested we try the index first. He agreed, and we did it together.</p><p class="traducao" lang="pt-BR">Mostrei os números a ele e sugeri tentarmos o índice primeiro. Ele concordou, e fizemos juntos.</p><p>The page went from two seconds to 200 milliseconds, and we didn't need the cache. I learned to bring data early, before the discussion gets personal.</p><p class="traducao" lang="pt-BR">A página passou de dois segundos para 200 milissegundos, e não precisamos do cache. Aprendi a trazer dados cedo, antes que a discussão vire pessoal.</p></div><div class="falar"></div></div>
+<p>A história mostra respeito pelo colega, uma ação concreta e um número. Observe que <em lang="en">actually</em> aparece com o sentido certo: &quot;na verdade&quot;.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 13 de 20"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Entrevista: contar a sua história"}],["$","$L13","ingles-13",{"aula":{"id":"ingles-13","nome":"Entrevista: contar a sua história","trilha":"Inglês para tecnologia"},"audio":{"versao":"aa7f01f6a1e2","duracao":215.8,"capitulos":[{"secao":"apresentar-se-em-um-minuto","inicio":14.43},{"secao":"o-metodo-star","inicio":47.09},{"secao":"eu-ou-nos","inicio":71.13},{"secao":"verbos-fortes-no-passado","inicio":89.36},{"secao":"a-pergunta-sobre-falhas","inicio":116.99},{"secao":"perguntar-no-final","inicio":140.34},{"secao":"pratique","inicio":151.24}]},"secoes":[{"id":"apresentar-se-em-um-minuto","nome":"Apresentar-se em um minuto"},{"id":"o-metodo-star","nome":"O método STAR"},{"id":"eu-ou-nos","nome":"Eu ou nós"},{"id":"verbos-fortes-no-passado","nome":"Verbos fortes no passado"},{"id":"a-pergunta-sobre-falhas","nome":"A pergunta sobre falhas"},{"id":"perguntar-no-final","nome":"Perguntar no final"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-14","nome":"Entrevista técnica: pensar em voz alta"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16","$L17",false,false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-13","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Entrevista: contar a sua história · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[77425,["$2","$3"],"FalarIngles"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","$L24",null,{}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"ingles-13","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-12","children":[["$","small",null,{"children":"Anterior"}],"Escrever um documento de decisão"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-14","children":[["$","small",null,{"children":"Próxima"}],"Entrevista técnica: pensar em voz alta"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

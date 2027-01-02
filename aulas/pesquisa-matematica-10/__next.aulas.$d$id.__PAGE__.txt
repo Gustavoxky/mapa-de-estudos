@@ -1,0 +1,138 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T440c,<p>Provar em Lean parece um jogo: há uma posição, lances permitidos e um juiz que não erra. Foi essa semelhança que permitiu aplicar ali as técnicas do xadrez e do Go.</p>
+<h3 id="o-jogo-da-prova">O jogo da prova</h3>
+<div class="rolagem"><table><thead><tr>
+<th>No jogo</th>
+<th>Na prova</th>
+</tr>
+</thead><tbody><tr>
+<td>Posição</td>
+<td>Objetivos que faltam</td>
+</tr>
+<tr>
+<td>Lance</td>
+<td>Uma tática</td>
+</tr>
+<tr>
+<td>Vitória</td>
+<td>Nenhum objetivo restante</td>
+</tr>
+<tr>
+<td>Juiz</td>
+<td>O núcleo do Lean</td>
+</tr>
+</tbody></table></div>
+<p>A diferença é que os lances são infinitos, pois uma tática pode citar qualquer termo. Um modelo de linguagem sugere poucos lances plausíveis; uma busca explora; o Lean julga.</p>
+<h3 id="busca-e-certificado-em-miniatura">Busca e certificado, em miniatura</h3>
+<p>Em um grupo com <code>aa = 1</code>, <code>bbb = 1</code> e <code>abab = 1</code>, vale <code>ba = abb</code>? O programa abaixo procura a sequência de trocas:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">from</span><span style="color:var(--cod-foreground)"> collections </span><span style="color:var(--cod-token-keyword)">import</span><span style="color:var(--cod-foreground)"> deque</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">REGRAS </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> [(</span><span style="color:var(--cod-token-string-expression)">"aa"</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-string-expression)"> ""</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> (</span><span style="color:var(--cod-token-string-expression)">"bbb"</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-string-expression)"> ""</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> (</span><span style="color:var(--cod-token-string-expression)">"abab"</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-string-expression)"> ""</span><span style="color:var(--cod-foreground)">)]</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">REGRAS </span><span style="color:var(--cod-token-keyword)">+=</span><span style="color:var(--cod-foreground)"> [(d</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> e) </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-foreground)"> e</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> d </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> REGRAS]              </span><span style="color:var(--cod-token-comment)"># valem nos dois sentidos</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> vizinhos</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">p</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> limite</span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)">8</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    for</span><span style="color:var(--cod-foreground)"> e</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> d </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> REGRAS</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        for</span><span style="color:var(--cod-foreground)"> i </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">len</span><span style="color:var(--cod-token-punctuation)">(p) </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            if</span><span style="color:var(--cod-foreground)"> p</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">startswith</span><span style="color:var(--cod-token-punctuation)">(e, i)</span><span style="color:var(--cod-token-keyword)"> and</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(p)</span><span style="color:var(--cod-token-keyword)"> -</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(e)</span><span style="color:var(--cod-token-keyword)"> +</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(d)</span><span style="color:var(--cod-token-keyword)"> &#x3C;=</span><span style="color:var(--cod-foreground)"> limite</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">                yield</span><span style="color:var(--cod-foreground)"> p</span><span style="color:var(--cod-token-punctuation)">[:</span><span style="color:var(--cod-foreground)">i</span><span style="color:var(--cod-token-punctuation)">]</span><span style="color:var(--cod-token-keyword)"> +</span><span style="color:var(--cod-foreground)"> d </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-foreground)"> p</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-foreground)">i </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(e):]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> provar</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">inicio</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> fim</span><span style="color:var(--cod-foreground)">):                           </span><span style="color:var(--cod-token-comment)"># pode ser lento, esperto ou uma IA</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    fila</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> veio </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> deque</span><span style="color:var(--cod-token-punctuation)">([inicio]),</span><span style="color:var(--cod-token-punctuation)"> {</span><span style="color:var(--cod-foreground)">inicio</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-constant)"> None</span><span style="color:var(--cod-token-punctuation)">}</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    while</span><span style="color:var(--cod-foreground)"> fila</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        p </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> fila</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">popleft</span><span style="color:var(--cod-token-punctuation)">()</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> p </span><span style="color:var(--cod-token-keyword)">==</span><span style="color:var(--cod-foreground)"> fim</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            passos </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> []</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            while</span><span style="color:var(--cod-foreground)"> p </span><span style="color:var(--cod-token-keyword)">is</span><span style="color:var(--cod-token-keyword)"> not</span><span style="color:var(--cod-token-constant)"> None</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-foreground)"> passos</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">append</span><span style="color:var(--cod-token-punctuation)">(p)</span><span style="color:var(--cod-foreground)">; p </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> veio</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-foreground)">p</span><span style="color:var(--cod-token-punctuation)">]</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            return</span><span style="color:var(--cod-foreground)"> passos</span><span style="color:var(--cod-token-punctuation)">[::</span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">]</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        for</span><span style="color:var(--cod-foreground)"> q </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> vizinhos</span><span style="color:var(--cod-token-punctuation)">(p):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            if</span><span style="color:var(--cod-foreground)"> q </span><span style="color:var(--cod-token-keyword)">not</span><span style="color:var(--cod-token-keyword)"> in</span><span style="color:var(--cod-foreground)"> veio</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-foreground)"> veio</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-foreground)">q</span><span style="color:var(--cod-token-punctuation)">]</span><span style="color:var(--cod-token-keyword)"> =</span><span style="color:var(--cod-foreground)"> p; fila</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">append</span><span style="color:var(--cod-token-punctuation)">(q)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> conferir</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">passos</span><span style="color:var(--cod-foreground)">):                              </span><span style="color:var(--cod-token-comment)"># o juiz: três linhas, sem busca</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-token-function)"> all</span><span style="color:var(--cod-token-punctuation)">(q </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> vizinhos</span><span style="color:var(--cod-token-punctuation)">(p) </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> p, q </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> zip</span><span style="color:var(--cod-token-punctuation)">(passos, passos[</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">:]))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">prova </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> provar</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"ba"</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-string-expression)">"abb"</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">len</span><span style="color:var(--cod-token-punctuation)">(prova) </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-function)">conferir</span><span style="color:var(--cod-token-punctuation)">(prova))</span><span style="color:var(--cod-token-comment)">             # 3 True</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">" → "</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">join</span><span style="color:var(--cod-token-punctuation)">(p </span><span style="color:var(--cod-token-keyword)">or</span><span style="color:var(--cod-token-string-expression)"> "1"</span><span style="color:var(--cod-token-keyword)"> for</span><span style="color:var(--cod-token-punctuation)"> p </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-punctuation)"> prova))</span><span style="color:var(--cod-token-comment)">         # ba → aaba → aababbb → abb</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<p>A busca pode ter defeitos à vontade. Se o juiz aceita, a prova vale. <strong>Gerador não confiável, verificador pequeno</strong>: é a arquitetura de toda esta trilha.</p>
+<h3 id="o-que-o-alphaproof-acrescentou">O que o AlphaProof acrescentou</h3>
+<p>O sistema do Google DeepMind, publicado na Nature em novembro de 2025, resolveu três dos cinco problemas da Olimpíada Internacional de 2024 que não eram de geometria, inclusive o mais difícil. As peças:</p>
+<ol>
+<li><strong>Autoformalização</strong>: um modelo traduziu enunciados informais para Lean e gerou <strong>milhões</strong> de problemas. Tradução errada também serve de treino, porque continua sendo um enunciado a provar ou refutar.</li>
+<li><strong>Reforço</strong>: cada prova aceita pelo Lean melhora a rede que sugere os lances.</li>
+<li><strong>Treino durante a prova</strong>: para um problema difícil, o sistema cria variantes dele, aprende com elas e volta ao original. Custa caro, e é parecido com o que pessoas fazem.</li>
+</ol>
+<h3 id="formal-ou-informal">Formal ou informal</h3>
+<div class="rolagem"><table><thead><tr>
+<th></th>
+<th>Em linguagem natural</th>
+<th>Em Lean</th>
+</tr>
+</thead><tbody><tr>
+<td>Alcance</td>
+<td>Qualquer área</td>
+<td>Onde há definições na biblioteca</td>
+</tr>
+<tr>
+<td>Conferência</td>
+<td>Lenta, por especialistas</td>
+<td>Automática</td>
+</tr>
+<tr>
+<td>Falha típica</td>
+<td>Buraco bem escrito</td>
+<td>Enunciado errado</td>
+</tr>
+<tr>
+<td>Serve para entender</td>
+<td>Às vezes</td>
+<td>Raramente, sem tradução</td>
+</tr>
+</tbody></table></div>
+<p>O caminho comum é híbrido: esboço em linguagem natural, lemas em Lean.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Você quer medir se um provador melhorou. Usa um conjunto público de 200 problemas, e a taxa sobe de 61% para 74%. O que pode explicar o ganho, além de o modelo raciocinar melhor?</p>
+<details><summary>Resposta comentada</summary>
+
+<p><strong>Contaminação</strong>: as provas públicas podem ter entrado no treino; teste em problemas criados depois da data de corte. <strong>Orçamento</strong>: mais tentativas por problema aumentam a taxa sem mudar o modelo; compare com o mesmo gasto. <strong>Biblioteca</strong>: uma Mathlib mais nova pode já conter o lema, e o problema vira uma linha; fixe a versão. <strong>Enunciados com defeito</strong>: alguns itens podem ter hipóteses contraditórias, e um modelo melhor em achar brechas sobe sem provar nada; leia as provas mais curtas. <strong>Acaso</strong>: com 200 itens, o erro padrão da diferença é de cerca de 4,6 pontos se as amostras fossem independentes, então 13 pontos dificilmente são só ruído. Descarte as quatro primeiras antes de comemorar.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/pesquisa-matematica","children":"Pesquisa matemática com IA"}]," ",["$","span",null,{"children":"Aula 10 de 18"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Como funciona um provador automático"}],["$","$L13","pesquisa-matematica-10",{"aula":{"id":"pesquisa-matematica-10","nome":"Como funciona um provador automático","trilha":"Pesquisa matemática com IA"},"audio":{"versao":"3685f06b406b","duracao":203.9,"capitulos":[{"secao":"o-jogo-da-prova","inicio":16.86},{"secao":"busca-e-certificado-em-miniatura","inicio":38.7},{"secao":"o-que-o-alphaproof-acrescentou","inicio":62.62},{"secao":"formal-ou-informal","inicio":107.68},{"secao":"pratique","inicio":135.55}]},"secoes":[{"id":"o-jogo-da-prova","nome":"O jogo da prova"},{"id":"busca-e-certificado-em-miniatura","nome":"Busca e certificado, em miniatura"},{"id":"o-que-o-alphaproof-acrescentou","nome":"O que o AlphaProof acrescentou"},{"id":"formal-ou-informal","nome":"Formal ou informal"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"pesquisa-matematica-11","nome":"Publicar com honestidade"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"pesquisa-matematica-10","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Como funciona um provador automático · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Pesquisa matemática com IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"pesquisa-matematica-10","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/pesquisa-matematica-9","children":[["$","small",null,{"children":"Anterior"}],"Formalizar sem se enganar"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/pesquisa-matematica-11","children":[["$","small",null,{"children":"Próxima"}],"Publicar com honestidade"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

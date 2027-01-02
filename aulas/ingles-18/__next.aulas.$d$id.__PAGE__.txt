@@ -1,0 +1,136 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+1d:"ViewportBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$2"],"$1f"]
+21:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 18 de 20"}]," ",["$","span",null,{"children":"5 min de leitura"}]]}],["$","h1",null,{"children":"O que não foi dito: ler e escrever nas entrelinhas"}],["$","$L13","ingles-18",{"aula":{"id":"ingles-18","nome":"O que não foi dito: ler e escrever nas entrelinhas","trilha":"Inglês para tecnologia"},"audio":{"versao":"788ba602033b","duracao":292.5,"capitulos":[{"secao":"cuidado-com-o-mapa-das-nacionalidades","inicio":15.97},{"secao":"frases-que-podem-pesar-mais-do-que-parecem","inicio":46.7},{"secao":"a-mesma-palavra-em-lugares-diferentes","inicio":90.95},{"secao":"o-sim-que-quer-dizer-ouvi","inicio":137.09},{"secao":"como-voce-pode-estar-soando","inicio":168.18},{"secao":"combinar-em-vez-de-adivinhar","inicio":210.28},{"secao":"pratique","inicio":238.71}]},"secoes":[{"id":"cuidado-com-o-mapa-das-nacionalidades","nome":"Cuidado com o mapa das nacionalidades"},{"id":"frases-que-podem-pesar-mais-do-que-parecem","nome":"Frases que podem pesar mais do que parecem"},{"id":"a-mesma-palavra-em-lugares-diferentes","nome":"A mesma palavra em lugares diferentes"},{"id":"o-sim-que-quer-dizer-ouvi","nome":"O sim que quer dizer ouvi"},{"id":"como-voce-pode-estar-soando","nome":"Como você pode estar soando"},{"id":"combinar-em-vez-de-adivinhar","nome":"Combinar em vez de adivinhar"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-19","nome":"Apresentar e responder a perguntas hostis"}}]]}],"$L14","$L15","$L16","$L17","$L18",false,false,"$L19"]}],["$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-18","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"O que não foi dito: ler e escrever nas entrelinhas · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$c"}},"u":"$@23","b":"mWp0d32V6eQpCA0JgOLqc"}
+24:I[77575,["$2","$3"],"Indice"]
+26:I[96332,["$2","$3"],"ExemplosVivos"]
+27:I[77425,["$2","$3"],"FalarIngles"]
+28:I[21921,["$2","$3"],"ListaExercicios"]
+29:I[81303,["$2","$3"],"BotaoConcluir"]
+2a:I[97367,["$2"],"OutletBoundary"]
+14:["$","$L24",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}]
+25:T2228,<p><em lang="en">It might be worth another look.</em> <small class="traducao">Talvez valha a pena olhar de novo.</small> Para quem escreveu, era &quot;não aprovo&quot;. Para quem leu, uma sugestão. Uma semana depois, os dois se sentem traídos.</p>
+<h3 id="cuidado-com-o-mapa-das-nacionalidades">Cuidado com o mapa das nacionalidades</h3>
+<p>Circulam tabelas do tipo &quot;o que os britânicos dizem e o que querem dizer&quot;. Elas divertem e ajudam a notar que existe um problema. Mas a média de um país não descreve <strong>uma pessoa</strong>. Pesquisadores chamam esse salto de <strong>falácia ecológica</strong>. Dois colegas da mesma cidade podem ser opostos, e o hábito da empresa costuma pesar tanto quanto o do país.</p>
+<p>Use esta aula como lista de <strong>frases ambíguas</strong>, que qualquer pessoa pode dizer, e não como retrato de povos.</p>
+<h3 id="frases-que-podem-pesar-mais-do-que-parecem">Frases que podem pesar mais do que parecem</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Frase</th>
+<th>Pode significar</th>
+<th>Como conferir</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">I&#39;m a little concerned.</em> <small class="traducao">Isso me preocupa um pouco.</small></td>
+<td>Preocupação séria</td>
+<td><em lang="en">How big a concern is it?</em> <small class="traducao">Quão grande é a preocupação?</small></td>
+</tr>
+<tr>
+<td><em lang="en">It might be worth another look.</em> <small class="traducao">Talvez valha a pena olhar de novo.</small></td>
+<td>Precisa mudar</td>
+<td><em lang="en">Should I fix this before we merge?</em> <small class="traducao">Devo corrigir antes de integrar?</small></td>
+</tr>
+<tr>
+<td><em lang="en">Interesting approach.</em> <small class="traducao">Abordagem interessante.</small></td>
+<td>Dúvida, ou elogio de verdade</td>
+<td><em lang="en">What would you do differently?</em> <small class="traducao">O que você faria diferente?</small></td>
+</tr>
+<tr>
+<td><em lang="en">Let&#39;s think about it.</em> <small class="traducao">Vamos pensar nisso.</small></td>
+<td>Não</td>
+<td><em lang="en">Should I plan for it or leave it out?</em> <small class="traducao">Devo contar com isso ou deixar de fora?</small></td>
+</tr>
+<tr>
+<td><em lang="en">I&#39;ll try.</em> <small class="traducao">Vou tentar.</small></td>
+<td>Talvez não aconteça</td>
+<td><em lang="en">What could get in the way?</em> <small class="traducao">O que poderia atrapalhar?</small></td>
+</tr>
+</tbody></table></div>
+<p>A terceira coluna não acusa ninguém de ser indireto. Só pede uma resposta que se possa usar.</p>
+<h3 id="a-mesma-palavra-em-lugares-diferentes">A mesma palavra em lugares diferentes</h3>
+<p>Aqui a diferença é de vocabulário, e dá para conferir em dicionário:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Expressão</th>
+<th>Atenção</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">quite good</em></td>
+<td>Nos Estados Unidos, &quot;muito bom&quot;. No Reino Unido, muitas vezes &quot;razoável&quot;</td>
+</tr>
+<tr>
+<td><em lang="en">please revert</em></td>
+<td>Na Índia e em parte da Ásia, &quot;por favor, responda&quot;. Em time técnico, parece &quot;desfaça a mudança&quot;</td>
+</tr>
+<tr>
+<td><em lang="en">I have a doubt</em></td>
+<td>No inglês indiano, &quot;tenho uma pergunta&quot;. Em outros lugares, &quot;desconfio disso&quot;</td>
+</tr>
+<tr>
+<td><em lang="en">prepone</em></td>
+<td>No inglês indiano, &quot;antecipar&quot;. Fora dali, diga <em lang="en">move up</em> <small class="traducao">antecipar</small></td>
+</tr>
+<tr>
+<td><em lang="en">half five</em></td>
+<td>No Reino Unido, 5h30. Em outros lugares, ninguém tem certeza</td>
+</tr>
+</tbody></table></div>
+<p><em lang="en">I have a doubt</em> <small class="traducao">Tenho uma desconfiança</small> também é erro comum de brasileiros, porque &quot;tenho uma dúvida&quot; se traduz por <em lang="en">I have a question</em> <small class="traducao">Tenho uma pergunta</small>.</p>
+<h3 id="o-sim-que-quer-dizer-ouvi">O &quot;sim&quot; que quer dizer &quot;ouvi&quot;</h3>
+<p><em lang="en">Yes</em> pode ser &quot;concordo&quot;, &quot;entendi&quot; ou &quot;estou acompanhando&quot;. Perguntas de sim ou não escondem a diferença. Peça algo que não caiba em um <em lang="en">yes</em>:</p>
+<div class="ingles"><div lang="en"><p>What's the first thing you'll do?</p><p class="traducao" lang="pt-BR">Qual é a primeira coisa que você vai fazer?</p><p>What date should I give the client?</p><p class="traducao" lang="pt-BR">Que data devo dar ao cliente?</p><p>What did I leave out?</p><p class="traducao" lang="pt-BR">O que eu deixei de fora?</p></div><div class="falar"></div></div>
+<p>Quando há diferença de cargo, ninguém gosta de dizer <em lang="en">no</em> em público. Pergunte em particular, ou faça o <em lang="en">no</em> ser fácil: <em lang="en">If this date doesn&#39;t work, I&#39;d rather know today</em> <small class="traducao">Se essa data não funciona, prefiro saber hoje</small>.</p>
+<h3 id="como-voce-pode-estar-soando">Como <strong>você</strong> pode estar soando</h3>
+<p>A ambiguidade também sai da sua boca:</p>
+<ul>
+<li><strong>Imperativo sem amortecedor.</strong> &quot;Me manda o log&quot; é normal em português. <em lang="en">Send me the log</em> <small class="traducao">Mande-me o log</small> soa como ordem. <em lang="en">Could you send me the log?</em> <small class="traducao">Você pode me mandar o log?</small> custa três palavras.</li>
+<li><strong>Resposta óbvia demais.</strong> Responder <em lang="en">of course</em> <small class="traducao">é claro</small> a uma pergunta pode soar como &quot;que pergunta óbvia&quot;. Prefira <em lang="en">sure</em> <small class="traducao">claro</small> ou <em lang="en">yes, it does</em> <small class="traducao">sim, faz isso</small>.</li>
+<li><strong>Correção seca.</strong> <em lang="en">You&#39;re wrong</em> <small class="traducao">Você está errado</small> parece só &quot;acho que não&quot;, mas bate bem mais forte. <em lang="en">I don&#39;t think that&#39;s right</em> <small class="traducao">Acho que não é isso</small> diz o mesmo.</li>
+<li><strong>Resposta de uma palavra.</strong> <em lang="en">Fine.</em> <small class="traducao">Tudo bem.</small> por escrito pode ser lido como irritação. <em lang="en">Works for me, thanks!</em> <small class="traducao">Por mim, tudo certo, valeu!</small> não deixa dúvida.</li>
+</ul>
+<h3 id="combinar-em-vez-de-adivinhar">Combinar em vez de adivinhar</h3>
+<p>A melhor ferramenta é uma regra do time. Uma proposta curta para o canal:</p>
+<div class="ingles"><div lang="en"><p>Can we agree on a few labels for reviews?</p><p class="traducao" lang="pt-BR">Podemos combinar alguns rótulos para as revisões?</p><p>"Blocker" means I won't approve until it changes.</p><p class="traducao" lang="pt-BR">"Blocker" quer dizer que não aprovo enquanto não mudar.</p><p>"Suggestion" means your call.</p><p class="traducao" lang="pt-BR">"Suggestion" quer dizer que a decisão é sua.</p><p>If there's no label, assume it's a suggestion.</p><p class="traducao" lang="pt-BR">Se não houver rótulo, considere uma sugestão.</p></div><div class="falar"></div></div>
+<p><em lang="en">Your call</em> é &quot;você decide&quot;. Com o rótulo, a pessoa indireta pode continuar gentil, e a direta não precisa suavizar.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Você envia uma proposta. O gerente do cliente responde: <em lang="en">Thanks, this is quite interesting. We might want to think about the timeline a little.</em> <small class="traducao">Agradeço, isto é bem interessante. Talvez queiramos pensar um pouco no cronograma.</small> Escreva a sua resposta.</p>
+<details><summary>Uma boa resposta</summary>
+
+<div class="ingles"><div lang="en"><p>Thanks for reading it so quickly.</p><p class="traducao" lang="pt-BR">Agradeço por ler tão rápido.</p><p>I want to make sure I get the timeline right. Is it too long, too short, or is the start date the problem?</p><p class="traducao" lang="pt-BR">Quero acertar o cronograma. Ele está longo demais, curto demais, ou o problema é a data de início?</p><p>If you have a date you need to hit, tell me, and I'll come back tomorrow with what fits.</p><p class="traducao" lang="pt-BR">Se há uma data que vocês precisam cumprir, me diga, e volto amanhã com o que cabe nela.</p></div><div class="falar"></div></div>
+<p>Você não sabe se <em lang="en">a little</em> é pouco ou se o projeto está em risco, e <strong>não precisa adivinhar</strong>. A pergunta oferece três respostas prontas, o que facilita para quem não quis ser direto. Responder <em lang="en">Great, glad you liked it!</em> <small class="traducao">Que bom que gostou!</small> ignoraria o único conteúdo da mensagem.</p>
+</details>
+
+15:["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$25"}}]
+16:["$","$L26",null,{}]
+17:["$","$L27",null,{}]
+18:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L28",null,{"exercicios":[{"id":"data-que-engana","nome":"Datas e prazos que enganam","nivel":"difícil","tema":"Inglês para tecnologia"}],"porTema":false}]]}]
+19:["$","footer",null,{"children":[["$","$L29",null,{"aula":"ingles-18","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-17","children":[["$","small",null,{"children":"Anterior"}],"Conversas difíceis: feedback e desempenho"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-19","children":[["$","small",null,{"children":"Próxima"}],"Apresentar e responder a perguntas hostis"]}]]}]]}]
+1a:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1b:["$","$L2a",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@2b"}]}]
+c:300
+2b:null
+23:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+22:"$undefined"
+1c:"$undefined"

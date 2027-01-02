@@ -1,0 +1,76 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"matematica-ia-6","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","matematica-ia-6",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Tf75,<p>A atenção cabe em uma linha. Cada símbolo dela resolve um problema matemático específico.</p>
+<pre tabindex="0"><code>Atenção(Q, K, V) = softmax(Q Kᵀ / √d) V</code></pre>
+<h3 id="por-que-dividir-por-d">Por que dividir por √d</h3>
+<p>Se as coordenadas de q e k são independentes, com média 0 e variância 1, então <code>q·k</code> soma d termos de variância 1. A variância é <strong>d</strong>, e o desvio, √d. Com d = 1024, as notas teriam desvio 32: o softmax ficaria quase todo em uma posição, a jacobiana <code>diag(p) − ppᵀ</code> iria a zero, e o gradiente sumiria. Dividir por √d devolve a variância a 1, <strong>no início do treino</strong>.</p>
+<h3 id="uma-media-ponderada-pelo-parecido">Uma média ponderada pelo parecido</h3>
+<p>Cada saída é uma média dos valores, com pesos positivos de soma 1. Logo ela fica dentro da <strong>envoltória convexa</strong> dos valores. A forma é a do estimador de Nadaraya e Watson, de 1964, com o núcleo <code>exp(q·k/√d)</code>: uma regressão em que a noção de semelhança é aprendida.</p>
+<h3 id="simetria-e-posicao">Simetria e posição</h3>
+<p>Sem codificar posições, permutar os tokens permuta as saídas do mesmo jeito: <code>f(PX) = P f(X)</code>. É <strong>equivariância</strong>. &quot;O cão mordeu o homem&quot; e &quot;o homem mordeu o cão&quot; dariam as mesmas representações por palavra. A posição tem de entrar de fora.</p>
+<p>A codificação <strong>rotatória</strong> (RoPE) gira pares de coordenadas por um ângulo proporcional à posição. Como rotações preservam o produto interno,</p>
+<pre tabindex="0"><code>⟨R(aθ)q, R(bθ)k⟩ = ⟨q, R((b−a)θ)k⟩</code></pre>
+<p>a nota depende só da <strong>distância</strong> <code>b − a</code>. É teoria de grupos em produção: <code>R(a)</code> é uma representação do grupo das translações.</p>
+<h3 id="o-custo-e-as-saidas">O custo e as saídas</h3>
+<p>Com n tokens, há <code>n²</code> notas. Dobrar o contexto quadruplica essa conta. Famílias de solução:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Ideia</th>
+<th>Troca</th>
+</tr>
+</thead><tbody><tr>
+<td>Atenção esparsa ou em janela</td>
+<td>Menos pares, informação distante em mais saltos</td>
+</tr>
+<tr>
+<td>Núcleo aproximado por <code>φ(q)·φ(k)</code></td>
+<td>Custo linear em n, aproximação com erro</td>
+</tr>
+<tr>
+<td>Cálculo exato em blocos</td>
+<td>Mesma conta, muito menos tráfego de memória</td>
+</tr>
+</tbody></table></div>
+<p>A segunda usa associatividade: <code>(φ(Q)φ(K)ᵀ)V = φ(Q)(φ(K)ᵀV)</code>. O mesmo produto, com outros parênteses, deixa de formar a matriz n × n.</p>
+<h3 id="o-que-ela-consegue-calcular">O que ela consegue calcular</h3>
+<p>Transformers de profundidade fixa e precisão logarítmica cabem na classe de circuitos <strong>TC⁰</strong>. Acredita-se que certos problemas sequenciais, como avaliar fórmulas aninhadas quaisquer, estejam fora dela. Escrever passos intermediários aumenta o poder: cada token gerado é mais uma rodada de cálculo. É uma razão formal para o raciocínio por extenso ajudar.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Uma cabeça de atenção precisa copiar exatamente o valor de um token entre 1000, com peso de pelo menos 0,99. Quanto a nota dele precisa superar as demais, supostas iguais?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Com vantagem <code>Δ</code>, o peso é <code>e^Δ / (e^Δ + 999)</code>. Exigir 0,99 dá <code>e^Δ ≥ 99 × 999 = 98.901</code>, ou <code>Δ ≥ 11,5</code>. Com um milhão de tokens, sobe para cerca de 18,4. A vantagem necessária cresce com o <strong>logaritmo</strong> do contexto, o que é administrável, mas mostra por que contextos longos diluem a atenção: uma cabeça calibrada em mil tokens com Δ = 11,5 daria, em um milhão, só cerca de 9% ao token certo. Notas maiores também empurram o softmax para a saturação, onde o gradiente é pequeno.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/matematica-ia","children":"Matemática para IA"}]," ",["$","span",null,{"children":"Aula 6 de 14"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"A matemática da atenção"}],["$","$L19","matematica-ia-6",{"aula":{"id":"matematica-ia-6","nome":"A matemática da atenção","trilha":"Matemática para IA"},"audio":{"versao":"be1a9dfc58ae","duracao":238.2,"capitulos":[{"secao":"por-que-dividir-por-d","inicio":17.17},{"secao":"uma-media-ponderada-pelo-parecido","inicio":46.77},{"secao":"simetria-e-posicao","inicio":69.26},{"secao":"o-custo-e-as-saidas","inicio":108.92},{"secao":"o-que-ela-consegue-calcular","inicio":145.16},{"secao":"pratique","inicio":171.22}]},"secoes":[{"id":"por-que-dividir-por-d","nome":"Por que dividir por √d"},{"id":"uma-media-ponderada-pelo-parecido","nome":"Uma média ponderada pelo parecido"},{"id":"simetria-e-posicao","nome":"Simetria e posição"},{"id":"o-custo-e-as-saidas","nome":"O custo e as saídas"},{"id":"o-que-ela-consegue-calcular","nome":"O que ela consegue calcular"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"matematica-ia-7","nome":"Difusão: gerar invertendo o ruído"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"matematica-ia-6","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/matematica-ia-5","children":[["$","small",null,{"children":"Anterior"}],"A geometria das altas dimensões"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/matematica-ia-7","children":[["$","small",null,{"children":"Próxima"}],"Difusão: gerar invertendo o ruído"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"A matemática da atenção · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Matemática para IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

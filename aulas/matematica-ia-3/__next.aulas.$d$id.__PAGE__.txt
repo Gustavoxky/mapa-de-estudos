@@ -1,0 +1,85 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:Tef2,<p>A função de perda dos modelos de linguagem vem da teoria da informação. Conhecê-la explica o que o treino pode e o que não pode alcançar.</p>
+<h3 id="surpresa-e-entropia">Surpresa e entropia</h3>
+<p>Um evento de probabilidade p traz <code>−log p</code> de informação. O logaritmo é o que faz a informação de eventos independentes <strong>somar</strong>. A entropia é a surpresa média:</p>
+<pre tabindex="0"><code>H(p) = −Σ p(x) log p(x)
+moeda justa: 1 bit          moeda 90/10: 0,469 bit</code></pre>
+<p>É também um limite físico: nenhum código sem perda usa, em média, menos bits por símbolo que a entropia da fonte.</p>
+<h3 id="entropia-cruzada-e-kl">Entropia cruzada e KL</h3>
+<p>Se os dados vêm de p e o modelo acredita em q, a surpresa média é a entropia cruzada:</p>
+<pre tabindex="0"><code>H(p, q) = H(p) + KL(p‖q)        KL(p‖q) = Σ p(x) log [p(x)/q(x)] ≥ 0</code></pre>
+<p>O primeiro termo não depende do modelo. Treinar só reduz a KL, e <strong>a perda nunca chega a zero</strong> se o texto tiver incerteza própria: há várias continuações boas para &quot;bom dia,&quot;.</p>
+<p>Que a KL não é negativa segue da desigualdade de Jensen, porque o logaritmo é côncavo. Ela vale zero só quando p = q.</p>
+<h3 id="a-ordem-dos-argumentos-importa">A ordem dos argumentos importa</h3>
+<p>KL não é distância: não é simétrica. Ao ajustar um q simples a um p com dois picos:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Minimizar</th>
+<th>Castiga</th>
+<th>Resultado</th>
+</tr>
+</thead><tbody><tr>
+<td><code>KL(p‖q)</code></td>
+<td>q ≈ 0 onde p &gt; 0</td>
+<td>q <strong>cobre</strong> os dois picos, e o vale entre eles</td>
+</tr>
+<tr>
+<td><code>KL(q‖p)</code></td>
+<td>q &gt; 0 onde p ≈ 0</td>
+<td>q escolhe <strong>um</strong> pico</td>
+</tr>
+</tbody></table></div>
+<p>A máxima verossimilhança é a primeira. O aprendizado por reforço com penalidade de KL em relação ao modelo de referência usa a segunda, o que ajuda a explicar respostas mais uniformes depois do ajuste por preferências.</p>
+<h3 id="perplexidade">Perplexidade</h3>
+<p>É a exponencial da perda média por token. Perda de 2 nats dá <code>e² ≈ 7,4</code>: o modelo está tão indeciso quanto se escolhesse entre 7,4 opções iguais. Só se comparam perplexidades com o <strong>mesmo tokenizador</strong> e o mesmo texto, porque a média é por token.</p>
+<h3 id="o-limite-inferior-variacional">O limite inferior variacional</h3>
+<p>Quando o modelo tem variáveis ocultas z, <code>log p(x)</code> é intratável. Escolhe-se uma aproximação q(z|x) e maximiza-se um limite:</p>
+<pre tabindex="0"><code>log p(x)  ≥  E_q[log p(x|z)] − KL(q(z|x)‖p(z))
+             reconstruir bem     não se afastar do prior</code></pre>
+<p>A folga é exatamente <code>KL(q(z|x)‖p(z|x))</code>. Autocodificadores variacionais e modelos de difusão podem ser derivados desse mesmo limite.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Um colega propõe avaliar um modelo por <code>KL(p‖q)</code> entre a distribuição de palavras do texto real e a do modelo, estimada por contagem em mil palavras geradas. O resultado deu infinito. O modelo é péssimo?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Não dá para concluir. Basta <strong>uma</strong> palavra presente no texto real e ausente da amostra gerada para q ser zero ali e a KL, infinita. Com mil palavras, muitas palavras raras faltam por acaso. O problema é o estimador. Alternativas: usar as probabilidades que o modelo <strong>atribui</strong>, que nunca são exatamente zero com softmax, e calcular a entropia cruzada no texto real; ou usar a divergência de Jensen e Shannon, sempre finita. E mesmo com q certo, a distribuição de palavras soltas ignora a ordem: um texto embaralhado teria nota perfeita.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/matematica-ia","children":"Matemática para IA"}]," ",["$","span",null,{"children":"Aula 3 de 14"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Informação: entropia e divergência"}],["$","$L13","matematica-ia-3",{"aula":{"id":"matematica-ia-3","nome":"Informação: entropia e divergência","trilha":"Matemática para IA"},"audio":{"versao":"b646295554c6","duracao":205.8,"capitulos":[{"secao":"surpresa-e-entropia","inicio":14.72},{"secao":"entropia-cruzada-e-kl","inicio":36.97},{"secao":"a-ordem-dos-argumentos-importa","inicio":66.74},{"secao":"perplexidade","inicio":104.04},{"secao":"o-limite-inferior-variacional","inicio":124.4},{"secao":"pratique","inicio":148.59}]},"secoes":[{"id":"surpresa-e-entropia","nome":"Surpresa e entropia"},{"id":"entropia-cruzada-e-kl","nome":"Entropia cruzada e KL"},{"id":"a-ordem-dos-argumentos-importa","nome":"A ordem dos argumentos importa"},{"id":"perplexidade","nome":"Perplexidade"},{"id":"o-limite-inferior-variacional","nome":"O limite inferior variacional"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"matematica-ia-4","nome":"Otimização: por que o treino converge"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"matematica-ia-3","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Informação: entropia e divergência · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Matemática para IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"matematica-ia-3","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/matematica-ia-2","children":[["$","small",null,{"children":"Anterior"}],"Posto baixo: SVD, PCA e LoRA"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/matematica-ia-4","children":[["$","small",null,{"children":"Próxima"}],"Otimização: por que o treino converge"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

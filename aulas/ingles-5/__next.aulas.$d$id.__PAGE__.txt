@@ -1,0 +1,102 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T159a,<p>São os textos em inglês que você mais escreve. São curtos, seguem modelos e ficam registrados por anos.</p>
+<h3 id="o-titulo-do-commit">O título do commit</h3>
+<p>A convenção do Git é usar o verbo no <strong>imperativo</strong>. O título completa a frase <em lang="en">If applied, this commit will...</em> <small class="traducao">Se for aplicado, este commit vai...</small>:</p>
+<div class="ingles"><div lang="en"><p>Add retry with backoff to the payment client</p><p class="traducao" lang="pt-BR">Adiciona novas tentativas com espera crescente ao cliente de pagamentos</p><p>Fix crash when the cart is empty</p><p class="traducao" lang="pt-BR">Corrige a falha que ocorre com o carrinho vazio</p><p>Remove unused feature flag</p><p class="traducao" lang="pt-BR">Remove uma chave de funcionalidade sem uso</p></div><div class="falar"></div></div>
+<p>Evite <em lang="en">Added</em>, <em lang="en">Fixing</em> e <em lang="en">Changes</em>. Diga <strong>o que muda</strong> no título. No corpo, explique o <strong>porquê</strong>.</p>
+<h3 id="verbos-precisos">Verbos precisos</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Verbo</th>
+<th>Quando usar</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">add</em></td>
+<td>Algo novo</td>
+</tr>
+<tr>
+<td><em lang="en">fix</em></td>
+<td>Correção de defeito</td>
+</tr>
+<tr>
+<td><em lang="en">remove</em> ou <em lang="en">drop</em></td>
+<td>Tirar algo</td>
+</tr>
+<tr>
+<td><em lang="en">rename</em></td>
+<td>Só o nome mudou</td>
+</tr>
+<tr>
+<td><em lang="en">refactor</em></td>
+<td>A forma mudou, o comportamento não</td>
+</tr>
+<tr>
+<td><em lang="en">prevent</em> ou <em lang="en">avoid</em></td>
+<td>Impedir um problema</td>
+</tr>
+<tr>
+<td><em lang="en">bump</em></td>
+<td>Subir a versão de uma dependência</td>
+</tr>
+<tr>
+<td><em lang="en">revert</em></td>
+<td>Desfazer uma mudança anterior</td>
+</tr>
+</tbody></table></div>
+<p><em lang="en">Update</em> e <em lang="en">improve</em> quase sempre escondem o que mudou. Procure um verbo melhor.</p>
+<h3 id="relatar-um-defeito">Relatar um defeito</h3>
+<p>Quem lê precisa reproduzir. Use quatro partes:</p>
+<div class="ingles"><div lang="en"><p>Checkout fails when the coupon has expired</p><p class="traducao" lang="pt-BR">A finalização da compra falha quando o cupom está vencido</p><p>Steps to reproduce: add any item, apply an expired coupon, and click Pay.</p><p class="traducao" lang="pt-BR">Passos para reproduzir: adicione qualquer item, aplique um cupom vencido e clique em Pagar.</p><p>Expected: an error message next to the coupon field.</p><p class="traducao" lang="pt-BR">Esperado: uma mensagem de erro ao lado do campo do cupom.</p><p>Actual: a blank page. The console shows a 500 error.</p><p class="traducao" lang="pt-BR">O que acontece: uma página em branco. O console mostra um erro 500.</p><p>Environment: Chrome on Android, version 2.4.1. It happens every time.</p><p class="traducao" lang="pt-BR">Ambiente: Chrome no Android, versão 2.4.1. Acontece sempre.</p></div><div class="falar"></div></div>
+<p>Para defeitos que aparecem às vezes, diga a frequência: <em lang="en">It happens intermittently, about once in ten attempts.</em> <small class="traducao">Acontece de forma intermitente, cerca de uma vez a cada dez tentativas.</small></p>
+<h3 id="descrever-um-pull-request">Descrever um pull request</h3>
+<div class="ingles"><div lang="en"><p>What: Cache product details for five minutes.</p><p class="traducao" lang="pt-BR">O quê: guardar os detalhes do produto em cache por cinco minutos.</p><p>Why: The product page makes the same query on every request, which overloads the database at peak times.</p><p class="traducao" lang="pt-BR">Por quê: a página do produto faz a mesma consulta a cada requisição, o que sobrecarrega o banco nos horários de pico.</p><p>How to test: Open a product twice and check that the second request doesn't hit the database.</p><p class="traducao" lang="pt-BR">Como testar: abra um produto duas vezes e confira que a segunda requisição não chega ao banco.</p><p>Risk: Prices may be up to five minutes old. Checkout still reads the current price.</p><p class="traducao" lang="pt-BR">Risco: os preços podem ter até cinco minutos de atraso. A finalização da compra continua lendo o preço atual.</p></div><div class="falar"></div></div>
+<p><em lang="en">Up to five minutes old</em> é um bloco útil: &quot;com até cinco minutos de atraso&quot;.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Reescreva o título e o corpo deste commit: <em lang="en">Fixed some problems in login</em> <small class="traducao">Corrigidos alguns problemas no login</small>. O que aconteceu: usuários com espaço no fim do e-mail não conseguiam entrar.</p>
+<details><summary>Uma boa versão</summary>
+
+<div class="ingles"><div lang="en"><p>Trim whitespace from email on login</p><p class="traducao" lang="pt-BR">Remove espaços das pontas do e-mail no login</p><p>Mobile keyboards often add a trailing space after autocomplete.</p><p class="traducao" lang="pt-BR">Teclados de celular costumam pôr um espaço no fim depois do preenchimento automático.</p><p>The lookup then failed, and users saw "invalid password".</p><p class="traducao" lang="pt-BR">A busca então falhava, e os usuários viam "senha inválida".</p></div><div class="falar"></div></div>
+<p>O título diz a mudança, com verbo no imperativo. O corpo conta a causa e o que o usuário via. <em lang="en">Trailing space</em> é o espaço no fim; no começo, seria <em lang="en">leading space</em>.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 5 de 20"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Commits, issues e pull requests"}],["$","$L13","ingles-5",{"aula":{"id":"ingles-5","nome":"Commits, issues e pull requests","trilha":"Inglês para tecnologia"},"audio":{"versao":"ad1e992284c9","duracao":185.4,"capitulos":[{"secao":"o-titulo-do-commit","inicio":13.04},{"secao":"verbos-precisos","inicio":38.48},{"secao":"relatar-um-defeito","inicio":73.88},{"secao":"descrever-um-pull-request","inicio":110.79},{"secao":"pratique","inicio":141.48}]},"secoes":[{"id":"o-titulo-do-commit","nome":"O título do commit"},{"id":"verbos-precisos","nome":"Verbos precisos"},{"id":"relatar-um-defeito","nome":"Relatar um defeito"},{"id":"descrever-um-pull-request","nome":"Descrever um pull request"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-6","nome":"Revisar código sem parecer grosseiro"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16","$L17",false,false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-5","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Commits, issues e pull requests · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[77425,["$2","$3"],"FalarIngles"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","$L24",null,{}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"ingles-5","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-4","children":[["$","small",null,{"children":"Anterior"}],"Pronúncia que evita mal-entendidos"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-6","children":[["$","small",null,{"children":"Próxima"}],"Revisar código sem parecer grosseiro"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

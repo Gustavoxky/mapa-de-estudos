@@ -1,0 +1,92 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"especialista-4","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","especialista-4",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T135f,<p>Implemente <code>No</code> em <code>lab3_raft.py</code>. É o laboratório mais difícil e o que mais ensina.</p>
+<h3 id="o-ambiente">O ambiente</h3>
+<p>Cinco nós em uma rede que perde, duplica, atrasa e reordena mensagens. Ela se divide em grupos, e os nós caem perdendo tudo que não é persistente. Tudo é determinístico: a mesma semente repete a mesma catástrofe. A cada passo o simulador confere as invariantes; no fim, cura a rede e exige progresso.</p>
+<h3 id="invariantes">Invariantes</h3>
+<ol>
+<li>No máximo um líder por termo.</li>
+<li>Se um nó aplicou um comando em uma posição, nenhum outro aplica outro comando ali. <strong>Nunca.</strong></li>
+<li>Com maioria conectada e rede estável, o sistema volta a avançar.</li>
+</ol>
+<h3 id="ordem-sugerida">Ordem sugerida</h3>
+<ol>
+<li>Eleição sem falhas.</li>
+<li>Replicação sem falhas.</li>
+<li>Regras de voto: um por termo, e só para quem tem log em dia.</li>
+<li>Conflito de logs.</li>
+<li>O caos.</li>
+</ol>
+<h3 id="as-regras-do-raft">As regras do Raft</h3>
+<p>Leia antes a aula &quot;Por que o Raft é seguro&quot;, em Artigos e fundamentos, e deixe esta lista aberta. Quase todo defeito é uma regra que você achou que podia simplificar.</p>
+<p><strong>Estado.</strong> Persistente: termo atual, em quem votou nesse termo e o log. Volátil: último índice confirmado e aplicado. O líder guarda, para cada par, o <strong>próximo</strong> índice a enviar (começa no fim do log + 1) e o maior índice <strong>conferido</strong> (começa em 0).</p>
+<p><strong>Todos os nós</strong></p>
+<ul>
+<li>Toda mensagem leva o termo. Se chegar um termo maior, inclusive em resposta, adote-o, esqueça o voto e vire seguidor.</li>
+<li>Mensagem de termo menor é recusada, e a resposta leva o seu termo.</li>
+<li>Aplique, em ordem, tudo o que estiver confirmado.</li>
+</ul>
+<p><strong>Eleição</strong></p>
+<ul>
+<li>Seguidor ou candidato sem notícia por um tempo sorteado: aumente o termo, vote em si, reinicie o relógio e peça votos com o índice e o termo da sua última entrada.</li>
+<li>Conceda o voto se ainda não votou em outro neste termo <strong>e</strong> o log do candidato for ao menos tão atual quanto o seu: maior último termo ou, em empate, maior tamanho.</li>
+<li>Reinicie o relógio só ao <strong>conceder</strong> voto ou ao receber <code>anexar</code> do líder do termo atual.</li>
+<li>Com maioria dos votos do termo atual, vire líder e mande um batimento já.</li>
+</ul>
+<p><strong>Replicação</strong></p>
+<ul>
+<li><code>anexar</code> leva a posição e o termo da entrada <strong>anterior</strong> às novas. Se o seguidor não a tem com esse termo, recusa.</li>
+<li>Se tem, percorre as entradas novas: só apaga o próprio log a partir do primeiro ponto em que os <strong>termos divergem</strong>, e acrescenta o que falta.</li>
+<li>O seguidor confirma até o menor valor entre o commit do líder e o último índice conferido por <strong>esta</strong> mensagem.</li>
+<li>Na recusa, o líder recua o próximo índice daquele par e tenta de novo. No sucesso, avança os dois índices, sem nunca diminuir o conferido por causa de uma resposta atrasada.</li>
+<li>O líder confirma o maior índice que a maioria tem, desde que a entrada seja <strong>do termo atual</strong>.</li>
+</ul>
+<details><summary>Os seis defeitos mais comuns</summary>
+
+<p>(1) Apagar o fim do log ao receber qualquer mensagem, e não só em conflito: mensagens atrasadas destroem entradas já confirmadas. (2) Confirmar entrada de termo anterior apenas por contagem; veja &quot;A regra que parece exagero&quot; na aula sobre o Raft. (3) Aceitar votos de uma eleição passada. (4) Usar o tamanho do log local para limitar o commit, em vez do último índice conferido com o líder. (5) Reiniciar o relógio de eleição com mensagens de líderes antigos. (6) Não atualizar o termo ao receber uma <strong>resposta</strong> com termo maior.</p>
+</details>
+
+<h3 id="o-que-o-simulador-simplifica">O que o simulador simplifica</h3>
+<p>A alteração do estado persistente é instantânea e nunca falha. Em um sistema real, ela precisa estar no disco <strong>antes</strong> de a resposta sair, e aqui entra o laboratório 1.</p>
+<h3 id="extensoes-sem-gabarito">Extensões sem gabarito</h3>
+<ol>
+<li><strong>Leitura linearizável</strong> sem gravar no log. Mostre por que um líder que lê direto da própria memória pode responder com dado velho.</li>
+<li><strong>Fotografias</strong>: descarte o começo do log e envie o estado a nós muito atrasados.</li>
+<li><strong>Pré-voto</strong>: um nó isolado volta com termo alto e derruba um líder saudável. Reproduza e corrija.</li>
+<li><strong>Mudança de membros</strong>: estude o defeito encontrado em 2015 na mudança de um servidor por vez e reproduza-o no simulador.</li>
+<li><strong>Banco replicado</strong>: junte os laboratórios 1, 2 e 3. Garanta que a repetição de um pedido do cliente não o aplique duas vezes.</li>
+</ol>
+f:["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/especialista","children":"Laboratórios de especialista"}]," ",["$","span",null,{"children":"Aula 4 de 15"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Laboratório 3: consenso com Raft"}],["$","$L19","especialista-4",{"aula":{"id":"especialista-4","nome":"Laboratório 3: consenso com Raft","trilha":"Laboratórios de especialista"},"audio":{"versao":"43c148d6cb77","duracao":273.7,"capitulos":[{"secao":"o-ambiente","inicio":12.63},{"secao":"invariantes","inicio":33.63},{"secao":"ordem-sugerida","inicio":48.65},{"secao":"as-regras-do-raft","inicio":63.79},{"secao":"o-que-o-simulador-simplifica","inicio":219.81},{"secao":"extensoes-sem-gabarito","inicio":233.27}]},"secoes":[{"id":"o-ambiente","nome":"O ambiente"},{"id":"invariantes","nome":"Invariantes"},{"id":"ordem-sugerida","nome":"Ordem sugerida"},{"id":"as-regras-do-raft","nome":"As regras do Raft"},{"id":"o-que-o-simulador-simplifica","nome":"O que o simulador simplifica"},{"id":"extensoes-sem-gabarito","nome":"Extensões sem gabarito"}],"proxima":{"id":"especialista-5","nome":"Laboratório 4: diferenciação automática"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"especialista-4","cartoes":0}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/especialista-3","children":[["$","small",null,{"children":"Anterior"}],"Laboratório 2: transações serializáveis"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/especialista-5","children":[["$","small",null,{"children":"Próxima"}],"Laboratório 4: diferenciação automática"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Laboratório 3: consenso com Raft · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Laboratórios de especialista, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

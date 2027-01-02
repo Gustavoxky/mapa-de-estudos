@@ -1,0 +1,124 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T3925,<p>O legado é o sistema que paga as contas. Ele tem regras que ninguém lembra, e quase todo projeto novo depende dele.</p>
+<h3 id="primeiro-respeite">Primeiro, respeite</h3>
+<p>Antes de propor a troca, descubra o que ele faz. O código é a única documentação correta. Procure rotinas noturnas, planilhas que alguém exporta toda sexta e campos usados para outra finalidade: <code>OBS2</code> contendo a transportadora é a regra, não a exceção.</p>
+<h3 id="formas-de-integrar-da-melhor-a-pior">Formas de integrar, da melhor à pior</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Forma</th>
+<th>Quando</th>
+<th>Preço</th>
+</tr>
+</thead><tbody><tr>
+<td>API que já existe</td>
+<td>Sempre que houver</td>
+<td>Limites de uso e versões antigas</td>
+</tr>
+<tr>
+<td>Eventos do próprio sistema</td>
+<td>Se ele publicar</td>
+<td>Raro em legado</td>
+</tr>
+<tr>
+<td>Leitura do log do banco (CDC)</td>
+<td>Sem tocar na aplicação</td>
+<td>Você recebe <strong>tabelas</strong>, não significado</td>
+</tr>
+<tr>
+<td>Troca de arquivos</td>
+<td>Parceiros, bancos, governo</td>
+<td>Atraso; arquivos pela metade</td>
+</tr>
+<tr>
+<td>Ler o banco direto</td>
+<td>Consultas simples, em réplica</td>
+<td>Quebra quando o esquema muda</td>
+</tr>
+<tr>
+<td><strong>Escrever</strong> no banco direto</td>
+<td>Evite</td>
+<td>Pula as regras da aplicação</td>
+</tr>
+<tr>
+<td>Robô na tela</td>
+<td>Último recurso</td>
+<td>Quebra com qualquer mudança visual</td>
+</tr>
+</tbody></table></div>
+<h3 id="proteja-o-modelo-novo">Proteja o modelo novo</h3>
+<p>Coloque uma camada de tradução na borda. Só ela sabe que <code>SIT = &#39;X&#39;</code> significa cancelado. O resto do sistema novo fala a língua do negócio. Quando o legado sair, troca-se essa camada, e nada mais.</p>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 194.698 309.3" width="224" role="img" aria-label="A camada de tradução é a única que conhece os códigos do legado."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="N" data-to="T" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="pedido cancelado" points="94.99600000000001,40.900000000000006 94.99600000000001,129.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="T" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="SIT igual a X" points="94.99600000000001,166.10000000000002 94.99600000000001,254.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="edge-label" data-from="N" data-to="T" data-label="pedido cancelado"><rect x="43.996" y="69.9" width="101.40400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="94.69800000000001" y="85.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">pedido cancelado</text></g><g class="edge-label" data-from="T" data-to="L" data-label="SIT igual a X"><rect x="56.99600000000001" y="195.10000000000002" width="75.268" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="94.63000000000001" y="210.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">SIT igual a X</text></g><g class="node" data-id="N" data-label="Sistema novo" data-shape="rectangle"><rect x="35.11850000000001" y="4" width="119.755" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="94.99600000000001" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Sistema novo</text></g><g class="node" data-id="T" data-label="Camada de tradução" data-shape="hexagon"><polygon points="13.225000000000001,129.2 176.76700000000002,129.2 185.99200000000002,147.64999999999998 176.76700000000002,166.1 13.225000000000001,166.1 4,147.64999999999998" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="94.99600000000001" y="147.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Camada de tradução</text></g><g class="node" data-id="L" data-label="Legado" data-shape="cylinder"><rect x="51.05000000000001" y="261.40000000000003" width="87.892" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="51.05000000000001" y1="261.40000000000003" x2="51.05000000000001" y2="298.30000000000007" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="138.942" y1="261.40000000000003" x2="138.942" y2="298.30000000000007" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="94.99600000000001" cy="298.30000000000007" rx="43.946" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="94.99600000000001" cy="261.40000000000003" rx="43.946" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="94.99600000000001" y="279.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Legado</text></g></svg></div><figcaption>A camada de tradução é a única que conhece os códigos do legado.</figcaption></figure>
+<h3 id="arquivos-sem-sofrimento">Arquivos, sem sofrimento</h3>
+<p>Arquivos ainda movem boa parte do dinheiro do mundo. Regras simples evitam quase todos os incidentes:</p>
+<ul>
+<li>Grave com nome temporário e <strong>renomeie</strong> no fim. Quem lê nunca vê metade.</li>
+<li>Inclua um rodapé com quantidade de linhas e soma dos valores. Confira antes de processar.</li>
+<li>Processar o mesmo arquivo duas vezes não pode duplicar nada: guarde um resumo do conteúdo.</li>
+<li>Uma linha ruim vai para uma lista de pendências, com dono. Não derruba as outras 9.999.</li>
+<li>Alerte quando o arquivo <strong>não chega</strong>. A ausência é a falha mais silenciosa.</li>
+</ul>
+<h3 id="duas-fontes-da-verdade">Duas fontes da verdade</h3>
+<p>O maior risco da convivência é um dado que se altera nos dois lados. Defina, <strong>campo a campo</strong>, quem manda:</p>
+<pre tabindex="0"><code>cliente.nome       → sistema novo
+cliente.limite     → legado, até a fase 3
+cliente.telefone   → sistema novo; o legado recebe cópia, só de leitura</code></pre>
+<p>Sincronização nos dois sentidos para o mesmo campo cria laços e conflitos que ninguém sabe resolver. Se for inevitável, marque a origem de cada mudança para não devolvê-la a quem a enviou.</p>
+<h3 id="trocar-aos-poucos">Trocar aos poucos</h3>
+<p>A <strong>figueira estranguladora</strong> cresce em volta da árvore antiga até substituí-la:</p>
+<ol>
+<li>Ponha uma fachada na frente do legado, sem mudar nada.</li>
+<li>Escolha uma fatia com valor e poucas dependências.</li>
+<li>Construa a fatia nova e desvie só ela.</li>
+<li>Rode as duas em <strong>paralelo</strong>, comparando os resultados.</li>
+<li>Desligue a antiga e <strong>apague</strong>. Depois, a próxima.</li>
+</ol>
+<p>O passo 5 é o mais pulado. Sem ele, você terminou com dois legados.</p>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 310.4685 373.30000000000007" width="358" role="img" aria-label="A figueira estranguladora no meio do caminho: a fachada já desvia uma fatia, e o resto segue no legado."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="U" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="147.90775000000002,40.900000000000006 147.90775000000002,74.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="F" data-to="N" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="consultas de pedido: já migrado" points="132.02408333333335,111.80000000000001 132.02408333333335,133.8 84.99600000000001,133.8 84.99600000000001,200.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="F" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="todo o resto" points="163.79141666666666,111.80000000000001 163.79141666666666,133.8 210.8195,133.8 210.8195,254.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="N" data-to="P" data-style="dotted" data-arrow-start="false" data-arrow-end="true" data-label="próxima fatia" points="84.99600000000001,237.00000000000003 84.99600000000001,325.30000000000007" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" /><g class="edge-label" data-from="F" data-to="N" data-label="consultas de pedido: já migrado"><rect x="2.9960000000000093" y="140.8" width="163.77400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="84.88300000000002" y="155.95000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">consultas de pedido: já migrado</text></g><g class="edge-label" data-from="F" data-to="L" data-label="todo o resto"><rect x="174.3195" y="195.10000000000002" width="72.298" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="210.4685" y="210.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">todo o resto</text></g><g class="edge-label" data-from="N" data-to="P" data-label="próxima fatia"><rect x="46.49600000000001" y="266" width="76.45600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="84.72400000000002" y="281.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">próxima fatia</text></g><g class="node" data-id="U" data-label="Usuários" data-shape="stadium"><rect x="99.51575000000001" y="4" width="96.78399999999999" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="147.90775000000002" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Usuários</text></g><g class="node" data-id="F" data-label="Fachada" data-shape="rectangle"><rect x="100.25675000000001" y="74.9" width="95.30199999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="147.90775000000002" y="93.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Fachada</text></g><g class="node" data-id="N" data-label="Sistema novo" data-shape="rectangle"><rect x="25.11850000000001" y="200.10000000000002" width="119.755" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="84.99600000000001" y="218.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Sistema novo</text></g><g class="node" data-id="L" data-label="Legado" data-shape="rectangle"><rect x="166.8735" y="254.40000000000003" width="87.892" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="210.8195" y="272.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Legado</text></g><g class="node" data-id="P" data-label="Cadastro de clientes" data-shape="rectangle"><rect x="4" y="325.30000000000007" width="161.99200000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="84.99600000000001" y="343.75000000000006" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Cadastro de clientes</text></g></svg></div><figcaption>A figueira estranguladora no meio do caminho: a fachada já desvia uma fatia, e o resto segue no legado.</figcaption></figure>
+<h3 id="a-copia-com-o-sistema-em-uso">A cópia com o sistema em uso</h3>
+<p>Copiar uma tabela enquanto ela muda tem uma armadilha: você lê a linha, alguém a altera, a alteração chega primeiro pelo log, e a sua cópia velha a sobrescreve. A defesa é comparar <strong>versões</strong> ao gravar e guardar também as exclusões. O <strong>laboratório 12</strong> faz você construir isso, com quedas no meio.</p>
+<h3 id="pratique">Pratique</h3>
+<p>O sistema novo de pedidos precisa reservar estoque no legado, que só tem uma tela e um banco. A equipe propõe um <code>UPDATE</code> direto na tabela de saldo. O que você responde?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Pergunte o que a <strong>tela</strong> faz além de mudar o saldo: grava histórico, recalcula o disponível, avisa compras? O <code>UPDATE</code> pula tudo, e a divergência só aparecerá no inventário. Investigue antes: há rotina interna do banco que a tela chama? Se houver, chame a mesma. Há importação de arquivo de pedidos? Em muitos sistemas há, e ela passa pelas regras. Se nada existir, peça ao fornecedor uma interface, com o custo no projeto. Enquanto isso, faça uma tabela de <strong>pedidos de reserva</strong>, que uma rotina do legado processa pelas regras dele, devolvendo o resultado. É assíncrono, então a tela nova mostra &quot;reservando&quot;. A escrita direta só como decisão registrada, com reconciliação diária e data para acabar.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/solucoes","children":"Arquitetura de soluções"}]," ",["$","span",null,{"children":"Aula 8 de 17"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Integrar com legado"}],["$","$L13","solucoes-8",{"aula":{"id":"solucoes-8","nome":"Integrar com legado","trilha":"Arquitetura de soluções"},"audio":{"versao":"3ef9525c668b","duracao":274.7,"capitulos":[{"secao":"primeiro-respeite","inicio":13.02},{"secao":"formas-de-integrar-da-melhor-a-pior","inicio":31.23},{"secao":"proteja-o-modelo-novo","inicio":72.91},{"secao":"arquivos-sem-sofrimento","inicio":93.04},{"secao":"duas-fontes-da-verdade","inicio":130.04},{"secao":"trocar-aos-poucos","inicio":152.44},{"secao":"a-copia-com-o-sistema-em-uso","inicio":190.29},{"secao":"pratique","inicio":211.17}]},"secoes":[{"id":"primeiro-respeite","nome":"Primeiro, respeite"},{"id":"formas-de-integrar-da-melhor-a-pior","nome":"Formas de integrar, da melhor à pior"},{"id":"proteja-o-modelo-novo","nome":"Proteja o modelo novo"},{"id":"arquivos-sem-sofrimento","nome":"Arquivos, sem sofrimento"},{"id":"duas-fontes-da-verdade","nome":"Duas fontes da verdade"},{"id":"trocar-aos-poucos","nome":"Trocar aos poucos"},{"id":"a-copia-com-o-sistema-em-uso","nome":"A cópia com o sistema em uso"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"solucoes-9","nome":"Migrar para a nuvem"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"solucoes-8","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Integrar com legado · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Arquitetura de soluções, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"solucoes-8","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/solucoes-7","children":[["$","small",null,{"children":"Anterior"}],"Identidade corporativa"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/solucoes-9","children":[["$","small",null,{"children":"Próxima"}],"Migrar para a nuvem"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

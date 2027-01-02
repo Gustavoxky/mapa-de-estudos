@@ -1,0 +1,88 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:Tbca,<p>Ciframos dados guardados e em trânsito, mas eles ficam abertos <strong>durante o uso</strong>. Quem controla a máquina pode lê-los. Quatro técnicas atacam esse problema, com premissas bem diferentes.</p>
+<div class="rolagem"><table><thead><tr>
+<th>Técnica</th>
+<th>O que oferece</th>
+<th>Em que você confia</th>
+<th>Custo</th>
+</tr>
+</thead><tbody><tr>
+<td>Ambiente confiável (TEE)</td>
+<td>Memória cifrada e isolada do operador</td>
+<td>No fabricante do chip</td>
+<td>Baixo</td>
+</tr>
+<tr>
+<td>Computação multipartes</td>
+<td>Resultado conjunto sem revelar entradas</td>
+<td>Que as partes não conspirem além do limite</td>
+<td>Alto em rede</td>
+</tr>
+<tr>
+<td>Cifra homomórfica</td>
+<td>Cálculo sobre dados cifrados</td>
+<td>Na matemática</td>
+<td>Muito alto</td>
+</tr>
+<tr>
+<td>Privacidade diferencial</td>
+<td>Limite ao que o <strong>resultado</strong> revela</td>
+<td>Em quem adiciona o ruído</td>
+<td>Perda de precisão</td>
+</tr>
+</tbody></table></div>
+<p>As três primeiras protegem o <strong>cálculo</strong>; a última protege contra o que a <strong>resposta</strong> entrega. Costumam ser complementares.</p>
+<h3 id="atestacao">Atestação</h3>
+<p>Um ambiente isolado só ajuda se você souber <em>qual código</em> roda nele. Na atestação, o hardware assina uma medida do código carregado. O cliente a verifica e só então envia a chave dos dados. Sem verificar, a proteção é decorativa. Ataques por canais laterais continuam sendo o ponto fraco conhecido.</p>
+<h3 id="privacidade-diferencial-em-um-exemplo">Privacidade diferencial em um exemplo</h3>
+<p>Pergunta sensível, com sim ou não. Cada pessoa joga uma moeda: cara, responde a verdade; coroa, joga outra e responde o que sair. Ninguém sabe se um &quot;sim&quot; é verdadeiro, mas a proporção real é recuperável:</p>
+<pre tabindex="0"><code>P(sim observado) = 0,5 × real + 0,25
+real = 2 × observado − 0,5</code></pre>
+<p>O parâmetro <strong>ε</strong> mede quanto a resposta pode mudar por causa de uma pessoa. Aqui, um &quot;sim&quot; é três vezes mais provável de quem tem a resposta verdadeira &quot;sim&quot; (0,75 contra 0,25), logo ε = ln 3 ≈ 1,1. Cada consulta <strong>gasta</strong> orçamento: repetir a pergunta e tirar a média desfaz o ruído.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Três hospitais querem uma estatística conjunta sem compartilhar prontuários. O que você propõe?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Comece pelo mais simples: cada hospital calcula seu total e envia só <strong>agregados</strong>. Se até o total de cada um é sensível, use soma segura: cada hospital divide seu número em parcelas aleatórias, e só a soma geral faz sentido. Se grupos pequenos podem identificar alguém, acrescente ruído calibrado e um mínimo por grupo. Um ambiente confiável entra se o cálculo for complexo, como treinar um modelo. A cifra homomórfica seria a última opção. Base legal e finalidade continuam necessárias em todos os casos.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ciano","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/futuro","children":"Temas para 2027 em diante"}]," ",["$","span",null,{"children":"Aula 8 de 20"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Computação confidencial e privacidade"}],["$","$L13","futuro-8",{"aula":{"id":"futuro-8","nome":"Computação confidencial e privacidade","trilha":"Temas para 2027 em diante"},"audio":{"versao":"d8602eac2b8a","duracao":172.2,"capitulos":[{"secao":"atestacao","inicio":62.13},{"secao":"privacidade-diferencial-em-um-exemplo","inicio":82.75},{"secao":"pratique","inicio":122.9}]},"secoes":[{"id":"atestacao","nome":"Atestação"},{"id":"privacidade-diferencial-em-um-exemplo","nome":"Privacidade diferencial em um exemplo"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"futuro-9","nome":"Software local-first"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"futuro-8","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Computação confidencial e privacidade · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Temas para 2027 em diante, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"futuro-8","cartoes":2}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/futuro-7","children":[["$","small",null,{"children":"Anterior"}],"Engenharia de dados para produtos de IA"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/futuro-9","children":[["$","small",null,{"children":"Próxima"}],"Software local-first"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

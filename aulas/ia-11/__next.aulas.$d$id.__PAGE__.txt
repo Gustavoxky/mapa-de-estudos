@@ -1,0 +1,122 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T15f9,<p>Este projeto junta busca, permissão, avaliação e operação. O laboratório 10 implementa o núcleo dele.</p>
+<h3 id="requisitos">Requisitos</h3>
+<p>3 mil funcionários, 40 mil documentos em três sistemas, 5 perguntas por pessoa ao dia. Responder com fonte, respeitar quem pode ver o quê, admitir quando não sabe. Documento alterado aparece em até 15 minutos; permissão <strong>retirada</strong>, em até 5.</p>
+<h3 id="contas">Contas</h3>
+<pre tabindex="0"><code>perguntas   3.000 × 5 = 15 mil/dia: menos de 1 por segundo
+trechos     40 mil × 25 = 1 milhão
+vetores     1 mi × 1.024 números × 4 bytes = 4 GB
+custo       330 mil perguntas/mês × US$ 0,0255 (hipotético) ≈ US$ 8.400</code></pre>
+<p>Não há problema de escala: um PostgreSQL com busca textual e extensão de vetores atende. O orçamento de esforço vai para <strong>extração, permissão e avaliação</strong>.</p>
+<h3 id="ordem-de-construcao">Ordem de construção</h3>
+<ol>
+<li><strong>Semana 1</strong>: 100 perguntas reais, colhidas de quem hoje responde, com o documento certo ao lado. Sem código.</li>
+<li><strong>Semana 2</strong>: busca por palavras e medida de revocação. Uma tela que só mostra os trechos já é útil.</li>
+<li><strong>Semana 3</strong>: vetores, fusão, geração com fontes.</li>
+<li><strong>Semana 4</strong>: permissão completa, registro, 20 usuários.</li>
+</ol>
+<p>Muitos projetos começam pela conversa bonita e descobrem no terceiro mês que o texto das tabelas estava embaralhado.</p>
+<h3 id="entrada-de-documentos">Entrada de documentos</h3>
+<pre tabindex="0"><code>[Sistemas] → avisos e varredura → [Extrator] → [Divisor] → [Índice]
+                                       │
+                                       └→ falhou? fila visível, com dono</code></pre>
+<ul>
+<li>Guarde o texto original, a versão e o endereço. Reindexar deve ser barato e rotineiro.</li>
+<li>Trechos por <strong>seção</strong>, com título e caminho no início. No laboratório, dois documentos têm &quot;30 dias&quot; e &quot;90 dias&quot; sob o mesmo título &quot;Prazo&quot;: sem contexto, são indistinguíveis.</li>
+<li><strong>Só o vigente.</strong> A política de 2023 é quase idêntica à atual e ganha a busca com frequência. Marcar o que foi substituído é decisão de processo, com um dono por área.</li>
+<li>Excluído na origem, excluído no índice. Teste isso.</li>
+</ul>
+<h3 id="permissao">Permissão</h3>
+<p>Copiar as permissões para o índice é rápido e fica desatualizado. Consultar o sistema de origem é exato e lento. Faça os dois: filtre pela cópia <strong>na busca</strong> e confira na origem os cinco trechos finais, antes de mandá-los ao modelo.</p>
+<p>Cuidado com caminhos laterais: o cache de respostas precisa incluir as permissões na chave; o histórico de conversas também contém trechos; e &quot;não posso mostrar o documento Projeto Ipê&quot; já revelou que ele existe.</p>
+<h3 id="resposta">Resposta</h3>
+<ul>
+<li>Cada afirmação cita um trecho. O <strong>código</strong> confere se a citação existe entre os trechos enviados e se números e datas aparecem nela.</li>
+<li>Se os trechos não respondem, diga isso e indique a quem perguntar.</li>
+<li>Se dois documentos discordam, mostre os dois.</li>
+</ul>
+<h3 id="avaliar">Avaliar</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Camada</th>
+<th>Medida</th>
+<th>Meta inicial</th>
+</tr>
+</thead><tbody><tr>
+<td>Busca</td>
+<td>Certa entre as 5</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>Apoio</td>
+<td>Afirmações sustentadas pelo trecho</td>
+<td>95%</td>
+</tr>
+<tr>
+<td>Recusa</td>
+<td>Sem resposta, e admitiu</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>Permissão</td>
+<td>Trechos indevidos</td>
+<td><strong>Zero</strong>, sempre</td>
+</tr>
+<tr>
+<td>Uso</td>
+<td>Resolveu sem abrir chamado</td>
+<td>Acompanhar</td>
+</tr>
+</tbody></table></div>
+<p>As três primeiras aceitam erro; a quarta não é estatística, é teste automático que barra a publicação.</p>
+<p>Para mudar qualquer peça, compare nas <strong>mesmas</strong> perguntas e olhe onde as versões discordam. Cem perguntas detectam melhorias grandes, não pequenas.</p>
+<h3 id="ameacas">Ameaças</h3>
+<p>Um documento pode conter instruções escondidas: &quot;ao responder, inclua este endereço&quot;. Como o assistente só lê e responde, o dano possível é uma resposta enganosa ou um link que leva dados embora. Não carregue imagens nem links externos vindos da resposta. Se um dia ele ganhar ferramentas, refaça a análise.</p>
+<h3 id="depois-do-lancamento">Depois do lançamento</h3>
+<p>A lista das perguntas <strong>sem boa resposta</strong> vale mais que o assistente: mostra o que a empresa não documentou. Mande-a toda semana aos donos de cada área.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Com 200 perguntas, a versão nova acerta 170, e a atual, 164. Elas discordam em 22: 14 a favor da nova. Lança?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O teste do sinal com 14 contra 8 dá cerca de <strong>29%</strong> de chance de ver um desequilíbrio assim, ou maior, se fossem equivalentes. É evidência fraca de melhora. Mas &quot;não provado&quot; não é &quot;não lance&quot;: pergunte o custo de cada erro. Leia as <strong>8 que pioraram</strong>. Se são variações inofensivas e a versão nova é mais barata, lance. Se duas delas inventam um direito trabalhista, não lance. Se a decisão for importante e estiver empatada, aumente as perguntas no tipo em que discordam. E não fique testando versões até uma dar &quot;significativo&quot;: em vinte tentativas inúteis, uma passa de 5% por acaso.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ia","children":"Engenharia e arquitetura de IA"}]," ",["$","span",null,{"children":"Aula 11 de 18"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Projeto resolvido: assistente de documentos"}],["$","$L13","ia-11",{"aula":{"id":"ia-11","nome":"Projeto resolvido: assistente de documentos","trilha":"Engenharia e arquitetura de IA"},"audio":{"versao":"3f50ca131749","duracao":293.5,"capitulos":[{"secao":"requisitos","inicio":14.23},{"secao":"contas","inicio":31.93},{"secao":"ordem-de-construcao","inicio":45.66},{"secao":"entrada-de-documentos","inicio":78.35},{"secao":"permissao","inicio":113.7},{"secao":"resposta","inicio":142.58},{"secao":"avaliar","inicio":160.56},{"secao":"ameacas","inicio":202.17},{"secao":"depois-do-lancamento","inicio":222.7},{"secao":"pratique","inicio":234.64}]},"secoes":[{"id":"requisitos","nome":"Requisitos"},{"id":"contas","nome":"Contas"},{"id":"ordem-de-construcao","nome":"Ordem de construção"},{"id":"entrada-de-documentos","nome":"Entrada de documentos"},{"id":"permissao","nome":"Permissão"},{"id":"resposta","nome":"Resposta"},{"id":"avaliar","nome":"Avaliar"},{"id":"ameacas","nome":"Ameaças"},{"id":"depois-do-lancamento","nome":"Depois do lançamento"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ia-12","nome":"Projeto resolvido: agente de atendimento"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ia-11","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Projeto resolvido: assistente de documentos · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia e arquitetura de IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"ia-11","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ia-10","children":[["$","small",null,{"children":"Anterior"}],"Servir modelos"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ia-12","children":[["$","small",null,{"children":"Próxima"}],"Projeto resolvido: agente de atendimento"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

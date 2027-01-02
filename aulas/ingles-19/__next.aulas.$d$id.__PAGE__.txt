@@ -1,0 +1,100 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1d:"ViewportBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$2"],"$1f"]
+21:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T1f22,<p>A apresentação você ensaia. As perguntas, não, e é nelas que a plateia decide se confia em você. A boa notícia: as perguntas difíceis são de poucos tipos, e cada tipo tem uma saída.</p>
+<h3 id="um-roteiro-que-cabe-na-memoria">Um roteiro que cabe na memória</h3>
+<p>Decorar o texto inteiro é frágil: uma palavra esquecida derruba o resto. Decore só <strong>três</strong> coisas: a primeira frase, as frases de passagem e a última.</p>
+<div class="ingles"><div lang="en"><p>Two years ago, this page took nine seconds to load. Today it takes one. I'll show you what we changed, and what we got wrong.</p><p class="traducao" lang="pt-BR">Há dois anos, esta página levava nove segundos para abrir. Hoje leva um. Vou mostrar o que mudamos e o que erramos.</p><p>So that's the problem. Now let's look at what we tried first.</p><p class="traducao" lang="pt-BR">Então esse é o problema. Agora vamos ver o que tentamos primeiro.</p><p>If you remember one thing, make it this: measure before you cache.</p><p class="traducao" lang="pt-BR">Se você for lembrar de uma coisa, que seja esta: meça antes de usar cache.</p></div><div class="falar"></div></div>
+<p>Ao trocar de slide, diga a passagem <strong>antes</strong> de avançar. Isso dá a você um segundo e à plateia um rumo.</p>
+<h3 id="falar-devagar-com-pausas">Falar devagar, com pausas</h3>
+<p>O ritmo faz mais pela clareza que o sotaque. Pause depois de cada número e de cada nome. Em vez de encher o silêncio com sons, encha com nada: para quem ouve, dois segundos de pausa parecem segurança.</p>
+<p>Se perder a palavra, descreva e siga: <em lang="en">the thing that sits in front of the servers</em> <small class="traducao">aquilo que fica na frente dos servidores</small>. Alguém dirá <em lang="en">load balancer</em>, e você agradece.</p>
+<h3 id="ganhar-tempo-com-honestidade">Ganhar tempo com honestidade</h3>
+<div class="ingles"><div lang="en"><p>Let me make sure I understand the question.</p><p class="traducao" lang="pt-BR">Deixe-me ver se entendi a pergunta.</p><p>Are you asking about the cost of the migration, or the cost of running it?</p><p class="traducao" lang="pt-BR">Você está perguntando do custo da migração ou do custo de operação?</p></div><div class="falar"></div></div>
+<p>Repetir a pergunta serve a três coisas: dá tempo, confirma o sentido e ajuda quem não ouviu. <em lang="en">That&#39;s a great question</em> <small class="traducao">Ótima pergunta</small> em toda resposta perde o valor e soa como enrolação.</p>
+<h3 id="dizer-que-nao-sabe">Dizer que não sabe</h3>
+<div class="ingles"><div lang="en"><p>I don't know. I'd have to check the numbers, and I don't want to guess.</p><p class="traducao" lang="pt-BR">Não sei. Eu teria que conferir os números, e não quero chutar.</p><p>Can I send it to you by tomorrow?</p><p class="traducao" lang="pt-BR">Posso mandar para você até amanhã?</p></div><div class="falar"></div></div>
+<p>E mande. Uma variação útil separa o que você sabe do que não sabe: <em lang="en">I know it works for 10,000 users. I haven&#39;t tested it beyond that.</em> <small class="traducao">Sei que funciona para 10 mil usuários. Não testei além disso.</small></p>
+<h3 id="quatro-perguntas-hostis">Quatro perguntas hostis</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Tipo</th>
+<th>Exemplo</th>
+<th>Saída</th>
+</tr>
+</thead><tbody><tr>
+<td>Premissa falsa</td>
+<td><em lang="en">Why did you ignore security?</em> <small class="traducao">Por que vocês ignoraram a segurança?</small></td>
+<td>Corrija a premissa, com um fato, e responda</td>
+</tr>
+<tr>
+<td>Falso dilema</td>
+<td><em lang="en">So is it slow or is it expensive?</em> <small class="traducao">Então é lento ou é caro?</small></td>
+<td>Recuse as duas opções e diga a troca real</td>
+</tr>
+<tr>
+<td>Palestra disfarçada</td>
+<td>Dois minutos de opinião sem pergunta</td>
+<td>Resuma em uma frase e siga</td>
+</tr>
+<tr>
+<td>Ataque pessoal</td>
+<td><em lang="en">Have you ever run a real system?</em> <small class="traducao">Você já operou um sistema de verdade?</small></td>
+<td>Responda à preocupação, e não ao tom</td>
+</tr>
+</tbody></table></div>
+<div class="ingles"><div lang="en"><p>I'd put it differently. We did a security review in March, and it found two issues. Both are fixed.</p><p class="traducao" lang="pt-BR">Eu diria de outra forma. Fizemos uma revisão de segurança em março, que achou dois problemas. Os dois foram corrigidos.</p><p>It's neither. It's fast and cheap to run, but it took us four months to build.</p><p class="traducao" lang="pt-BR">Nem um nem outro. É rápido e barato de operar, mas levamos quatro meses para construir.</p><p>So your point is that teams should start with the data model. I agree, and it's on the next slide.</p><p class="traducao" lang="pt-BR">Então o seu ponto é que os times deveriam começar pelo modelo de dados. Concordo, e está no próximo slide.</p><p>It sounds like the worry is whether this survives real traffic. Here's what happened on our busiest day.</p><p class="traducao" lang="pt-BR">Parece que a preocupação é se isto aguenta tráfego real. Vou contar o que aconteceu no nosso dia mais cheio.</p></div><div class="falar"></div></div>
+<p>Não repita a acusação para negá-la. <em lang="en">We didn&#39;t ignore security</em> <small class="traducao">Não ignoramos a segurança</small> faz a plateia guardar <em lang="en">ignore</em> e <em lang="en">security</em>. Diga o que <strong>fizeram</strong>.</p>
+<p>E considere que a pessoa pode ter razão. Se tiver, a melhor resposta é curta: <em lang="en">You&#39;re right. We missed that.</em> <small class="traducao">Você tem razão. Deixamos isso passar.</small></p>
+<h3 id="encerrar-uma-discussao">Encerrar uma discussão</h3>
+<div class="ingles"><div lang="en"><p>I don't think we'll settle this here, and I want to leave time for others.</p><p class="traducao" lang="pt-BR">Acho que não vamos resolver isto aqui, e quero deixar tempo para as outras pessoas.</p><p>Come find me after the talk. I'd like to hear about your case.</p><p class="traducao" lang="pt-BR">Me procure depois da palestra. Quero ouvir sobre o seu caso.</p></div><div class="falar"></div></div>
+<p>Depois disso, olhe para <strong>outro lado</strong> da sala. Manter os olhos em quem perguntou convida à réplica.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Você apresenta uma migração que durou oito meses. Alguém diz: <em lang="en">Honestly, a competent team would have done this in a few weeks. What took you so long?</em> <small class="traducao">Sinceramente, um time competente teria feito isso em poucas semanas. Por que demorou tanto?</small> Responda em até quatro frases.</p>
+<details><summary>Uma boa resposta</summary>
+
+<div class="ingles"><div lang="en"><p>The code took about five weeks.</p><p class="traducao" lang="pt-BR">O código levou umas cinco semanas.</p><p>The other seven months or so were spent moving 40 clients one at a time, because none of them could afford downtime.</p><p class="traducao" lang="pt-BR">Os outros sete meses, mais ou menos, foram para mover 40 clientes, um de cada vez, porque nenhum deles podia parar.</p><p>If you can take a maintenance window, you can go much faster.</p><p class="traducao" lang="pt-BR">Se você puder ter uma janela de manutenção, dá para ir bem mais rápido.</p><p>Looking back, we could have run two clients in parallel, and that would have saved us about two months.</p><p class="traducao" lang="pt-BR">Olhando para trás, poderíamos ter feito dois clientes em paralelo, e isso teria poupado uns dois meses.</p></div><div class="falar"></div></div>
+<p>A palavra <em lang="en">competent</em> fica sem resposta, e a plateia percebe. O número separa o que era trabalho do que era cautela. A terceira frase dá razão ao caso em que a pessoa estaria certa. A última admite um erro de verdade, por escolha sua, e isso tira a força do próximo ataque.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 19 de 20"}]," ",["$","span",null,{"children":"5 min de leitura"}]]}],["$","h1",null,{"children":"Apresentar e responder a perguntas hostis"}],["$","$L13","ingles-19",{"aula":{"id":"ingles-19","nome":"Apresentar e responder a perguntas hostis","trilha":"Inglês para tecnologia"},"audio":{"versao":"fd3bc5faabf4","duracao":269,"capitulos":[{"secao":"um-roteiro-que-cabe-na-memoria","inicio":18.91},{"secao":"falar-devagar-com-pausas","inicio":54.28},{"secao":"ganhar-tempo-com-honestidade","inicio":78.92},{"secao":"dizer-que-nao-sabe","inicio":100.87},{"secao":"quatro-perguntas-hostis","inicio":119.04},{"secao":"encerrar-uma-discussao","inicio":191.94},{"secao":"pratique","inicio":209.43}]},"secoes":[{"id":"um-roteiro-que-cabe-na-memoria","nome":"Um roteiro que cabe na memória"},{"id":"falar-devagar-com-pausas","nome":"Falar devagar, com pausas"},{"id":"ganhar-tempo-com-honestidade","nome":"Ganhar tempo com honestidade"},{"id":"dizer-que-nao-sabe","nome":"Dizer que não sabe"},{"id":"quatro-perguntas-hostis","nome":"Quatro perguntas hostis"},{"id":"encerrar-uma-discussao","nome":"Encerrar uma discussão"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-20","nome":"Caso resolvido: um incidente em cinco textos"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16","$L17","$L18",false,false,"$L19"]}],["$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-19","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Apresentar e responder a perguntas hostis · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$c"}},"u":"$@23","b":"mWp0d32V6eQpCA0JgOLqc"}
+24:I[96332,["$2","$3"],"ExemplosVivos"]
+25:I[77425,["$2","$3"],"FalarIngles"]
+26:I[21921,["$2","$3"],"ListaExercicios"]
+27:I[81303,["$2","$3"],"BotaoConcluir"]
+28:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L24",null,{}]
+17:["$","$L25",null,{}]
+18:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L26",null,{"exercicios":[{"id":"numero-em-voz-alta","nome":"Um número que a plateia guarda","nivel":"médio","tema":"Inglês para tecnologia"}],"porTema":false}]]}]
+19:["$","footer",null,{"children":[["$","$L27",null,{"aula":"ingles-19","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-18","children":[["$","small",null,{"children":"Anterior"}],"O que não foi dito: ler e escrever nas entrelinhas"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-20","children":[["$","small",null,{"children":"Próxima"}],"Caso resolvido: um incidente em cinco textos"]}]]}]]}]
+1a:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1b:["$","$L28",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@29"}]}]
+c:300
+29:null
+23:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+22:"$undefined"
+1c:"$undefined"

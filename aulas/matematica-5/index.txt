@@ -1,0 +1,77 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"matematica-5","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","matematica-5",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T1032,<p>Qual a chance de um número sorteado em [0, 1] ser racional? Há infinitos racionais, e a resposta é zero. Para dizer isso com rigor é preciso definir tamanho.</p>
+<h3 id="medir-conjuntos">Medir conjuntos</h3>
+<p>Uma medida atribui tamanho a conjuntos, de modo que o tamanho de uma união <strong>enumerável</strong> de peças disjuntas seja a soma dos tamanhos. Uma probabilidade é uma medida em que o total vale 1.</p>
+<p><strong>Os racionais têm medida zero.</strong> Enumere-os e cubra o k-ésimo com um intervalo de tamanho <code>ε/2ᵏ</code>. O total coberto é no máximo ε, para qualquer ε.</p>
+<p>Medida zero não significa enumerável. O conjunto de Cantor, em que se remove o terço do meio de cada intervalo sem parar, tem comprimento <code>(2/3)ⁿ → 0</code> e tantos pontos quanto a reta inteira.</p>
+<p>Com o axioma da escolha, há conjuntos a que não se consegue atribuir comprimento de forma coerente. Por isso a teoria trabalha com uma família de conjuntos mensuráveis, a <strong>σ-álgebra</strong>. Em probabilidade, ela representa também a <strong>informação disponível</strong>: os eventos que se sabe responder se ocorreram.</p>
+<h3 id="a-integral-de-lebesgue">A integral de Lebesgue</h3>
+<p>Riemann fatia o eixo x. Lebesgue fatia os <strong>valores</strong> e mede onde a função os assume. É contar dinheiro separando por moeda, e não na ordem em que saiu do bolso. O ganho são teoremas fortes sobre limites:</p>
+<blockquote>
+<p><strong>Convergência dominada.</strong> Se <code>fₙ → f</code> em quase todo ponto e <code>|fₙ| ≤ g</code> com <code>g</code> integrável, então <code>∫fₙ → ∫f</code>.</p>
+</blockquote>
+<p>A hipótese do limitante importa. Tome <code>fₙ = n</code> em (0, 1/n) e zero fora. Cada integral vale 1, mas o limite é 0 em todo ponto. A massa escapou por um pico cada vez mais fino.</p>
+<h3 id="variaveis-aleatorias-e-esperanca">Variáveis aleatórias e esperança</h3>
+<p>Uma variável aleatória é uma função dos resultados nos números. A esperança é sua integral. Linearidade vale <strong>sempre</strong>, mesmo sem independência: <code>E[X + Y] = E[X] + E[Y]</code>.</p>
+<p>Exemplo clássico: n pessoas pegam chapéus ao acaso. Quantas pegam o próprio, em média? Cada uma tem chance 1/n; a soma dá <strong>1</strong>, para qualquer n, embora os eventos dependam uns dos outros.</p>
+<p>A esperança condicional <code>E[X | informação]</code> é a melhor previsão de X com aquela informação, no sentido do menor erro quadrático.</p>
+<h3 id="dois-teoremas-que-se-confundem">Dois teoremas que se confundem</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Teorema</th>
+<th>O que diz</th>
+<th>Exige, na versão básica</th>
+</tr>
+</thead><tbody><tr>
+<td>Lei dos grandes números</td>
+<td>A média amostral converge para a esperança</td>
+<td>Amostras independentes, de mesma distribuição e média finita</td>
+</tr>
+<tr>
+<td>Limite central</td>
+<td>O erro, multiplicado por √n, tende a uma normal</td>
+<td>O mesmo e variância finita</td>
+</tr>
+</tbody></table></div>
+<p>Sem média finita, nada disso vale. A média de mil sorteios da distribuição de Cauchy tem a <strong>mesma</strong> dispersão de um só.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Um sistema tem tempos de resposta com cauda tão pesada que a variância teórica é infinita, mas a média existe. O painel mostra a média de cada hora com intervalo de confiança baseado na normal. O que está errado?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>A média amostral ainda converge, pela lei dos grandes números. O <strong>intervalo</strong> é que não tem base: o limite central clássico exige variância finita. O desvio calculado em cada hora é um número finito, mas cresce sem se estabilizar com mais dados e salta quando aparece um valor extremo. Os intervalos parecem estreitos e falham muito mais que os 5% prometidos. Melhor usar <strong>percentis</strong>, que não dependem de momentos, e mostrar o máximo à parte. A lição é geral: o computador sempre devolve um desvio padrão, mesmo quando o que ele estima não existe.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/matematica","children":"Matemática avançada"}]," ",["$","span",null,{"children":"Aula 5 de 14"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Medida e probabilidade"}],["$","$L19","matematica-5",{"aula":{"id":"matematica-5","nome":"Medida e probabilidade","trilha":"Matemática avançada"},"audio":{"versao":"c65980c1b8b3","duracao":231.5,"capitulos":[{"secao":"medir-conjuntos","inicio":15.47},{"secao":"a-integral-de-lebesgue","inicio":70.72},{"secao":"variaveis-aleatorias-e-esperanca","inicio":108.54},{"secao":"dois-teoremas-que-se-confundem","inicio":144.31},{"secao":"pratique","inicio":173.54}]},"secoes":[{"id":"medir-conjuntos","nome":"Medir conjuntos"},{"id":"a-integral-de-lebesgue","nome":"A integral de Lebesgue"},{"id":"variaveis-aleatorias-e-esperanca","nome":"Variáveis aleatórias e esperança"},{"id":"dois-teoremas-que-se-confundem","nome":"Dois teoremas que se confundem"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"matematica-6","nome":"Topologia: forma sem medida"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"matematica-5","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/matematica-4","children":[["$","small",null,{"children":"Anterior"}],"Álgebra abstrata: a estrutura por baixo"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/matematica-6","children":[["$","small",null,{"children":"Próxima"}],"Topologia: forma sem medida"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Medida e probabilidade · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Matemática avançada, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

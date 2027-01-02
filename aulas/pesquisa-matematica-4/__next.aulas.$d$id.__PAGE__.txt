@@ -1,0 +1,97 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T209e,<p>Um computador gera milhares de casos, e um modelo de IA acha um padrão em qualquer coisa, até no que não tem padrão. O trabalho é separar regularidade de coincidência.</p>
+<h3 id="dois-padroes-que-enganam">Dois padrões que enganam</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">from</span><span style="color:var(--cod-foreground)"> math </span><span style="color:var(--cod-token-keyword)">import</span><span style="color:var(--cod-foreground)"> comb</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-comment)"># pontos no círculo, todos ligados entre si: quantas regiões, no máximo?</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">([</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-keyword)"> +</span><span style="color:var(--cod-token-function)"> comb</span><span style="color:var(--cod-token-punctuation)">(n, </span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-token-punctuation)">) </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-function)"> comb</span><span style="color:var(--cod-token-punctuation)">(n, </span><span style="color:var(--cod-token-constant)">4</span><span style="color:var(--cod-token-punctuation)">) </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> n </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">9</span><span style="color:var(--cod-token-punctuation)">)])</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)"># [1, 2, 4, 8, 16, 31, 57, 99]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">primo </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-keyword)"> lambda</span><span style="color:var(--cod-token-parameter)"> n</span><span style="color:var(--cod-foreground)">: n </span><span style="color:var(--cod-token-keyword)">></span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-keyword)"> and</span><span style="color:var(--cod-token-function)"> all</span><span style="color:var(--cod-token-punctuation)">(n </span><span style="color:var(--cod-token-keyword)">%</span><span style="color:var(--cod-token-punctuation)"> d </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> d </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">int</span><span style="color:var(--cod-token-punctuation)">(n</span><span style="color:var(--cod-token-keyword)">**</span><span style="color:var(--cod-token-constant)">0.5</span><span style="color:var(--cod-token-punctuation)">) </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">))</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">next</span><span style="color:var(--cod-token-punctuation)">(n </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> n </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">100</span><span style="color:var(--cod-token-punctuation)">) </span><span style="color:var(--cod-token-keyword)">if</span><span style="color:var(--cod-token-keyword)"> not</span><span style="color:var(--cod-token-function)"> primo</span><span style="color:var(--cod-token-punctuation)">(n</span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-token-punctuation)">n </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-punctuation)"> n </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 41</span><span style="color:var(--cod-token-punctuation)">)))</span><span style="color:var(--cod-token-comment)">   # 40</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<p>O primeiro parece &quot;potências de 2&quot; durante cinco termos. O segundo, a fórmula de Euler, dá primo quarenta vezes seguidas e falha em n = 40, porque <code>40² + 40 + 41 = 41²</code>. Um modelo que vê só o começo &quot;descobre&quot; as duas leis erradas.</p>
+<h3 id="guardar-dados-para-o-teste">Guardar dados para o teste</h3>
+<p>Trate a conjectura como um modelo treinado:</p>
+<ol>
+<li><strong>Separe antes.</strong> Calcule até n = 40, mas mostre à IA só até n = 25.</li>
+<li><strong>Peça três conjecturas diferentes</strong> que expliquem os mesmos dados, e o primeiro n em que elas discordam.</li>
+<li><strong>Teste no que ficou guardado.</strong> Uma que acerta quinze valores novos vale mais do que uma que explica vinte e cinco antigos.</li>
+<li><strong>Conte os parâmetros.</strong> Um polinômio de grau 24 passa por quaisquer 25 pontos.</li>
+<li><strong>Procure onde deveria falhar</strong>: potências de 2, quadrados, primos, os valores pequenos.</li>
+</ol>
+<h3 id="pedir-a-estrutura-nao-so-o-numero">Pedir a estrutura, não só o número</h3>
+<p>O tamanho máximo é um número. Os <strong>objetos</strong> que o atingem ensinam mais: quantos são? Têm simetria? O que os impede de crescer? Em geral a prova sai da resposta à última pergunta.</p>
+<p>Outro caminho é treinar um modelo para prever uma quantidade a partir de outras. Se ele acerta mais do que o acaso, há uma relação; perguntar <strong>quais entradas importam</strong> sugere qual. Foi assim que, em 2021, matemáticos e o DeepMind chegaram a uma relação nova entre a assinatura de um nó e sua geometria. A primeira versão da conjectura era falsa, e o contraexemplo levou à versão certa, que foi provada.</p>
+<h3 id="quanto-confiar">Quanto confiar</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Evidência</th>
+<th>Peso</th>
+</tr>
+</thead><tbody><tr>
+<td>Vale em todos os casos testados</td>
+<td>Fraco sozinho</td>
+</tr>
+<tr>
+<td>Previu casos que não foram usados</td>
+<td>Médio</td>
+</tr>
+<tr>
+<td>Uma heurística explica por que valeria</td>
+<td>Médio, some ao anterior</td>
+</tr>
+<tr>
+<td>Um caso análogo tem prova</td>
+<td>Forte</td>
+</tr>
+<tr>
+<td>Resistiu a uma busca feita para derrubá-la</td>
+<td>Forte</td>
+</tr>
+</tbody></table></div>
+<h3 id="pratique">Pratique</h3>
+<p>Um modelo ajusta seus dados de n = 1 a 30 com <code>f(n) = arredonda(0,503 n + 0,21)</code> e erro zero. Outro propõe <code>f(n) = teto de n/2</code>, que erra só em n = 4. Qual investigar?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>A segunda. A primeira tem duas constantes ajustadas, sem explicação para 0,503, e discorda da outra quando n cresce: para n = 1000, dá 503 contra 500. Isso é um teste barato, se der para calcular um n maior. A segunda não tem parâmetros ajustados e aponta uma estrutura: metade dos números, talvez os ímpares. A exceção em n = 4 <strong>não a derruba</strong>: casos pequenos têm coincidências próprias, e &quot;vale para todo n ≠ 4&quot; é um enunciado honesto. O próximo passo é olhar o conjunto que atinge o máximo em n = 4 e entender por que ele não se repete adiante. O caso é real, e está resolvido na última aula.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/pesquisa-matematica","children":"Pesquisa matemática com IA"}]," ",["$","span",null,{"children":"Aula 4 de 18"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Conjecturar com dados"}],["$","$L13","pesquisa-matematica-4",{"aula":{"id":"pesquisa-matematica-4","nome":"Conjecturar com dados","trilha":"Pesquisa matemática com IA"},"audio":{"versao":"8489b882dbf8","duracao":201.9,"capitulos":[{"secao":"dois-padroes-que-enganam","inicio":16.47},{"secao":"guardar-dados-para-o-teste","inicio":38.75},{"secao":"pedir-a-estrutura-nao-so-o-numero","inicio":77.9},{"secao":"quanto-confiar","inicio":115.92},{"secao":"pratique","inicio":134.51}]},"secoes":[{"id":"dois-padroes-que-enganam","nome":"Dois padrões que enganam"},{"id":"guardar-dados-para-o-teste","nome":"Guardar dados para o teste"},{"id":"pedir-a-estrutura-nao-so-o-numero","nome":"Pedir a estrutura, não só o número"},{"id":"quanto-confiar","nome":"Quanto confiar"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"pesquisa-matematica-5","nome":"Buscar construções com IA"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"pesquisa-matematica-4","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Conjecturar com dados · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Pesquisa matemática com IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"pesquisa-matematica-4","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/pesquisa-matematica-3","children":[["$","small",null,{"children":"Anterior"}],"Escolher e enunciar a pergunta"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/pesquisa-matematica-5","children":[["$","small",null,{"children":"Próxima"}],"Buscar construções com IA"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

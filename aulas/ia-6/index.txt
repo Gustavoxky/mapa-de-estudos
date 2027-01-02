@@ -1,0 +1,92 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"ia-6","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","ia-6",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Te43,<p>Sem avaliação, cada mudança é um palpite, e o time discute pelo último exemplo que alguém viu. Ela é a parte mais importante e mais negligenciada.</p>
+<h3 id="comece-lendo">Comece lendo</h3>
+<ol>
+<li>Junte <strong>50 a 100 respostas reais</strong>, com as entradas.</li>
+<li>Leia todas. Para cada uma: boa ou ruim, e uma frase com o motivo.</li>
+<li>Agrupe os motivos. Conte.</li>
+<li>Ataque o grupo maior.</li>
+</ol>
+<p>Duas horas de leitura ensinam mais que qualquer painel. Quem lê deve conhecer o assunto. E prefira <strong>passou ou falhou</strong> a notas de 1 a 5, porque ninguém sabe o que separa um 3 de um 4.</p>
+<h3 id="tres-tipos-de-verificacao">Três tipos de verificação</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Tipo</th>
+<th>Exemplo</th>
+<th>Uso</th>
+</tr>
+</thead><tbody><tr>
+<td>Código</td>
+<td>JSON válido, valor correto, cita uma fonte existente</td>
+<td>Sempre que possível</td>
+</tr>
+<tr>
+<td>Modelo como juiz</td>
+<td>&quot;A resposta se apoia no trecho?&quot;</td>
+<td>O que código não mede</td>
+</tr>
+<tr>
+<td>Pessoa</td>
+<td>Amostra semanal</td>
+<td>Calibrar o juiz, achar falhas novas</td>
+</tr>
+</tbody></table></div>
+<h3 id="o-juiz-tambem-precisa-de-prova">O juiz também precisa de prova</h3>
+<p>Uma pergunta por juiz, com critério e exemplos. Depois compare com uma pessoa em casos que ele não viu, <strong>separando</strong> os dois erros. Se 90% das respostas são boas, um juiz que aprova tudo concorda com a pessoa em 90% e não serve para nada. Meça: das ruins, quantas ele reprova? Das boas, quantas aprova?</p>
+<p>Vícios conhecidos: preferir textos longos, a primeira opção apresentada e respostas do próprio modelo. Em comparações, inverta a ordem e repita.</p>
+<h3 id="conjunto-de-casos">Conjunto de casos</h3>
+<ul>
+<li>Casos comuns, difíceis, sem resposta e maliciosos.</li>
+<li>Todo erro de produção vira caso novo.</li>
+<li>Reserve uma parte que você <strong>não olha</strong> enquanto ajusta.</li>
+</ul>
+<h3 id="a-diferenca-e-real">A diferença é real?</h3>
+<p>A versão nova acertou 84 de 100; a antiga, 80. Comemorar? A incerteza de uma proporção é de cerca de</p>
+<pre tabindex="0"><code>1,96 × √(p × (1 − p) / n) = 1,96 × √(0,8 × 0,2 / 100) ≈ 8 pontos</code></pre>
+<p>Quatro pontos cabem com folga no ruído. Com os <strong>mesmos</strong> casos nas duas versões, olhe só onde discordam: 10 que melhoraram contra 6 que pioraram ainda pode ser acaso; 14 contra 2 dificilmente é. E leia os que pioraram.</p>
+<p>Rode cada caso mais de uma vez: um agente que acerta em 80% das tentativas acerta três seguidas em só 51%.</p>
+<h3 id="em-producao">Em produção</h3>
+<p>Avaliação antes de publicar, e acompanhamento depois: amostras lidas toda semana, sinais de uso, como resposta editada ou pergunta repetida, custo e latência. Registre versão do modelo, da instrução e trechos usados. Sem isso, não dá para reproduzir a reclamação. Cuide dos dados pessoais nesses registros.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Analise 50 respostas de um sistema seu, ou gere-as. Entregue a tabela de motivos e <strong>uma</strong> verificação automática para o maior grupo.</p>
+<details><summary>Como avaliar</summary>
+
+<p>Os motivos devem ser específicos: &quot;ignorou o prazo informado pelo cliente&quot;, não &quot;resposta ruim&quot;. Se mais de um terço ficou em &quot;outros&quot;, leia de novo. Verifique se o grupo maior exige mesmo um juiz: muitas vezes uma conferência em código basta. Por fim, teste a própria verificação com respostas ruins conhecidas. Se ela aprova alguma, ainda não mede o que você pensa.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ia","children":"Engenharia e arquitetura de IA"}]," ",["$","span",null,{"children":"Aula 6 de 18"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Avaliar sistemas de IA"}],["$","$L19","ia-6",{"aula":{"id":"ia-6","nome":"Avaliar sistemas de IA","trilha":"Engenharia e arquitetura de IA"},"audio":{"versao":"33bd5b60e735","duracao":203.5,"capitulos":[{"secao":"comece-lendo","inicio":15.79},{"secao":"tres-tipos-de-verificacao","inicio":42.51},{"secao":"o-juiz-tambem-precisa-de-prova","inicio":62.49},{"secao":"conjunto-de-casos","inicio":93.56},{"secao":"a-diferenca-e-real","inicio":105.72},{"secao":"em-producao","inicio":140.04},{"secao":"pratique","inicio":160.91}]},"secoes":[{"id":"comece-lendo","nome":"Comece lendo"},{"id":"tres-tipos-de-verificacao","nome":"Três tipos de verificação"},{"id":"o-juiz-tambem-precisa-de-prova","nome":"O juiz também precisa de prova"},{"id":"conjunto-de-casos","nome":"Conjunto de casos"},{"id":"a-diferenca-e-real","nome":"A diferença é real?"},{"id":"em-producao","nome":"Em produção"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ia-7","nome":"Da demonstração ao produto"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,"$L1d",false,false,"$L1e"]}]
+1f:I[96332,["$2","$3"],"ExemplosVivos"]
+20:I[21921,["$2","$3"],"ListaExercicios"]
+21:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1f",null,{}]
+1d:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L20",null,{"exercicios":[{"id":"avaliar-busca","nome":"A busca está boa?","nivel":"médio","tema":"IA"}],"porTema":false}]]}]
+1e:["$","footer",null,{"children":[["$","$L21",null,{"aula":"ia-6","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ia-5","children":[["$","small",null,{"children":"Anterior"}],"Agentes e ferramentas"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ia-7","children":[["$","small",null,{"children":"Próxima"}],"Da demonstração ao produto"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+22:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Avaliar sistemas de IA · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia e arquitetura de IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L22","3",{}]]

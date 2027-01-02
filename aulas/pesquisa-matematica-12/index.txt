@@ -1,0 +1,156 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"pesquisa-matematica-12","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","pesquisa-matematica-12",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T44e6,<p>Um projeto inteiro, em escala pequena, com números que você pode refazer. A pergunta: dado k, qual o maior subconjunto de {1, ..., n} sem x, y, z com <code>x + y = k·z</code>, podendo haver repetição?</p>
+<h3 id="1-dados">1. Dados</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> maximos</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">n</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> k</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)">    """Tamanho máximo e todos os conjuntos que o atingem."""</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    melhor</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> achados </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> []</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    def</span><span style="color:var(--cod-token-function)"> livre</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">s</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> v</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        t </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> s </span><span style="color:var(--cod-token-keyword)">|</span><span style="color:var(--cod-token-punctuation)"> {</span><span style="color:var(--cod-foreground)">v</span><span style="color:var(--cod-token-punctuation)">}</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        return</span><span style="color:var(--cod-token-keyword)"> not</span><span style="color:var(--cod-token-function)"> any</span><span style="color:var(--cod-token-punctuation)">(x </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-punctuation)"> v </span><span style="color:var(--cod-token-keyword)">==</span><span style="color:var(--cod-token-punctuation)"> k</span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-token-punctuation)">z </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> x </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-punctuation)"> t </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> z </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-punctuation)"> t)</span><span style="color:var(--cod-token-keyword)"> and</span><span style="color:var(--cod-token-punctuation)"> \</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">               not</span><span style="color:var(--cod-token-function)"> any</span><span style="color:var(--cod-token-punctuation)">(x </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-punctuation)"> y </span><span style="color:var(--cod-token-keyword)">==</span><span style="color:var(--cod-token-punctuation)"> k</span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-token-punctuation)">v </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> x </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-punctuation)"> t </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> y </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-punctuation)"> t)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    def</span><span style="color:var(--cod-token-function)"> ir</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">v</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> s</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        nonlocal</span><span style="color:var(--cod-foreground)"> melhor</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> achados</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(s)</span><span style="color:var(--cod-token-keyword)"> +</span><span style="color:var(--cod-foreground)"> n </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-foreground)"> v </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-keyword)"> &#x3C;</span><span style="color:var(--cod-foreground)"> melhor</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-keyword)"> return</span><span style="color:var(--cod-token-comment)">      # não alcança mais o recorde</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> v </span><span style="color:var(--cod-token-keyword)">></span><span style="color:var(--cod-foreground)"> n</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            if</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(s)</span><span style="color:var(--cod-token-keyword)"> ></span><span style="color:var(--cod-foreground)"> melhor</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-foreground)"> melhor</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> achados </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(s),</span><span style="color:var(--cod-foreground)"> []</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            achados</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">append</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">sorted</span><span style="color:var(--cod-token-punctuation)">(s))</span><span style="color:var(--cod-foreground)">; </span><span style="color:var(--cod-token-keyword)">return</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-token-function)"> livre</span><span style="color:var(--cod-token-punctuation)">(s, v):</span><span style="color:var(--cod-token-function)"> ir</span><span style="color:var(--cod-token-punctuation)">(v </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">, s </span><span style="color:var(--cod-token-keyword)">|</span><span style="color:var(--cod-token-punctuation)"> {v})</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">        ir</span><span style="color:var(--cod-token-punctuation)">(v </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">, s)</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">    ir</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">frozenset</span><span style="color:var(--cod-token-punctuation)">())</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> melhor</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> achados</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-foreground)"> k </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> (</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 3</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">    print</span><span style="color:var(--cod-token-punctuation)">(k, [</span><span style="color:var(--cod-token-function)">maximos</span><span style="color:var(--cod-token-punctuation)">(n, k)[</span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-token-punctuation)">] </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> n </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">15</span><span style="color:var(--cod-token-punctuation)">)])</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)"># 1 [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)"># 3 [1, 1, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">maximos</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">4</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">)[</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">])</span><span style="color:var(--cod-token-comment)">   # [[1, 3, 4]]</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<p>É uma busca <strong>completa</strong>: o corte só descarta o que não pode empatar. Por isso os valores são exatos.</p>
+<h3 id="2-conjectura">2. Conjectura</h3>
+<p>Para k = 1 e k = 3 aparece teto de n/2, com uma exceção: k = 3, n = 4. Os ímpares sempre servem, pois a soma de dois ímpares é par, e k vezes um ímpar é ímpar. Isso já é um teorema, e o Lean concorda:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">theorem</span><span style="color:var(--cod-token-function)"> impares_livres</span><span style="color:var(--cod-foreground)"> (x y z : Nat)</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    (hx : x % </span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-foreground)"> = </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-foreground)">) (hy : y % </span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-foreground)"> = </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-foreground)">) (hz : z % </span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-foreground)"> = </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-foreground)">) : x + y ≠ </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-foreground)"> * z := </span><span style="color:var(--cod-token-keyword)">by</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">  omega</span></span></code></pre><p>Logo o máximo é <strong>pelo menos</strong> teto de n/2. Falta o outro lado.</p>
+<h3 id="3-o-caso-facil-k-1">3. O caso fácil, k = 1</h3>
+<p>Seja m o maior elemento de S. Agrupe os números menores que m em pares {x, m − x}. Se os dois estivessem em S, teríamos x + (m − x) = m, proibido. Se m é par, m/2 fica sozinho e também é proibido, pois m/2 + m/2 = m. Sobra no máximo um por par, e mais o próprio m: teto de m/2, que não passa de teto de n/2. Provado.</p>
+<h3 id="4-o-caso-dificil-k-3">4. O caso difícil, k = 3</h3>
+<p>Copiar o argumento falha, como vimos na aula sobre ler provas: o parceiro 3m − x cai fora do intervalo. Em vez de insistir, olhe os <strong>objetos</strong>. Quantos conjuntos atingem o máximo?</p>
+<div class="rolagem"><table><thead><tr>
+<th>n</th>
+<th>14</th>
+<th>16</th>
+<th>18</th>
+<th>20</th>
+<th>21</th>
+<th>22</th>
+<th>23</th>
+<th>24</th>
+<th>25</th>
+<th>26</th>
+<th>27</th>
+<th>28</th>
+</tr>
+</thead><tbody><tr>
+<td>Conjuntos máximos</td>
+<td>7</td>
+<td>8</td>
+<td>3</td>
+<td>4</td>
+<td>1</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+<p>A contagem oscila e, a partir de 23, fica em 1. Nova conjectura, mais forte: <strong>para n ≥ 23, os ímpares são a única solução</strong>. Quem tivesse parado em n = 20 não a veria.</p>
+<h3 id="5-literatura">5. Literatura</h3>
+<p>Buscando por &quot;conjuntos livres de soma&quot; e pela equação, chega-se ao termo técnico, <em>k-sum-free</em>, e a um artigo de Fan Chung e John Goldwasser, dos anos 1990. Como resume uma nota de Matolcsi e Ruzsa, de 2012, eles provaram que o máximo é teto de n/2 para todo n ≠ 4 e que os ímpares são o único conjunto máximo para <strong>n ≥ 23</strong>. As mesmas exceções, o mesmo limiar.</p>
+<p>A redescoberta não foi perda de tempo. Ela validou o programa, a leitura dos dados e a conjectura. E mostrou onde está a fronteira: segundo a mesma nota, os casos k ≥ 4 também estão bem entendidos, e o que resiste é <strong>k = 2</strong>, o das progressões aritméticas.</p>
+<h3 id="6-o-que-ainda-da-para-perguntar">6. O que ainda dá para perguntar</h3>
+<ul>
+<li>E <code>x + y = 3z</code> com números módulo n, em que não há &quot;maior elemento&quot;?</li>
+<li>E com duas equações proibidas ao mesmo tempo?</li>
+<li>Quantos conjuntos livres existem ao todo, e não só os máximos?</li>
+</ul>
+<p>Antes de atacar uma delas, repita o passo 5: parte já foi estudada.</p>
+<h3 id="seu-projeto-em-oito-semanas">Seu projeto em oito semanas</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Semana</th>
+<th>Entrega</th>
+</tr>
+</thead><tbody><tr>
+<td>1</td>
+<td>Pergunta exata, negação, casos degenerados, caderno criado</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Programa de busca completa e um segundo, independente, que concorda</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Três conjecturas, testadas em dados guardados</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Literatura: cinco artigos abertos e lidos no teorema que importa</td>
+</tr>
+<tr>
+<td>5 e 6</td>
+<td>Plano em lemas, ataque, prova do lema mais arriscado</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Um lema em Lean, com os quatro testes do enunciado</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Quatro páginas, com declaração de uso de IA, lidas por outra pessoa</td>
+</tr>
+</tbody></table></div>
+<p>O critério de sucesso não é um resultado inédito. É conseguir dizer, de cada afirmação do texto, <strong>como você sabe</strong>.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Calcule para k = 4 com o programa acima, até n = 14. Os ímpares ainda são os melhores? O que muda no raciocínio?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Os valores são 1, 1, 2, 2, 3, 4, 5, 5, 6, 6, 7, 7, 8, 8. Em n = 6 já há 4 elementos, contra 3 ímpares. O argumento de paridade morre: com k par, k vezes um ímpar é <strong>par</strong>, e a soma de dois ímpares também. Com 1 e 3, por exemplo, 1 + 3 = 4 × 1. Os ímpares nem sequer são livres.</p>
+<p>Olhe os objetos: <code>maximos(7, 4)[1]</code> devolve um único conjunto, {1, 4, 5, 6, 7}: um bloco no alto e um número isolado embaixo. Os conjuntos grandes passam a depender do <strong>tamanho</strong> dos números, e não da paridade: se todos são maiores que n/2, então 4z passa de 2n e nenhuma soma o alcança. Essa ideia, refinada com mais de um intervalo, leva à estrutura descrita na literatura para k ≥ 4. Mudar uma constante trocou o mecanismo inteiro, e é por isso que variar o problema ensina tanto.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/pesquisa-matematica","children":"Pesquisa matemática com IA"}]," ",["$","span",null,{"children":"Aula 12 de 18"}]," ",["$","span",null,{"children":"5 min de leitura"}]]}],["$","h1",null,{"children":"Caso resolvido: de uma tabela a um teorema"}],["$","$L19","pesquisa-matematica-12",{"aula":{"id":"pesquisa-matematica-12","nome":"Caso resolvido: de uma tabela a um teorema","trilha":"Pesquisa matemática com IA"},"audio":{"versao":"a2e5667e5123","duracao":303,"capitulos":[{"secao":"1-dados","inicio":20.31},{"secao":"2-conjectura","inicio":31.2},{"secao":"3-o-caso-facil-k-1","inicio":55.17},{"secao":"4-o-caso-dificil-k-3","inicio":83.04},{"secao":"5-literatura","inicio":123.29},{"secao":"6-o-que-ainda-da-para-perguntar","inicio":167.72},{"secao":"seu-projeto-em-oito-semanas","inicio":188.06},{"secao":"pratique","inicio":230.75}]},"secoes":[{"id":"1-dados","nome":"1. Dados"},{"id":"2-conjectura","nome":"2. Conjectura"},{"id":"3-o-caso-facil-k-1","nome":"3. O caso fácil, k = 1"},{"id":"4-o-caso-dificil-k-3","nome":"4. O caso difícil, k = 3"},{"id":"5-literatura","nome":"5. Literatura"},{"id":"6-o-que-ainda-da-para-perguntar","nome":"6. O que ainda dá para perguntar"},{"id":"seu-projeto-em-oito-semanas","nome":"Seu projeto em oito semanas"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"pesquisa-matematica-13","nome":"Anatomia de uma prova de 17 milhões de linhas"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"pesquisa-matematica-12","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/pesquisa-matematica-11","children":[["$","small",null,{"children":"Anterior"}],"Publicar com honestidade"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/pesquisa-matematica-13","children":[["$","small",null,{"children":"Próxima"}],"Anatomia de uma prova de 17 milhões de linhas"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Caso resolvido: de uma tabela a um teorema · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Pesquisa matemática com IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

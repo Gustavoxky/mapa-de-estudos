@@ -1,0 +1,147 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T2d9d,<p>De 1990 a agosto de 2026, o recorde do expoente da multiplicação de matrizes caiu cerca de 0,004. Em outubro de 2026, caiu 0,12 de uma vez, para 9/4. Nenhuma biblioteca de álgebra linear ficou mais rápida. As duas frases são verdadeiras, e entender por quê evita decisões ruins com qualquer resultado assintótico.</p>
+<h3 id="o-que-e">O que é ω</h3>
+<p>O método da escola multiplica duas matrizes n × n com cerca de <code>2n³</code> operações. O expoente <strong>ω</strong> é o menor número tal que, para qualquer folga ε positiva, exista um algoritmo com no máximo <code>C × n^(ω + ε)</code> operações. Todo o drama está em <strong>C</strong>, que a definição não limita.</p>
+<p>Obviamente ω é pelo menos 2, porque a resposta tem n² entradas. A maioria apostava em ω = 2.</p>
+<h3 id="tudo-comeca-com-o-7">Tudo começa com o 7</h3>
+<p>Em 1969, Volker Strassen multiplicou matrizes 2 × 2 com <strong>7</strong> multiplicações no lugar de 8. Como a receita não supõe que as entradas comutem, ela vale para blocos, e pode ser aplicada dentro de si mesma. O custo passa a crescer com expoente 2,807, o logaritmo de 7 na base 2.</p>
+<p>Em geral, uma receita com r multiplicações para o caso n × n dá expoente <code>log r / log n</code>:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Tamanho</th>
+<th>Multiplicações</th>
+<th>Expoente</th>
+</tr>
+</thead><tbody><tr>
+<td>2 × 2</td>
+<td>7, de Strassen</td>
+<td>2,807</td>
+</tr>
+<tr>
+<td>3 × 3</td>
+<td>23, de Laderman</td>
+<td>2,854</td>
+</tr>
+<tr>
+<td>4 × 4</td>
+<td>48, nos complexos, achado com IA em 2025</td>
+<td>2,793</td>
+</tr>
+</tbody></table></div>
+<p>Para chegar a 9/4 direto no caso 2 × 2, seriam precisas menos de 5 multiplicações, e já se provou que 7 é o mínimo. No caso 4 × 4, seriam 22. O expoente 9/4 <strong>não vem de uma receita pequena</strong>. Ele aparece no limite, com objetos enormes.</p>
+<h3 id="conte-antes-de-acreditar">Conte antes de acreditar</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> escola</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">n</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-token-constant)"> 2</span><span style="color:var(--cod-token-keyword)"> *</span><span style="color:var(--cod-foreground)"> n</span><span style="color:var(--cod-token-keyword)">**</span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-keyword)"> -</span><span style="color:var(--cod-foreground)"> n</span><span style="color:var(--cod-token-keyword)">**</span><span style="color:var(--cod-token-constant)">2</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> strassen</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">n</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> corte</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    if</span><span style="color:var(--cod-foreground)"> n </span><span style="color:var(--cod-token-keyword)">&#x3C;=</span><span style="color:var(--cod-foreground)"> corte</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        return</span><span style="color:var(--cod-token-function)"> escola</span><span style="color:var(--cod-token-punctuation)">(n)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-token-constant)"> 7</span><span style="color:var(--cod-token-keyword)"> *</span><span style="color:var(--cod-token-function)"> strassen</span><span style="color:var(--cod-token-punctuation)">(n </span><span style="color:var(--cod-token-keyword)">//</span><span style="color:var(--cod-token-constant)"> 2</span><span style="color:var(--cod-token-punctuation)">, corte)</span><span style="color:var(--cod-token-keyword)"> +</span><span style="color:var(--cod-token-constant)"> 18</span><span style="color:var(--cod-token-keyword)"> *</span><span style="color:var(--cod-foreground)"> (n </span><span style="color:var(--cod-token-keyword)">//</span><span style="color:var(--cod-token-constant)"> 2</span><span style="color:var(--cod-foreground)">) </span><span style="color:var(--cod-token-keyword)">**</span><span style="color:var(--cod-token-constant)"> 2</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-foreground)"> n </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> (</span><span style="color:var(--cod-token-constant)">64</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 512</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 1024</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 4096</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 65536</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    puro </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> strassen</span><span style="color:var(--cod-token-punctuation)">(n, </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">)</span><span style="color:var(--cod-token-keyword)"> /</span><span style="color:var(--cod-token-function)"> escola</span><span style="color:var(--cod-token-punctuation)">(n)</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    misto </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> strassen</span><span style="color:var(--cod-token-punctuation)">(n, </span><span style="color:var(--cod-token-constant)">8</span><span style="color:var(--cod-token-punctuation)">)</span><span style="color:var(--cod-token-keyword)"> /</span><span style="color:var(--cod-token-function)"> escola</span><span style="color:var(--cod-token-punctuation)">(n)</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">    print</span><span style="color:var(--cod-token-punctuation)">(n, </span><span style="color:var(--cod-token-function)">round</span><span style="color:var(--cod-token-punctuation)">(puro, </span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-token-punctuation)">), </span><span style="color:var(--cod-token-function)">round</span><span style="color:var(--cod-token-punctuation)">(misto, </span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-token-punctuation)">))</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<pre tabindex="0"><code>64 1.54 0.84
+512 1.05 0.58
+1024 0.92 0.51
+4096 0.7 0.39
+65536 0.41 0.23</code></pre>
+<p>Aplicado até o fim, Strassen só ganha em número de operações perto de n = 1.000. Parando em blocos de 8 e usando o método comum ali, ganha bem antes. Mesmo essa conta é otimista: ela ignora o movimento de memória, que domina em máquinas reais. Na prática, o corte costuma ficar em centenas ou milhares, e só algumas bibliotecas oferecem Strassen.</p>
+<h3 id="e-os-recordes-mais-novos">E os recordes mais novos?</h3>
+<p>Suponha um algoritmo com <code>C × n^2,25</code> operações. Ele vence o método comum quando n passa de <code>(C/2)^(4/3)</code>:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Se C fosse</th>
+<th>Vence a partir de n perto de</th>
+</tr>
+</thead><tbody><tr>
+<td>10</td>
+<td>9</td>
+</tr>
+<tr>
+<td>mil</td>
+<td>4 mil</td>
+</tr>
+<tr>
+<td>um milhão</td>
+<td>40 milhões</td>
+</tr>
+</tbody></table></div>
+<p>Uma matriz quadrada de lado 40 milhões ocupa uns 13 mil terabytes. Não encontrei uma estimativa publicada do C do novo método, e por isso a tabela é só uma <strong>régua</strong>. Foi esse o destino dos recordes desde 1990: são chamados de <em>algoritmos galácticos</em>, porque só compensam em tamanhos que ninguém usa.</p>
+<h3 id="o-que-se-anunciou-em-2026">O que se anunciou em 2026</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Afirmação</th>
+<th>Situação em 31 de dezembro</th>
+</tr>
+</thead><tbody><tr>
+<td>ω é no máximo 9/4</td>
+<td>Manuscrito da OpenAI, com Lean. Pelo menos três exposições independentes refizeram o argumento, e uma o estende a qualquer corpo</td>
+</tr>
+<tr>
+<td>ω é <strong>exatamente</strong> 9/4</td>
+<td>Segundo manuscrito, de 24 de novembro, com Lean para circuitos sem divisão. Não encontrei confirmação externa</td>
+</tr>
+</tbody></table></div>
+<p>A segunda é a mais surpreendente: contraria a aposta de décadas em ω = 2. E é de outra natureza. A primeira exibe um método. A segunda afirma que <strong>nenhum</strong> método, conhecido ou não, passa dali. Limites inferiores desse tipo são raros em toda a computação.</p>
+<p>As exposições também trazem uma informação sóbria: um grupo de Amsterdã provou que os ingredientes daquela demonstração, combinados de qualquer jeito, não dão menos que 9/4. É uma barreira para o <strong>método</strong>, e não um limite para o problema.</p>
+<h3 id="quando-o-teorico-importa">Quando o teórico importa</h3>
+<ul>
+<li><strong>Reduções</strong>: inverter matriz, calcular determinante e resolver sistemas têm o mesmo expoente. Um avanço vale para todos ao mesmo tempo.</li>
+<li><strong>Mapa do possível</strong>: um limite inferior diz onde parar de procurar.</li>
+<li><strong>Ideias</strong>: técnicas criadas para o limite às vezes rendem receitas pequenas e úteis.</li>
+</ul>
+<p>Para acelerar código hoje, o que conta é cache, vetorização, precisão menor, esparsidade e hardware.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Um fornecedor afirma que sua biblioteca é &quot;baseada no avanço de 2026, com complexidade n elevado a 2,25&quot;, e mostra ganho de 3 vezes em matrizes de lado 2.000. O que perguntar?</p>
+<details><summary>Resposta comentada</summary>
+
+<ol>
+<li><strong>Contra o quê?</strong> Um ganho de 3 vezes sobre um laço triplo ingênuo é fácil: uma biblioteca comum bem ajustada ganha muito mais que isso.</li>
+<li><strong>Como o tempo cresce?</strong> Peça medidas em 1.000, 2.000, 4.000 e 8.000. Se o expoente fosse 2,25, dobrar o lado multiplicaria o tempo por 4,8. Se cada dobra multiplica por perto de 8, o método é cúbico com constante boa.</li>
+<li><strong>Qual a precisão?</strong> Métodos rápidos somam e subtraem blocos, e o erro numérico cresce mais que no método comum.</li>
+<li><strong>Qual o algoritmo exato?</strong> O resultado de 2026 é uma prova de existência no limite. Uma implementação útil em lado 2.000 usaria outra coisa.</li>
+</ol>
+<p>A hipótese mais provável é boa engenharia com rótulo errado. A engenharia pode valer a compra; o rótulo, não.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/problemas-abertos","children":"Problemas matemáticos em aberto"}]," ",["$","span",null,{"children":"Aula 13 de 16"}]," ",["$","span",null,{"children":"5 min de leitura"}]]}],["$","h1",null,{"children":"Multiplicar matrizes: o que o expoente mede"}],["$","$L13","problemas-abertos-13",{"aula":{"id":"problemas-abertos-13","nome":"Multiplicar matrizes: o que o expoente mede","trilha":"Problemas matemáticos em aberto"},"audio":{"versao":"2dc94e0c2d04","duracao":352.6,"capitulos":[{"secao":"o-que-e","inicio":32.25},{"secao":"tudo-comeca-com-o-7","inicio":61.7},{"secao":"conte-antes-de-acreditar","inicio":131.17},{"secao":"e-os-recordes-mais-novos","inicio":159.39},{"secao":"o-que-se-anunciou-em-2026","inicio":197.98},{"secao":"quando-o-teorico-importa","inicio":252.21},{"secao":"pratique","inicio":278.92}]},"secoes":[{"id":"o-que-e","nome":"O que é ω"},{"id":"tudo-comeca-com-o-7","nome":"Tudo começa com o 7"},{"id":"conte-antes-de-acreditar","nome":"Conte antes de acreditar"},{"id":"e-os-recordes-mais-novos","nome":"E os recordes mais novos?"},{"id":"o-que-se-anunciou-em-2026","nome":"O que se anunciou em 2026"},{"id":"quando-o-teorico-importa","nome":"Quando o teórico importa"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"problemas-abertos-14","nome":"As barreiras de P contra NP, por dentro"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,"$L17",false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"problemas-abertos-13","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Multiplicar matrizes: o que o expoente mede · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Problemas matemáticos em aberto, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[21921,["$2","$3"],"ListaExercicios"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L24",null,{"exercicios":[{"id":"conferir-receita","nome":"Uma receita com menos multiplicações","nivel":"difícil","tema":"Problemas matemáticos em aberto"}],"porTema":false}]]}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"problemas-abertos-13","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/problemas-abertos-12","children":[["$","small",null,{"children":"Anterior"}],"Birch e Swinnerton-Dyer: contar pontos para achar soluções"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/problemas-abertos-14","children":[["$","small",null,{"children":"Próxima"}],"As barreiras de P contra NP, por dentro"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

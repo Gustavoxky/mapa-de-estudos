@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Faulas\u002F[id]","\u002Fcenarios\u002F[id]","\u002Fexercicios\u002F[id]","\u002Fprs\u002F[id]","\u002Ftrilhas\u002F[id]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

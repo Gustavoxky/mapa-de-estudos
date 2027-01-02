@@ -1,0 +1,140 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T3a5e,<p>Que inteiros são a área de um triângulo retângulo com lados racionais? O 6 é, pelo triângulo 3, 4, 5. O 5 também, com lados 3/2, 20/3 e 41/6. O 1, o 2 e o 3 não são. A pergunta tem mais de mil anos, e a resposta completa passa por um Problema do Milênio.</p>
+<h3 id="do-triangulo-a-curva">Do triângulo à curva</h3>
+<p>Um triângulo racional de área n corresponde a um ponto racional, com y diferente de 0, na curva</p>
+<pre tabindex="0"><code>y² = x³ − n² x</code></pre>
+<p>As fórmulas de volta são curtas:</p>
+<pre tabindex="0"><code>a = (x² − n²) / y      b = 2 n x / y      c = (x² + n²) / y</code></pre>
+<p>Para n = 6, o ponto (12, 36) devolve 3, 4 e 5. Como se podem <strong>somar</strong> pontos de uma curva elíptica, um ponto desses gera infinitos outros: ou não há triângulo nenhum, ou há infinitos.</p>
+<p>O número de geradores independentes, sem contar os pontos que voltam ao início, chama-se <strong>posto</strong>. Posto zero: só finitas soluções. Posto positivo: infinitas. Não se conhecia um método com garantia de terminar que calculasse o posto de qualquer curva.</p>
+<h3 id="a-ideia-perguntar-aos-primos">A ideia: perguntar aos primos</h3>
+<p>Achar pontos racionais é difícil. Contar pontos <strong>módulo p</strong> é fácil: basta testar. No começo dos anos 1960, Bryan Birch e Peter Swinnerton-Dyer usaram um computador de Cambridge para multiplicar, primo a primo,</p>
+<pre tabindex="0"><code>(pontos módulo p) / p</code></pre>
+<p>A intuição era: uma curva com muitos pontos racionais deveria ter pontos em excesso módulo cada primo.</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">from</span><span style="color:var(--cod-foreground)"> math </span><span style="color:var(--cod-token-keyword)">import</span><span style="color:var(--cod-foreground)"> isqrt</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> pontos</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">n</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> p</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    raizes </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> [</span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-foreground)">] </span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-foreground)"> p</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    for</span><span style="color:var(--cod-foreground)"> y </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(p):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        raizes</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-foreground)">y </span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-foreground)"> y </span><span style="color:var(--cod-token-keyword)">%</span><span style="color:var(--cod-foreground)"> p</span><span style="color:var(--cod-token-punctuation)">]</span><span style="color:var(--cod-token-keyword)"> +=</span><span style="color:var(--cod-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-keyword)"> +</span><span style="color:var(--cod-token-function)"> sum</span><span style="color:var(--cod-token-punctuation)">(raizes[(x</span><span style="color:var(--cod-token-keyword)">**</span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-keyword)"> -</span><span style="color:var(--cod-token-punctuation)"> n </span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-token-punctuation)"> n </span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-token-punctuation)"> x) </span><span style="color:var(--cod-token-keyword)">%</span><span style="color:var(--cod-token-punctuation)"> p] </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> x </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(p))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">primos </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> [p </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-foreground)"> p </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">4000</span><span style="color:var(--cod-token-punctuation)">)</span><span style="color:var(--cod-token-keyword)"> if</span><span style="color:var(--cod-token-function)"> all</span><span style="color:var(--cod-token-punctuation)">(p </span><span style="color:var(--cod-token-keyword)">%</span><span style="color:var(--cod-token-punctuation)"> d </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> d </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-function)">isqrt</span><span style="color:var(--cod-token-punctuation)">(p) </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">))</span><span style="color:var(--cod-foreground)">]</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-foreground)"> n </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> (</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 2</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 3</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 5</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 6</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 7</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 34</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 41</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    produto</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> linha </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> []</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    for</span><span style="color:var(--cod-foreground)"> p </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> primos</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> n </span><span style="color:var(--cod-token-keyword)">%</span><span style="color:var(--cod-foreground)"> p</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            produto </span><span style="color:var(--cod-token-keyword)">*=</span><span style="color:var(--cod-token-function)"> pontos</span><span style="color:var(--cod-token-punctuation)">(n, p)</span><span style="color:var(--cod-token-keyword)"> /</span><span style="color:var(--cod-foreground)"> p</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> p </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> (</span><span style="color:var(--cod-token-constant)">97</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 997</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 3989</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            linha</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">append</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">round</span><span style="color:var(--cod-token-punctuation)">(produto, </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">))</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">    print</span><span style="color:var(--cod-token-punctuation)">(n, linha)</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<pre tabindex="0"><code>1 [1.6, 2.2, 2.1]
+2 [1.1, 1.4, 1.6]
+3 [1.3, 0.7, 1.0]
+5 [6.1, 8.4, 9.7]
+6 [5.1, 10.8, 9.6]
+7 [4.1, 6.7, 5.8]
+34 [14.9, 31.3, 55.4]
+41 [10.2, 26.8, 30.2]</code></pre>
+<p>Três grupos aparecem. Os números 1, 2 e 3 têm posto zero. O 5, o 6 e o 7 têm posto 1. O 34 e o 41 têm posto 2. Note também o ruído: o 7 desce no fim. O produto oscila, e ninguém deve ler o posto de uma tabela dessas.</p>
+<h3 id="o-enunciado">O enunciado</h3>
+<p>A função <code>L(E, s)</code> reúne as contagens de todos os primos. Em s = 1, ela corresponde, de modo informal, ao inverso daquele produto. Produto que cresce, função que se anula.</p>
+<ul>
+<li><strong>Forma fraca</strong>: a ordem com que L se anula em s = 1 é igual ao posto.</li>
+<li><strong>Forma forte</strong>: além disso, o primeiro coeficiente não nulo é dado por uma fórmula exata, com o período, o regulador, os pontos de torção e o tamanho de um grupo chamado Tate–Shafarevich.</li>
+</ul>
+<p>Esse último grupo mede o quanto a curva engana: equações auxiliares que têm solução módulo qualquer número, e nos reais, mas não nos racionais. Nem se sabia, em geral, se ele é finito.</p>
+<p>Até 2026, estava provado o caso em que a ordem é 0 ou 1, por Gross, Zagier e Kolyvagin.</p>
+<h3 id="um-teste-que-dependia-da-conjectura">Um teste que dependia da conjectura</h3>
+<p>Em 1983, Jerrold Tunnell mostrou que, para n ímpar sem fatores quadrados, basta contar soluções inteiras de duas equações:</p>
+<pre tabindex="0"><code>A:  x² + 2y² + 8z²  = n
+B:  x² + 2y² + 32z² = n</code></pre>
+<p>Se n é área de triângulo racional, então <code>A = 2 × B</code>. <strong>Isso é um teorema</strong>. A volta, &quot;se <code>A = 2 × B</code>, então n serve&quot;, usa a forma fraca da conjectura.</p>
+<div class="rolagem"><table><thead><tr>
+<th>n</th>
+<th>A</th>
+<th>B</th>
+<th>A = 2B?</th>
+<th>Conclusão</th>
+</tr>
+</thead><tbody><tr>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>não</td>
+<td>Não é área, sem depender de nada</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>sim</td>
+<td>É área: há um triângulo conhecido</td>
+</tr>
+<tr>
+<td>41</td>
+<td>32</td>
+<td>16</td>
+<td>sim</td>
+<td>É área: há um triângulo conhecido</td>
+</tr>
+</tbody></table></div>
+<p>Esse é o formato mais útil de um resultado condicional: um lado vale sempre, o outro espera.</p>
+<h3 id="o-que-aconteceu-em-dezembro-de-2026">O que aconteceu em dezembro de 2026</h3>
+<ul>
+<li><strong>19 de dezembro</strong>: a OpenAI publica manuscritos com a forma fraca para toda curva elíptica sobre os racionais e a finitude do grupo de Tate–Shafarevich.</li>
+<li><strong>20 de dezembro</strong>: Andrew Sutherland, do MIT, registra 48 de 48 checagens aprovadas da prova em Lean.</li>
+<li><strong>27 de dezembro</strong>: saem mais oito manuscritos, com a <strong>fórmula completa</strong> para variedades abelianas sobre corpos de números.</li>
+<li><strong>29 de dezembro</strong>: a página de Sutherland registra 88 de 88 checagens. Em 9 dos 11 enunciados, foi preciso aplicar duas correções enviadas pelos autores; na versão publicada, a conferência não terminou por falta de memória.</li>
+</ul>
+<p>A mesma página avisa que conferiu as provas contra os enunciados da OpenAI, e que <strong>saber se esses enunciados dizem o que os artigos afirmam é outra questão</strong>. Não encontrei revisão por pares. O Instituto Clay marca o problema como &quot;ativo&quot;.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Você calcula A e B para um n ímpar e sem fatores quadrados e obtém <code>A = 2 × B</code>. Procura um triângulo com frações pequenas por uma semana e não acha nada. Isso é evidência contra a conjectura?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Quase nada. A conjectura diz que o triângulo <strong>existe</strong>, e não que seja pequeno. Para n = 157, o triângulo mais simples conhecido tem frações com dezenas de algarismos em cima e embaixo. Uma busca por frações pequenas falharia, e o triângulo está lá.</p>
+<p>A falha de uma busca só pesa quando existe um <strong>limite</strong> dizendo até onde procurar. Na forma forte, a fórmula relaciona o tamanho do gerador, pelo regulador, com valores calculáveis, desde que se controle o grupo de Tate–Shafarevich. É aí que ela vira ferramenta: diz o tamanho aproximado do que se procura.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/problemas-abertos","children":"Problemas matemáticos em aberto"}]," ",["$","span",null,{"children":"Aula 12 de 16"}]," ",["$","span",null,{"children":"5 min de leitura"}]]}],["$","h1",null,{"children":"Birch e Swinnerton-Dyer: contar pontos para achar soluções"}],["$","$L13","problemas-abertos-12",{"aula":{"id":"problemas-abertos-12","nome":"Birch e Swinnerton-Dyer: contar pontos para achar soluções","trilha":"Problemas matemáticos em aberto"},"audio":{"versao":"96dc10479410","duracao":333.2,"capitulos":[{"secao":"do-triangulo-a-curva","inicio":26.59},{"secao":"a-ideia-perguntar-aos-primos","inicio":71.8},{"secao":"o-enunciado","inicio":118.21},{"secao":"um-teste-que-dependia-da-conjectura","inicio":165.52},{"secao":"o-que-aconteceu-em-dezembro-de-2026","inicio":215.05},{"secao":"pratique","inicio":274.47}]},"secoes":[{"id":"do-triangulo-a-curva","nome":"Do triângulo à curva"},{"id":"a-ideia-perguntar-aos-primos","nome":"A ideia: perguntar aos primos"},{"id":"o-enunciado","nome":"O enunciado"},{"id":"um-teste-que-dependia-da-conjectura","nome":"Um teste que dependia da conjectura"},{"id":"o-que-aconteceu-em-dezembro-de-2026","nome":"O que aconteceu em dezembro de 2026"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"problemas-abertos-13","nome":"Multiplicar matrizes: o que o expoente mede"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,"$L17",false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"problemas-abertos-12","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Birch e Swinnerton-Dyer: contar pontos para achar soluções · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Problemas matemáticos em aberto, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[21921,["$2","$3"],"ListaExercicios"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L24",null,{"exercicios":[{"id":"teste-de-tunnell","nome":"É área de triângulo racional?","nivel":"difícil","tema":"Problemas matemáticos em aberto"}],"porTema":false}]]}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"problemas-abertos-12","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/problemas-abertos-11","children":[["$","small",null,{"children":"Anterior"}],"Navier e Stokes: por que dois anúncios não dizem a mesma coisa"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/problemas-abertos-13","children":[["$","small",null,{"children":"Próxima"}],"Multiplicar matrizes: o que o expoente mede"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

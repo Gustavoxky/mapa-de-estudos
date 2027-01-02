@@ -1,0 +1,73 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T1275,<p>Entre os Problemas do Milênio, estes são os mais difíceis até de enunciar. O objetivo aqui é entender <strong>o que se pergunta</strong> e por que importa.</p>
+<h3 id="hodge-que-formas-vem-de-equacoes">Hodge: que formas vêm de equações</h3>
+<p>Considere um espaço definido por equações polinomiais nos complexos, sem pontos singulares: uma <em>variedade algébrica projetiva</em>. Há duas maneiras de descrever seus &quot;buracos&quot;:</p>
+<ul>
+<li><strong>Topologia</strong>: deformar livremente, contar laços e cavidades. O resultado é a <em>cohomologia</em>.</li>
+<li><strong>Álgebra</strong>: olhar pedaços recortados por outras equações polinomiais, os <em>subconjuntos algébricos</em>.</li>
+</ul>
+<p>Todo pedaço algébrico produz uma classe topológica com certo tipo de simetria, chamada <em>classe de Hodge</em>. A conjectura afirma a volta:</p>
+<blockquote>
+<p>Toda classe de Hodge racional é combinação, com coeficientes racionais, de classes vindas de subconjuntos algébricos.</p>
+</blockquote>
+<p>Em outras palavras: quando a topologia <strong>parece</strong> algébrica, há equações por trás.</p>
+<p>O que se sabe: vale para classes de grau 2, pelo teorema de Lefschetz, de 1924, e com isso em dimensão até 3. A partir da dimensão 4, em geral, não se sabe. Com coeficientes <strong>inteiros</strong> no lugar de racionais, é falsa. O enunciado está no limite do possível, e é por isso que cada palavra dele importa.</p>
+<p>Não encontrei prova anunciada do caso geral até dezembro de 2026. Há um caso particular anunciado pela OpenAI, com Lean: as variedades abelianas com multiplicação complexa. Outros três manuscritos dela sobre Hodge foram <strong>retirados</strong> por um erro de sinal, história que a última aula conta.</p>
+<h3 id="yang-mills-a-massa-que-vem-do-nada">Yang-Mills: a massa que vem do nada</h3>
+<p>As teorias de Yang-Mills descrevem a força que prende os quarks. Concordam com os experimentos com grande precisão. Mas a teoria quântica correspondente em quatro dimensões não tinha uma <strong>construção matemática</strong> completa. O problema pede duas coisas:</p>
+<ol>
+<li><strong>Existência</strong>: construir a teoria com rigor, para qualquer grupo de simetria compacto e simples.</li>
+<li><strong>Lacuna de massa</strong>: provar que a menor energia acima do vácuo é um número <code>Δ &gt; 0</code>.</li>
+</ol>
+<p>A segunda parte intriga: nas equações clássicas, as ondas do campo não têm massa, como a luz. Na teoria quântica, toda partícula observável tem. A massa surge da interação do campo consigo mesmo. Simulações em computador mostram a lacuna; ninguém a provou.</p>
+<p>Em outubro de 2026, a OpenAI anunciou uma prova da <strong>existência</strong>, e convidou o físico David Gross para liderar a equipe que a examinou. Em novembro, a equipe confirmou o resultado e a prova em Lean, e disse que ainda não a compreende por inteiro. Matemáticos criticaram o exame ter sido feito a portas fechadas. A <strong>lacuna de massa</strong> continua em aberto, e o Instituto Clay lista o problema como não resolvido.</p>
+<h3 id="o-que-e-uma-lacuna">O que é uma lacuna</h3>
+<p>A mesma ideia aparece longe da física. Em um grafo, a distância entre os dois primeiros autovalores decide a velocidade com que um passeio aleatório esquece o início. Em uma cadeia de Markov, a lacuna controla quantos passos esperar até a amostra ser confiável. Lacuna positiva quer dizer <strong>decaimento exponencial</strong>: o que está longe deixa de influir.</p>
+<p>Provar que ela continua positiva quando o sistema cresce para o infinito é o difícil. Em cada tamanho finito há lacuna; no limite, ela pode ir a zero.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Um operador em um sistema de tamanho n tem os dois menores níveis de energia separados por <code>1/n</code>. Simulações com n até 1.000 sempre mostram separação positiva. Pode-se concluir que há lacuna de massa?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Não. Em todo n finito, a separação é positiva, mas o limite de <code>1/n</code> é <strong>zero</strong>: o sistema infinito não tem lacuna. A simulação responde &quot;é positiva?&quot;, e a pergunta certa é &quot;existe um <code>Δ &gt; 0</code> que sirva para <strong>todos</strong> os n?&quot;. É a diferença de quantificadores da primeira aula de Matemática avançada: <code>∀n ∃Δ</code> contra <code>∃Δ ∀n</code>. Olhar como a separação varia ajuda: se n vezes a separação se estabiliza, suspeite de limite zero. No caso de Yang-Mills, as simulações indicam um valor que se estabiliza acima de zero. É boa evidência, e não é prova.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/problemas-abertos","children":"Problemas matemáticos em aberto"}]," ",["$","span",null,{"children":"Aula 8 de 16"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Hodge e Yang-Mills"}],["$","$L13","problemas-abertos-8",{"aula":{"id":"problemas-abertos-8","nome":"Hodge e Yang-Mills","trilha":"Problemas matemáticos em aberto"},"audio":{"versao":"b1c0a7229e94","duracao":265.5,"capitulos":[{"secao":"hodge-que-formas-vem-de-equacoes","inicio":14.64},{"secao":"yang-mills-a-massa-que-vem-do-nada","inicio":101.15},{"secao":"o-que-e-uma-lacuna","inicio":172.18},{"secao":"pratique","inicio":205.22}]},"secoes":[{"id":"hodge-que-formas-vem-de-equacoes","nome":"Hodge: que formas vêm de equações"},{"id":"yang-mills-a-massa-que-vem-do-nada","nome":"Yang-Mills: a massa que vem do nada"},{"id":"o-que-e-uma-lacuna","nome":"O que é uma lacuna"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"problemas-abertos-9","nome":"O que não sabemos sobre IA"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"problemas-abertos-8","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Hodge e Yang-Mills · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Problemas matemáticos em aberto, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"problemas-abertos-8","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/problemas-abertos-7","children":[["$","small",null,{"children":"Anterior"}],"Números que não conhecemos"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/problemas-abertos-9","children":[["$","small",null,{"children":"Próxima"}],"O que não sabemos sobre IA"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

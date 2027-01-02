@@ -1,0 +1,136 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"engenharia-11","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","engenharia-11",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T3a0c,<p>Você não precisa ser especialista para evitar a maioria das falhas. Precisa de alguns hábitos e de padrões seguros que valham mesmo quando alguém esquece.</p>
+<h3 id="uma-ideia-que-resolve-muita-coisa">Uma ideia que resolve muita coisa</h3>
+<p><strong>Dado não é código.</strong> Quase toda injeção nasce de montar uma instrução colando texto de fora. A solução é a mesma em todo lugar: usar a forma que <strong>separa</strong> os dois.</p>
+<div class="rolagem"><table><thead><tr>
+<th>Destino</th>
+<th>Colar (errado)</th>
+<th>Separar</th>
+</tr>
+</thead><tbody><tr>
+<td>SQL</td>
+<td><code>f&quot;... = &#39;{x}&#39;&quot;</code></td>
+<td>Parâmetros: <code>execute(sql, (x,))</code></td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td><code>os.system(&quot;convert &quot; + nome)</code></td>
+<td><code>subprocess.run([&quot;convert&quot;, &quot;--&quot;, nome])</code></td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>Concatenar em uma página</td>
+<td>Modelo que escapa por padrão</td>
+</tr>
+<tr>
+<td>Arquivos</td>
+<td><code>pasta + &quot;/&quot; + nome</code></td>
+<td>Resolver o caminho e conferir se continua na pasta</td>
+</tr>
+<tr>
+<td>Modelo de IA</td>
+<td>Texto de fora junto da instrução</td>
+<td>Nenhuma separação é garantida: limite o que ele <strong>pode fazer</strong></td>
+</tr>
+</tbody></table></div>
+<p>A última linha é diferente das outras, e por isso merece mais cuidado.</p>
+<h3 id="validar-na-entrada">Validar na entrada</h3>
+<p>Transforme texto em um tipo <strong>uma vez</strong>, na borda, com uma lista do que é permitido:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">import</span><span style="color:var(--cod-foreground)"> re</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">class</span><span style="color:var(--cod-token-function)"> Cep</span><span style="color:var(--cod-foreground)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    def</span><span style="color:var(--cod-token-function)"> __init__</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">self</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> texto</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        digitos </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> re</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">sub</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-keyword)">r</span><span style="color:var(--cod-token-string-expression)">"[.\-</span><span style="color:var(--cod-token-constant)">\s</span><span style="color:var(--cod-token-string-expression)">]"</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-string-expression)">""</span><span style="color:var(--cod-token-punctuation)">, texto)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-token-keyword)"> not</span><span style="color:var(--cod-foreground)"> re</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">fullmatch</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-keyword)">r</span><span style="color:var(--cod-token-string-expression)">"[0-9]</span><span style="color:var(--cod-token-keyword)">{8}</span><span style="color:var(--cod-token-string-expression)">"</span><span style="color:var(--cod-token-punctuation)">, digitos):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            raise</span><span style="color:var(--cod-token-constant)"> ValueError</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"CEP inválido"</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        self</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">valor </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> digitos</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">assert</span><span style="color:var(--cod-token-function)"> Cep</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"01310-100"</span><span style="color:var(--cod-token-punctuation)">).</span><span style="color:var(--cod-foreground)">valor </span><span style="color:var(--cod-token-keyword)">==</span><span style="color:var(--cod-token-string-expression)"> "01310100"</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<div class="demonstracao" hidden>for texto in ("01310-100", "01.310-100", "1310-100", "abcde-fgh"):
+    try:
+        print(texto, "-&gt;", Cep(texto).valor)
+    except ValueError as e:
+        print(texto, "-&gt;", e)</div>
+<p>Daqui em diante, quem recebe um <code>Cep</code> não precisa conferir de novo. Use <code>fullmatch</code>: com <code>match</code>, um <code>01310100&lt;script&gt;</code> passaria.</p>
+<h3 id="permissao">Permissão</h3>
+<p>A falha mais comum em sistemas reais é simples: <code>GET /pedidos/43</code> devolve o pedido de outra pessoa. Estar logado não basta. Ponha o dono <strong>na consulta</strong>:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">SELECT</span><span style="color:var(--cod-token-keyword)"> *</span><span style="color:var(--cod-token-keyword)"> FROM</span><span style="color:var(--cod-foreground)"> pedidos </span><span style="color:var(--cod-token-keyword)">WHERE</span><span style="color:var(--cod-foreground)"> id </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> ? </span><span style="color:var(--cod-token-keyword)">AND</span><span style="color:var(--cod-foreground)"> cliente_id </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> ?</span></span></code></pre><p>E negue por padrão: uma rota nova sem regra declarada deve <strong>recusar</strong>, e um teste deve listar as rotas sem regra.</p>
+<h3 id="segredos">Segredos</h3>
+<ul>
+<li>Nunca no código, nem em repositório privado, nem &quot;só por enquanto&quot;. O histórico do Git guarda.</li>
+<li>Em um cofre ou no ambiente, diferentes para cada ambiente.</li>
+<li>Vazou? <strong>Troque</strong> primeiro. Apagar o commit não adianta: já pode ter sido copiado.</li>
+<li>Prefira credenciais curtas, emitidas na hora, às que duram anos.</li>
+<li>Ligue a verificação automática de segredos antes do envio.</li>
+</ul>
+<h3 id="senhas">Senhas</h3>
+<p>Não guarde nem cifre senhas: guarde o resultado de uma função <strong>lenta</strong>, própria para isso, com sal. Prefira Argon2id, por uma biblioteca mantida. Só com a biblioteca padrão do Python, há o PBKDF2, mais antigo e aceitável com muitas repetições:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">import</span><span style="color:var(--cod-foreground)"> hashlib</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> hmac</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> os</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">REPETICOES </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)"> 600_000</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> gerar</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">senha</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    sal </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> os</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">urandom</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">16</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> sal</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> hashlib</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">pbkdf2_hmac</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"sha256"</span><span style="color:var(--cod-token-punctuation)">, senha.</span><span style="color:var(--cod-token-function)">encode</span><span style="color:var(--cod-token-punctuation)">(), sal, REPETICOES)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> confere</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">senha</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> sal</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> guardado</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    calculado </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> hashlib</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">pbkdf2_hmac</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"sha256"</span><span style="color:var(--cod-token-punctuation)">, senha.</span><span style="color:var(--cod-token-function)">encode</span><span style="color:var(--cod-token-punctuation)">(), sal, REPETICOES)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> hmac</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">compare_digest</span><span style="color:var(--cod-token-punctuation)">(calculado, guardado)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">sal</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> guardado </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> gerar</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"cavalo bateria"</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">assert</span><span style="color:var(--cod-token-function)"> confere</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"cavalo bateria"</span><span style="color:var(--cod-token-punctuation)">, sal, guardado)</span><span style="color:var(--cod-token-keyword)"> and</span><span style="color:var(--cod-token-keyword)"> not</span><span style="color:var(--cod-token-function)"> confere</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"outra"</span><span style="color:var(--cod-token-punctuation)">, sal, guardado)</span></span></code></pre><p>Guarde também o número de repetições, para poder aumentá-lo depois. Melhor ainda: use um provedor de identidade e não guarde senha nenhuma.</p>
+<h3 id="dependencias">Dependências</h3>
+<p>Cada biblioteca roda com as permissões do seu programa. Fixe versões com arquivo de trava, atualize toda semana em lotes pequenos, remova o que não usa. Antes de adicionar, veja: quem mantém, quando foi a última versão, quantas outras ela traz, e se o nome está <strong>escrito certo</strong>.</p>
+<h3 id="registros">Registros</h3>
+<p>Nunca registre senhas, tokens, cartões ou o corpo inteiro de um pedido. Mas registre o que importa para investigar: quem, o quê, quando, de onde e se foi permitido. Uma mensagem de erro ao usuário não revela detalhes internos; o identificador do rastro basta.</p>
+<h3 id="cinco-perguntas-por-funcionalidade">Cinco perguntas por funcionalidade</h3>
+<ol>
+<li>O que alguém mal-intencionado <strong>ganharia</strong> aqui?</li>
+<li>O que vem de fora, e onde é validado?</li>
+<li>Quem pode fazer isso, e onde é conferido?</li>
+<li>O que acontece se for repetido mil vezes?</li>
+<li>Se der errado, como ficaremos sabendo?</li>
+</ol>
+<p>Cinco minutos no começo custam menos que uma semana no fim.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Um colega propõe: &quot;o usuário envia uma foto de perfil, salvamos com o nome original em <code>/site/fotos</code> e mostramos na página&quot;. Liste os riscos e o desenho seguro.</p>
+<details><summary>Resposta comentada</summary>
+
+<p><strong>Riscos</strong>: nome com <code>../</code> grava fora da pasta; nome repetido substitui a foto de outro; o arquivo pode não ser imagem, e sim uma página com script servida pelo seu domínio; tamanho enorme enche o disco; a foto pode levar a localização de quem a tirou. <strong>Desenho</strong>: limite de tamanho antes de ler tudo; decodificar e <strong>gravar de novo</strong> como imagem, em um processo isolado, o que elimina o conteúdo escondido e os metadados; nome sorteado por você; guardar em armazenamento separado, servido por <strong>outro domínio</strong>, com o tipo fixado. O nome original, se for útil, é só um texto no banco. Repare: conferir a extensão não aparece na lista, porque não prova nada.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/engenharia","children":"Engenharia de software"}]," ",["$","span",null,{"children":"Aula 11 de 19"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Segurança no dia a dia"}],["$","$L19","engenharia-11",{"aula":{"id":"engenharia-11","nome":"Segurança no dia a dia","trilha":"Engenharia de software"},"audio":{"versao":"e0a0241ed1d0","duracao":276,"capitulos":[{"secao":"uma-ideia-que-resolve-muita-coisa","inicio":15.19},{"secao":"validar-na-entrada","inicio":62.82},{"secao":"permissao","inicio":81.97},{"secao":"segredos","inicio":103.81},{"secao":"senhas","inicio":128.84},{"secao":"dependencias","inicio":157.25},{"secao":"registros","inicio":175.48},{"secao":"cinco-perguntas-por-funcionalidade","inicio":192.82},{"secao":"pratique","inicio":216.28}]},"secoes":[{"id":"uma-ideia-que-resolve-muita-coisa","nome":"Uma ideia que resolve muita coisa"},{"id":"validar-na-entrada","nome":"Validar na entrada"},{"id":"permissao","nome":"Permissão"},{"id":"segredos","nome":"Segredos"},{"id":"senhas","nome":"Senhas"},{"id":"dependencias","nome":"Dependências"},{"id":"registros","nome":"Registros"},{"id":"cinco-perguntas-por-funcionalidade","nome":"Cinco perguntas por funcionalidade"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"engenharia-12","nome":"Observar o que você construiu"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"engenharia-11","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/engenharia-10","children":[["$","small",null,{"children":"Anterior"}],"Revisar código de verdade"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/engenharia-12","children":[["$","small",null,{"children":"Próxima"}],"Observar o que você construiu"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Segurança no dia a dia · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

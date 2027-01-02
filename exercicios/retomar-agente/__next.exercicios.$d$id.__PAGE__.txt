@@ -1,0 +1,68 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/3ixnas-4y8qfx.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+19:"ViewportBoundary"
+1a:I[97367,["$2"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+13:T555,<p>O diário de um agente guarda eventos, na ordem:</p>
+<ul>
+<li><code>(&quot;decidiu&quot;, n, ferramenta)</code>: o modelo escolheu o passo <code>n</code>;</li>
+<li><code>(&quot;comecou&quot;, n)</code>: a chamada saiu;</li>
+<li><code>(&quot;terminou&quot;, n)</code>: o resultado foi gravado;</li>
+<li><code>(&quot;fim&quot;,)</code>: o modelo concluiu a tarefa.</li>
+</ul>
+<p><code>tipos</code> diz como é cada ferramenta: <code>&quot;leitura&quot;</code>, <code>&quot;repetivel&quot;</code>, <code>&quot;consultavel&quot;</code> ou <code>&quot;sem volta&quot;</code>. Escreva <code>retomar(diario, tipos, limite)</code>, que devolve o que fazer ao religar:</p>
+<ul>
+<li><code>(&quot;pronto&quot;, None)</code> se já houve fim;</li>
+<li><code>(&quot;executar&quot;, n)</code> se o último passo foi decidido e não começou;</li>
+<li>se começou e não terminou: <code>(&quot;repetir&quot;, n)</code> para leitura e repetível, <code>(&quot;consultar&quot;, n)</code> para consultável, e <code>(&quot;pessoa&quot;, n)</code> para sem volta <strong>ou ferramenta desconhecida</strong>;</li>
+<li><code>(&quot;repetir&quot;, n)</code> só vale se o passo começou menos de <code>limite</code> vezes; do contrário, <code>(&quot;pessoa&quot;, n)</code>;</li>
+<li><code>(&quot;decidir&quot;, None)</code> se tudo terminou, ou se o diário está vazio.</li>
+</ul>
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"exercicio","data-cor":"verde","children":[["$","p",null,{"className":"trilho","children":[["$","$L4",null,{"href":"/exercicios","children":"Exercícios"}]," ",["$","span",null,{"children":"IA, difícil"}]]}],["$","h1",null,{"children":"O que fazer depois da queda"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$13"}}],"$L14","$L15"]}],["$L16"],"$L17"]}],"p":"$@18","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"retomar-agente","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"exercicios","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"O que fazer depois da queda · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Trilhas de engenharia, arquitetura, IA e segurança em português, com exercícios comentados e revisão espaçada."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1d","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$c"}},"u":"$@1f","b":"mWp0d32V6eQpCA0JgOLqc"}
+20:I[3114,["$2","$3"],"Exercicio"]
+22:I[97367,["$2"],"OutletBoundary"]
+21:T555,<p>O diário de um agente guarda eventos, na ordem:</p>
+<ul>
+<li><code>(&quot;decidiu&quot;, n, ferramenta)</code>: o modelo escolheu o passo <code>n</code>;</li>
+<li><code>(&quot;comecou&quot;, n)</code>: a chamada saiu;</li>
+<li><code>(&quot;terminou&quot;, n)</code>: o resultado foi gravado;</li>
+<li><code>(&quot;fim&quot;,)</code>: o modelo concluiu a tarefa.</li>
+</ul>
+<p><code>tipos</code> diz como é cada ferramenta: <code>&quot;leitura&quot;</code>, <code>&quot;repetivel&quot;</code>, <code>&quot;consultavel&quot;</code> ou <code>&quot;sem volta&quot;</code>. Escreva <code>retomar(diario, tipos, limite)</code>, que devolve o que fazer ao religar:</p>
+<ul>
+<li><code>(&quot;pronto&quot;, None)</code> se já houve fim;</li>
+<li><code>(&quot;executar&quot;, n)</code> se o último passo foi decidido e não começou;</li>
+<li>se começou e não terminou: <code>(&quot;repetir&quot;, n)</code> para leitura e repetível, <code>(&quot;consultar&quot;, n)</code> para consultável, e <code>(&quot;pessoa&quot;, n)</code> para sem volta <strong>ou ferramenta desconhecida</strong>;</li>
+<li><code>(&quot;repetir&quot;, n)</code> só vale se o passo começou menos de <code>limite</code> vezes; do contrário, <code>(&quot;pessoa&quot;, n)</code>;</li>
+<li><code>(&quot;decidir&quot;, None)</code> se tudo terminou, ou se o diário está vazio.</li>
+</ul>
+14:["$","$L20","retomar-agente",{"exercicio":{"id":"retomar-agente","nome":"O que fazer depois da queda","nivel":"difícil","tema":"IA","linguagem":"python","aula":{"id":"ia-15","nome":"Agentes de longa duração"},"cor":"verde","enunciado":"$21","inicio":"def retomar(diario, tipos, limite=3):\n    if not diario:\n        return (\"decidir\", None)\n    ultimo = diario[-1]\n    return (\"repetir\", ultimo[1]) if ultimo[0] == \"comecou\" else (\"decidir\", None)","solucao":"def retomar(diario, tipos, limite=3):\n    if any(e[0] == \"fim\" for e in diario):\n        return (\"pronto\", None)\n    decisoes = [e for e in diario if e[0] == \"decidiu\"]\n    if not decisoes:\n        return (\"decidir\", None)\n    _, n, ferramenta = decisoes[-1]\n    if (\"terminou\", n) in diario:\n        return (\"decidir\", None)\n    vezes = diario.count((\"comecou\", n))\n    if vezes == 0:\n        return (\"executar\", n)\n    tipo = tipos.get(ferramenta)\n    if tipo in (\"leitura\", \"repetivel\") and vezes < limite:\n        return (\"repetir\", n)\n    return (\"consultar\", n) if tipo == \"consultavel\" else (\"pessoa\", n)","testes":"T = {\"ler\": \"leitura\", \"pagar\": \"repetivel\", \"comprar\": \"consultavel\", \"email\": \"sem volta\"}\nretomar([], T) → (\"decidir\", None)\nretomar([(\"decidiu\", 1, \"pagar\")], T) → (\"executar\", 1)\nretomar([(\"decidiu\", 1, \"pagar\"), (\"comecou\", 1)], T) → (\"repetir\", 1)\nretomar([(\"decidiu\", 1, \"email\"), (\"comecou\", 1)], T) → (\"pessoa\", 1)\nretomar([(\"decidiu\", 1, \"comprar\"), (\"comecou\", 1)], T) → (\"consultar\", 1)\nretomar([(\"decidiu\", 1, \"outra\"), (\"comecou\", 1)], T) → (\"pessoa\", 1)\nretomar([(\"decidiu\", 1, \"ler\"), (\"comecou\", 1), (\"comecou\", 1), (\"comecou\", 1)], T) → (\"pessoa\", 1)\nretomar([(\"decidiu\", 1, \"email\"), (\"comecou\", 1), (\"terminou\", 1)], T) → (\"decidir\", None)\nretomar([(\"decidiu\", 1, \"ler\"), (\"comecou\", 1), (\"terminou\", 1), (\"decidiu\", 2, \"email\")], T) → (\"executar\", 2)\nretomar([(\"decidiu\", 1, \"ler\"), (\"comecou\", 1), (\"terminou\", 1), (\"fim\",)], T) → (\"pronto\", None)","verificar":"","dicas":["<p>Só o <strong>último</strong> passo decidido pode estar pela metade. Ache-o primeiro.</p>\n","<p>Conte quantas vezes ele começou e veja se terminou. Isso separa &quot;nunca saiu&quot; de &quot;não sei o que houve&quot;.</p>\n","<p>Uma ferramenta que ninguém classificou deve cair no caso mais cuidadoso, e não no mais comum.</p>\n"]},"proximo":{"id":"conta-do-cache","nome":"Quanto do pedido foi de graça?"}}]
+15:["$","p",null,{"className":"trilho","children":["Para rever a teoria: ",["$","$L4",null,{"href":"/aulas/ia-15","children":"Agentes de longa duração"}]]}]
+16:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/3ixnas-4y8qfx.js","async":true}]
+17:["$","$L22",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+c:300
+23:null
+1f:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+1e:"$undefined"
+18:"$undefined"

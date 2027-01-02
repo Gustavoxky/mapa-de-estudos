@@ -1,0 +1,138 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T4afe,<p>Uma decisão que junta regiões, contas, isolamento, contrato e fronteiras. Empresa e números são <strong>fictícios</strong>. Leia o pedido, escreva a sua recomendação em uma página e só então compare.</p>
+<h3 id="o-pedido">O pedido</h3>
+<p>Uma empresa brasileira vende um sistema de folha e benefícios para 800 clientes, em tabelas compartilhadas, em São Paulo. Fatura R$ 15 milhões por ano. Um banco alemão, com 9 mil funcionários, quer contratar por R$ 2,4 milhões anuais. As exigências:</p>
+<ol>
+<li>Dados na União Europeia.</li>
+<li>Disponibilidade de 99,95%.</li>
+<li>Chave de cifra sob controle do banco.</li>
+<li>Plano de saída documentado.</li>
+<li>Começar em seis meses.</li>
+</ol>
+<p>O time comercial já prometeu &quot;duas regiões ativas, com réplica completa&quot;.</p>
+<h3 id="o-que-a-descoberta-mostrou">O que a descoberta mostrou</h3>
+<ul>
+<li>A primeira exigência vem da <strong>política interna</strong> do banco, e não da lei: entre Brasil e União Europeia há reconhecimento mútuo. Não adianta discutir a lei; o comitê de risco não abre exceção.</li>
+<li>99,95% são 22 minutos por mês. O histórico em São Paulo é de 99,93%. As quedas foram três, <strong>todas</strong> por publicação ruim, e nenhuma por falha do provedor.</li>
+<li>Ninguém no banco pediu duas regiões ativas. A frase nasceu em uma reunião de vendas.</li>
+<li>O sistema nunca foi instalado do zero. A última pessoa que sabia fazer isso saiu em 2023.</li>
+<li>O suporte e o plantão ficam todos no Brasil.</li>
+</ul>
+<p>A terceira e a quarta mudam a proposta: uma tira trabalho, e a outra acrescenta.</p>
+<h3 id="as-opcoes">As opções</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Opção</th>
+<th>Implantação</th>
+<th>Por mês</th>
+<th>Atende?</th>
+</tr>
+</thead><tbody><tr>
+<td>A. Atender de São Paulo</td>
+<td>R$ 150 mil</td>
+<td>R$ 10 mil</td>
+<td>Não: falha na exigência 1</td>
+</tr>
+<tr>
+<td>B. Uma célula na Europa, só para o banco</td>
+<td>R$ 900 mil</td>
+<td>R$ 70 mil</td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>C. Duas regiões ativas, com réplica total</td>
+<td>R$ 3,5 milhões</td>
+<td>R$ 160 mil</td>
+<td>Sim, e copia para a Europa dados de 800 clientes que não pediram isso</td>
+</tr>
+</tbody></table></div>
+<p>A opção C resolve um problema que ninguém tem e <strong>cria</strong> outro: dados de brasileiros em mais um país, sem finalidade.</p>
+<h3 id="a-recomendacao">A recomendação</h3>
+<p>Uma célula na Europa, com o mesmo código e o mesmo calendário de publicação de São Paulo, em conta de nuvem separada.</p>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 355.45900000000006 202.70000000000002" width="409" role="img" aria-label="Duas células iguais e independentes. Só o cadastro de clientes e o caminho de publicação são comuns."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="D" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="75.7335,40.900000000000006 75.7335,58.900000000000006 75.36300000000001,58.900000000000006 75.36300000000001,76.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="75.7335,40.900000000000006 75.7335,58.900000000000006 267.87183333333337,58.900000000000006 267.87183333333337,76.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="R" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="260.4630000000001,40.900000000000006 260.4630000000001,58.900000000000006 75.36300000000001,58.900000000000006 75.36300000000001,76.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="R" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="260.4630000000001,40.900000000000006 260.4630000000001,58.900000000000006 267.87183333333337,58.900000000000006 267.87183333333337,76.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="S" data-to="BS" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="75.36300000000001,113.80000000000001 75.36300000000001,147.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="E" data-to="BE" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="267.87183333333337,113.80000000000001 267.8718333333334,147.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="node" data-id="D" data-label="Publicação única" data-shape="rectangle"><rect x="4" y="4" width="143.467" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="75.7335" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Publicação única</text></g><g class="node" data-id="S" data-label="Célula São Paulo" data-shape="rectangle"><rect x="4.74100000000001" y="76.9" width="141.244" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="75.36300000000001" y="95.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Célula São Paulo</text></g><g class="node" data-id="E" data-label="Célula Frankfurt" data-shape="rectangle"><rect x="199.10233333333338" y="76.9" width="137.539" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="267.87183333333337" y="95.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Célula Frankfurt</text></g><g class="node" data-id="R" data-label="Cadastro de clientes" data-shape="hexagon"><polygon points="178.69200000000004,4 342.23400000000004,4 351.45900000000006,22.450000000000003 342.23400000000004,40.900000000000006 178.69200000000004,40.900000000000006 169.46700000000004,22.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="260.4630000000001" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Cadastro de clientes</text></g><g class="node" data-id="BS" data-label="800 clientes" data-shape="cylinder"><rect x="19.19050000000001" y="154.8" width="112.345" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="19.19050000000001" y1="154.8" x2="19.19050000000001" y2="191.70000000000002" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="131.5355" y1="154.8" x2="131.5355" y2="191.70000000000002" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="75.36300000000001" cy="191.70000000000002" rx="56.1725" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="75.36300000000001" cy="154.8" rx="56.1725" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="75.36300000000001" y="173.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">800 clientes</text></g><g class="node" data-id="BE" data-label="Banco alemão" data-shape="cylinder"><rect x="205.77133333333342" y="154.8" width="124.20099999999998" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="205.77133333333342" y1="154.8" x2="205.77133333333342" y2="191.70000000000002" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="329.9723333333334" y1="154.8" x2="329.9723333333334" y2="191.70000000000002" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="267.8718333333334" cy="191.70000000000002" rx="62.10049999999999" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="267.8718333333334" cy="154.8" rx="62.10049999999999" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="267.8718333333334" y="173.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Banco alemão</text></g></svg></div><figcaption>Duas células iguais e independentes. Só o cadastro de clientes e o caminho de publicação são comuns.</figcaption></figure>
+<p>Como cada exigência é atendida:</p>
+<ul>
+<li><strong>Dados na Europa</strong>: a conta só permite duas regiões europeias. A região reserva também fica lá.</li>
+<li><strong>99,95%</strong>: três zonas e, principalmente, publicação que começa pela <strong>outra</strong> célula e volta sozinha. É onde estavam as quedas.</li>
+<li><strong>Chave</strong>: camada dupla, com corte em até cinco minutos. O contrato diz que revogar para o serviço e não conta como indisponibilidade.</li>
+<li><strong>Saída</strong>: exportação completa em formato aberto, testada <strong>antes</strong> da assinatura, e seis meses de serviço após o aviso.</li>
+<li><strong>Suporte</strong>: acesso do Brasil só com aprovação, prazo e gravação. O banco precisa aceitar isso por escrito, ou a proposta muda de preço.</li>
+</ul>
+<h3 id="o-dinheiro">O dinheiro</h3>
+<p>A receita é de R$ 200 mil por mês. O que decide não é o custo da célula, e sim <strong>quando</strong> o banco começa a pagar:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> meses_para_pagar</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">implantacao</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> mensal</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> atraso</span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> receita</span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)">200</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)">    """Em milhares de reais. Durante o atraso, a célula já custa e ninguém paga."""</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    saldo</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> mes </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-keyword)"> -</span><span style="color:var(--cod-foreground)">implantacao</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    while</span><span style="color:var(--cod-foreground)"> saldo </span><span style="color:var(--cod-token-keyword)">&#x3C;</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        mes </span><span style="color:var(--cod-token-keyword)">+=</span><span style="color:var(--cod-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        saldo </span><span style="color:var(--cod-token-keyword)">+=</span><span style="color:var(--cod-foreground)"> (receita </span><span style="color:var(--cod-token-keyword)">if</span><span style="color:var(--cod-foreground)"> mes </span><span style="color:var(--cod-token-keyword)">></span><span style="color:var(--cod-foreground)"> atraso </span><span style="color:var(--cod-token-keyword)">else</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-foreground)">) </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-foreground)"> mensal</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> mes </span><span style="color:var(--cod-token-keyword)">></span><span style="color:var(--cod-token-constant)"> 120</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            return</span><span style="color:var(--cod-token-constant)"> None</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> mes</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-foreground)"> nome</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> implantacao</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> mensal </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> ((</span><span style="color:var(--cod-token-string-expression)">"B, célula"</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 900</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 70</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> (</span><span style="color:var(--cod-token-string-expression)">"C, duas ativas"</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 3500</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 160</span><span style="color:var(--cod-foreground)">))</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">    print</span><span style="color:var(--cod-token-punctuation)">(nome, {</span><span style="color:var(--cod-token-keyword)">f</span><span style="color:var(--cod-token-string-expression)">"atraso de </span><span style="color:var(--cod-token-constant)">{</span><span style="color:var(--cod-token-punctuation)">a</span><span style="color:var(--cod-token-constant)">}</span><span style="color:var(--cod-token-string-expression)"> meses"</span><span style="color:var(--cod-token-punctuation)">: </span><span style="color:var(--cod-token-function)">meses_para_pagar</span><span style="color:var(--cod-token-punctuation)">(implantacao, mensal, a) </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> a </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-punctuation)"> (</span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">6</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">12</span><span style="color:var(--cod-token-punctuation)">)})</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<p>A célula se paga em <strong>7 meses</strong>; com um ano de atraso, em 26. As duas regiões ativas levam <strong>88 meses</strong> sem atraso nenhum. Um contrato de três anos nunca as pagaria.</p>
+<p>O risco maior está fora da planilha: um só cliente sustenta a célula. Peça prazo mínimo de 24 meses. E a segunda venda na Europa custa quase nada, porque a célula já existe: é aí que o investimento deixa de ser um favor a um cliente e vira um <strong>mercado</strong>.</p>
+<h3 id="as-fases">As fases</h3>
+<ol>
+<li><strong>Fase 0, seis semanas, R$ 90 mil.</strong> Criar uma célula completa do zero, por código, e apagá-la. Continuar se a segunda tentativa levar menos de um dia, sem passo manual. Em paralelo, o banco testa a exportação com dados fictícios.</li>
+<li><strong>Fase 1, três meses.</strong> Célula na Europa, chave do cliente, publicação em ondas, acesso controlado do suporte.</li>
+<li><strong>Fase 2, seis semanas.</strong> Migração dos dados, um fechamento de folha em paralelo, virada.</li>
+</ol>
+<p>A soma dá seis meses, <strong>sem folga</strong>. Diga isso agora, e proponha que o contrato comece pela fase 0, paga pelo banco, com o restante condicionado ao resultado dela.</p>
+<h3 id="o-que-dizer-ao-comercial">O que dizer ao comercial</h3>
+<p>A promessa das duas regiões ativas precisa ser desfeita antes da proposta, e não descoberta no meio. Não diga &quot;não dá&quot;. Diga o que o cliente ganha: <em>vocês pediram dados na Europa e 99,95%; esta é a forma mais simples de garantir as duas coisas, e a mais simples é a que falha menos</em>.</p>
+<h3 id="o-que-levar">O que levar</h3>
+<ul>
+<li>Cada exigência tem uma <strong>origem</strong>. A mais cara das cinco não estava na lista do cliente.</li>
+<li>O histórico de quedas apontou para publicação, e não para região. O remédio seguiu a causa.</li>
+<li>A fase 0 testa a maior incerteza, que não é a Alemanha: é ninguém saber instalar o próprio sistema.</li>
+<li>A conta incluiu o atraso, e não só o custo.</li>
+</ul>
+<h3 id="pratique">Pratique</h3>
+<p>Na última reunião, o banco pede: &quot;queremos que a nossa célula fique uma versão atrás, para outros descobrirem os defeitos primeiro&quot;. Aceita?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O desejo é razoável, e a forma pedida é perigosa. &quot;Uma versão atrás&quot; para sempre quer dizer que correções de segurança também chegam atrasadas e que toda versão precisa conviver com a anterior por tempo indefinido. Descubra o que ele quer evitar: ser o primeiro a ver um defeito. Isso você <strong>já oferece</strong>: a publicação começa por São Paulo, com 800 clientes, e chega à célula dele depois de, digamos, 48 horas sem problemas. Ponha esse intervalo no contrato, com duas exceções: correção de segurança sai no mesmo dia, e nenhuma célula fica mais de duas semanas atrás. Se ele quiser escolher a data de cada atualização, a resposta é não, e com o motivo: em um ano haveria dois produtos, e o dele seria o que ninguém testa.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/solucoes","children":"Arquitetura de soluções"}]," ",["$","span",null,{"children":"Aula 17 de 17"}]," ",["$","span",null,{"children":"6 min de leitura"}]]}],["$","h1",null,{"children":"Proposta resolvida: o cliente do outro lado do oceano"}],["$","$L13","solucoes-17",{"aula":{"id":"solucoes-17","nome":"Proposta resolvida: o cliente do outro lado do oceano","trilha":"Arquitetura de soluções"},"audio":{"versao":"26ea300d70c6","duracao":390,"capitulos":[{"secao":"o-pedido","inicio":19.57},{"secao":"o-que-a-descoberta-mostrou","inicio":58.84},{"secao":"as-opcoes","inicio":107.51},{"secao":"a-recomendacao","inicio":144.38},{"secao":"o-dinheiro","inicio":204.61},{"secao":"as-fases","inicio":242.96},{"secao":"o-que-dizer-ao-comercial","inicio":283.41},{"secao":"o-que-levar","inicio":304.35},{"secao":"pratique","inicio":326.58}]},"secoes":[{"id":"o-pedido","nome":"O pedido"},{"id":"o-que-a-descoberta-mostrou","nome":"O que a descoberta mostrou"},{"id":"as-opcoes","nome":"As opções"},{"id":"a-recomendacao","nome":"A recomendação"},{"id":"o-dinheiro","nome":"O dinheiro"},{"id":"as-fases","nome":"As fases"},{"id":"o-que-dizer-ao-comercial","nome":"O que dizer ao comercial"},{"id":"o-que-levar","nome":"O que levar"},{"id":"pratique","nome":"Pratique"}]}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"solucoes-17","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Proposta resolvida: o cliente do outro lado do oceano · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Arquitetura de soluções, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"solucoes-17","cartoes":4}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/solucoes-16","children":[["$","small",null,{"children":"Anterior"}],"Dados que cruzam fronteiras"]}],"$undefined"]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

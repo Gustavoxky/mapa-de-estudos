@@ -1,0 +1,119 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T3468,<p>O valor de um teste não está em provar que o código funciona hoje. Está em permitir que você <strong>mude</strong> amanhã sem medo.</p>
+<h3 id="o-que-torna-um-teste-bom">O que torna um teste bom</h3>
+<ul>
+<li><strong>Falha quando o comportamento quebra</strong>, e só nesse caso.</li>
+<li><strong>Não muda quando você refatora.</strong> Se renomear um método privado quebra dez testes, eles testam a implementação.</li>
+<li><strong>Diz o que houve</strong> sem depurador.</li>
+</ul>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-comment)"># Frágil: repete a implementação</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> test_desconto_chama_repositorio</span><span style="color:var(--cod-foreground)">():</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    repo </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> Mock</span><span style="color:var(--cod-token-punctuation)">()</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">    Servico</span><span style="color:var(--cod-token-punctuation)">(repo).</span><span style="color:var(--cod-token-function)">aplicar_desconto</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    repo</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">buscar</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">assert_called_once_with</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-comment)"># Útil: descreve a regra</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> test_pedido_acima_de_500_ganha_dez_por_cento</span><span style="color:var(--cod-foreground)">():</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    pedido </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> Pedido</span><span style="color:var(--cod-token-punctuation)">(itens</span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-token-function)">Item</span><span style="color:var(--cod-token-punctuation)">(preco</span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)">600</span><span style="color:var(--cod-token-punctuation)">)])</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    assert</span><span style="color:var(--cod-foreground)"> pedido</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">total</span><span style="color:var(--cod-token-punctuation)">()</span><span style="color:var(--cod-token-keyword)"> ==</span><span style="color:var(--cod-token-constant)"> 540</span></span></code></pre><h3 id="tamanhos">Tamanhos</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Tipo</th>
+<th>Alcance</th>
+<th>Quantidade</th>
+</tr>
+</thead><tbody><tr>
+<td>Pequeno</td>
+<td>Uma regra, sem rede nem disco</td>
+<td>A maioria</td>
+</tr>
+<tr>
+<td>Médio</td>
+<td>Seu código com banco de verdade em contêiner</td>
+<td>Uma parte</td>
+</tr>
+<tr>
+<td>Grande</td>
+<td>O sistema inteiro</td>
+<td>Poucos, nos fluxos que pagam a conta</td>
+</tr>
+</tbody></table></div>
+<p>A proporção varia. Um serviço que só monta consultas SQL ganha mais com testes médios, porque o risco está no banco.</p>
+<h3 id="substitutos">Substitutos</h3>
+<p>Prefira o objeto <strong>real</strong>. Se for lento ou perigoso, use um <strong>falso</strong>: implementação simples e funcional, como um repositório em memória. Deixe <em>mocks</em>, que verificam chamadas, para efeitos que não têm outro sinal, como &quot;um e-mail foi enviado&quot;. Excesso de mocks produz testes verdes e sistema quebrado.</p>
+<h3 id="testes-por-propriedade">Testes por propriedade</h3>
+<p>Em vez de exemplos, descreva uma verdade geral e deixe a máquina procurar o contraexemplo:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">import</span><span style="color:var(--cod-foreground)"> random</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> codificar</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">s</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    saida</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> i </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> []</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    while</span><span style="color:var(--cod-foreground)"> i </span><span style="color:var(--cod-token-keyword)">&#x3C;</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(s):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        j </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> i</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        while</span><span style="color:var(--cod-foreground)"> j </span><span style="color:var(--cod-token-keyword)">&#x3C;</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(s)</span><span style="color:var(--cod-token-keyword)"> and</span><span style="color:var(--cod-foreground)"> s</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-foreground)">j</span><span style="color:var(--cod-token-punctuation)">]</span><span style="color:var(--cod-token-keyword)"> ==</span><span style="color:var(--cod-foreground)"> s</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-foreground)">i</span><span style="color:var(--cod-token-punctuation)">]:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            j </span><span style="color:var(--cod-token-keyword)">+=</span><span style="color:var(--cod-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        saida</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">append</span><span style="color:var(--cod-token-punctuation)">((s[i], j </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-punctuation)"> i))</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        i </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> j</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> saida</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> decodificar</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">pares</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-token-string-expression)"> ""</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">join</span><span style="color:var(--cod-token-punctuation)">(c </span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-token-punctuation)"> n </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> c, n </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-punctuation)"> pares)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-foreground)"> semente </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">1000</span><span style="color:var(--cod-token-punctuation)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    r </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> random</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">Random</span><span style="color:var(--cod-token-punctuation)">(semente)</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    texto </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-string-expression)"> ""</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">join</span><span style="color:var(--cod-token-punctuation)">(r.</span><span style="color:var(--cod-token-function)">choice</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"ab"</span><span style="color:var(--cod-token-punctuation)">) </span><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-token-punctuation)"> _ </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-function)"> range</span><span style="color:var(--cod-token-punctuation)">(r.</span><span style="color:var(--cod-token-function)">randint</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">20</span><span style="color:var(--cod-token-punctuation)">)))</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    assert</span><span style="color:var(--cod-token-function)"> decodificar</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">codificar</span><span style="color:var(--cod-token-punctuation)">(texto))</span><span style="color:var(--cod-token-keyword)"> ==</span><span style="color:var(--cod-foreground)"> texto</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> semente</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<div class="demonstracao" hidden>print("1000 textos sorteados voltaram iguais")
+print(codificar("aaabba"), "-&gt;", decodificar(codificar("aaabba")))</div>
+<p>Propriedades comuns: ida e volta, resultado igual ao de uma versão lenta e óbvia, repetir não altera, a soma se conserva.</p>
+<h3 id="testes-instaveis">Testes instáveis</h3>
+<p>Um teste que falha às vezes ensina o time a <strong>ignorar falhas</strong>. Com 1.000 testes que falham sozinhos uma vez em 10.000 execuções, quase 10% das rodadas dão vermelho sem motivo. Causas comuns: relógio real, ordem entre testes, <code>sleep</code> no lugar de esperar uma condição, dado compartilhado. Isole o teste no mesmo dia, com dono e prazo.</p>
+<h3 id="cobertura">Cobertura</h3>
+<p>Mostra o que <strong>não</strong> foi testado. Não mostra o que foi bem testado: um teste sem verificação cobre linhas. Para medir a qualidade, introduza defeitos de propósito e veja se algum teste percebe. Isso se chama <strong>teste de mutação</strong>.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Você herdou uma função de cálculo de frete com 400 linhas, sem testes, e precisa mudar uma regra. Por onde começa?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Por <strong>testes de caracterização</strong>: registre o que ela faz hoje, certo ou errado. Colete algumas centenas de entradas reais sem dados pessoais, rode, salve as saídas e transforme em teste. Depois extraia só a parte que vai mudar, com a rede de segurança verde a cada passo. Por fim, mude a regra e veja falhar <strong>apenas</strong> os casos esperados. Se encontrar um defeito antigo no caminho, não corrija junto: alguém pode depender dele. Registre e trate em outra mudança.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/engenharia","children":"Engenharia de software"}]," ",["$","span",null,{"children":"Aula 2 de 19 · revisão opcional"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Testes que dão coragem"}],["$","$L13","engenharia-2",{"aula":{"id":"engenharia-2","nome":"Testes que dão coragem","trilha":"Engenharia de software"},"audio":{"versao":"e12b9193d31e","duracao":180.8,"capitulos":[{"secao":"o-que-torna-um-teste-bom","inicio":13.06},{"secao":"tamanhos","inicio":30.88},{"secao":"substitutos","inicio":56.12},{"secao":"testes-por-propriedade","inicio":75.91},{"secao":"testes-instaveis","inicio":95.05},{"secao":"cobertura","inicio":118.06},{"secao":"pratique","inicio":133.71}]},"secoes":[{"id":"o-que-torna-um-teste-bom","nome":"O que torna um teste bom"},{"id":"tamanhos","nome":"Tamanhos"},{"id":"substitutos","nome":"Substitutos"},{"id":"testes-por-propriedade","nome":"Testes por propriedade"},{"id":"testes-instaveis","nome":"Testes instáveis"},{"id":"cobertura","nome":"Cobertura"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"engenharia-3","nome":"Design de código e refatoração"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,"$L17",false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"engenharia-2","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Testes que dão coragem · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[21921,["$2","$3"],"ListaExercicios"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L24",null,{"exercicios":[{"id":"dividir-conta","nome":"Centavos que não somem","nivel":"fácil","tema":"Código do dia a dia"}],"porTema":false}]]}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"engenharia-2","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/engenharia-1","children":[["$","small",null,{"children":"Anterior"}],"Programar é uma coisa, manter é outra"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/engenharia-3","children":[["$","small",null,{"children":"Próxima"}],"Design de código e refatoração"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

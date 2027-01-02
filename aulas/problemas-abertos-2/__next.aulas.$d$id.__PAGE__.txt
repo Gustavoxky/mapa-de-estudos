@@ -1,0 +1,73 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T1a36,<p>Pegue um inteiro positivo. Se for par, divida por 2. Se for ímpar, multiplique por 3 e some 1. Repita. <strong>Sempre se chega a 1?</strong> Ninguém sabe.</p>
+<h3 id="experimente">Experimente</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> collatz</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">n</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    passos</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> maior </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> n</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    while</span><span style="color:var(--cod-foreground)"> n </span><span style="color:var(--cod-token-keyword)">!=</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        n </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> n </span><span style="color:var(--cod-token-keyword)">//</span><span style="color:var(--cod-token-constant)"> 2</span><span style="color:var(--cod-token-keyword)"> if</span><span style="color:var(--cod-foreground)"> n </span><span style="color:var(--cod-token-keyword)">%</span><span style="color:var(--cod-token-constant)"> 2</span><span style="color:var(--cod-token-keyword)"> ==</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-token-keyword)"> else</span><span style="color:var(--cod-token-constant)"> 3</span><span style="color:var(--cod-token-keyword)"> *</span><span style="color:var(--cod-foreground)"> n </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        passos</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> maior </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> passos </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-function)"> max</span><span style="color:var(--cod-token-punctuation)">(maior, n)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> passos</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> maior</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">collatz</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">26</span><span style="color:var(--cod-token-punctuation)">))</span><span style="color:var(--cod-token-comment)">   # (10, 40)</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">collatz</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">27</span><span style="color:var(--cod-token-punctuation)">))</span><span style="color:var(--cod-token-comment)">   # (111, 9232)</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<p>Vizinhos se comportam de formas sem relação aparente. É parte da dificuldade.</p>
+<h3 id="por-que-se-acredita-que-sim">Por que se acredita que sim</h3>
+<p>Depois de um passo ímpar, <code>3n + 1</code> é sempre par. Se os restos se comportassem como sorteios, o número seria dividido por 2 uma vez com chance 1/2, duas com 1/4, e assim por diante: em média, duas vezes. De um ímpar ao seguinte, o fator típico seria:</p>
+<pre tabindex="0"><code>3 / 2² = 3/4  &lt;  1</code></pre>
+<p>As trajetórias tenderiam a encolher. Mas <strong>&quot;se comportassem como sorteios&quot;</strong> é a parte não provada: a regra é determinística, e uma única exceção basta.</p>
+<h3 id="o-que-se-sabe">O que se sabe</h3>
+<ul>
+<li>Vale para todo início até <code>2⁷¹</code>, por computador.</li>
+<li>Qualquer outro ciclo teria de ser imenso: mais de cem bilhões de termos.</li>
+<li>Terence Tao provou, em 2019, que <strong>quase todas</strong> as trajetórias, em um sentido preciso de densidade, descem abaixo de qualquer função que cresça para o infinito, por mais lenta que seja. É o mais perto que se chegou. &quot;Quase todas&quot; ainda permite infinitas exceções.</li>
+</ul>
+<p>Duas formas de falhar: um <strong>ciclo</strong> diferente de 4, 2, 1 ou uma trajetória que <strong>cresce para sempre</strong>.</p>
+<h3 id="por-que-e-dificil">Por que é difícil</h3>
+<p>A regra mistura multiplicação por 3 com divisão por 2. Não se conhece boa estrutura que controle as duas juntas: a soma de 1 embaralha os fatores primos. E John Conway mostrou, em 1972, que generalizações dessa regra conseguem simular qualquer computador, de modo que o problema <strong>geral</strong> é indecidível. Isso não decide o caso particular, mas avisa que métodos genéricos demais não podem funcionar.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Troque a regra por <code>3n − 1</code>. O argumento probabilístico muda? A conjectura correspondente é verdadeira?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O argumento é <strong>idêntico</strong>: <code>3n − 1</code> também é par, e o fator médio é 3/4. Mas a conjectura é falsa. Começando em 5: <code>5 → 14 → 7 → 20 → 10 → 5</code>, um ciclo que nunca passa por 1. Há outro que passa por 17. O raciocínio heurístico não distingue uma regra verdadeira de uma falsa, logo não pode ser transformado em prova sem usar algo <strong>específico</strong> do +1. É um filtro útil para qualquer tentativa: se o seu argumento também provar o caso <code>3n − 1</code>, ele está errado.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/problemas-abertos","children":"Problemas matemáticos em aberto"}]," ",["$","span",null,{"children":"Aula 2 de 16"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Collatz: a armadilha simples"}],["$","$L13","problemas-abertos-2",{"aula":{"id":"problemas-abertos-2","nome":"Collatz: a armadilha simples","trilha":"Problemas matemáticos em aberto"},"audio":{"versao":"00ba7df9cee5","duracao":169.9,"capitulos":[{"secao":"experimente","inicio":15.68},{"secao":"por-que-se-acredita-que-sim","inicio":25.78},{"secao":"o-que-se-sabe","inicio":58.12},{"secao":"por-que-e-dificil","inicio":91.61},{"secao":"pratique","inicio":119.35}]},"secoes":[{"id":"experimente","nome":"Experimente"},{"id":"por-que-se-acredita-que-sim","nome":"Por que se acredita que sim"},{"id":"o-que-se-sabe","nome":"O que se sabe"},{"id":"por-que-e-dificil","nome":"Por que é difícil"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"problemas-abertos-3","nome":"Goldbach e os primos gêmeos"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"problemas-abertos-2","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Collatz: a armadilha simples · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Problemas matemáticos em aberto, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"problemas-abertos-2","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/problemas-abertos-1","children":[["$","small",null,{"children":"Anterior"}],"O que significa estar em aberto"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/problemas-abertos-3","children":[["$","small",null,{"children":"Próxima"}],"Goldbach e os primos gêmeos"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

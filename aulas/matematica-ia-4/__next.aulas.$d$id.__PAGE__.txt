@@ -1,0 +1,95 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T107d,<p>A trilha de fundamentos mostra a descida em uma tigela. Aqui estão os teoremas, o que eles supõem e onde a prática os contraria.</p>
+<h3 id="tres-hipoteses">Três hipóteses</h3>
+<ul>
+<li><strong>L-suave</strong>: o gradiente não muda mais rápido que L vezes a distância. Permite confiar no passo.</li>
+<li><strong>Convexa</strong>: a função fica acima de suas tangentes. Todo mínimo local é global.</li>
+<li><strong>μ-fortemente convexa</strong>: há curvatura de pelo menos μ em toda direção. O mínimo é único.</li>
+</ul>
+<h3 id="o-lema-da-descida">O lema da descida</h3>
+<p>Com passo <code>1/L</code>, cada iteração garante:</p>
+<pre tabindex="0"><code>f(x_novo) ≤ f(x) − ‖∇f(x)‖² / (2L)</code></pre>
+<p>Só usa a suavidade. Some sobre T passos e obtenha, <strong>mesmo sem convexidade</strong>, que algum gradiente visitado é pequeno: o menor <code>‖∇f‖²</code> é no máximo <code>2L(f(x₀) − f*)/T</code>. Isso garante aproximar-se de um ponto <strong>estacionário</strong>, e não de um mínimo.</p>
+<h3 id="as-taxas">As taxas</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Hipótese</th>
+<th>Método</th>
+<th>Erro após k passos</th>
+</tr>
+</thead><tbody><tr>
+<td>Convexa e suave</td>
+<td>Gradiente</td>
+<td>Da ordem de 1/k</td>
+</tr>
+<tr>
+<td>Convexa e suave</td>
+<td>Nesterov</td>
+<td>Da ordem de 1/k²</td>
+</tr>
+<tr>
+<td>Fortemente convexa</td>
+<td>Gradiente</td>
+<td><code>(1 − μ/L)ᵏ</code></td>
+</tr>
+<tr>
+<td>Fortemente convexa</td>
+<td>Acelerado</td>
+<td>Cerca de <code>(1 − √(μ/L))ᵏ</code></td>
+</tr>
+</tbody></table></div>
+<p>Com <code>L/μ = 100</code>, reduzir o erro um milhão de vezes leva cerca de 1.375 passos pela terceira linha e 131 pela quarta. A inércia troca a condição pela <strong>raiz</strong> dela. Entre métodos que só usam gradientes, não se melhora a ordem: há limites inferiores provados.</p>
+<h3 id="com-ruido">Com ruído</h3>
+<p>O SGD usa um gradiente sem viés, com variância σ². Com passo fixo η, ele não converge ao mínimo: fica vagando em uma região de tamanho proporcional a <code>ησ²</code>. Daí o <strong>decaimento</strong> do passo no fim do treino. As condições clássicas de Robbins e Monro pedem passos que somem infinito, para chegar a qualquer lugar, com quadrados de soma finita, para o ruído se calar.</p>
+<h3 id="adam-em-duas-linhas">Adam em duas linhas</h3>
+<pre tabindex="0"><code>m ← β₁m + (1−β₁)g          v ← β₂v + (1−β₂)g²
+θ ← θ − η · m̂ / (√v̂ + ε)          m̂, v̂ corrigem o início em zero</code></pre>
+<p>Cada parâmetro recebe um passo de tamanho próximo de η, qualquer que seja a escala do gradiente. Há funções convexas em que o Adam original não converge; variantes corrigem isso, e na prática o decaimento do passo costuma bastar. No <strong>AdamW</strong>, o decaimento dos pesos é aplicado fora da divisão, para que todos encolham por igual.</p>
+<h3 id="o-que-a-teoria-nao-previa">O que a teoria não previa</h3>
+<p>Pela teoria clássica, o passo deve ficar abaixo de <code>2/curvatura</code>. Medições em redes treinadas com lote completo mostram a curvatura <strong>subindo</strong> até perto de <code>2/η</code> e parando ali, com a perda oscilando e ainda assim caindo. É a <em>borda da estabilidade</em>. As hipóteses do lema falham, e o treino funciona. As explicações existentes cobrem parte dos casos.</p>
+<h3 id="pratique">Pratique</h3>
+<p>A perda cai bem e estaciona. Reduzir η dez vezes a faz cair de novo, de repente. O que isso revela? Por que não começar já com o η menor?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O treino estava no <strong>piso de ruído</strong>: o passo fixo mantinha os parâmetros vagando a uma distância proporcional a <code>ησ²</code>. Diminuir η encolhe a região, e a perda cai logo. Se o platô fosse um ponto de sela ou um vale plano, um passo menor deixaria tudo mais lento. Começar com η pequeno levaria muito mais passos para percorrer a distância inicial e, em redes, muitas vezes termina em soluções piores. Aumentar o lote dez vezes tem efeito parecido, porque reduz σ²: é um bom teste para confirmar o diagnóstico.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/matematica-ia","children":"Matemática para IA"}]," ",["$","span",null,{"children":"Aula 4 de 14"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Otimização: por que o treino converge"}],["$","$L13","matematica-ia-4",{"aula":{"id":"matematica-ia-4","nome":"Otimização: por que o treino converge","trilha":"Matemática para IA"},"audio":{"versao":"08b6bd82b4fb","duracao":233.9,"capitulos":[{"secao":"tres-hipoteses","inicio":14.36},{"secao":"o-lema-da-descida","inicio":33.34},{"secao":"as-taxas","inicio":62.9},{"secao":"com-ruido","inicio":107.18},{"secao":"adam-em-duas-linhas","inicio":132.3},{"secao":"o-que-a-teoria-nao-previa","inicio":156.73},{"secao":"pratique","inicio":181.49}]},"secoes":[{"id":"tres-hipoteses","nome":"Três hipóteses"},{"id":"o-lema-da-descida","nome":"O lema da descida"},{"id":"as-taxas","nome":"As taxas"},{"id":"com-ruido","nome":"Com ruído"},{"id":"adam-em-duas-linhas","nome":"Adam em duas linhas"},{"id":"o-que-a-teoria-nao-previa","nome":"O que a teoria não previa"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"matematica-ia-5","nome":"A geometria das altas dimensões"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"matematica-ia-4","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Otimização: por que o treino converge · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Matemática para IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"matematica-ia-4","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/matematica-ia-3","children":[["$","small",null,{"children":"Anterior"}],"Informação: entropia e divergência"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/matematica-ia-5","children":[["$","small",null,{"children":"Próxima"}],"A geometria das altas dimensões"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

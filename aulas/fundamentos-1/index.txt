@@ -1,0 +1,75 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"fundamentos-1","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","fundamentos-1",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T114b,<p>Dois artigos da Amazon, de 2007 e 2022, contam a mesma história com finais diferentes. Lidos juntos, mostram como um projeto amadurece.</p>
+<h3 id="dynamo-2007">Dynamo, 2007</h3>
+<p><strong>Problema.</strong> O carrinho de compras precisava aceitar escritas <em>sempre</em>, mesmo com máquinas e centros de dados falhando. Recusar um &quot;adicionar ao carrinho&quot; custava vendas.</p>
+<p><strong>Decisão central.</strong> Em vez de impedir conflitos na escrita, aceitá-los e resolvê-los <strong>na leitura</strong>. A responsabilidade pela fusão vai para a aplicação, que conhece o significado do dado.</p>
+<p>As peças:</p>
+<ul>
+<li><strong>Quórum frouxo</strong>: se um nó responsável está fora, outro recebe a escrita em seu lugar, com um bilhete indicando o dono. Quando o dono volta, a escrita é entregue. O nome é <em>hinted handoff</em>.</li>
+<li><strong>Relógios vetoriais</strong>: cada versão leva contadores por nó. Se todos os contadores de A são menores ou iguais aos de B, B substitui A. Se nenhum domina, houve escritas simultâneas, e as duas versões são devolvidas.</li>
+</ul>
+<pre tabindex="0"><code>D1 [X:1]
+D2 [X:2]                 sucede D1
+D3 [X:2, Y:1]            sucede D2
+D4 [X:2, Z:1]            sucede D2
+D3 e D4: nenhuma domina → a aplicação funde → D5 [X:3, Y:1, Z:1]</code></pre>
+<ul>
+<li><strong>Árvores de Merkle</strong>: réplicas comparam o resumo da raiz e descem só pelos ramos diferentes, transferindo o mínimo.</li>
+<li><strong>Fofoca</strong>: a lista de membros se espalha entre pares, sem coordenador.</li>
+</ul>
+<p><strong>O detalhe esquecido.</strong> As metas usavam o percentil <strong>99,9</strong>, não a média, porque os clientes com mais histórico eram os mais lentos e os mais valiosos.</p>
+<p><strong>O preço.</strong> Fundir carrinhos por união faz itens removidos <strong>reaparecerem</strong>. O artigo admite isso. A disponibilidade foi comprada com uma anomalia visível.</p>
+<h3 id="o-que-mudou-ate-2022">O que mudou até 2022</h3>
+<p>O DynamoDB guarda o nome e quase nada da arquitetura. Cada partição tem um grupo de réplicas com <strong>líder eleito por Multi-Paxos</strong>. Escritas passam pelo líder, leituras fortes também. Os conflitos expostos à aplicação desapareceram.</p>
+<p>Por quê? A maioria das equipes não queria escrever código de fusão. Também não queria operar o próprio cluster. <strong>Simplicidade para quem usa venceu flexibilidade.</strong></p>
+<p>Lições de operação do artigo de 2022:</p>
+<ol>
+<li><strong>Capacidade por partição era uma armadilha.</strong> Dividir a cota igualmente entre partições falha, porque o tráfego é desigual. A solução evoluiu até um controle de admissão <strong>global</strong>, por tabela, com fichas distribuídas.</li>
+<li><strong>Réplicas só de log.</strong> Quando uma réplica morre, copiar os dados leva minutos. Acrescentar uma que guarda só o log recente leva segundos e devolve a durabilidade.</li>
+<li><strong>Falha cinza.</strong> Um nó que perde contato com o líder pergunta aos outros se eles também perderam, antes de iniciar uma eleição desnecessária.</li>
+<li><strong>Cache que não esconde carga.</strong> O cache de metadados consulta a origem mesmo quando acerta, de modo que a carga na origem seja constante e uma perda do cache não derrube nada.</li>
+</ol>
+<h3 id="a-suposicao-que-nao-vale-para-voce">A suposição que não vale para você</h3>
+<p>Dynamo supunha engenheiros capazes de definir a fusão de cada tipo de dado, dentro de uma empresa. Se o seu dado é um saldo, união não faz sentido, e a arquitetura não serve.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Defina a fusão correta para: conjunto de etiquetas com remoção, texto de um campo, contador de curtidas.</p>
+<details><summary>Resposta comentada</summary>
+
+<p><strong>Etiquetas</strong>: união ressuscita removidas. Guarde as remoções como registros, associadas às adições que elas viram; uma adição simultânea sobrevive. <strong>Texto</strong>: não há fusão automática correta em geral; mostre as duas versões ou use edição colaborativa por operações. <strong>Contador</strong>: um total por réplica, e a fusão toma o maior valor <em>de cada réplica</em>; o resultado é a soma. Tomar o maior total perderia curtidas. O padrão: a fusão precisa dar o mesmo resultado em qualquer ordem e com repetições.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/fundamentos","children":"Artigos e fundamentos explicados"}]," ",["$","span",null,{"children":"Aula 1 de 19"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Dynamo e DynamoDB: quinze anos de lições"}],["$","$L19","fundamentos-1",{"aula":{"id":"fundamentos-1","nome":"Dynamo e DynamoDB: quinze anos de lições","trilha":"Artigos e fundamentos explicados"},"audio":{"versao":"47eb73a3d4c3","duracao":235.7,"capitulos":[{"secao":"dynamo-2007","inicio":17.73},{"secao":"o-que-mudou-ate-2022","inicio":99.23},{"secao":"a-suposicao-que-nao-vale-para-voce","inicio":173.66},{"secao":"pratique","inicio":187.71}]},"secoes":[{"id":"dynamo-2007","nome":"Dynamo, 2007"},{"id":"o-que-mudou-ate-2022","nome":"O que mudou até 2022"},{"id":"a-suposicao-que-nao-vale-para-voce","nome":"A suposição que não vale para você"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"fundamentos-2","nome":"Spanner: usar o tempo como prova"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"fundamentos-1","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":["$undefined",["$","$L4",null,{"className":"seguinte","href":"/aulas/fundamentos-2","children":[["$","small",null,{"children":"Próxima"}],"Spanner: usar o tempo como prova"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Dynamo e DynamoDB: quinze anos de lições · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Artigos e fundamentos explicados, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

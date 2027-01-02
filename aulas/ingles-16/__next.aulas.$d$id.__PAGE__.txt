@@ -1,0 +1,135 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1d:"ViewportBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$2"],"$1f"]
+21:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T21aa,<p>Quem é da área técnica conta a história na ordem em que ela aconteceu. A diretoria quer a ordem inversa: a conclusão, o preço e o que você precisa dela. Em uma segunda língua, começar pelo fim também protege você: se cortarem a sua fala, o essencial já foi dito.</p>
+<h3 id="os-primeiros-vinte-segundos">Os primeiros vinte segundos</h3>
+<div class="ingles"><div lang="en"><p>The short version: we need to delay the launch by two weeks, and I need your approval today.</p><p class="traducao" lang="pt-BR">Em resumo: precisamos adiar o lançamento em duas semanas, e preciso da sua aprovação hoje.</p><p>If we ship on June 1, about one in fifty payments could fail.</p><p class="traducao" lang="pt-BR">Se lançarmos em 1º de junho, cerca de um em cada cinquenta pagamentos pode falhar.</p><p>I can go into the details, but that's the decision.</p><p class="traducao" lang="pt-BR">Posso entrar nos detalhes, mas a decisão é essa.</p></div><div class="falar"></div></div>
+<p><em lang="en">The short version</em> avisa que vem a conclusão. Pedido, consequência e oferta de detalhe, nessa ordem.</p>
+<h3 id="traduzir-o-tecnico-em-consequencia">Traduzir o técnico em consequência</h3>
+<p>Não simplifique demais, a ponto de ficar falso. Troque o <strong>mecanismo</strong> pelo <strong>efeito</strong>:</p>
+<div class="rolagem"><table><thead><tr>
+<th>O que você pensa</th>
+<th>O que você diz</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">The queue has no backpressure.</em> <small class="traducao">A fila não tem controle de vazão.</small></td>
+<td><em lang="en">On a busy day, orders could pile up for hours.</em> <small class="traducao">Em um dia cheio, os pedidos podem se acumular por horas.</small></td>
+</tr>
+<tr>
+<td><em lang="en">We have a lot of tech debt.</em> <small class="traducao">Temos muita dívida técnica.</small></td>
+<td><em lang="en">Every new feature takes about twice as long as it did last year.</em> <small class="traducao">Cada função nova leva cerca do dobro do tempo do ano passado.</small></td>
+</tr>
+<tr>
+<td><em lang="en">It&#39;s a single point of failure.</em> <small class="traducao">É um ponto único de falha.</small></td>
+<td><em lang="en">If that one server stops, we can&#39;t take orders.</em> <small class="traducao">Se aquele servidor parar, não recebemos pedidos.</small></td>
+</tr>
+</tbody></table></div>
+<p>A segunda coluna precisa ser <strong>verdade medida</strong>. <em lang="en">Twice as long</em> sem dado por trás é a frase que voltará em três meses para cobrar você.</p>
+<h3 id="dizer-o-quanto-voce-sabe">Dizer o quanto você sabe</h3>
+<p>O português resolve incerteza com o tom de voz. No inglês profissional, ela vai no verbo e no número:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Certeza</th>
+<th>Frase</th>
+</tr>
+</thead><tbody><tr>
+<td>Medido</td>
+<td><em lang="en">We measured this last week.</em> <small class="traducao">Medimos isso na semana passada.</small></td>
+</tr>
+<tr>
+<td>Provável</td>
+<td><em lang="en">We expect it to take six weeks.</em> <small class="traducao">Esperamos que leve seis semanas.</small></td>
+</tr>
+<tr>
+<td>Dividido</td>
+<td><em lang="en">It could go either way.</em> <small class="traducao">Pode ir para qualquer lado.</small></td>
+</tr>
+<tr>
+<td>Fraco</td>
+<td><em lang="en">This is an early guess, and it will change.</em> <small class="traducao">Este é um palpite inicial, e vai mudar.</small></td>
+</tr>
+</tbody></table></div>
+<p>Evite <em lang="en">probably</em> <small class="traducao">provavelmente</small> sozinho em decisões caras. Pessoas diferentes leem a mesma palavra com chances bem diferentes. Prefira <em lang="en">about 70%, based on the last four launches</em> <small class="traducao">cerca de 70%, com base nos últimos quatro lançamentos</small>.</p>
+<h3 id="prometer-so-o-que-voce-controla">Prometer só o que você controla</h3>
+<p><em lang="en">We&#39;ll be done by March</em> <small class="traducao">Terminaremos até março</small> é um compromisso. <em lang="en">We&#39;re aiming for March</em> <small class="traducao">Nossa meta é março</small> é uma intenção. Quem ouve muitas vezes anota os dois do mesmo jeito, então diga a diferença:</p>
+<div class="ingles"><div lang="en"><p>March 15 is a target, not a commitment.</p><p class="traducao" lang="pt-BR">15 de março é uma meta, e não um compromisso.</p><p>I can commit to the first region by then.</p><p class="traducao" lang="pt-BR">Consigo me comprometer com a primeira região até lá.</p><p>I'll tell you by February 20 if the rest is at risk.</p><p class="traducao" lang="pt-BR">Aviso você até 20 de fevereiro se o resto estiver em risco.</p></div><div class="falar"></div></div>
+<p>A última linha vale mais que a data. Ela promete um <strong>aviso</strong>, e isso está sob o seu controle.</p>
+<h3 id="dar-uma-ma-noticia">Dar uma má notícia</h3>
+<div class="ingles"><div lang="en"><p>I have bad news about the migration, and a plan.</p><p class="traducao" lang="pt-BR">Tenho uma má notícia sobre a migração e um plano.</p><p>We found a problem that adds about $80,000 and one month.</p><p class="traducao" lang="pt-BR">Encontramos um problema que acrescenta cerca de 80 mil dólares e um mês.</p><p>We should have caught it in the review in April. We didn't.</p><p class="traducao" lang="pt-BR">Deveríamos ter percebido na revisão de abril. Não percebemos.</p><p>We have two options, and I recommend the first.</p><p class="traducao" lang="pt-BR">Temos duas opções, e recomendo a primeira.</p></div><div class="falar"></div></div>
+<p>Não comece com <em lang="en">Unfortunately, due to some unforeseen circumstances</em> <small class="traducao">Infelizmente, devido a circunstâncias imprevistas</small>. Quem ouve percebe o rodeio e fica esperando a pancada. Dizer <em lang="en">bad news</em> logo de saída tira a surpresa e deixa atenção para o plano.</p>
+<h3 id="frases-que-custam-caro">Frases que custam caro</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Evite</th>
+<th>Por quê</th>
+<th>Diga</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">It&#39;s impossible.</em> <small class="traducao">É impossível.</small></td>
+<td>Encerra a conversa, e às vezes é só caro</td>
+<td><em lang="en">It would take a year and four people.</em> <small class="traducao">Levaria um ano e quatro pessoas.</small></td>
+</tr>
+<tr>
+<td><em lang="en">As I already said</em> <small class="traducao">Como eu já disse</small></td>
+<td>Soa como irritação</td>
+<td><em lang="en">The key point is</em> <small class="traducao">O ponto principal é</small></td>
+</tr>
+<tr>
+<td><em lang="en">There&#39;s no risk.</em> <small class="traducao">Não há risco.</small></td>
+<td>Nunca é verdade</td>
+<td><em lang="en">The main risk is</em> <small class="traducao">O principal risco é</small></td>
+</tr>
+<tr>
+<td><em lang="en">I think maybe we could possibly</em> <small class="traducao">Acho que talvez pudéssemos</small></td>
+<td>Três dúvidas em uma frase</td>
+<td><em lang="en">I recommend</em> <small class="traducao">Recomendo</small></td>
+</tr>
+</tbody></table></div>
+<h3 id="pratique">Pratique</h3>
+<p>A diretora financeira pergunta: <em lang="en">Why are we paying for two databases?</em> <small class="traducao">Por que estamos pagando por dois bancos de dados?</small> A verdade: a migração atrasou, os dois rodam juntos até setembro, custam 9 mil dólares a mais por mês, e desligar antes arriscaria perder pedidos. Responda em até quatro frases.</p>
+<details><summary>Uma boa resposta</summary>
+
+<div class="ingles"><div lang="en"><p>Because we're in the middle of a move, and we need both until September.</p><p class="traducao" lang="pt-BR">Porque estamos no meio de uma mudança, e precisamos dos dois até setembro.</p><p>It costs an extra $9,000 a month.</p><p class="traducao" lang="pt-BR">Isso custa 9 mil dólares a mais por mês.</p><p>We planned to finish in June, and we're late.</p><p class="traducao" lang="pt-BR">Planejamos terminar em junho, e estamos atrasados.</p><p>Turning the old one off now would save about $27,000, but we could lose orders, so I don't recommend it.</p><p class="traducao" lang="pt-BR">Desligar o antigo agora economizaria cerca de 27 mil dólares, mas poderíamos perder pedidos, então não recomendo.</p></div><div class="falar"></div></div>
+<p>A resposta começa por <em lang="en">because</em> e cabe em uma frase. O atraso aparece sem desculpa e sem drama. E a alternativa vem com o valor e o risco, para a decisão ser dela. O número de 27 mil supõe três meses restantes: confira o seu antes de falar.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 16 de 20"}]," ",["$","span",null,{"children":"5 min de leitura"}]]}],["$","h1",null,{"children":"Falar com a diretoria"}],["$","$L13","ingles-16",{"aula":{"id":"ingles-16","nome":"Falar com a diretoria","trilha":"Inglês para tecnologia"},"audio":{"versao":"3c76b6ef86a6","duracao":273.6,"capitulos":[{"secao":"os-primeiros-vinte-segundos","inicio":21.68},{"secao":"traduzir-o-tecnico-em-consequencia","inicio":45.37},{"secao":"dizer-o-quanto-voce-sabe","inicio":88.6},{"secao":"prometer-so-o-que-voce-controla","inicio":122.75},{"secao":"dar-uma-ma-noticia","inicio":152.57},{"secao":"frases-que-custam-caro","inicio":184.21},{"secao":"pratique","inicio":210.89}]},"secoes":[{"id":"os-primeiros-vinte-segundos","nome":"Os primeiros vinte segundos"},{"id":"traduzir-o-tecnico-em-consequencia","nome":"Traduzir o técnico em consequência"},{"id":"dizer-o-quanto-voce-sabe","nome":"Dizer o quanto você sabe"},{"id":"prometer-so-o-que-voce-controla","nome":"Prometer só o que você controla"},{"id":"dar-uma-ma-noticia","nome":"Dar uma má notícia"},{"id":"frases-que-custam-caro","nome":"Frases que custam caro"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-17","nome":"Conversas difíceis: feedback e desempenho"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16","$L17","$L18",false,false,"$L19"]}],["$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-16","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Falar com a diretoria · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$c"}},"u":"$@23","b":"mWp0d32V6eQpCA0JgOLqc"}
+24:I[96332,["$2","$3"],"ExemplosVivos"]
+25:I[77425,["$2","$3"],"FalarIngles"]
+26:I[21921,["$2","$3"],"ListaExercicios"]
+27:I[81303,["$2","$3"],"BotaoConcluir"]
+28:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L24",null,{}]
+17:["$","$L25",null,{}]
+18:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L26",null,{"exercicios":[{"id":"promessa-demais","nome":"Promessas que vão cobrar você","nivel":"médio","tema":"Inglês para tecnologia"}],"porTema":false}]]}]
+19:["$","footer",null,{"children":[["$","$L27",null,{"aula":"ingles-16","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-15","children":[["$","small",null,{"children":"Anterior"}],"Conduzir uma revisão de arquitetura"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-17","children":[["$","small",null,{"children":"Próxima"}],"Conversas difíceis: feedback e desempenho"]}]]}]]}]
+1a:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1b:["$","$L28",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@29"}]}]
+c:300
+29:null
+23:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+22:"$undefined"
+1c:"$undefined"

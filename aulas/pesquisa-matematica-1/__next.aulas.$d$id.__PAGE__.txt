@@ -1,0 +1,84 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T246c,<p>Em 2026, sistemas de IA refutaram conjecturas conhecidas e provaram lemas inéditos. Também erraram muito, e os erros quase não viram notícia. Para trabalhar com eles, você precisa dos dois números: acertos e tentativas.</p>
+<p><strong>Os dados desta trilha foram conferidos nas fontes em 29 de dezembro de 2026.</strong> Eles envelhecem em meses. E um aviso: este texto foi escrito com ajuda do Claude, um dos modelos avaliados. Confira nas fontes, citadas pelo nome.</p>
+<h3 id="tres-medicoes-com-denominador">Três medições com denominador</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Medição</th>
+<th>O que foi pedido</th>
+<th>Resultado</th>
+</tr>
+</thead><tbody><tr>
+<td>First Proof, 3ª rodada, outubro de 2026</td>
+<td>Dez lemas de pesquisa já resolvidos, mas ainda não divulgados</td>
+<td>O melhor sistema acertou 9; os outros, 7, 4, 3 e 0. O baseado no Claude foi o que acertou 3</td>
+</tr>
+<tr>
+<td>FrontierMath Erdős, setembro de 2026</td>
+<td>68 problemas de Erdős <strong>em aberto</strong>, com prova em Lean e até 300 dólares por problema</td>
+<td>Um modelo resolveu 3%; os outros quatro, 0%</td>
+</tr>
+<tr>
+<td>Estudo do Google DeepMind sobre 700 problemas de Erdős, fevereiro de 2026</td>
+<td>Resolver o que estava marcado como aberto</td>
+<td>200 respostas avaliadas, 63 corretas, <strong>13</strong> com sentido</td>
+</tr>
+</tbody></table></div>
+<p>As três não se contradizem. Um lema que um especialista já resolveu em até 12 páginas está ao alcance. Um problema aberto, escolhido por ser interessante e difícil, em geral não está.</p>
+<h3 id="o-funil-dos-700">O funil dos 700</h3>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 361.394 498.5" width="416" role="img" aria-label="De 700 problemas a 13 respostas úteis: a maior parte do trabalho humano foi descartar."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="a própria IA filtra" points="190.70049999999998,40.900000000000006 190.70049999999998,129.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="137 com erro grave" points="190.70049999999998,166.10000000000002 190.70049999999998,254.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="50 respondiam outra pergunta" points="190.70049999999998,291.3 190.70049999999998,379.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="190.70049999999998,416.5 190.70049999999998,433.5 96.85199999999999,433.5 96.85199999999999,450.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="D" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="190.70049999999998,416.5 190.70049999999998,433.5 284.549,433.5 284.549,450.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="edge-label" data-from="A" data-to="B" data-label="a própria IA filtra"><rect x="143.20049999999998" y="69.9" width="94.27600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="190.33849999999998" y="85.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">a própria IA filtra</text></g><g class="edge-label" data-from="B" data-to="C" data-label="137 com erro grave"><rect x="137.20049999999998" y="195.10000000000002" width="106.15600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="190.27849999999998" y="210.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">137 com erro grave</text></g><g class="edge-label" data-from="C" data-to="D" data-label="50 respondiam outra pergunta"><rect x="111.20049999999996" y="320.3" width="158.42800000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="190.41449999999998" y="335.45" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">50 respondiam outra pergunta</text></g><g class="node" data-id="A" data-label="700 problemas marcados como abertos" data-shape="rectangle"><rect x="54.87049999999999" y="4" width="271.65999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="190.70049999999998" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">700 problemas marcados como abertos</text></g><g class="node" data-id="B" data-label="200 respostas avaliadas" data-shape="rectangle"><rect x="97.10749999999999" y="129.2" width="187.18599999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="190.70049999999998" y="147.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">200 respostas avaliadas</text></g><g class="node" data-id="C" data-label="63 corretas" data-shape="rectangle"><rect x="135.26899999999998" y="254.40000000000003" width="110.863" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="190.70049999999998" y="272.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">63 corretas</text></g><g class="node" data-id="D" data-label="13 com sentido" data-shape="rectangle"><rect x="128.9705" y="379.6" width="123.46" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="190.70049999999998" y="398.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">13 com sentido</text></g><g class="node" data-id="E" data-label="9 já estavam na literatura" data-shape="rectangle"><rect x="4" y="450.5" width="185.70399999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="96.85199999999999" y="468.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">9 já estavam na literatura</text></g><g class="node" data-id="F" data-label="4 pareciam novas" data-shape="rectangle"><rect x="211.70399999999998" y="450.5" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="284.549" y="468.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">4 pareciam novas</text></g></svg></div><figcaption>De 700 problemas a 13 respostas úteis: a maior parte do trabalho humano foi descartar.</figcaption></figure>
+<p>O segundo corte é o que surpreende: 50 respostas estavam <strong>certas e eram inúteis</strong>, porque exploravam um enunciado mal escrito. Os autores concluem que aqueles problemas seguiam abertos mais por obscuridade do que por dificuldade.</p>
+<h3 id="como-ler-um-anuncio">Como ler um anúncio</h3>
+<p>Terence Tao listou, em 2026, por que casos de sucesso não medem capacidade:</p>
+<ol>
+<li><strong>Relato seletivo</strong>: os fracassos não são anunciados.</li>
+<li><strong>Custo oculto</strong>: quantas tentativas e quanto cálculo?</li>
+<li><strong>Ajuda humana</strong>: quem conduziu a conversa, e com que dicas?</li>
+<li><strong>Contaminação</strong>: parte da solução já estava publicada?</li>
+</ol>
+<h3 id="pratique">Pratique</h3>
+<p>Uma empresa anuncia que seu modelo resolveu cinco problemas em aberto. Que perguntas transformam a notícia em medida?</p>
+<details><summary>Resposta comentada</summary>
+
+<p><strong>Quantos foram tentados?</strong> Cinco em seis é uma revolução; cinco em setecentos é uma triagem. <strong>Quem escolheu os problemas, e quando?</strong> Escolher depois de ver as respostas infla qualquer taxa. <strong>Os enunciados resolvidos são os que o autor queria?</strong> <strong>Alguém procurou soluções anteriores</strong>, inclusive em outras línguas e com outros nomes? <strong>Quanto custou, e quem ajudou?</strong> Se só a primeira pergunta ficar sem resposta, você já não tem uma taxa de sucesso. Isso não torna as cinco soluções falsas: cada uma vale pelo que é.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/pesquisa-matematica","children":"Pesquisa matemática com IA"}]," ",["$","span",null,{"children":"Aula 1 de 18"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"O que a IA já faz, e com que frequência"}],["$","$L13","pesquisa-matematica-1",{"aula":{"id":"pesquisa-matematica-1","nome":"O que a IA já faz, e com que frequência","trilha":"Pesquisa matemática com IA"},"audio":{"versao":"2ba2fe0abc0b","duracao":192.7,"capitulos":[{"secao":"tres-medicoes-com-denominador","inicio":36},{"secao":"o-funil-dos-700","inicio":95.81},{"secao":"como-ler-um-anuncio","inicio":119.8},{"secao":"pratique","inicio":144.47}]},"secoes":[{"id":"tres-medicoes-com-denominador","nome":"Três medições com denominador"},{"id":"o-funil-dos-700","nome":"O funil dos 700"},{"id":"como-ler-um-anuncio","nome":"Como ler um anúncio"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"pesquisa-matematica-2","nome":"Montar o laboratório"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"pesquisa-matematica-1","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"O que a IA já faz, e com que frequência · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Pesquisa matemática com IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"pesquisa-matematica-1","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":["$undefined",["$","$L4",null,{"className":"seguinte","href":"/aulas/pesquisa-matematica-2","children":[["$","small",null,{"children":"Próxima"}],"Montar o laboratório"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

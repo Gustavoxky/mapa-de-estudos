@@ -1,0 +1,178 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T4cd1,<p>Esta aula é um treino. Hoje, com assistentes escrevendo boa parte do código, <strong>ler</strong> com cuidado virou o gargalo e a habilidade mais valiosa.</p>
+<h3 id="a-ordem-de-leitura">A ordem de leitura</h3>
+<ol>
+<li><strong>O pedido.</strong> Que problema resolve? Se a descrição não diz, pergunte antes de ler.</li>
+<li><strong>Os testes.</strong> O que eles afirmam? O que falta?</li>
+<li><strong>O desenho.</strong> Está no lugar certo? Há jeito mais simples? Se a resposta for &quot;não devia existir&quot;, diga já, e não depois de 30 comentários de detalhe.</li>
+<li><strong>O caminho do dado</strong>, da entrada até o banco.</li>
+<li><strong>O que não está ali</strong>: erro, nulo, repetição, dois ao mesmo tempo, volta atrás.</li>
+</ol>
+<h3 id="um-exemplo">Um exemplo</h3>
+<p>A descrição diz: &quot;Adiciona resgate de cupom&quot;.</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> resgatar</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">db</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> usuario_id</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> codigo</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    try</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        cupom </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> db</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">query</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-keyword)">f</span><span style="color:var(--cod-token-string-expression)">"SELECT * FROM cupons WHERE codigo = '</span><span style="color:var(--cod-token-constant)">{</span><span style="color:var(--cod-token-punctuation)">codigo</span><span style="color:var(--cod-token-constant)">}</span><span style="color:var(--cod-token-string-expression)">'"</span><span style="color:var(--cod-token-punctuation)">)</span><span style="color:var(--cod-foreground)">[</span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-foreground)">]</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> cupom</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-token-string-expression)">"usos"</span><span style="color:var(--cod-token-punctuation)">]</span><span style="color:var(--cod-token-keyword)"> &#x3C;</span><span style="color:var(--cod-foreground)"> cupom</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-token-string-expression)">"limite"</span><span style="color:var(--cod-token-punctuation)">]:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            db</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">execute</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"UPDATE cupons SET usos = usos + 1 WHERE id = ?"</span><span style="color:var(--cod-token-punctuation)">, cupom[</span><span style="color:var(--cod-token-string-expression)">"id"</span><span style="color:var(--cod-token-punctuation)">])</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            db</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">execute</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"UPDATE contas SET saldo = saldo + ? WHERE usuario = ?"</span><span style="color:var(--cod-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--cod-token-punctuation)">                       cupom[</span><span style="color:var(--cod-token-string-expression)">"valor"</span><span style="color:var(--cod-token-punctuation)">], usuario_id)</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">            enviar_email</span><span style="color:var(--cod-token-punctuation)">(usuario_id, </span><span style="color:var(--cod-token-string-expression)">"Cupom resgatado!"</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            return</span><span style="color:var(--cod-token-constant)"> True</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    except</span><span style="color:var(--cod-token-constant)"> Exception</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        return</span><span style="color:var(--cod-token-constant)"> False</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<div class="demonstracao" hidden>class BancoFalso:                     # mostra o comando que chegaria ao banco
+    def query(self, sql):
+        print("consulta:", sql)
+        return [{"id": 1, "usos": 0, "limite": 1, "valor": 50}]
+    def execute(self, sql, *valores):
+        print("executa: ", sql, valores)
+def enviar_email(usuario, texto): print("e-mail:  ", usuario, texto)
+
+print(resgatar(BancoFalso(), 7, "PROMO"))
+print("\nCom um código malicioso:")
+print(resgatar(BancoFalso(), 7, "x' OR '1'='1"))</div>
+<p>Pare e faça a sua lista antes de continuar.</p>
+<div class="rolagem"><table><thead><tr>
+<th>Gravidade</th>
+<th>Problema</th>
+</tr>
+</thead><tbody><tr>
+<td>Impede</td>
+<td>O código do cupom entra direto no SQL. Use parâmetro</td>
+</tr>
+<tr>
+<td>Impede</td>
+<td>Conferir e depois agir: dois pedidos passam do limite</td>
+</tr>
+<tr>
+<td>Impede</td>
+<td>O mesmo usuário resgata quantas vezes quiser</td>
+</tr>
+<tr>
+<td>Impede</td>
+<td>Uma queda entre os dois <code>UPDATE</code> gasta o cupom sem dar o saldo</td>
+</tr>
+<tr>
+<td>Importante</td>
+<td><code>except Exception</code> esconde tudo: banco fora do ar vira &quot;cupom inválido&quot;</td>
+</tr>
+<tr>
+<td>Importante</td>
+<td>Falha no e-mail devolve <code>False</code> <strong>depois</strong> de creditar, e o usuário tenta de novo</td>
+</tr>
+<tr>
+<td>Importante</td>
+<td>Validade do cupom não aparece. Não existe ou foi esquecida?</td>
+</tr>
+<tr>
+<td>Importante</td>
+<td>Nenhum teste</td>
+</tr>
+<tr>
+<td>Menor</td>
+<td>Devolve <code>None</code> quando esgotado e <code>False</code> no erro</td>
+</tr>
+</tbody></table></div>
+<p>A terceira linha é a mais fácil de perder, porque nenhum trecho está errado: <strong>falta</strong> uma regra. Encontrar ausências exige pensar no negócio, e não só no texto.</p>
+<h3 id="escrever-o-comentario">Escrever o comentário</h3>
+<ul>
+<li>Diga o efeito, e não só a regra: &quot;com dois pedidos simultâneos, os dois passam do limite; veja o teste abaixo&quot;.</li>
+<li><strong>Pergunte</strong> quando não tem certeza: &quot;o que acontece se o e-mail falhar aqui?&quot;.</li>
+<li>Marque o peso: <em>impede</em>, <em>sugestão</em>, <em>curiosidade</em>.</li>
+<li>Fale do código, nunca da pessoa.</li>
+<li>Elogie o que ensinou algo. É informação também.</li>
+<li>Depois de duas idas e voltas, converse. Registre a conclusão no texto.</li>
+</ul>
+<h3 id="codigo-escrito-por-ia">Código escrito por IA</h3>
+<p>Ele parece bom: nomes claros, comentários, formato impecável. Os sinais visuais de descuido, em que confiamos sem perceber, desapareceram. Redobre a atenção em:</p>
+<ul>
+<li>Funções ou bibliotecas que <strong>não existem</strong>, ou existem com outro comportamento.</li>
+<li>Testes que repetem a implementação e aprovam o erro.</li>
+<li>Tratamento de erro que engole a falha para &quot;não quebrar&quot;.</li>
+<li>Código novo que refaz algo que o projeto já tem.</li>
+<li>Mudanças além do pedido.</li>
+</ul>
+<p>Quem envia responde pelo código, tenha digitado ou não. Uma boa regra de time: não peça revisão do que você mesmo não leu.</p>
+<h3 id="receber-revisao">Receber revisão</h3>
+<p>Se o revisor não entendeu, o próximo leitor também não vai entender: melhore o código, e não só a resposta. Não precisa concordar com tudo, mas responda a tudo.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Reescreva <code>resgatar</code> corrigindo os itens que impedem a aprovação.</p>
+<details><summary>Resposta comentada</summary>
+
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">import</span><span style="color:var(--cod-foreground)"> sqlite3</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> resgatar</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">db</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> usuario_id</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> codigo</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)">    """Devolve 'ok', 'invalido', 'repetido' ou 'esgotado'. Outras falhas aparecem como exceção."""</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    with</span><span style="color:var(--cod-foreground)"> db</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-comment)">                                     # tudo ou nada</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        cupom </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> db</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">execute</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"SELECT id, valor FROM cupons WHERE codigo = ?"</span><span style="color:var(--cod-token-punctuation)">, (codigo,)).</span><span style="color:var(--cod-token-function)">fetchone</span><span style="color:var(--cod-token-punctuation)">()</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> cupom </span><span style="color:var(--cod-token-keyword)">is</span><span style="color:var(--cod-token-constant)"> None</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            return</span><span style="color:var(--cod-token-string-expression)"> "invalido"</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        novo </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> db</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">execute</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"INSERT OR IGNORE INTO resgates (cupom_id, usuario_id) VALUES (?, ?)"</span><span style="color:var(--cod-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--cod-token-punctuation)">                          (cupom[</span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-token-punctuation)">], usuario_id))</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> novo</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">rowcount </span><span style="color:var(--cod-token-keyword)">==</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            return</span><span style="color:var(--cod-token-string-expression)"> "repetido"</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        usado </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> db</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">execute</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"UPDATE cupons SET usos = usos + 1 WHERE id = ? AND usos &#x3C; limite"</span><span style="color:var(--cod-token-punctuation)">, (cupom[</span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-token-punctuation)">],))</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> usado</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">rowcount </span><span style="color:var(--cod-token-keyword)">==</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            db</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">rollback</span><span style="color:var(--cod-token-punctuation)">()</span><span style="color:var(--cod-token-comment)">                        # desfaz o registro do resgate</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            return</span><span style="color:var(--cod-token-string-expression)"> "esgotado"</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        db</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">execute</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"UPDATE contas SET saldo = saldo + ? WHERE usuario = ?"</span><span style="color:var(--cod-token-punctuation)">, (cupom[</span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">], usuario_id))</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        db</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">execute</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"INSERT INTO emails_a_enviar (usuario, texto) VALUES (?, 'Cupom resgatado!')"</span><span style="color:var(--cod-token-punctuation)">, (usuario_id,))</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        return</span><span style="color:var(--cod-token-string-expression)"> "ok"</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">db </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> sqlite3</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">connect</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">":memory:"</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">db</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-token-function)">executescript</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"""</span></span>
+<span class="line"><span style="color:var(--cod-token-string-expression)">CREATE TABLE cupons (id INTEGER PRIMARY KEY, codigo TEXT UNIQUE, valor INTEGER, usos INTEGER, limite INTEGER);</span></span>
+<span class="line"><span style="color:var(--cod-token-string-expression)">CREATE TABLE contas (usuario INTEGER PRIMARY KEY, saldo INTEGER);</span></span>
+<span class="line"><span style="color:var(--cod-token-string-expression)">CREATE TABLE resgates (cupom_id INTEGER, usuario_id INTEGER, UNIQUE (cupom_id, usuario_id));</span></span>
+<span class="line"><span style="color:var(--cod-token-string-expression)">CREATE TABLE emails_a_enviar (usuario INTEGER, texto TEXT);</span></span>
+<span class="line"><span style="color:var(--cod-token-string-expression)">INSERT INTO cupons VALUES (1, 'BEMVINDO', 500, 0, 1);</span></span>
+<span class="line"><span style="color:var(--cod-token-string-expression)">INSERT INTO contas VALUES (1, 0), (2, 0);</span></span>
+<span class="line"><span style="color:var(--cod-token-string-expression)">"""</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">([</span><span style="color:var(--cod-token-function)">resgatar</span><span style="color:var(--cod-token-punctuation)">(db, </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-string-expression)">"BEMVINDO"</span><span style="color:var(--cod-token-punctuation)">), </span><span style="color:var(--cod-token-function)">resgatar</span><span style="color:var(--cod-token-punctuation)">(db, </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-string-expression)">"BEMVINDO"</span><span style="color:var(--cod-token-punctuation)">), </span><span style="color:var(--cod-token-function)">resgatar</span><span style="color:var(--cod-token-punctuation)">(db, </span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-string-expression)">"BEMVINDO"</span><span style="color:var(--cod-token-punctuation)">), </span><span style="color:var(--cod-token-function)">resgatar</span><span style="color:var(--cod-token-punctuation)">(db, </span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-string-expression)">"x"</span><span style="color:var(--cod-token-punctuation)">)])</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)"># ['ok', 'repetido', 'esgotado', 'invalido']</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<p>A regra &quot;uma vez por pessoa&quot; virou uma <strong>chave única</strong>: nem um defeito futuro a viola. O limite é conferido e gravado em um só comando. O e-mail vai para uma tabela, na mesma transação, e outro processo o envia. Falta a validade: essa é uma pergunta para quem pediu, e não algo a inventar na revisão.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/engenharia","children":"Engenharia de software"}]," ",["$","span",null,{"children":"Aula 10 de 19"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Revisar código de verdade"}],["$","$L13","engenharia-10",{"aula":{"id":"engenharia-10","nome":"Revisar código de verdade","trilha":"Engenharia de software"},"audio":{"versao":"38130ac719d2","duracao":217.9,"capitulos":[{"secao":"a-ordem-de-leitura","inicio":15.15},{"secao":"um-exemplo","inicio":44.2},{"secao":"escrever-o-comentario","inicio":103.56},{"secao":"codigo-escrito-por-ia","inicio":131.03},{"secao":"receber-revisao","inicio":169.28},{"secao":"pratique","inicio":181.56}]},"secoes":[{"id":"a-ordem-de-leitura","nome":"A ordem de leitura"},{"id":"um-exemplo","nome":"Um exemplo"},{"id":"escrever-o-comentario","nome":"Escrever o comentário"},{"id":"codigo-escrito-por-ia","nome":"Código escrito por IA"},{"id":"receber-revisao","nome":"Receber revisão"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"engenharia-11","nome":"Segurança no dia a dia"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,"$L17",false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"engenharia-10","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Revisar código de verdade · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[70148,["$2","$3"],"ListaPrs"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"PRs para revisar"}],["$","$L24",null,{"prs":[{"id":"anexos-do-chamado","nome":"Baixar os anexos do chamado","minutos":15,"linhas":39},{"id":"cache-do-produto","nome":"Guardar a página do produto em cache","minutos":12,"linhas":27},{"id":"cotar-fretes","nome":"Consultar as transportadoras ao mesmo tempo","minutos":12,"linhas":89},{"id":"estorno-parcial","nome":"Estorno parcial no painel","minutos":15,"linhas":48},{"id":"moeda-obrigatoria","nome":"Tornar obrigatória a moeda do pedido","minutos":12,"linhas":33},{"id":"paginar-por-cursor","nome":"Paginar os pedidos por cursor","minutos":12,"linhas":75},{"id":"reenviar-avisos","nome":"Insistir nos avisos que falham","minutos":15,"linhas":41},{"id":"simplificar-fechamento","nome":"Simplificar o fechamento do pedido","minutos":18,"linhas":75},{"id":"triagem-com-ia","nome":"Triagem de chamados com IA","minutos":15,"linhas":64}]}]]}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"engenharia-10","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/engenharia-9","children":[["$","small",null,{"children":"Anterior"}],"SQL que responde perguntas"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/engenharia-11","children":[["$","small",null,{"children":"Próxima"}],"Segurança no dia a dia"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

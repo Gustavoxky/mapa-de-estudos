@@ -1,0 +1,112 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/system-design","children":"System design"}]," ",["$","span",null,{"children":"Aula 11 de 18"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Projeto resolvido: notificações"}],["$","$L13","system-design-11",{"aula":{"id":"system-design-11","nome":"Projeto resolvido: notificações","trilha":"System design"},"audio":{"versao":"516197bf88f3","duracao":325.4,"capitulos":[{"secao":"requisitos","inicio":15.26},{"secao":"contas","inicio":32.1},{"secao":"decisao-1-separar-por-urgencia","inicio":44.25},{"secao":"decisao-2-validade","inicio":83.25},{"secao":"desenho","inicio":99.39},{"secao":"decisao-3-nao-repetir","inicio":120.99},{"secao":"decisao-4-limitar-o-que-a-pessoa-recebe","inicio":153.86},{"secao":"provedores","inicio":184.84},{"secao":"falhas","inicio":224.93},{"secao":"conteudo-sensivel","inicio":249.91},{"secao":"pratique","inicio":267.78}]},"secoes":[{"id":"requisitos","nome":"Requisitos"},{"id":"contas","nome":"Contas"},{"id":"decisao-1-separar-por-urgencia","nome":"Decisão 1: separar por urgência"},{"id":"decisao-2-validade","nome":"Decisão 2: validade"},{"id":"desenho","nome":"Desenho"},{"id":"decisao-3-nao-repetir","nome":"Decisão 3: não repetir"},{"id":"decisao-4-limitar-o-que-a-pessoa-recebe","nome":"Decisão 4: limitar o que a pessoa recebe"},{"id":"provedores","nome":"Provedores"},{"id":"falhas","nome":"Falhas"},{"id":"conteudo-sensivel","nome":"Conteúdo sensível"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"system-design-12","nome":"Projeto resolvido: venda de ingressos"}}]]}],"$L14","$L15","$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"system-design-11","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Projeto resolvido: notificações · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha System design, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[77575,["$2","$3"],"Indice"]
+24:I[96332,["$2","$3"],"ExemplosVivos"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+14:["$","$L22",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}]
+23:T3792,<p>Enviar é fácil. Difícil é não enviar duas vezes, não enviar tarde, não enviar demais e não deixar a promoção atrasar o código de acesso.</p>
+<h3 id="requisitos">Requisitos</h3>
+<p>E-mail, SMS e aviso no celular, usados por 30 times. 50 milhões de usuários, 5 por dia cada. Campanhas de 20 milhões em 10 minutos. Código de acesso em menos de 10 s. Respeitar preferências e horário de silêncio.</p>
+<h3 id="contas">Contas</h3>
+<pre tabindex="0"><code>rotina      50 mi × 5 = 250 milhões/dia ≈ 2.500/s
+campanha    20 mi ÷ 600 s ≈ 33 mil/s, por 10 minutos</code></pre>
+<p>A campanha é <strong>13 vezes</strong> a rotina e chega de uma vez. Se dividirem a mesma fila, um código de acesso espera até 10 minutos.</p>
+<h3 id="decisao-1-separar-por-urgencia">Decisão 1: separar por urgência</h3>
+<p>Três caminhos com filas, trabalhadores e cota no provedor <strong>próprios</strong>:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Classe</th>
+<th>Exemplo</th>
+<th>Prazo</th>
+<th>Silêncio e limites</th>
+</tr>
+</thead><tbody><tr>
+<td>Crítica</td>
+<td>Código de acesso, fraude</td>
+<td>Segundos</td>
+<td>Ignora</td>
+</tr>
+<tr>
+<td>Transacional</td>
+<td>Pedido enviado</td>
+<td>Minutos</td>
+<td>Respeita o silêncio</td>
+</tr>
+<tr>
+<td>Promocional</td>
+<td>Oferta</td>
+<td>Horas</td>
+<td>Respeita tudo; primeira a cair</td>
+</tr>
+</tbody></table></div>
+<p>Prioridade dentro de uma fila única não basta: os trabalhadores já ocupados e a cota do provedor continuam compartilhados. E alguém precisa <strong>vigiar a classificação</strong>, porque todo time acha que a sua é crítica.</p>
+<h3 id="decisao-2-validade">Decisão 2: validade</h3>
+<p>Um código de acesso que chega depois de 20 minutos é pior que nenhum. Toda notificação leva <code>vale_ate</code>, conferido <strong>na hora do envio</strong>, não só na entrada. Durante um atraso, isso descarta trabalho inútil e acelera a recuperação.</p>
+<h3 id="desenho">Desenho</h3>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 439.423 467.69999999999993" width="506" role="img" aria-label="Os times enviam o fato. O decisor escolhe canal e fila, e uma campanha nunca atrasa um código de acesso."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="T" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="modelo, usuário, dados, chave" points="204.15050000000002,40.900000000000006 204.1505,129.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="A" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="204.1505,166.10000000000002 204.1505,200.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="D" data-to="F1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="204.1505,237.00000000000003 204.1505,254 57.9495,254 57.9495,271" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="D" data-to="F2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="204.1505,237.00000000000003 204.1505,254 204.1505,254 204.1505,271" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="D" data-to="F3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="204.1505,237.00000000000003 204.1505,254 365.9125,254 365.9125,271" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="F1" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="57.9495,307.9 57.9495,324.9 211.93099999999998,324.9 211.93099999999998,341.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="F2" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="204.1505,307.9 204.1505,324.9 211.93099999999998,324.9 211.93099999999998,341.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="F3" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="365.9125,307.9 365.9125,324.9 211.93099999999998,324.9 211.93099999999998,341.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="E" data-to="M" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="211.93099999999998,378.79999999999995 211.931,412.79999999999995" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="edge-label" data-from="T" data-to="A" data-label="modelo, usuário, dados, chave"><rect x="124.1505" y="69.9" width="159.61600000000004" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="203.95850000000002" y="85.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">modelo, usuário, dados, chave</text></g><g class="node" data-id="T" data-label="Times" data-shape="stadium"><rect x="165.3915" y="4" width="77.518" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="204.15050000000002" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Times</text></g><g class="node" data-id="A" data-label="API" data-shape="rectangle"><rect x="172.8015" y="129.2" width="62.69799999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="204.1505" y="147.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">API</text></g><g class="node" data-id="D" data-label="Decisor: preferência, silêncio, limite, canal" data-shape="rectangle"><rect x="60.91050000000004" y="200.10000000000002" width="286.4799999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="204.1505" y="218.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Decisor: preferência, silêncio, limite, canal</text></g><g class="node" data-id="F1" data-label="Fila crítica" data-shape="subroutine"><rect x="4" y="271" width="107.899" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="12" y1="271" x2="12" y2="307.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="103.899" y1="271" x2="103.899" y2="307.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="57.9495" y="289.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Fila crítica</text></g><g class="node" data-id="F2" data-label="Fila transacional" data-shape="subroutine"><rect x="133.899" y="271" width="140.503" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="141.899" y1="271" x2="141.899" y2="307.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="266.402" y1="271" x2="266.402" y2="307.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="204.1505" y="289.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Fila transacional</text></g><g class="node" data-id="F3" data-label="Fila promocional" data-shape="subroutine"><rect x="296.402" y="271" width="139.02100000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="304.402" y1="271" x2="304.402" y2="307.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="427.423" y1="271" x2="427.423" y2="307.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="365.9125" y="289.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Fila promocional</text></g><g class="node" data-id="E" data-label="Enviadores por provedor" data-shape="rectangle"><rect x="115.374" y="341.9" width="193.114" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="211.93099999999998" y="360.34999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Enviadores por provedor</text></g><g class="node" data-id="M" data-label="Situação e métricas" data-shape="cylinder"><rect x="133.899" y="419.79999999999995" width="156.06400000000002" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="133.899" y1="419.79999999999995" x2="133.899" y2="456.69999999999993" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="289.963" y1="419.79999999999995" x2="289.963" y2="456.69999999999993" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="211.931" cy="456.69999999999993" rx="78.03200000000001" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="211.931" cy="419.79999999999995" rx="78.03200000000001" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="211.931" y="438.24999999999994" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Situação e métricas</text></g></svg></div><figcaption>Os times enviam o fato. O decisor escolhe canal e fila, e uma campanha nunca atrasa um código de acesso.</figcaption></figure>
+<p>Os times enviam <strong>o fato</strong>: &quot;pedido 42 enviado&quot;. O serviço decide canal, idioma e texto. Se cada time mandasse o texto pronto, ninguém conseguiria limitar, traduzir ou corrigir.</p>
+<h3 id="decisao-3-nao-repetir">Decisão 3: não repetir</h3>
+<p>A chave vem do acontecimento: <code>pedido-42-enviado</code>. O serviço grava antes de enviar, mas a garantia termina na fronteira: se o provedor recebeu e a resposta se perdeu, repetir pode duplicar. Muitos não aceitam chave de idempotência. Escolha por classe: um código repetido é aceitável, então <strong>repita</strong>; um SMS promocional repetido irrita e custa, então, na dúvida, <strong>não repita</strong>.</p>
+<p>Essa é a escolha entre &quot;pelo menos uma vez&quot; e &quot;no máximo uma vez&quot;, feita com critério de negócio.</p>
+<h3 id="decisao-4-limitar-o-que-a-pessoa-recebe">Decisão 4: limitar o que a pessoa recebe</h3>
+<p>Trinta times razoáveis, juntos, produzem um usuário que desativa tudo. Limite por pessoa, e não por time: por exemplo, duas promoções por dia. Junte eventos parecidos, &quot;Ana e outras 12 curtiram&quot;, esperando alguns minutos antes de enviar. Desativar notificações é uma perda <strong>permanente</strong>; meça-a por campanha e mostre a quem a criou.</p>
+<p>Horário de silêncio usa o fuso <strong>da pessoa</strong>. Ao terminar, às 8h, não solte tudo de uma vez: espalhe por uma hora.</p>
+<h3 id="provedores">Provedores</h3>
+<ul>
+<li>Cada um tem limite de envios por segundo. Use um balde de fichas por provedor, <strong>dividido por classe</strong>.</li>
+<li>Diferencie as falhas: temporária, repita com espera; permanente, como número inexistente, <strong>não</strong> repita e marque o contato. Insistir em endereços inválidos destrói sua reputação de remetente, e os e-mails bons passam a cair no spam.</li>
+<li>Separe o domínio de envio de promoções do transacional, pelo mesmo motivo.</li>
+<li>Para o crítico, tenha dois provedores e troque com base na <strong>entrega medida</strong>, não na resposta &quot;aceito&quot;.</li>
+</ul>
+<p>&quot;Aceito&quot; não é &quot;entregue&quot;. Para códigos de acesso, a melhor medida é outra: quantas pessoas <strong>digitaram</strong> o código?</p>
+<h3 id="falhas">Falhas</h3>
+<ul>
+<li><strong>Campanha com erro</strong>: botão que para em segundos. A fila precisa conferir, antes de cada envio, se a campanha segue ativa. Comece por 1%.</li>
+<li><strong>Avalanche</strong>: 20 milhões recebem &quot;abra agora&quot; e abrem. A campanha derruba <strong>o seu próprio</strong> site. Combine o ritmo com quem o opera.</li>
+<li><strong>Fraude por SMS</strong>: robôs pedem códigos para números caros. Limite por número, faixa, país e origem.</li>
+</ul>
+<h3 id="conteudo-sensivel">Conteúdo sensível</h3>
+<p>O aviso aparece na tela bloqueada, e e-mails são encaminhados. &quot;Seu exame está disponível&quot; serve; o nome do exame, não. Nunca peça senha nem coloque link em mensagens de segurança se puder evitar: você estaria treinando seus clientes a cair em golpes.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Às 9h, uma campanha sai para 20 milhões. Às 9h02, usuários relatam que o código de acesso demora 6 minutos. As filas são separadas. O que mais pode estar compartilhado?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Em ordem de probabilidade: a <strong>cota do provedor de SMS</strong>, se ela é da conta e não da classe; o <strong>Decisor</strong>, que fica antes das filas e recebeu 33 mil por segundo; o <strong>banco</strong> de preferências; o conjunto de conexões de saída. Olhe a idade da mensagem mais antiga em cada ponto: onde ela cresce está o gargalo. Agora: pausar a campanha. Depois: caminho crítico isolado <strong>de ponta a ponta</strong>, com entrada própria e conta própria no provedor. A lição vale para todo isolamento: não basta separar o que se vê no desenho; siga a requisição até o fim e procure o que ainda é comum.</p>
+</details>
+
+15:["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$23"}}]
+16:["$","$L24",null,{}]
+17:["$","footer",null,{"children":[["$","$L25",null,{"aula":"system-design-11","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/system-design-10","children":[["$","small",null,{"children":"Anterior"}],"Projeto resolvido: plataforma de vídeo"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/system-design-12","children":[["$","small",null,{"children":"Próxima"}],"Projeto resolvido: venda de ingressos"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

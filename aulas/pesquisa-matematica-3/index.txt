@@ -1,0 +1,96 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"pesquisa-matematica-3","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","pesquisa-matematica-3",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Tf67,<p>Uma IA responde ao que está escrito. Se o enunciado tem uma brecha, ela a encontra antes da matemática. Enunciar bem ficou mais importante, e é trabalho seu.</p>
+<h3 id="cinco-criterios">Cinco critérios</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Critério</th>
+<th>Bom sinal</th>
+<th>Mau sinal</th>
+</tr>
+</thead><tbody><tr>
+<td>Conferível</td>
+<td>Um programa testa casos pequenos</td>
+<td>Só especialistas conseguem julgar</td>
+</tr>
+<tr>
+<td>Vizinho resolvido</td>
+<td>Um caso parecido tem prova curta</td>
+<td>Ninguém provou nada nem perto</td>
+</tr>
+<tr>
+<td>Tamanho</td>
+<td>Uma resposta parcial já interessa</td>
+<td>Tudo ou nada</td>
+</tr>
+<tr>
+<td>Interesse</td>
+<td>Alguém perguntaria &quot;por quê?&quot;</td>
+<td>&quot;Ninguém fez&quot; é o único motivo</td>
+</tr>
+<tr>
+<td>Seu fôlego</td>
+<td>Você entende a prova do vizinho</td>
+<td>Precisa de dois anos de base</td>
+</tr>
+</tbody></table></div>
+<p>Problemas de <strong>construção</strong>, do tipo &quot;ache um objeto grande com tal propriedade&quot;, são os mais favoráveis: a resposta é um objeto, e o objeto se confere sozinho.</p>
+<h3 id="fechar-as-brechas">Fechar as brechas</h3>
+<p>Em outubro de 2026, pesquisadores deram a modelos 200 conjecturas tiradas de artigos recentes. Os modelos propuseram uma solução em cerca de 60% delas, em geral sem conferência por especialistas. Entre os &quot;contraexemplos&quot; havia o <strong>grupo trivial</strong>, de um só elemento: atende à letra e não interessa a ninguém.</p>
+<p>Antes de pedir uma prova, escreva:</p>
+<ol>
+<li><strong>Definições completas.</strong> Zero é natural? O conjunto pode ser vazio? Os três números podem ser iguais?</li>
+<li><strong>A negação.</strong> &quot;Para todo n existe...&quot; nega-se com &quot;existe n tal que nenhum...&quot;. Se você não consegue negar, não entendeu.</li>
+<li><strong>Casos degenerados</strong>, e se contam: 0, 1, vazio, trivial, constante.</li>
+<li><strong>Dois exemplos e um não exemplo</strong>, calculados à mão.</li>
+<li><strong>O que seria uma resposta decepcionante.</strong> Exclua-a do enunciado.</li>
+</ol>
+<h3 id="procurar-antes-de-provar">Procurar antes de provar</h3>
+<p>A mesma ideia aparece com nomes diferentes em áreas diferentes. Procure por:</p>
+<ul>
+<li><strong>Números</strong>: calcule os primeiros termos e consulte a enciclopédia de sequências, a OEIS.</li>
+<li><strong>Sinônimos</strong>: peça ao modelo cinco nomes que outras áreas dariam ao objeto e busque cada um.</li>
+<li><strong>Citações para a frente</strong>: ache o artigo mais antigo sobre o tema e veja quem o citou.</li>
+</ul>
+<p>Modelos inventam referências e, pior, atribuem a artigos reais teoremas que eles não contêm. Abra o artigo. O relatório do First Proof nota ainda que os modelos citam bem melhor o que está no arXiv do que artigos antigos fora dele, e é justamente ali que um resultado esquecido se esconde.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Alguém propõe: &quot;Todo conjunto de inteiros sem três termos em progressão aritmética é pequeno.&quot; Reescreva como pergunta de pesquisa.</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O enunciado tem três brechas. <strong>Pequeno</strong> em que sentido? As potências de 2 não têm três termos em progressão e são infinitas. <strong>Três termos</strong> iguais contam? Se <code>a, a, a</code> valer, todo conjunto não vazio tem progressão. <strong>Inteiros</strong> em que faixa?</p>
+<p>Versão exata: &quot;Seja r(n) o maior tamanho de um subconjunto de {1, ..., n} sem três elementos <strong>distintos</strong> a, b, c com a + c = 2b. Quanto vale r(n) para n até 60, e com que velocidade r(n)/n tende a zero?&quot; A primeira parte é computável; a segunda é um dos temas centrais da combinatória. Que a razão tende a zero é o teorema de Roth, de 1953: a busca na literatura já devolve metade da resposta.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/pesquisa-matematica","children":"Pesquisa matemática com IA"}]," ",["$","span",null,{"children":"Aula 3 de 18"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Escolher e enunciar a pergunta"}],["$","$L19","pesquisa-matematica-3",{"aula":{"id":"pesquisa-matematica-3","nome":"Escolher e enunciar a pergunta","trilha":"Pesquisa matemática com IA"},"audio":{"versao":"831c3719e6c5","duracao":214.5,"capitulos":[{"secao":"cinco-criterios","inicio":16.28},{"secao":"fechar-as-brechas","inicio":58.15},{"secao":"procurar-antes-de-provar","inicio":111.49},{"secao":"pratique","inicio":153.79}]},"secoes":[{"id":"cinco-criterios","nome":"Cinco critérios"},{"id":"fechar-as-brechas","nome":"Fechar as brechas"},{"id":"procurar-antes-de-provar","nome":"Procurar antes de provar"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"pesquisa-matematica-4","nome":"Conjecturar com dados"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"pesquisa-matematica-3","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/pesquisa-matematica-2","children":[["$","small",null,{"children":"Anterior"}],"Montar o laboratório"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/pesquisa-matematica-4","children":[["$","small",null,{"children":"Próxima"}],"Conjecturar com dados"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Escolher e enunciar a pergunta · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Pesquisa matemática com IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

@@ -1,0 +1,120 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"arquitetura-11","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","arquitetura-11",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T1cca,<p>Alguém pede sua opinião sobre um desenho. &quot;Gostei&quot; e &quot;eu faria diferente&quot; não ajudam. Uma avaliação encontra <strong>riscos</strong>, ligados ao que o negócio precisa.</p>
+<h3 id="cenarios-no-lugar-de-adjetivos">Cenários no lugar de adjetivos</h3>
+<p>&quot;Escalável&quot;, &quot;seguro&quot; e &quot;flexível&quot; não podem ser avaliados. Um cenário pode, porque tem seis partes:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Parte</th>
+<th>Exemplo</th>
+</tr>
+</thead><tbody><tr>
+<td>Origem</td>
+<td>Clientes no celular</td>
+</tr>
+<tr>
+<td>Estímulo</td>
+<td>Buscas simultâneas dobram em 10 minutos</td>
+</tr>
+<tr>
+<td>Situação</td>
+<td>Segunda-feira, 8 h, com uma réplica fora</td>
+</tr>
+<tr>
+<td>Parte afetada</td>
+<td>Busca de horários</td>
+</tr>
+<tr>
+<td>Resposta</td>
+<td>Continua atendendo; importações esperam</td>
+</tr>
+<tr>
+<td>Medida</td>
+<td>p95 abaixo de 500 ms; nenhuma reserva perdida</td>
+</tr>
+</tbody></table></div>
+<p>Colete de dez a vinte, com pessoas de áreas diferentes, em três tipos: <strong>uso</strong> normal, <strong>crescimento</strong> esperado e <strong>exploração</strong> do extremo. Peça que cada um vote por importância para o negócio, e que a equipe marque a dificuldade. Comece pelos importantes <strong>e</strong> difíceis.</p>
+<p>Não esqueça cenários de mudança: &quot;trocar o provedor de pagamento em até três semanas, tocando em um só módulo&quot;.</p>
+<h3 id="percorrer">Percorrer</h3>
+<p>Para cada cenário escolhido, siga o caminho no desenho, peça por peça, e pergunte:</p>
+<ul>
+<li>O que acontece se <strong>esta</strong> seta demorar 30 segundos? E se responder duas vezes?</li>
+<li>Onde está o estado? Quem é o dono?</li>
+<li>O que limita aqui: processador, conexões, disco, outra equipe?</li>
+<li>Como alguém saberia que isso quebrou?</li>
+<li>Que decisão está sendo tomada aqui, e o que ela sacrifica?</li>
+</ul>
+<p>Anote em quatro listas:</p>
+<ul>
+<li><strong>Riscos</strong>: decisões que podem impedir um cenário.</li>
+<li><strong>Pontos sensíveis</strong>: um número do qual muito depende, como o tamanho do grupo de conexões.</li>
+<li><strong>Trocas</strong>: decisões que melhoram uma qualidade e pioram outra.</li>
+<li><strong>Decisões boas</strong>, para que ninguém as desfaça sem saber.</li>
+</ul>
+<p>O formato se inspira em um método conhecido, o <strong>ATAM</strong>. A versão completa leva dias; esta cabe em uma tarde e pega a maior parte do valor.</p>
+<h3 id="contas-rapidas">Contas rápidas</h3>
+<p>A <strong>lei de Little</strong> resolve muitas dúvidas: <code>em andamento = chegada × duração</code>.</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> em_andamento</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">por_segundo</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> segundos</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> por_segundo </span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-foreground)"> segundos</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">em_andamento</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">400</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">0.05</span><span style="color:var(--cod-token-punctuation)">))</span><span style="color:var(--cod-token-comment)">      # 20 conexões em uso, normalmente</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">em_andamento</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">400</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">2.0</span><span style="color:var(--cod-token-punctuation)">))</span><span style="color:var(--cod-token-comment)">       # 800, se o banco ficar lento</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<p>Com um limite de 100 conexões, o desenho funciona todos os dias e falha exatamente no dia ruim. O risco não aparece no diagrama; aparece na conta.</p>
+<h3 id="conduzir-a-conversa">Conduzir a conversa</h3>
+<ul>
+<li>Peça o documento antes e leia. Reunião não é hora de descobrir o desenho.</li>
+<li>Comece pelo objetivo e pelas restrições, com as palavras de quem projetou. Metade das críticas desaparece aqui.</li>
+<li>Critique o desenho com <strong>perguntas</strong>: &quot;como fica quando...?&quot;.</li>
+<li>Separe o que <strong>impede</strong> a construção do que é preferência. Diga qual é qual.</li>
+<li>Termine com riscos, donos e datas. Quem projetou continua decidindo.</li>
+</ul>
+<p>Quando avaliar? Cedo o bastante para mudar, tarde o bastante para haver o que ver: em geral, com o rascunho do nível de contêineres e as três decisões mais caras.</p>
+<h3 id="sinais-que-merecem-uma-segunda-olhada">Sinais que merecem uma segunda olhada</h3>
+<ul>
+<li>Nenhuma desvantagem listada.</li>
+<li>Um componente chamado &quot;gerenciador&quot;, &quot;núcleo&quot; ou &quot;comum&quot; ligado a tudo.</li>
+<li>Tecnologia nova em <strong>todas</strong> as partes ao mesmo tempo.</li>
+<li>Setas nos dois sentidos entre as mesmas caixas.</li>
+<li>Ninguém sabe dizer como voltar atrás.</li>
+<li>O desenho tem a forma do organograma, e o problema não.</li>
+</ul>
+<h3 id="pratique">Pratique</h3>
+<p>Avalie este desenho: um serviço de compras chama, em sequência e de forma síncrona, estoque, preço, antifraude, pagamento e e-mail. Cada um promete 99,9% e p95 de 200 ms. O objetivo é 99,9% e p95 de 800 ms.</p>
+<details><summary>Resposta comentada</summary>
+
+<p><strong>Disponibilidade</strong>: cinco dependências obrigatórias dão 0,999⁵ ≈ 99,5%, sem contar o próprio serviço. O objetivo é impossível neste desenho. <strong>Latência</strong>: somar os p95 daria 1.000 ms, mas isso é pessimista, porque os cinco raramente ficam lentos juntos. Não dá para concluir sem medir a distribuição; registre como risco. <strong>Trocas a propor</strong>: o e-mail sai do caminho, por evento, o que é de graça. Estoque e preço podem ser consultados em paralelo. Preço pode usar cópia local de poucos minutos, com valor travado no carrinho. Antifraude pode aprovar valores baixos quando estiver fora: decisão do <strong>negócio</strong>, não sua. Restam duas dependências obrigatórias, com 0,999² ≈ 99,8%. Ainda abaixo do objetivo: ou se melhora a promessa delas, ou se aceita receber o pedido e cobrar depois. Uma boa avaliação termina assim, com uma pergunta clara para quem decide.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/arquitetura","children":"Arquitetura de software"}]," ",["$","span",null,{"children":"Aula 11 de 18"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Avaliar uma arquitetura"}],["$","$L19","arquitetura-11",{"aula":{"id":"arquitetura-11","nome":"Avaliar uma arquitetura","trilha":"Arquitetura de software"},"audio":{"versao":"5e8cd2e752ca","duracao":291.4,"capitulos":[{"secao":"cenarios-no-lugar-de-adjetivos","inicio":15.28},{"secao":"percorrer","inicio":68.41},{"secao":"contas-rapidas","inicio":119.81},{"secao":"conduzir-a-conversa","inicio":139.71},{"secao":"sinais-que-merecem-uma-segunda-olhada","inicio":176.03},{"secao":"pratique","inicio":199.56}]},"secoes":[{"id":"cenarios-no-lugar-de-adjetivos","nome":"Cenários no lugar de adjetivos"},{"id":"percorrer","nome":"Percorrer"},{"id":"contas-rapidas","nome":"Contas rápidas"},{"id":"conduzir-a-conversa","nome":"Conduzir a conversa"},{"id":"sinais-que-merecem-uma-segunda-olhada","nome":"Sinais que merecem uma segunda olhada"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"arquitetura-12","nome":"Caso resolvido: o monólito da clínica"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"arquitetura-11","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/arquitetura-10","children":[["$","small",null,{"children":"Anterior"}],"Mudar sem parar"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/arquitetura-12","children":[["$","small",null,{"children":"Próxima"}],"Caso resolvido: o monólito da clínica"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Avaliar uma arquitetura · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Arquitetura de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

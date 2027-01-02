@@ -1,0 +1,92 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T1700,<p>Em times espalhados por fusos diferentes, uma mensagem incompleta custa um dia. Escreva para que a pessoa possa responder <strong>sem perguntar nada</strong>.</p>
+<h3 id="nao-mande-so-hi">Não mande só &quot;Hi&quot;</h3>
+<div class="ingles"><div lang="en"><p>Hi Sam! I'm getting a 403 from the billing API in staging.</p><p class="traducao" lang="pt-BR">Oi, Sam! Estou recebendo um 403 da API de cobrança em homologação.</p><p>My token works in production, and I've already checked that it hasn't expired.</p><p class="traducao" lang="pt-BR">Meu token funciona em produção, e já conferi que ele não venceu.</p><p>Do I need a different role for staging? There's no rush, tomorrow is fine.</p><p class="traducao" lang="pt-BR">Preciso de outro papel em homologação? Não tem pressa, pode ser amanhã.</p></div><div class="falar"></div></div>
+<p>Contexto, o que você já tentou, uma pergunta clara e a urgência. <em lang="en">There&#39;s no rush</em> diz que não é urgente.</p>
+<h3 id="pedir-com-o-tom-certo">Pedir com o tom certo</h3>
+<p>Do mais direto ao mais cuidadoso:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Pedido</th>
+<th>Quando</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">Please review this by Friday.</em> <small class="traducao">Por favor, revise isto até sexta.</small></td>
+<td>Combinado antes, com prazo</td>
+</tr>
+<tr>
+<td><em lang="en">Can you take a look at this?</em> <small class="traducao">Você pode dar uma olhada nisto?</small></td>
+<td>Colega próximo</td>
+</tr>
+<tr>
+<td><em lang="en">Could you take a look when you have a minute?</em> <small class="traducao">Você poderia dar uma olhada quando tiver um minuto?</small></td>
+<td>Pedido comum</td>
+</tr>
+<tr>
+<td><em lang="en">Would you mind taking another look?</em> <small class="traducao">Você se importaria de dar mais uma olhada?</small></td>
+<td>Quando é um favor maior</td>
+</tr>
+</tbody></table></div>
+<p>Depois de <em lang="en">would you mind</em>, o verbo termina em &quot;ing&quot;. E a resposta que aceita é <em lang="en">Not at all</em> <small class="traducao">De forma alguma</small>, porque a pergunta é &quot;você se importa?&quot;.</p>
+<h3 id="prazos-sem-ambiguidade">Prazos sem ambiguidade</h3>
+<ul>
+<li><em lang="en">by Friday</em>: até sexta. <em lang="en">Until Friday</em> é outra coisa: algo que continua até sexta.</li>
+<li><em lang="en">EOD</em> é <em lang="en">end of day</em>. Do dia de quem? Inclua o fuso: <em lang="en">by 5 pm UTC</em>.</li>
+<li><em lang="en">03/04</em> é 4 de março para uns e 3 de abril para outros. Escreva <em lang="en">April 3</em>.</li>
+<li><em lang="en">Next Friday</em> confunde até nativos. Prefira a data.</li>
+</ul>
+<h3 id="cobrar-sem-irritar">Cobrar sem irritar</h3>
+<div class="ingles"><div lang="en"><p>Hi Sam, just following up on this. Do you need anything else from me?</p><p class="traducao" lang="pt-BR">Oi, Sam, passando para saber se há novidade. Você precisa de mais alguma coisa de mim?</p><p>Quick reminder: the certificate expires on Thursday, so we need an answer by Wednesday.</p><p class="traducao" lang="pt-BR">Lembrete rápido: o certificado vence na quinta, então precisamos de uma resposta até quarta.</p></div><div class="falar"></div></div>
+<p><em lang="en">Just following up</em> é o jeito usual de cobrar. A segunda frase mostra a consequência, e por isso funciona melhor.</p>
+<h3 id="um-e-mail-curto">Um e-mail curto</h3>
+<div class="ingles"><div lang="en"><p>Subject: Decision needed by May 12: database upgrade window</p><p class="traducao" lang="pt-BR">Assunto: Decisão necessária até 12 de maio: horário da atualização do banco</p><p>Hi all,</p><p class="traducao" lang="pt-BR">Olá, pessoal,</p><p>We need a two-hour maintenance window to upgrade the database.</p><p class="traducao" lang="pt-BR">Precisamos de uma janela de manutenção de duas horas para atualizar o banco de dados.</p><p>We suggest Sunday, May 18, from 2 am to 4 am UTC. The site will be read-only.</p><p class="traducao" lang="pt-BR">Sugerimos domingo, 18 de maio, das 2h às 4h UTC. O site ficará somente para leitura.</p><p>Please reply by May 12 if this doesn't work for your team.</p><p class="traducao" lang="pt-BR">Respondam até 12 de maio se isso não funcionar para o time de vocês.</p><p>Thanks,</p><p class="traducao" lang="pt-BR">Agradeço,</p><p>Marina</p><p class="traducao" lang="pt-BR">Marina</p></div><div class="falar"></div></div>
+<p>O assunto já diz a ação e o prazo. A primeira frase traz o pedido, e não a história. Fechos seguros: <em lang="en">Thanks</em>, <em lang="en">Best</em> e <em lang="en">Best regards</em>.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Reescreva: <em lang="en">Hello. The deploy is not working. Can you help me? It is urgent.</em> <small class="traducao">Olá. O deploy não está funcionando. Você pode me ajudar? É urgente.</small></p>
+<details><summary>Uma boa versão</summary>
+
+<div class="ingles"><div lang="en"><p>Hi Leo, the deploy to production has been failing since 2 pm UTC, and we can't ship a payment fix.</p><p class="traducao" lang="pt-BR">Oi, Leo, o deploy em produção está falhando desde as 14h UTC, e não conseguimos lançar uma correção de pagamentos.</p><p>The error is "permission denied" when it pushes the image. Nothing changed on our side.</p><p class="traducao" lang="pt-BR">O erro é "permissão negada" ao enviar a imagem. Nada mudou do nosso lado.</p><p>Could you check whether the registry credentials were rotated? This is urgent: customers are affected right now.</p><p class="traducao" lang="pt-BR">Você pode verificar se as credenciais do registro foram trocadas? É urgente: há clientes afetados neste momento.</p></div><div class="falar"></div></div>
+<p><em lang="en">It is urgent</em> ganha força com o motivo. A mensagem diz desde quando, qual erro, o que não mudou e o que verificar.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 8 de 20"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Mensagens que recebem resposta"}],["$","$L13","ingles-8",{"aula":{"id":"ingles-8","nome":"Mensagens que recebem resposta","trilha":"Inglês para tecnologia"},"audio":{"versao":"df83e7731a7b","duracao":201.9,"capitulos":[{"secao":"nao-mande-so-hi","inicio":15.64},{"secao":"pedir-com-o-tom-certo","inicio":40.63},{"secao":"prazos-sem-ambiguidade","inicio":70.75},{"secao":"cobrar-sem-irritar","inicio":98.18},{"secao":"um-e-mail-curto","inicio":118.6},{"secao":"pratique","inicio":156.12}]},"secoes":[{"id":"nao-mande-so-hi","nome":"Não mande só Hi"},{"id":"pedir-com-o-tom-certo","nome":"Pedir com o tom certo"},{"id":"prazos-sem-ambiguidade","nome":"Prazos sem ambiguidade"},{"id":"cobrar-sem-irritar","nome":"Cobrar sem irritar"},{"id":"um-e-mail-curto","nome":"Um e-mail curto"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-9","nome":"Explicar uma arquitetura"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16","$L17",false,false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-8","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Mensagens que recebem resposta · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[77425,["$2","$3"],"FalarIngles"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","$L24",null,{}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"ingles-8","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-7","children":[["$","small",null,{"children":"Anterior"}],"A daily e outras reuniões"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-9","children":[["$","small",null,{"children":"Próxima"}],"Explicar uma arquitetura"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

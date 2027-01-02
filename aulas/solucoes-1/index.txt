@@ -1,0 +1,128 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"solucoes-1","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","solucoes-1",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T109d,<p>O arquiteto de software pergunta &quot;como construir bem?&quot;. O de soluções pergunta antes: <em>que combinação de construir, comprar e integrar resolve este problema, com este dinheiro, este time e este prazo?</em></p>
+<h3 id="descoberta">Descoberta</h3>
+<p>O cliente chega com uma solução: &quot;precisamos de um data lake&quot;. Volte ao problema:</p>
+<ol>
+<li>O que acontece hoje, passo a passo? Peça para <strong>ver</strong> alguém trabalhando.</li>
+<li>Quanto custa o problema por mês, em dinheiro ou horas?</li>
+<li>Como saberemos, em número, que deu certo?</li>
+<li>O que já foi tentado? Por que não funcionou?</li>
+<li>Quem perde algo se isto der certo?</li>
+<li>O que não pode mudar: sistemas, contratos, leis, datas?</li>
+</ol>
+<p>A quinta pergunta prevê a maior parte dos fracassos, que não são técnicos.</p>
+<h3 id="requisitos-com-numero">Requisitos com número</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Vago</th>
+<th>Verificável</th>
+</tr>
+</thead><tbody><tr>
+<td>Alta disponibilidade</td>
+<td>99,9% ao mês em horário comercial</td>
+</tr>
+<tr>
+<td>Recuperação rápida</td>
+<td>Voltar em 4 horas, perdendo no máximo 15 minutos de dados</td>
+</tr>
+<tr>
+<td>Seguro</td>
+<td>Dados pessoais cifrados, acesso por papel, registro por 1 ano</td>
+</tr>
+</tbody></table></div>
+<p>Os dois números da segunda linha têm nome: <strong>RTO</strong> é o tempo para voltar, <strong>RPO</strong> é a perda de dados aceitável. Cada zero a menos multiplica o custo.</p>
+<h3 id="construir-comprar-ou-adaptar">Construir, comprar ou adaptar</h3>
+<p>Compre o que não diferencia a empresa. Mas some o custo real de comprar: integração, dados presos, preço por usuário no terceiro ano, saída. Pergunte ao fornecedor <strong>como se sai</strong> antes de entrar.</p>
+<h3 id="avaliar-opcoes">Avaliar opções</h3>
+<p>Defina os critérios e os pesos <strong>antes</strong> de ver as opções. Depois teste a sensibilidade:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Critério</th>
+<th>Peso</th>
+<th>A: pronto</th>
+<th>B: sob medida</th>
+</tr>
+</thead><tbody><tr>
+<td>Atende ao processo</td>
+<td>4</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Prazo</td>
+<td>3</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Custo em 3 anos</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Operável pelo time</td>
+<td>2</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>44</strong></td>
+<td><strong>39</strong></td>
+</tr>
+</tbody></table></div>
+<p>Se um peso razoável inverte o resultado, a tabela não decidiu; ela mostrou sobre o que conversar. Aqui, peso 7 no primeiro critério já inverte: A faz 53, e B faz 54.</p>
+<h3 id="a-proposta-em-duas-paginas">A proposta em duas páginas</h3>
+<ol>
+<li><strong>Problema</strong> e quanto custa.</li>
+<li><strong>Recomendação</strong> em uma frase.</li>
+<li><strong>Desenho</strong>, no nível de contêineres.</li>
+<li><strong>Alternativas</strong> e por que não.</li>
+<li><strong>Custo</strong>: implantação e mensal, com faixa e premissas.</li>
+<li><strong>Riscos</strong>, com a ação para cada um.</li>
+<li><strong>Fases</strong>: a primeira entrega valor em semanas e testa a <strong>maior</strong> incerteza.</li>
+<li><strong>O que preciso de vocês</strong>, com data.</li>
+</ol>
+<p>Quem decide lê os itens 1, 2, 5 e 8.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Uma rede de 30 farmácias quer &quot;um aplicativo com IA para o estoque&quot;. Escreva cinco perguntas e uma primeira fase de quatro semanas.</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Perguntas: quanto se perde por mês com falta e com vencimento? Quem decide a compra hoje, e com que informação? O saldo do sistema bate com a prateleira? Os 30 usam o mesmo sistema? O que o comprador faria diferente com uma previsão boa? A terceira costuma matar o projeto original: sem saldo confiável, nenhuma previsão ajuda. Primeira fase: três lojas, contagem dos 200 itens mais importantes, medição do erro de saldo e uma <strong>regra simples</strong> de reposição, comparada com a compra atual. Se ela já reduzir faltas, você tem a linha de base que qualquer IA terá de superar. Se o saldo estiver errado, você achou o verdadeiro projeto.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/solucoes","children":"Arquitetura de soluções"}]," ",["$","span",null,{"children":"Aula 1 de 17 · revisão opcional"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Do problema à proposta"}],["$","$L19","solucoes-1",{"aula":{"id":"solucoes-1","nome":"Do problema à proposta","trilha":"Arquitetura de soluções"},"audio":{"versao":"678ffaf24e93","duracao":225.1,"capitulos":[{"secao":"descoberta","inicio":17.33},{"secao":"requisitos-com-numero","inicio":51.27},{"secao":"construir-comprar-ou-adaptar","inicio":79.15},{"secao":"avaliar-opcoes","inicio":94.12},{"secao":"a-proposta-em-duas-paginas","inicio":135.24},{"secao":"pratique","inicio":166.41}]},"secoes":[{"id":"descoberta","nome":"Descoberta"},{"id":"requisitos-com-numero","nome":"Requisitos com número"},{"id":"construir-comprar-ou-adaptar","nome":"Construir, comprar ou adaptar"},{"id":"avaliar-opcoes","nome":"Avaliar opções"},{"id":"a-proposta-em-duas-paginas","nome":"A proposta em duas páginas"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"solucoes-2","nome":"Fundamentos de nuvem"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"solucoes-1","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":["$undefined",["$","$L4",null,{"className":"seguinte","href":"/aulas/solucoes-2","children":[["$","small",null,{"children":"Próxima"}],"Fundamentos de nuvem"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Do problema à proposta · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Arquitetura de soluções, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

@@ -1,0 +1,87 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/3ixnas-4y8qfx.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/3ixnas-4y8qfx.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"fluxo-que-retoma","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"exercicios","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","exercicios","fluxo-que-retoma",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+1a:I[3114,["$2","$3"],"Exercicio"]
+c:C
+19:T4fc,<p>Escreva <code>executar(fluxo, diario, maximo)</code>, um motor de execução durável. <code>fluxo</code> é uma função que recebe <code>passo</code>, e chama <code>passo(nome, funcao)</code> para cada efeito. <code>diario</code> é uma lista de <code>(nome, resultado)</code>, que o motor completa.</p>
+<ul>
+<li>Um passo já gravado devolve o resultado do diário, <strong>sem</strong> chamar a função.</li>
+<li>Um passo novo chama a função e grava o resultado antes de devolvê-lo.</li>
+<li>Em cada execução, no máximo <code>maximo</code> passos <strong>novos</strong> podem rodar. Ao pedir mais um, a execução é interrompida e devolve <code>(&quot;pausado&quot;, None)</code>.</li>
+<li>Se o nome pedido for diferente do gravado naquela posição, devolva <code>(&quot;divergiu&quot;, posicao)</code>, sem executar nada.</li>
+<li>Se o fluxo terminar sem consumir todo o diário, devolva também <code>(&quot;divergiu&quot;, posicao)</code>, com a posição do primeiro passo não consumido.</li>
+<li>Se terminar bem, devolva <code>(&quot;pronto&quot;, resultado)</code>. Erros da função do passo sobem para quem chamou, sem gravar nada.</li>
+</ul>
+<p>O fluxo pode ter <code>except Exception</code> por dentro. Ele não pode engolir a sua interrupção.</p>
+1b:T4fc,<p>Escreva <code>executar(fluxo, diario, maximo)</code>, um motor de execução durável. <code>fluxo</code> é uma função que recebe <code>passo</code>, e chama <code>passo(nome, funcao)</code> para cada efeito. <code>diario</code> é uma lista de <code>(nome, resultado)</code>, que o motor completa.</p>
+<ul>
+<li>Um passo já gravado devolve o resultado do diário, <strong>sem</strong> chamar a função.</li>
+<li>Um passo novo chama a função e grava o resultado antes de devolvê-lo.</li>
+<li>Em cada execução, no máximo <code>maximo</code> passos <strong>novos</strong> podem rodar. Ao pedir mais um, a execução é interrompida e devolve <code>(&quot;pausado&quot;, None)</code>.</li>
+<li>Se o nome pedido for diferente do gravado naquela posição, devolva <code>(&quot;divergiu&quot;, posicao)</code>, sem executar nada.</li>
+<li>Se o fluxo terminar sem consumir todo o diário, devolva também <code>(&quot;divergiu&quot;, posicao)</code>, com a posição do primeiro passo não consumido.</li>
+<li>Se terminar bem, devolva <code>(&quot;pronto&quot;, resultado)</code>. Erros da função do passo sobem para quem chamou, sem gravar nada.</li>
+</ul>
+<p>O fluxo pode ter <code>except Exception</code> por dentro. Ele não pode engolir a sua interrupção.</p>
+1c:T53b,feitos = []
+def faz(nome, valor):
+    def f():
+        feitos.append(nome)
+        return valor
+    return f
+def soma(passo):
+    a = passo("a", faz("a", 2))
+    b = passo("b", faz("b", a * 10))
+    return passo("c", faz("c", a + b))
+def teimoso(passo):
+    for n in range(3):
+        try:
+            passo(f"t{n}", lambda: n)
+        except Exception:
+            pass
+    return "fim"
+def falha(passo):
+    try:
+        passo("x", lambda: 1 / 0)
+    except ZeroDivisionError:
+        return passo("plano b", lambda: "b")
+def rodadas(fluxo, maximo, vezes):
+    feitos.clear()
+    d = []
+    return [executar(fluxo, d, maximo) for _ in range(vezes)], d, list(feitos)
+executar(soma, [], 10) → ("pronto", 22)
+rodadas(soma, 1, 3) → ([("pausado", None), ("pausado", None), ("pronto", 22)], [("a", 2), ("b", 20), ("c", 22)], ["a", "b", "c"])
+rodadas(soma, 5, 2)[2] → ["a", "b", "c"]
+executar(soma, [("a", 5)], 10) → ("pronto", 55)
+executar(soma, [("a", 2), ("z", 1)], 10) → ("divergiu", 1)
+executar(soma, [("a", 2), ("b", 20), ("c", 22), ("d", 0)], 10) → ("divergiu", 3)
+executar(soma, [("a", 2), ("b", 20), ("c", 22)], 0) → ("pronto", 22)
+rodadas(teimoso, 2, 2)[0] → [("pausado", None), ("pronto", "fim")]
+rodadas(falha, 5, 1)[:2] → ([("pronto", "b")], [("plano b", "b")])
+executar(soma, [("a", 2)], 0) → ("pausado", None)f:["$","article",null,{"className":"exercicio","data-cor":"ciano","children":[["$","p",null,{"className":"trilho","children":[["$","$L4",null,{"href":"/exercicios","children":"Exercícios"}]," ",["$","span",null,{"children":"Sistemas, difícil"}]]}],["$","h1",null,{"children":"Retomar de onde parou"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$19"}}],["$","$L1a","fluxo-que-retoma",{"exercicio":{"id":"fluxo-que-retoma","nome":"Retomar de onde parou","nivel":"difícil","tema":"Sistemas","linguagem":"python","aula":{"id":"futuro-19","nome":"Um fluxo durável por dentro"},"cor":"ciano","enunciado":"$1b","inicio":"def executar(fluxo, diario, maximo):\n    def passo(nome, funcao):\n        resultado = funcao()\n        diario.append((nome, resultado))\n        return resultado\n    return (\"pronto\", fluxo(passo))","solucao":"class Parada(BaseException):\n    pass\n\ndef executar(fluxo, diario, maximo):\n    posicao = novos = 0\n\n    def passo(nome, funcao):\n        nonlocal posicao, novos\n        if posicao < len(diario):\n            gravado, resultado = diario[posicao]\n            if gravado != nome:\n                raise Parada(\"divergiu\", posicao)\n        else:\n            if novos == maximo:\n                raise Parada(\"pausado\", None)\n            resultado = funcao()\n            diario.append((nome, resultado))\n            novos += 1\n        posicao += 1\n        return resultado\n\n    try:\n        resultado = fluxo(passo)\n    except Parada as parada:\n        return parada.args\n    if posicao < len(diario):\n        return (\"divergiu\", posicao)\n    return (\"pronto\", resultado)","testes":"$1c","verificar":"","dicas":["<p>Guarde a posição atual em uma variável externa a <code>passo</code>, com <code>nonlocal</code>. O diário é lido por posição, e não por nome.</p>\n","<p>Para interromper sem ser engolido por <code>except Exception</code>, a sua exceção precisa herdar de outra classe.</p>\n","<p>Avance a posição só quando o passo termina bem. Se a função falha, nada foi gravado, e o próximo passo ocupa o mesmo lugar.</p>\n"]},"proximo":{"id":"ultima-data","nome":"A última data para começar"},"base":"$undefined"}],"$L1d"]}]
+1d:["$","p",null,{"className":"trilho","children":["Para rever a teoria: ",["$","$L4",null,{"href":"/aulas/futuro-19","children":"Um fluxo durável por dentro"}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+1e:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Retomar de onde parou · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Trilhas de engenharia, arquitetura, IA e segurança em português, com exercícios comentados e revisão espaçada."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1e","3",{}]]

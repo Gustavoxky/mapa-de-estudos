@@ -1,0 +1,92 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"matematica-1","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","matematica-1",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Tdc1,<p>A matemática avançada muda a pergunta. Em vez de &quot;quanto dá?&quot;, ela pergunta &quot;por que tem de ser assim?&quot;. A prova é a resposta, e lê-la é uma habilidade que se treina.</p>
+<h3 id="definicoes-sao-contratos">Definições são contratos</h3>
+<p>Todo enunciado se apoia em definições exatas. Antes de tentar provar algo:</p>
+<ol>
+<li>escreva a definição de cada termo;</li>
+<li>ache um exemplo que a cumpre e um que <strong>quase</strong> cumpre;</li>
+<li>só então olhe para o que se quer mostrar.</li>
+</ol>
+<p>A ordem dos quantificadores muda tudo:</p>
+<pre tabindex="0"><code>∀x ∃y: y &gt; x      para todo número há um maior          verdadeiro nos inteiros
+∃y ∀x: y &gt; x      há um número maior que todos          falso</code></pre>
+<p>Negar troca os quantificadores e nega o fim. A negação de &quot;todo pedido tem uma resposta&quot; é &quot;existe um pedido sem resposta alguma&quot;.</p>
+<h3 id="quatro-formas-de-provar">Quatro formas de provar</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Forma</th>
+<th>Como começa</th>
+<th>Quando tentar</th>
+</tr>
+</thead><tbody><tr>
+<td>Direta</td>
+<td>Suponha a hipótese e deduza</td>
+<td>A definição já dá algo para manipular</td>
+</tr>
+<tr>
+<td>Contrapositiva</td>
+<td>Suponha que a conclusão falha</td>
+<td>A negação é mais concreta</td>
+</tr>
+<tr>
+<td>Contradição</td>
+<td>Suponha hipótese e conclusão falsa</td>
+<td>Quer mostrar que algo não existe</td>
+</tr>
+<tr>
+<td>Indução</td>
+<td>Prove o primeiro caso e o passo</td>
+<td>O objeto é construído em etapas</td>
+</tr>
+</tbody></table></div>
+<h3 id="uma-prova-por-inteiro">Uma prova por inteiro</h3>
+<p><strong>Há infinitos primos.</strong> Dada qualquer lista finita de primos <code>p₁, …, pₖ</code>, forme <code>N = p₁ × … × pₖ + 1</code>. Como N &gt; 1, algum primo <code>q</code> divide N. Se <code>q</code> estivesse na lista, dividiria também o produto e, portanto, a diferença, que é 1. Impossível. Logo <code>q</code> está fora da lista, e nenhuma lista finita contém todos.</p>
+<p>Repare no que ela <strong>não</strong> diz: que N é primo. <code>2×3×5×7×11×13 + 1 = 30031 = 59 × 509</code>. Ler com cuidado é notar esse tipo de limite.</p>
+<h3 id="como-ler-uma-prova">Como ler uma prova</h3>
+<ul>
+<li>Procure a <strong>ideia central</strong>, que quase sempre cabe em uma frase. Acima: &quot;o resto 1 impede todos os primos da lista&quot;.</li>
+<li>Teste cada passo em um exemplo pequeno.</li>
+<li>Descubra onde cada hipótese é usada. Se uma não é usada, ou o teorema vale mais do que diz, ou você perdeu algo.</li>
+<li>Remova uma hipótese e procure o contraexemplo.</li>
+</ul>
+<h3 id="pratique">Pratique</h3>
+<p>Onde está o erro? &quot;Todos os cavalos têm a mesma cor. Com um cavalo, é óbvio. Suponha que valha para n. Em um grupo de n+1, tire o primeiro: os n restantes têm a mesma cor. Tire o último: os outros n também. Os dois grupos se sobrepõem, então todos têm a mesma cor.&quot;</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O passo falha de n = 1 para n = 2. Com dois cavalos, &quot;todos menos o primeiro&quot; e &quot;todos menos o último&quot; têm um cavalo cada e <strong>não se sobrepõem</strong>. O argumento de sobreposição só vale a partir de três. Basta um elo quebrado para a indução inteira cair, mesmo que todos os outros passos estejam certos. Na prática: teste o passo indutivo no menor caso, porque é ali que ele costuma falhar.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/matematica","children":"Matemática avançada"}]," ",["$","span",null,{"children":"Aula 1 de 14"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Ler e escrever provas"}],["$","$L19","matematica-1",{"aula":{"id":"matematica-1","nome":"Ler e escrever provas","trilha":"Matemática avançada"},"audio":{"versao":"63dacecca368","duracao":187.1,"capitulos":[{"secao":"definicoes-sao-contratos","inicio":15.09},{"secao":"quatro-formas-de-provar","inicio":45.65},{"secao":"uma-prova-por-inteiro","inicio":73.98},{"secao":"como-ler-uma-prova","inicio":112.71},{"secao":"pratique","inicio":134.92}]},"secoes":[{"id":"definicoes-sao-contratos","nome":"Definições são contratos"},{"id":"quatro-formas-de-provar","nome":"Quatro formas de provar"},{"id":"uma-prova-por-inteiro","nome":"Uma prova por inteiro"},{"id":"como-ler-uma-prova","nome":"Como ler uma prova"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"matematica-2","nome":"Álgebra linear além das matrizes"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"matematica-1","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":["$undefined",["$","$L4",null,{"className":"seguinte","href":"/aulas/matematica-2","children":[["$","small",null,{"children":"Próxima"}],"Álgebra linear além das matrizes"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Ler e escrever provas · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Matemática avançada, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

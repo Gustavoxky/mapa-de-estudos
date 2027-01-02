@@ -1,0 +1,90 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"matematica-6","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","matematica-6",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T108e,<p>A topologia estuda o que sobrevive a esticar e dobrar, sem rasgar nem colar. Parece vago, mas dá respostas de sim ou não que nenhuma medição daria.</p>
+<h3 id="continuidade-sem-distancia">Continuidade sem distância</h3>
+<p>Uma topologia diz quais conjuntos são <strong>abertos</strong>: a família contém o vazio e o todo, e é fechada por uniões quaisquer e interseções finitas. Uma função é contínua quando a pré-imagem de todo aberto é aberta. Nos reais, isso coincide com a definição por ε e δ.</p>
+<p>Dois espaços são iguais para a topologia se há entre eles uma bijeção contínua com inversa contínua, um <strong>homeomorfismo</strong>. Daí a piada da xícara e da rosquinha.</p>
+<h3 id="duas-propriedades-que-fazem-trabalho">Duas propriedades que fazem trabalho</h3>
+<ul>
+<li><strong>Compacto</strong>: de toda cobertura por abertos se extrai uma finita. Em <code>ℝⁿ</code>, equivale a fechado e limitado. Consequência: toda função contínua real em um compacto não vazio <strong>atinge</strong> máximo e mínimo. É o que garante que muitos problemas de otimização têm solução.</li>
+<li><strong>Conexo</strong>: não se divide em dois abertos disjuntos e não vazios. Consequência: o teorema do valor intermediário.</li>
+</ul>
+<p>Em (0, 1), que não é compacto, a função <code>x</code> não tem máximo: ela se aproxima de 1 e nunca chega.</p>
+<h3 id="invariantes-provar-que-nao-da">Invariantes: provar que não dá</h3>
+<p>Mostrar que dois espaços são iguais pede uma função. Mostrar que são <strong>diferentes</strong> pede um invariante: algo que todo homeomorfismo preserva e que difere nos dois.</p>
+<p>O mais antigo é a característica de Euler, vértices menos arestas mais faces:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Superfície</th>
+<th>V − A + F</th>
+</tr>
+</thead><tbody><tr>
+<td>Cubo</td>
+<td>8 − 12 + 6 = 2</td>
+</tr>
+<tr>
+<td>Tetraedro</td>
+<td>4 − 6 + 4 = 2</td>
+</tr>
+<tr>
+<td>Qualquer esfera deformada</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Superfície da rosquinha</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Superfície orientável com g furos</td>
+<td>2 − 2g</td>
+</tr>
+</tbody></table></div>
+<p>Como 2 ≠ 0, a esfera não se transforma em rosquinha, por mais engenhosa que seja a tentativa.</p>
+<p>O <strong>grupo fundamental</strong> guarda os laços que não se consegue contrair até um ponto. Na esfera, todos se contraem. No círculo, cada laço tem um número inteiro de voltas. A conjectura de Poincaré, provada por Grigori Perelman em 2002 e 2003, diz que a esfera de dimensão 3 é a única variedade fechada de dimensão 3 em que todo laço se contrai.</p>
+<h3 id="variedades">Variedades</h3>
+<p>Uma variedade parece plana de perto: a superfície da Terra tem mapas locais, mas nenhum mapa único sem distorção ou corte. Muitos conjuntos de interesse são variedades, como as rotações do espaço. Nelas se faz cálculo, carta por carta. É a linguagem da relatividade e da otimização com restrições geométricas.</p>
+<h3 id="o-ponto-fixo-de-brouwer">O ponto fixo de Brouwer</h3>
+<blockquote>
+<p>Toda função contínua de uma bola fechada nela mesma tem um ponto fixo.</p>
+</blockquote>
+<p>Amasse um mapa da cidade e jogue-o no chão dessa cidade: algum ponto do mapa está exatamente sobre o lugar que representa. Diferente de Banach, Brouwer não exige contração, mas não diz como achar o ponto nem se é único. A existência de equilíbrios na teoria dos jogos usa esse teorema.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Existem, neste instante, dois pontos opostos na linha do equador com a mesma temperatura? Suponha que a temperatura varie de forma contínua.</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Sim. Seja <code>g(θ) = T(θ) − T(θ + 180°)</code>. Então <code>g(θ + 180°) = −g(θ)</code>. Se g é zero em algum ponto, acabou. Se é positiva em θ, é negativa no ponto oposto e, pelo valor intermediário, <strong>zera</strong> no caminho. Não foi preciso medir nada: bastaram continuidade e o equador ser conexo. A versão na esfera inteira, com temperatura e pressão iguais ao mesmo tempo em dois pontos opostos, é o teorema de Borsuk e Ulam, e já exige ferramentas mais fortes.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/matematica","children":"Matemática avançada"}]," ",["$","span",null,{"children":"Aula 6 de 14"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Topologia: forma sem medida"}],["$","$L19","matematica-6",{"aula":{"id":"matematica-6","nome":"Topologia: forma sem medida","trilha":"Matemática avançada"},"audio":{"versao":"dd8449498f64","duracao":237.6,"capitulos":[{"secao":"continuidade-sem-distancia","inicio":15.26},{"secao":"duas-propriedades-que-fazem-trabalho","inicio":43.95},{"secao":"invariantes-provar-que-nao-da","inicio":76.28},{"secao":"variedades","inicio":139.09},{"secao":"o-ponto-fixo-de-brouwer","inicio":160.58},{"secao":"pratique","inicio":185.4}]},"secoes":[{"id":"continuidade-sem-distancia","nome":"Continuidade sem distância"},{"id":"duas-propriedades-que-fazem-trabalho","nome":"Duas propriedades que fazem trabalho"},{"id":"invariantes-provar-que-nao-da","nome":"Invariantes: provar que não dá"},{"id":"variedades","nome":"Variedades"},{"id":"o-ponto-fixo-de-brouwer","nome":"O ponto fixo de Brouwer"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"matematica-7","nome":"Fourier e equações diferenciais"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"matematica-6","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/matematica-5","children":[["$","small",null,{"children":"Anterior"}],"Medida e probabilidade"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/matematica-7","children":[["$","small",null,{"children":"Próxima"}],"Fourier e equações diferenciais"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Topologia: forma sem medida · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Matemática avançada, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

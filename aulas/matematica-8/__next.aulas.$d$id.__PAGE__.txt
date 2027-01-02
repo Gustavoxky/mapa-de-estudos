@@ -1,0 +1,84 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:Td4c,<p>Os primos são definidos por multiplicação e parecem cair ao acaso. No conjunto, porém, obedecem a leis precisas, e o melhor instrumento para vê-las vem da análise complexa.</p>
+<h3 id="quantos-primos-ha-ate-x">Quantos primos há até x</h3>
+<p>Escreva π(x) para essa contagem. O <strong>teorema dos números primos</strong>, de 1896, diz que perto de x cerca de um número em cada <code>ln x</code> é primo:</p>
+<div class="rolagem"><table><thead><tr>
+<th>x</th>
+<th>π(x)</th>
+<th>x / ln x</th>
+<th>Li(x)</th>
+</tr>
+</thead><tbody><tr>
+<td>1.000</td>
+<td>168</td>
+<td>145</td>
+<td>177</td>
+</tr>
+<tr>
+<td>1.000.000</td>
+<td>78.498</td>
+<td>72.382</td>
+<td>78.627</td>
+</tr>
+</tbody></table></div>
+<p><code>Li(x)</code> é a integral de <code>1/ln t</code> de 2 a x, arredondada. Ela soma a densidade ponto a ponto e acerta muito mais.</p>
+<h3 id="o-produto-de-euler">O produto de Euler</h3>
+<p>Para s &gt; 1:</p>
+<pre tabindex="0"><code>ζ(s) = Σ 1/nˢ = Π 1/(1 − p⁻ˢ)        produto sobre todos os primos p</code></pre>
+<p>Expanda cada fator como série geométrica e multiplique: cada inteiro aparece uma única vez, porque a fatoração em primos é <strong>única</strong>. A igualdade é o teorema fundamental da aritmética escrito como análise.</p>
+<p>Consequência imediata: quando s → 1, a soma diverge. Se houvesse finitos primos, o produto seria finito. Logo os primos são infinitos, e a prova ainda mostra que <code>Σ 1/p</code> diverge: eles são mais frequentes que os quadrados, cuja soma de inversos converge.</p>
+<h3 id="entrar-no-plano-complexo">Entrar no plano complexo</h3>
+<p>Riemann, em 1859, estendeu ζ a todos os complexos, exceto s = 1. A extensão é única, porque funções analíticas são rígidas: conhecê-las em um pedaço determina o resto.</p>
+<p>Ela tem zeros em −2, −4, −6 e assim por diante, chamados triviais. Os outros ficam na faixa em que a parte real está entre 0 e 1. O primeiro é <code>1/2 + 14,1347i</code>.</p>
+<p>A <strong>fórmula explícita</strong> liga os zeros aos primos: a contagem dos primos é um termo suave mais uma oscilação para cada zero. Os zeros são as <strong>frequências</strong> da música dos primos.</p>
+<h3 id="o-que-a-hipotese-de-riemann-afirma">O que a hipótese de Riemann afirma</h3>
+<p>Que todos os zeros não triviais têm parte real 1/2. Em termos de primos, o erro da aproximação fica do menor tamanho possível:</p>
+<pre tabindex="0"><code>|π(x) − Li(x)|  ≤  C × √x × ln x</code></pre>
+<p>Esse é o tamanho de erro típico de sorteios independentes, a menos do logaritmo. A situação atual da hipótese, que mudou em 2026, está na trilha Problemas matemáticos em aberto.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Um algoritmo procura um primo de 1024 bits sorteando números ímpares e testando cada um. Quantas tentativas, em média?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Perto de <code>2¹⁰²⁴</code>, a densidade é 1 em <code>ln(2¹⁰²⁴) = 1024 × 0,693 ≈ 710</code>. Entre os ímpares, dobra: 1 em cerca de <strong>355</strong>. São, em média, 355 testes, muito rápido com testes probabilísticos como o de Miller e Rabin. O teorema dos números primos é o que garante que gerar chaves RSA é barato. Achar primos é fácil; recuperar os fatores a partir do produto é que não se sabe fazer depressa em computadores comuns.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/matematica","children":"Matemática avançada"}]," ",["$","span",null,{"children":"Aula 8 de 14"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Primos e a função zeta"}],["$","$L13","matematica-8",{"aula":{"id":"matematica-8","nome":"Primos e a função zeta","trilha":"Matemática avançada"},"audio":{"versao":"15da4a348dc5","duracao":209.5,"capitulos":[{"secao":"quantos-primos-ha-ate-x","inicio":16.79},{"secao":"o-produto-de-euler","inicio":56.07},{"secao":"entrar-no-plano-complexo","inicio":90.31},{"secao":"o-que-a-hipotese-de-riemann-afirma","inicio":129.56},{"secao":"pratique","inicio":155.06}]},"secoes":[{"id":"quantos-primos-ha-ate-x","nome":"Quantos primos há até x"},{"id":"o-produto-de-euler","nome":"O produto de Euler"},{"id":"entrar-no-plano-complexo","nome":"Entrar no plano complexo"},{"id":"o-que-a-hipotese-de-riemann-afirma","nome":"O que a hipótese de Riemann afirma"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"matematica-9","nome":"Concentração: por que as médias se comportam"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"matematica-8","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Primos e a função zeta · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Matemática avançada, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"matematica-8","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/matematica-7","children":[["$","small",null,{"children":"Anterior"}],"Fourier e equações diferenciais"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/matematica-9","children":[["$","small",null,{"children":"Próxima"}],"Concentração: por que as médias se comportam"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

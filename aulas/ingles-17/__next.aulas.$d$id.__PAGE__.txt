@@ -1,0 +1,97 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+1d:"ViewportBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$2"],"$1f"]
+21:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 17 de 20"}]," ",["$","span",null,{"children":"5 min de leitura"}]]}],["$","h1",null,{"children":"Conversas difíceis: feedback e desempenho"}],["$","$L13","ingles-17",{"aula":{"id":"ingles-17","nome":"Conversas difíceis: feedback e desempenho","trilha":"Inglês para tecnologia"},"audio":{"versao":"bb1c7d2cdd93","duracao":267.3,"capitulos":[{"secao":"fato-efeito-pedido","inicio":19.37},{"secao":"troque-o-rotulo-pelo-que-aconteceu","inicio":46.6},{"secao":"palavras-que-pesam-mais-do-que-parecem","inicio":79.28},{"secao":"quando-o-desempenho-esta-abaixo","inicio":111.97},{"secao":"confirmar-que-foi-entendido","inicio":167.18},{"secao":"receber-critica-sem-se-defender","inicio":182.9},{"secao":"pratique","inicio":206.04}]},"secoes":[{"id":"fato-efeito-pedido","nome":"Fato, efeito, pedido"},{"id":"troque-o-rotulo-pelo-que-aconteceu","nome":"Troque o rótulo pelo que aconteceu"},{"id":"palavras-que-pesam-mais-do-que-parecem","nome":"Palavras que pesam mais do que parecem"},{"id":"quando-o-desempenho-esta-abaixo","nome":"Quando o desempenho está abaixo"},{"id":"confirmar-que-foi-entendido","nome":"Confirmar que foi entendido"},{"id":"receber-critica-sem-se-defender","nome":"Receber crítica sem se defender"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-18","nome":"O que não foi dito: ler e escrever nas entrelinhas"}}]]}],"$L14","$L15","$L16","$L17","$L18",false,false,"$L19"]}],["$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-17","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Conversas difíceis: feedback e desempenho · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$c"}},"u":"$@23","b":"mWp0d32V6eQpCA0JgOLqc"}
+24:I[77575,["$2","$3"],"Indice"]
+26:I[96332,["$2","$3"],"ExemplosVivos"]
+27:I[77425,["$2","$3"],"FalarIngles"]
+28:I[21921,["$2","$3"],"ListaExercicios"]
+29:I[81303,["$2","$3"],"BotaoConcluir"]
+2a:I[97367,["$2"],"OutletBoundary"]
+14:["$","$L24",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}]
+25:T20f7,<p>Em uma segunda língua, conversas difíceis dão errado por dois caminhos. Ou você suaviza tanto que a pessoa sai sem saber que havia um problema, ou traduz ao pé da letra e soa muito mais duro do que queria.</p>
+<h3 id="fato-efeito-pedido">Fato, efeito, pedido</h3>
+<div class="ingles"><div lang="en"><p>In yesterday's review, you interrupted Lena three times.</p><p class="traducao" lang="pt-BR">Na revisão de ontem, você interrompeu a Lena três vezes.</p><p>She stopped sharing her concerns, and we missed a problem she had seen.</p><p class="traducao" lang="pt-BR">Ela parou de dizer o que a preocupava, e deixamos passar um problema que ela tinha visto.</p><p>Next time, please let her finish before you respond.</p><p class="traducao" lang="pt-BR">Da próxima vez, por favor, deixe ela terminar antes de responder.</p><p>How did you see it?</p><p class="traducao" lang="pt-BR">Como você viu isso?</p></div><div class="falar"></div></div>
+<p>O fato é algo que uma câmera gravaria. O efeito explica por que importa. O pedido diz o que fazer. A pergunta abre espaço para o que você não sabe, e <strong>precisa ser sincera</strong>.</p>
+<h3 id="troque-o-rotulo-pelo-que-aconteceu">Troque o rótulo pelo que aconteceu</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Rótulo</th>
+<th>O que aconteceu</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">You&#39;re careless.</em> <small class="traducao">Você é descuidado.</small></td>
+<td><em lang="en">The last three releases went out without tests.</em> <small class="traducao">Os três últimos lançamentos saíram sem testes.</small></td>
+</tr>
+<tr>
+<td><em lang="en">You never answer.</em> <small class="traducao">Você nunca responde.</small></td>
+<td><em lang="en">I asked on Monday and Wednesday, and I didn&#39;t hear back.</em> <small class="traducao">Perguntei na segunda e na quarta, e não tive resposta.</small></td>
+</tr>
+<tr>
+<td><em lang="en">You&#39;re not a team player.</em> <small class="traducao">Você não joga em equipe.</small></td>
+<td><em lang="en">You merged the change while Ravi&#39;s comments were still open.</em> <small class="traducao">Você integrou a mudança com os comentários do Ravi ainda abertos.</small></td>
+</tr>
+</tbody></table></div>
+<p><em lang="en">Always</em> e <em lang="en">never</em> convidam a pessoa a procurar a única exceção, e a conversa passa a ser sobre ela.</p>
+<h3 id="palavras-que-pesam-mais-do-que-parecem">Palavras que pesam mais do que parecem</h3>
+<ul>
+<li><em lang="en">You must</em> <small class="traducao">você tem que</small> soa como ordem ou ameaça. Use <em lang="en">I need you to</em> <small class="traducao">preciso que você</small>: é firme sem ser hostil.</li>
+<li><em lang="en">You should have</em> <small class="traducao">você deveria ter</small> é uma acusação sobre o passado. Use <em lang="en">next time</em> <small class="traducao">da próxima vez</small>.</li>
+<li><em lang="en">I&#39;m disappointed in you</em> <small class="traducao">você me decepcionou</small> julga a pessoa. <em lang="en">I expected this to be done on Friday</em> <small class="traducao">eu esperava isto pronto na sexta</small> fala do trabalho.</li>
+<li><em lang="en">With all due respect</em> <small class="traducao">com todo o respeito</small> costuma anunciar o contrário.</li>
+</ul>
+<p>No outro extremo, <em lang="en">it would be nice if you could maybe</em> <small class="traducao">seria bom se você talvez pudesse</small> apaga o pedido. Se algo é obrigatório, diga: <em lang="en">This isn&#39;t optional</em> <small class="traducao">Isto não é opcional</small>.</p>
+<h3 id="quando-o-desempenho-esta-abaixo">Quando o desempenho está abaixo</h3>
+<p>A pessoa precisa sair sabendo a gravidade. Diga a palavra:</p>
+<div class="ingles"><div lang="en"><p>I want to be clear, because I'd rather you hear this from me now than be surprised later.</p><p class="traducao" lang="pt-BR">Quero deixar claro, porque prefiro que você ouça isto de mim agora a ter uma surpresa depois.</p><p>Your work is currently below what we expect at the senior level.</p><p class="traducao" lang="pt-BR">Seu trabalho está, neste momento, abaixo do que esperamos no nível sênior.</p><p>Specifically, two of your last four projects were a month late, and I found out after the date had passed.</p><p class="traducao" lang="pt-BR">Especificamente, dois dos seus quatro últimos projetos atrasaram um mês, e eu soube depois que a data já tinha passado.</p><p>By the end of July, I need to see you raise delays at least a week before the date.</p><p class="traducao" lang="pt-BR">Até o fim de julho, preciso ver você avisar sobre atrasos pelo menos uma semana antes da data.</p><p>What's getting in the way?</p><p class="traducao" lang="pt-BR">O que está atrapalhando?</p></div><div class="falar"></div></div>
+<p>Repare em <em lang="en">currently</em>: &quot;neste momento&quot;, e não &quot;atualmente&quot; no sentido de definitivo. <em lang="en">To raise</em> aqui é trazer o assunto. A pergunta final procura a causa: pode ser saúde, escopo confuso ou um problema que você criou.</p>
+<p>Antes de uma conversa que possa afetar o emprego de alguém, fale com o RH da empresa. As regras mudam conforme o país, e frase de aula não substitui orientação.</p>
+<h3 id="confirmar-que-foi-entendido">Confirmar que foi entendido</h3>
+<p><em lang="en">Do you understand?</em> <small class="traducao">Você entendeu?</small> soa como repreensão e só recebe <em lang="en">yes</em>. Assuma a responsabilidade pela clareza:</p>
+<div class="ingles"><div lang="en"><p>I want to check that I explained this well. What are you taking away from this conversation?</p><p class="traducao" lang="pt-BR">Quero ver se expliquei bem. O que você está levando desta conversa?</p></div><div class="falar"></div></div>
+<h3 id="receber-critica-sem-se-defender">Receber crítica sem se defender</h3>
+<div class="ingles"><div lang="en"><p>Thank you for telling me. Can you give me an example, so I can recognize it?</p><p class="traducao" lang="pt-BR">Agradeço por me dizer. Você pode me dar um exemplo, para eu reconhecer quando acontecer?</p><p>I need some time to think about it. Can we talk again on Thursday?</p><p class="traducao" lang="pt-BR">Preciso de um tempo para pensar. Podemos conversar de novo na quinta?</p><p>I see part of it differently, but you're right about the deadline.</p><p class="traducao" lang="pt-BR">Vejo parte disso de outra forma, mas você tem razão sobre o prazo.</p></div><div class="falar"></div></div>
+<p>Pedir tempo é legítimo, ainda mais fora da sua língua. O que quebra a confiança é pedir e não voltar.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Uma pessoa excelente no código responde a colegas com frases como <em lang="en">Did you even read the docs?</em> <small class="traducao">Você ao menos leu a documentação?</small> Duas pessoas novas pararam de perguntar no canal. Escreva a abertura da conversa.</p>
+<details><summary>Uma boa abertura</summary>
+
+<div class="ingles"><div lang="en"><p>I'd like to talk about how you answer questions in the team channel.</p><p class="traducao" lang="pt-BR">Queria falar sobre como você responde a perguntas no canal do time.</p><p>On Tuesday, you wrote "Did you even read the docs?" to a new teammate.</p><p class="traducao" lang="pt-BR">Na terça, você escreveu "Você ao menos leu a documentação?" para alguém que acabou de entrar.</p><p>Since then, two people have stopped asking there, and one of them lost a day on something you could have solved in a minute.</p><p class="traducao" lang="pt-BR">Desde então, duas pessoas pararam de perguntar ali, e uma delas perdeu um dia com algo que você resolveria em um minuto.</p><p>I need you to answer without judging the question. A link is enough.</p><p class="traducao" lang="pt-BR">Preciso que você responda sem julgar a pergunta. Um link basta.</p><p>What was going on for you that day?</p><p class="traducao" lang="pt-BR">O que estava acontecendo com você naquele dia?</p></div><div class="falar"></div></div>
+<p>Não há <em lang="en">you&#39;re rude</em> <small class="traducao">você é grosseiro</small>, que abriria uma discussão sobre intenção. Não há elogio antes, que esconderia o assunto. O pedido é pequeno e verificável. E a última pergunta às vezes revela o verdadeiro problema: a pessoa pode estar respondendo sozinha por um time inteiro.</p>
+</details>
+
+15:["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$25"}}]
+16:["$","$L26",null,{}]
+17:["$","$L27",null,{}]
+18:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L28",null,{"exercicios":[{"id":"rotulo-ou-fato","nome":"Rótulo ou fato","nivel":"médio","tema":"Inglês para tecnologia"}],"porTema":false}]]}]
+19:["$","footer",null,{"children":[["$","$L29",null,{"aula":"ingles-17","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-16","children":[["$","small",null,{"children":"Anterior"}],"Falar com a diretoria"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-18","children":[["$","small",null,{"children":"Próxima"}],"O que não foi dito: ler e escrever nas entrelinhas"]}]]}]]}]
+1a:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1b:["$","$L2a",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@2b"}]}]
+c:300
+2b:null
+23:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+22:"$undefined"
+1c:"$undefined"

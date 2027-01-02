@@ -1,0 +1,115 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T12aa,<p>Quase ninguém resolve um problema famoso atacando-o de frente. O que se faz é útil mesmo assim, e pode começar pequeno.</p>
+<h3 id="o-que-conta-como-progresso">O que conta como progresso</h3>
+<ul>
+<li><strong>Caso particular</strong>: provar para uma família menor.</li>
+<li><strong>Versão mais fraca</strong>: 246 no lugar de 2; 38% no lugar de 50%.</li>
+<li><strong>Condicional</strong>: &quot;se A, então B&quot; liga dois mistérios.</li>
+<li><strong>Barreira</strong>: provar que um método não pode funcionar.</li>
+<li><strong>Contraexemplo</strong> a uma versão mais forte.</li>
+<li><strong>Dados</strong>: verificar mais casos, publicar a tabela e o código.</li>
+<li><strong>Exposição</strong>: explicar melhor uma prova difícil. Com provas geradas por máquina, isso ficou mais valioso.</li>
+</ul>
+<h3 id="um-metodo-em-seis-passos">Um método em seis passos</h3>
+<ol>
+<li><strong>Enuncie com exatidão</strong> e escreva a negação.</li>
+<li><strong>Calcule casos pequenos à mão</strong>, antes de programar.</li>
+<li><strong>Varie o problema</strong>: mude uma constante, uma dimensão, uma hipótese. Quando muda a resposta?</li>
+<li><strong>Procure o caso vizinho já resolvido</strong> e descubra onde a prova quebra no seu.</li>
+<li><strong>Tente refutar</strong> com a mesma energia com que tenta provar.</li>
+<li><strong>Escreva o que falhou</strong>, com o motivo.</li>
+</ol>
+<p>Alterne dias de prova e dias de contraexemplo. Quem só tenta provar deixa de ver que a afirmação é falsa. Vários resultados de 2026 foram <strong>refutações</strong> de coisas em que quase todos acreditavam.</p>
+<h3 id="usar-ia-sem-se-enganar">Usar IA sem se enganar</h3>
+<p>Modelos ajudam a buscar literatura, sugerir lemas, programar buscas e formalizar. Também produzem textos convincentes e errados. Regras práticas:</p>
+<ul>
+<li>Peça sempre um <strong>teste</strong> que possa falhar: um caso numérico, um contraexemplo pequeno.</li>
+<li>Confira se o resultado já existe. Parte das &quot;soluções novas&quot; recentes já estava publicada.</li>
+<li>Se possível, formalize ao menos o lema central, e leia você o enunciado formal.</li>
+<li>Declare o que foi feito pela máquina. Só assine o que consegue defender.</li>
+</ul>
+<h3 id="como-reconhecer-uma-prova-falsa">Como reconhecer uma prova falsa</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Sinal</th>
+<th>Por que preocupa</th>
+</tr>
+</thead><tbody><tr>
+<td>Resolve um problema famoso só com ferramentas elementares</td>
+<td>Muita gente já tentou</td>
+</tr>
+<tr>
+<td>O argumento também provaria algo falso</td>
+<td>Não usa a hipótese que importa</td>
+</tr>
+<tr>
+<td>O passo decisivo diz &quot;claramente&quot;</td>
+<td>É ali que costuma estar o buraco</td>
+</tr>
+<tr>
+<td>Não menciona as barreiras conhecidas</td>
+<td>Quem escreveu talvez não as conheça</td>
+</tr>
+</tbody></table></div>
+<p>Aplique primeiro à <strong>sua</strong> prova. Depois mostre-a a alguém, pedindo o erro e não a opinião.</p>
+<h3 id="um-projeto-de-quatro-semanas">Um projeto de quatro semanas</h3>
+<ol>
+<li>Escolha uma família parecida com Collatz: <code>an + b</code> para ímpares, com a e b pequenos.</li>
+<li>Para cada par, ache todos os ciclos com início até um milhão e as trajetórias que passam de um limite fixo.</li>
+<li>Compare com a heurística: o fator típico é <code>a/4</code>. Com a = 5, ela prevê crescimento.</li>
+<li>Formule <strong>uma</strong> conjectura sua, tente derrubá-la com mais dados e escreva duas páginas.</li>
+</ol>
+<p>A chance de resolver Collatz é praticamente nula. A de aprender como se faz matemática é alta.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Depois de três semanas, você tem uma prova de duas páginas de que há infinitos primos gêmeos. O que fazer antes de contar a alguém?</p>
+<details><summary>Resposta comentada</summary>
+
+<ol>
+<li><strong>Teste a prova em um caso falso.</strong> Troque &quot;diferença 2&quot; por &quot;p, p + 2, p + 4 todos primos&quot;. Se o texto ainda funciona, está errado, porque esse trio só ocorre uma vez.</li>
+<li><strong>Procure a barreira da paridade.</strong> Se você só usou crivo, há um erro; ache-o.</li>
+<li><strong>Escreva cada passo com quantificadores.</strong> O erro mais comum é tratar &quot;em média&quot; como &quot;sempre&quot;, ou trocar a ordem de dois limites.</li>
+<li><strong>Deixe dormir alguns dias</strong> e releia tentando quebrá-la.</li>
+<li>Só então peça a alguém que conheça a área para olhar <strong>um</strong> passo específico, o mais frágil.</li>
+</ol>
+<p>Quase certamente aparece um erro. Isso não é fracasso: anote a ideia, diga até onde ela vai e pergunte que resultado mais fraco ela prova de verdade. Muitos teoremas nasceram assim.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/problemas-abertos","children":"Problemas matemáticos em aberto"}]," ",["$","span",null,{"children":"Aula 10 de 16"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Trabalhar em um problema sem solução"}],["$","$L13","problemas-abertos-10",{"aula":{"id":"problemas-abertos-10","nome":"Trabalhar em um problema sem solução","trilha":"Problemas matemáticos em aberto"},"audio":{"versao":"4511a878c68c","duracao":250.6,"capitulos":[{"secao":"o-que-conta-como-progresso","inicio":14.64},{"secao":"um-metodo-em-seis-passos","inicio":47.31},{"secao":"usar-ia-sem-se-enganar","inicio":88.16},{"secao":"como-reconhecer-uma-prova-falsa","inicio":121.41},{"secao":"um-projeto-de-quatro-semanas","inicio":149.92},{"secao":"pratique","inicio":184.68}]},"secoes":[{"id":"o-que-conta-como-progresso","nome":"O que conta como progresso"},{"id":"um-metodo-em-seis-passos","nome":"Um método em seis passos"},{"id":"usar-ia-sem-se-enganar","nome":"Usar IA sem se enganar"},{"id":"como-reconhecer-uma-prova-falsa","nome":"Como reconhecer uma prova falsa"},{"id":"um-projeto-de-quatro-semanas","nome":"Um projeto de quatro semanas"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"problemas-abertos-11","nome":"Navier e Stokes: por que dois anúncios não dizem a mesma coisa"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"problemas-abertos-10","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Trabalhar em um problema sem solução · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Problemas matemáticos em aberto, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"problemas-abertos-10","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/problemas-abertos-9","children":[["$","small",null,{"children":"Anterior"}],"O que não sabemos sobre IA"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/problemas-abertos-11","children":[["$","small",null,{"children":"Próxima"}],"Navier e Stokes: por que dois anúncios não dizem a mesma coisa"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

@@ -1,0 +1,85 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T1463,<p>Implemente <code>Motor</code> em <code>lab18_fluxos.py</code>. Ele executa processos longos, que esperam dias, falham no meio e <strong>continuam de onde pararam</strong>. Acompanha a aula &quot;Um fluxo durável por dentro&quot;, em Temas para 2027 em diante. O motor de lá tem trinta linhas; este precisa sobreviver ao mundo.</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-function)">cd</span><span style="color:var(--cod-token-string)"> ~/esturos/conteudo/laboratorios</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">python3</span><span style="color:var(--cod-token-string)"> testes.py</span><span style="color:var(--cod-token-constant)"> 18</span></span></code></pre><h3 id="o-ambiente">O ambiente</h3>
+<p>O diário só cresce, e aceita uma entrada apenas se ninguém gravou antes de você. O processo cai antes ou depois de qualquer leitura, gravação ou efeito. Dois motores avançam o mesmo fluxo ao mesmo tempo. Sinais de fora chegam repetidos, cedo demais, ou no instante exato em que o prazo vence. E o código do fluxo <strong>muda</strong> enquanto milhares deles estão no meio do caminho.</p>
+<p>Os testes derrubam o processo em <strong>cada</strong> ponto possível, um por vez, e comparam o resultado com o da execução sem quedas.</p>
+<h3 id="invariantes">Invariantes</h3>
+<ol>
+<li>O resultado de um fluxo é o mesmo, com ou sem quedas.</li>
+<li>Todo efeito recebe a mesma chave em toda repetição, e nenhuma chave serve a dois efeitos.</li>
+<li>Uma decisão que dependeu do relógio ou de um sinal fica gravada <strong>antes</strong> de o fluxo agir sobre ela.</li>
+<li>Se o código não combina com o diário, nada é gravado e nada é executado.</li>
+<li>Nenhum <code>except Exception</code> no código do fluxo consegue engolir uma parada do motor.</li>
+</ol>
+<h3 id="um-caminho">Um caminho</h3>
+<ol>
+<li>Escolha as entradas do diário no papel. Para cada uma, responda: se a queda vier logo depois, o que o próximo motor conclui?</li>
+<li><code>iniciar</code>, <code>passo</code> sem falhas e o fim. O teste das chaves passa.</li>
+<li>Falhas temporárias, com a contagem no diário.</li>
+<li><code>agora</code> e <code>dormir</code>.</li>
+<li><code>sinal</code>, que é o mais difícil. Depois, <code>mudou</code>.</li>
+</ol>
+<h3 id="perguntas-antes-de-codar">Perguntas antes de codar</h3>
+<ul>
+<li>O fluxo parou esperando um sinal. O que, no diário, prova que ele <strong>chegou</strong> até ali?</li>
+<li>O prazo venceu às 10h, o motor estava desligado, e o sinal chegou às 10h05. Ao religar às 11h, o que o fluxo vê?</li>
+<li>Dois sinais com o mesmo nome estão guardados. Como o segundo <code>ctx.sinal</code> sabe qual já foi usado, depois de uma queda?</li>
+<li>O código novo termina um passo antes do antigo. Que linha percebe isso?</li>
+</ul>
+<details><summary>Os defeitos mais comuns</summary>
+
+<p>(1) Contar o tempo a partir de agora: a cada reinício, <code>dormir</code> recomeça. Grave quando a espera <strong>começou</strong>. (2) Interromper o fluxo com uma <code>Exception</code> comum: um <code>try</code> do usuário a engole, e o fluxo segue por um caminho que nunca aconteceu. O mesmo vale para o conflito de gravação. (3) Tratar como nova uma execução parada em uma espera: <code>mudou</code> olha só os comandos concluídos, e a espera pendente fica de fora. (4) Usar o nome do passo como chave: dois passos iguais viram um. (5) Recusar o início porque o diário não está vazio, quando havia só um sinal adiantado. (6) Conferir a divergência só nos comandos pedidos, e não ver que o código terminou antes do diário.</p>
+</details>
+
+<h3 id="o-limite-do-motor">O limite do motor</h3>
+<p>Nenhum teste exige que cada efeito rode <strong>uma</strong> vez. Isso é impossível: a queda pode vir entre fazer e gravar. O que os testes exigem é que, repetido com a mesma chave, o efeito conte uma vez só no destino. Se o seu destino não aceita chave, a garantia não existe, e é o fluxo que precisa perguntar antes: <em>isto já foi feito?</em></p>
+<h3 id="extensoes-sem-gabarito">Extensões sem gabarito</h3>
+<ol>
+<li><strong>Diário de verdade</strong>: guarde em SQLite e rode dois processos de sistema. Mate um deles, com <code>kill -9</code>, em momentos sorteados.</li>
+<li><strong>Histórico longo</strong>: depois de mil comandos, retomar fica lento. Encerre com um resumo e recomece dele, sem perder sinais guardados.</li>
+<li><strong>Passos em paralelo</strong>: dispare três e espere todos. Como numerar os comandos se eles terminam em ordem diferente a cada vez?</li>
+<li><strong>Cancelar</strong>: um pedido de cancelamento chega no meio. Quais compensações rodam, e o que acontece se uma delas falhar?</li>
+<li><strong>Teste de versão</strong>: grave diários reais, sem dados pessoais, e rode o código novo contra eles na integração contínua. Quantas divergências ele teria causado no último mês?</li>
+<li><strong>Um agente</strong>: faça cada chamada ao modelo e a cada ferramenta ser um passo. O que muda quando a resposta tem dez mil palavras?</li>
+</ol>
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/especialista","children":"Laboratórios de especialista"}]," ",["$","span",null,{"children":"Aula 15 de 15"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Laboratório 18: um motor de execução durável"}],["$","$L13","especialista-15",{"aula":{"id":"especialista-15","nome":"Laboratório 18: um motor de execução durável","trilha":"Laboratórios de especialista"},"audio":{"versao":"2661d83fcebd","duracao":264.6,"capitulos":[{"secao":"o-ambiente","inicio":27.43},{"secao":"invariantes","inicio":59.17},{"secao":"um-caminho","inicio":88.73},{"secao":"perguntas-antes-de-codar","inicio":111.67},{"secao":"o-limite-do-motor","inicio":186.97},{"secao":"extensoes-sem-gabarito","inicio":209.1}]},"secoes":[{"id":"o-ambiente","nome":"O ambiente"},{"id":"invariantes","nome":"Invariantes"},{"id":"um-caminho","nome":"Um caminho"},{"id":"perguntas-antes-de-codar","nome":"Perguntas antes de codar"},{"id":"o-limite-do-motor","nome":"O limite do motor"},{"id":"extensoes-sem-gabarito","nome":"Extensões sem gabarito"}]}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"especialista-15","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Laboratório 18: um motor de execução durável · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Laboratórios de especialista, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"especialista-15","cartoes":0}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/especialista-14","children":[["$","small",null,{"children":"Anterior"}],"Laboratório 17: inventário de criptografia"]}],"$undefined"]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

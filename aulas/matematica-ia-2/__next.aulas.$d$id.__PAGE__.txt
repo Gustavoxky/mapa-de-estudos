@@ -1,0 +1,76 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:Tdc9,<p>Matrizes enormes costumam conter pouca informação. O <strong>posto</strong> mede quanta, e a decomposição em valores singulares diz como aproveitá-la.</p>
+<h3 id="a-soma-de-pedacos-simples">A soma de pedaços simples</h3>
+<pre tabindex="0"><code>A = U Σ Vᵀ = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ + …        σ₁ ≥ σ₂ ≥ … ≥ 0</code></pre>
+<p>Cada termo é uma matriz de posto 1: uma direção de entrada <code>v</code>, uma de saída <code>u</code> e uma intensidade <code>σ</code>. O teorema de <strong>Eckart e Young</strong> garante que parar no k-ésimo termo dá a melhor aproximação de posto k. O erro, na norma de Frobenius, é a raiz da soma dos <code>σ²</code> descartados.</p>
+<h3 id="pca-e-svd-com-os-dados-centralizados">PCA é SVD com os dados centralizados</h3>
+<p>Se X tem uma amostra por linha e média zero em cada coluna, os <code>vᵢ</code> são as <strong>componentes principais</strong>, e <code>σᵢ²/(n−1)</code> é a variância em cada uma.</p>
+<p>Dois erros comuns: esquecer de subtrair a média, o que faz a primeira componente apontar para ela, e misturar escalas. Uma coluna em centavos domina outra em anos.</p>
+<p>PCA mantém as direções de maior <strong>variância</strong>, que não são sempre as mais <strong>úteis</strong>. O sinal que separa duas classes pode estar em uma direção de variância pequena.</p>
+<h3 id="lora-ajustar-com-posto-pequeno">LoRA: ajustar com posto pequeno</h3>
+<p>No ajuste fino, em vez de alterar a matriz W inteira, aprende-se uma correção de posto r:</p>
+<pre tabindex="0"><code>W' = W + B A        W: 4096 × 4096      B: 4096 × r      A: r × 4096</code></pre>
+<div class="rolagem"><table><thead><tr>
+<th></th>
+<th>Parâmetros</th>
+</tr>
+</thead><tbody><tr>
+<td>Matriz completa</td>
+<td>16.777.216</td>
+</tr>
+<tr>
+<td>LoRA com r = 16</td>
+<td>131.072, ou 0,78%</td>
+</tr>
+</tbody></table></div>
+<p>Começa-se com B = 0, de modo que o modelo parte exatamente do original. Se A também fosse zero, nada aprenderia: o gradiente de cada uma é proporcional à outra.</p>
+<p>A aposta é que a <strong>mudança</strong> necessária tenha posto baixo, e não que W tenha. Costuma valer para adaptar estilo ou formato e falhar quando há muito conhecimento novo.</p>
+<h3 id="o-condicionamento">O condicionamento</h3>
+<p>A razão <code>σ₁/σₙ</code> é o <strong>número de condição</strong>: quanto um erro relativo na entrada pode ser ampliado ao resolver <code>Ax = b</code>. Com condição <code>10⁸</code> e 16 dígitos de precisão, restam cerca de 8 confiáveis. Formar <code>XᵀX</code> <strong>eleva ao quadrado</strong> a condição, e por isso boas bibliotecas resolvem mínimos quadrados por QR ou SVD.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Os valores singulares de uma matriz 1000 × 1000 são 10, 5, 1 e 997 valores iguais a 0,1. Vale guardar só três componentes?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>A energia total é <code>100 + 25 + 1 + 997 × 0,01 = 135,97</code>. As três primeiras têm 126, ou <strong>92,7%</strong>. O erro relativo na norma de Frobenius é <code>√(9,97/135,97) ≈ 27%</code>, e não 7%: a energia usa quadrados, e a porcentagem engana. Mas a norma <strong>espectral</strong>, o pior caso para um vetor, tem erro de só 0,1 sobre 10, isto é, 1%. A decisão depende do uso. Se os valores de 0,1 forem ruído, removê-los até ajuda; se forem 997 fatos raros que o modelo aprendeu, cortá-los apaga a cauda. Meça na tarefa, e não na matriz.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/matematica-ia","children":"Matemática para IA"}]," ",["$","span",null,{"children":"Aula 2 de 14"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Posto baixo: SVD, PCA e LoRA"}],["$","$L13","matematica-ia-2",{"aula":{"id":"matematica-ia-2","nome":"Posto baixo: SVD, PCA e LoRA","trilha":"Matemática para IA"},"audio":{"versao":"2335e3d145d4","duracao":211.5,"capitulos":[{"secao":"a-soma-de-pedacos-simples","inicio":15.34},{"secao":"pca-e-svd-com-os-dados-centralizados","inicio":37.79},{"secao":"lora-ajustar-com-posto-pequeno","inicio":71.83},{"secao":"o-condicionamento","inicio":115.4},{"secao":"pratique","inicio":140.99}]},"secoes":[{"id":"a-soma-de-pedacos-simples","nome":"A soma de pedaços simples"},{"id":"pca-e-svd-com-os-dados-centralizados","nome":"PCA é SVD com os dados centralizados"},{"id":"lora-ajustar-com-posto-pequeno","nome":"LoRA: ajustar com posto pequeno"},{"id":"o-condicionamento","nome":"O condicionamento"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"matematica-ia-3","nome":"Informação: entropia e divergência"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"matematica-ia-2","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Posto baixo: SVD, PCA e LoRA · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Matemática para IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"matematica-ia-2","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/matematica-ia-1","children":[["$","small",null,{"children":"Anterior"}],"Derivar com matrizes"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/matematica-ia-3","children":[["$","small",null,{"children":"Próxima"}],"Informação: entropia e divergência"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

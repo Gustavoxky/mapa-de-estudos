@@ -1,0 +1,146 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+1d:"ViewportBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$2"],"$1f"]
+21:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 20 de 20"}]," ",["$","span",null,{"children":"8 min de leitura"}]]}],["$","h1",null,{"children":"Caso resolvido: um incidente em cinco textos"}],["$","$L13","ingles-20",{"aula":{"id":"ingles-20","nome":"Caso resolvido: um incidente em cinco textos","trilha":"Inglês para tecnologia"},"audio":{"versao":"d932755a6011","duracao":438.4,"capitulos":[{"secao":"texto-1-o-aviso-interno-as-9h30","inicio":44.01},{"secao":"texto-2-a-pagina-de-status-as-9h40","inicio":102.63},{"secao":"texto-3-a-resposta-a-um-cliente-irritado-as-10h20","inicio":149.54},{"secao":"texto-4-a-mensagem-para-a-presidencia-as-11h40","inicio":203.34},{"secao":"texto-5-o-relatorio-para-os-clientes-em-12-de-junho","inicio":258.38},{"secao":"o-que-muda-e-o-que-nao-muda","inicio":341.83},{"secao":"pratique","inicio":379.4}]},"secoes":[{"id":"texto-1-o-aviso-interno-as-9h30","nome":"Texto 1: o aviso interno, às 9h30"},{"id":"texto-2-a-pagina-de-status-as-9h40","nome":"Texto 2: a página de status, às 9h40"},{"id":"texto-3-a-resposta-a-um-cliente-irritado-as-10h20","nome":"Texto 3: a resposta a um cliente irritado, às 10h20"},{"id":"texto-4-a-mensagem-para-a-presidencia-as-11h40","nome":"Texto 4: a mensagem para a presidência, às 11h40"},{"id":"texto-5-o-relatorio-para-os-clientes-em-12-de-junho","nome":"Texto 5: o relatório para os clientes, em 12 de junho"},{"id":"o-que-muda-e-o-que-nao-muda","nome":"O que muda e o que não muda"},{"id":"pratique","nome":"Pratique"}]}]]}],"$L14","$L15","$L16","$L17","$L18",false,false,"$L19"]}],["$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-20","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Caso resolvido: um incidente em cinco textos · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$c"}},"u":"$@23","b":"mWp0d32V6eQpCA0JgOLqc"}
+24:I[77575,["$2","$3"],"Indice"]
+26:I[96332,["$2","$3"],"ExemplosVivos"]
+27:I[77425,["$2","$3"],"FalarIngles"]
+28:I[21921,["$2","$3"],"ListaExercicios"]
+29:I[81303,["$2","$3"],"BotaoConcluir"]
+2a:I[97367,["$2"],"OutletBoundary"]
+14:["$","$L24",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}]
+25:T31dc,<p>Uma empresa fictícia cobra assinaturas. Em 9 de junho, uma mudança na configuração de novas tentativas faz com que alguns clientes sejam <strong>cobrados duas vezes</strong>. Você lidera a resposta. São cinco textos, para cinco leitores, com os mesmos fatos.</p>
+<div class="rolagem"><table><thead><tr>
+<th>Hora, em UTC</th>
+<th>O que aconteceu</th>
+</tr>
+</thead><tbody><tr>
+<td>8h40</td>
+<td>A mudança entra em produção</td>
+</tr>
+<tr>
+<td>9h25</td>
+<td>O suporte avisa, depois de três reclamações iguais</td>
+</tr>
+<tr>
+<td>9h52</td>
+<td>A mudança é desfeita, e as cobranças duplas param</td>
+</tr>
+<tr>
+<td>11h30</td>
+<td>A contagem fecha: 1.312 clientes</td>
+</tr>
+<tr>
+<td>10 de junho, 16h</td>
+<td>Todos os reembolsos foram emitidos</td>
+</tr>
+</tbody></table></div>
+<h3 id="texto-1-o-aviso-interno-as-9h30">Texto 1: o aviso interno, às 9h30</h3>
+<p><strong>Versão fraca:</strong></p>
+<div class="ingles"><div lang="en"><p>Guys, we have a big problem with payments!!! Somebody broke the billing. Please help urgently.</p><p class="traducao" lang="pt-BR">Gente, temos um problemão com pagamentos!!! Alguém quebrou a cobrança. Por favor, ajudem com urgência.</p></div><div class="falar"></div></div>
+<p><strong>Versão corrigida:</strong></p>
+<div class="ingles"><div lang="en"><p>Incident: some customers are being charged twice.</p><p class="traducao" lang="pt-BR">Incidente: alguns clientes estão sendo cobrados duas vezes.</p><p>Support has three confirmed cases since 9:10 UTC. We don't know the total yet.</p><p class="traducao" lang="pt-BR">O suporte tem três casos confirmados desde as 9h10 UTC. Ainda não sabemos o total.</p><p>I'm leading the response. Priya, please check what changed in billing this morning.</p><p class="traducao" lang="pt-BR">Eu lidero a resposta. Priya, por favor, veja o que mudou na cobrança hoje de manhã.</p><p>Please don't issue refunds by hand yet. We need one list first.</p><p class="traducao" lang="pt-BR">Por favor, não façam reembolsos manuais ainda. Precisamos primeiro de uma lista única.</p><p>Next update at 9:45 UTC, in this channel.</p><p class="traducao" lang="pt-BR">Próximo aviso às 9h45 UTC, neste canal.</p></div><div class="falar"></div></div>
+<p>A fraca tem emoção e nenhuma informação. <em lang="en">Somebody broke</em> <small class="traducao">alguém quebrou</small> já procura culpado. A corrigida diz o efeito, o que <strong>não</strong> se sabe, quem lidera e o que não fazer. Essa última linha é a mais valiosa: reembolso manual, no meio do caos, vira reembolso em dobro. E <em lang="en">guys</em> pode excluir gente: prefira <em lang="en">everyone</em> <small class="traducao">pessoal</small> ou <em lang="en">team</em> <small class="traducao">time</small>.</p>
+<h3 id="texto-2-a-pagina-de-status-as-9h40">Texto 2: a página de status, às 9h40</h3>
+<p><strong>Versão fraca:</strong></p>
+<div class="ingles"><div lang="en"><p>We are experiencing some issues with our payment processing. We apologize for any inconvenience this may have caused.</p><p class="traducao" lang="pt-BR">Estamos enfrentando alguns problemas no processamento de pagamentos. Pedimos desculpas por qualquer inconveniente que isto possa ter causado.</p></div><div class="falar"></div></div>
+<p><strong>Versão corrigida:</strong></p>
+<div class="ingles"><div lang="en"><p>Some customers have been charged twice for their subscription today.</p><p class="traducao" lang="pt-BR">Alguns clientes foram cobrados duas vezes pela assinatura hoje.</p><p>We are working to stop this now. If you were charged twice, you will get a full refund, and you don't need to contact us.</p><p class="traducao" lang="pt-BR">Estamos trabalhando para interromper isso agora. Se você foi cobrado duas vezes, receberá o reembolso integral e não precisa nos procurar.</p><p>Next update by 10:15 UTC.</p><p class="traducao" lang="pt-BR">Próximo aviso até as 10h15 UTC.</p></div><div class="falar"></div></div>
+<p><em lang="en">Some issues</em> <small class="traducao">alguns problemas</small> não diz ao cliente se é com ele. <em lang="en">Any inconvenience this may have caused</em> <small class="traducao">qualquer inconveniente que isto possa ter causado</small> põe em dúvida que houve dano, e houve: é dinheiro. A promessa de reembolso só pode sair depois de confirmada com quem responde pelo financeiro. Texto público é compromisso.</p>
+<h3 id="texto-3-a-resposta-a-um-cliente-irritado-as-10h20">Texto 3: a resposta a um cliente irritado, às 10h20</h3>
+<p>O cliente escreveu: <em lang="en">You stole my money. I want to talk to a manager.</em> <small class="traducao">Vocês roubaram o meu dinheiro. Quero falar com um gerente.</small></p>
+<p><strong>Versão fraca:</strong></p>
+<div class="ingles"><div lang="en"><p>We are sorry that you feel this way. As stated on our status page, the issue was already resolved.</p><p class="traducao" lang="pt-BR">Lamentamos que você se sinta assim. Como informado na nossa página de status, o problema já foi resolvido.</p></div><div class="falar"></div></div>
+<p><strong>Versão corrigida:</strong></p>
+<div class="ingles"><div lang="en"><p>You're right to be upset. We charged you twice today, and that was our mistake.</p><p class="traducao" lang="pt-BR">Você tem razão de se irritar. Cobramos você duas vezes hoje, e o erro foi nosso.</p><p>We stopped the duplicate charges at 9:52 UTC.</p><p class="traducao" lang="pt-BR">Interrompemos as cobranças duplicadas às 9h52 UTC.</p><p>We'll refund the extra $49 by the end of tomorrow. Your bank may take a few more days to show it.</p><p class="traducao" lang="pt-BR">Vamos reembolsar os 49 dólares cobrados a mais até o fim do dia de amanhã. Seu banco pode levar mais alguns dias para mostrar o valor.</p><p>I'm the manager on this, and you can reply to me directly.</p><p class="traducao" lang="pt-BR">Sou responsável por este caso, e você pode responder diretamente a mim.</p></div><div class="falar"></div></div>
+<p><em lang="en">Sorry that you feel this way</em> <small class="traducao">lamentamos que você se sinta assim</small> pede desculpas pelo sentimento do outro, e não pelo erro. <em lang="en">Resolved</em> é falso para quem ainda está sem o dinheiro. A frase sobre o banco evita a segunda reclamação.</p>
+<h3 id="texto-4-a-mensagem-para-a-presidencia-as-11h40">Texto 4: a mensagem para a presidência, às 11h40</h3>
+<p><strong>Versão fraca:</strong></p>
+<div class="ingles"><div lang="en"><p>The retry logic didn't have an idempotency key, so when the gateway timed out, the worker sent the request again. We rolled back.</p><p class="traducao" lang="pt-BR">A lógica de novas tentativas não tinha chave de idempotência, então, quando o provedor demorava, o worker enviava a requisição de novo. Desfizemos a mudança.</p></div><div class="falar"></div></div>
+<p><strong>Versão corrigida:</strong></p>
+<div class="ingles"><div lang="en"><p>This morning we charged 1,312 customers twice, for a total of about $64,000. It stopped at 9:52 UTC.</p><p class="traducao" lang="pt-BR">Nesta manhã, cobramos 1.312 clientes duas vezes, em um total de cerca de 64 mil dólares. Parou às 9h52 UTC.</p><p>All refunds will be issued by the end of tomorrow.</p><p class="traducao" lang="pt-BR">Todos os reembolsos serão emitidos até o fim do dia de amanhã.</p><p>Our alerts didn't catch it. Customers did. That's the part that worries me most.</p><p class="traducao" lang="pt-BR">Nossos alertas não perceberam. Os clientes perceberam. É a parte que mais me preocupa.</p><p>I need one decision from you: may we also give these customers a free month? It would cost up to $64,000.</p><p class="traducao" lang="pt-BR">Preciso de uma decisão sua: podemos também dar um mês grátis a esses clientes? Custaria até 64 mil dólares.</p></div><div class="falar"></div></div>
+<p>A primeira versão está certa e é inútil para quem lê. A segunda traz tamanho, dinheiro, estado, a preocupação honesta e <strong>um</strong> pedido, com o preço.</p>
+<h3 id="texto-5-o-relatorio-para-os-clientes-em-12-de-junho">Texto 5: o relatório para os clientes, em 12 de junho</h3>
+<p><strong>Versão fraca:</strong></p>
+<div class="ingles"><div lang="en"><p>Due to human error, an engineer deployed an incorrect configuration. He should have tested it.</p><p class="traducao" lang="pt-BR">Devido a erro humano, um engenheiro publicou uma configuração incorreta. Ele deveria ter testado.</p><p>We take this very seriously, and it will never happen again.</p><p class="traducao" lang="pt-BR">Levamos isto muito a sério, e nunca mais vai acontecer.</p></div><div class="falar"></div></div>
+<p><strong>Versão corrigida:</strong></p>
+<div class="ingles"><div lang="en"><p>On June 9, between 8:40 and 9:52 UTC, we charged 1,312 customers twice.</p><p class="traducao" lang="pt-BR">Em 9 de junho, entre 8h40 e 9h52 UTC, cobramos 1.312 clientes duas vezes.</p><p>A configuration change made our system retry payments that had already gone through.</p><p class="traducao" lang="pt-BR">Uma mudança de configuração fez o nosso sistema repetir pagamentos que já tinham sido concluídos.</p><p>Our tests did not cover slow responses from the payment provider, and we had no alert for duplicate charges.</p><p class="traducao" lang="pt-BR">Nossos testes não cobriam respostas lentas do provedor de pagamentos, e não tínhamos um alerta para cobranças duplicadas.</p><p>We issued every refund by June 10, 16:00 UTC.</p><p class="traducao" lang="pt-BR">Emitimos todos os reembolsos até 10 de junho, 16h UTC.</p><p>Since then, we have added the alert. By June 30, the system will reject a second charge for the same invoice.</p><p class="traducao" lang="pt-BR">Desde então, incluímos o alerta. Até 30 de junho, o sistema recusará uma segunda cobrança da mesma fatura.</p></div><div class="falar"></div></div>
+<p><em lang="en">Human error</em> <small class="traducao">erro humano</small> encerra a investigação onde ela deveria começar: por que o sistema permitiu? <em lang="en">Should have tested</em> <small class="traducao">deveria ter testado</small> compara com um passado que não existiu. <em lang="en">Never again</em> <small class="traducao">nunca mais</small> é promessa que ninguém pode cumprir, e o próximo incidente a transforma em mentira. A versão corrigida diz o que falhou, o que <strong>já</strong> mudou e o que muda até uma data.</p>
+<p>Antes de publicar um relatório desses, passe pelo jurídico. Peça que revisem a <strong>precisão</strong> e os compromissos, e resista se a revisão devolver o texto ao <em lang="en">some issues</em>.</p>
+<h3 id="o-que-muda-e-o-que-nao-muda">O que muda e o que não muda</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Leitor</th>
+<th>Quer saber</th>
+<th>Palavra a evitar</th>
+</tr>
+</thead><tbody><tr>
+<td>Time</td>
+<td>O que fazer agora</td>
+<td><em lang="en">somebody</em></td>
+</tr>
+<tr>
+<td>Público</td>
+<td>É comigo? O que faço?</td>
+<td><em lang="en">inconvenience</em></td>
+</tr>
+<tr>
+<td>Cliente afetado</td>
+<td>Vou receber de volta? Quando?</td>
+<td><em lang="en">resolved</em></td>
+</tr>
+<tr>
+<td>Presidência</td>
+<td>Tamanho, risco e decisão</td>
+<td>Nomes de componentes</td>
+</tr>
+<tr>
+<td>Leitor do relatório</td>
+<td>Por que não se repete</td>
+<td><em lang="en">human error</em></td>
+</tr>
+</tbody></table></div>
+<p>Os números são os mesmos nos cinco. Se dois textos discordam, alguém vai notar, e o assunto deixa de ser o incidente.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Às 12h, descobre-se que a contagem estava errada: são 1.498 clientes, e não 1.312. A página de status e a presidência já receberam o número antigo. Escreva a correção para a página.</p>
+<details><summary>Uma boa resposta</summary>
+
+<div class="ingles"><div lang="en"><p>Correction: 1,498 customers were charged twice, not 1,312 as we said earlier.</p><p class="traducao" lang="pt-BR">Correção: 1.498 clientes foram cobrados duas vezes, e não 1.312, como dissemos antes.</p><p>Our first count left out customers who pay in euros.</p><p class="traducao" lang="pt-BR">Nossa primeira contagem deixou de fora os clientes que pagam em euros.</p><p>The refund plan is the same for everyone: a full refund by the end of tomorrow.</p><p class="traducao" lang="pt-BR">O plano de reembolso é o mesmo para todos: reembolso integral até o fim do dia de amanhã.</p></div><div class="falar"></div></div>
+<p>A palavra <em lang="en">correction</em> vem primeiro. Diga o número velho e o novo, o motivo em uma frase e o que continua valendo. Trocar o número em silêncio seria pior: quem guardou a primeira versão descobre sozinho. E avise a presidência <strong>antes</strong> de publicar.</p>
+</details>
+
+15:["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$25"}}]
+16:["$","$L26",null,{}]
+17:["$","$L27",null,{}]
+18:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L28",null,{"exercicios":[{"id":"relato-sem-culpa","nome":"Culpa disfarçada no relatório","nivel":"difícil","tema":"Inglês para tecnologia"}],"porTema":false}]]}]
+19:["$","footer",null,{"children":[["$","$L29",null,{"aula":"ingles-20","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-19","children":[["$","small",null,{"children":"Anterior"}],"Apresentar e responder a perguntas hostis"]}],"$undefined"]}]]}]
+1a:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1b:["$","$L2a",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@2b"}]}]
+c:300
+2b:null
+23:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+22:"$undefined"
+1c:"$undefined"

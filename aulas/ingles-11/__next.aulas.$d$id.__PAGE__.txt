@@ -1,0 +1,101 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T154c,<p>Durante um incidente, frases curtas e fatos. Depois dele, um relato que explica sem culpar.</p>
+<h3 id="avisar">Avisar</h3>
+<div class="ingles"><div lang="en"><p>Heads up: checkout is down for some customers.</p><p class="traducao" lang="pt-BR">Atenção: a finalização da compra está fora do ar para alguns clientes.</p><p>We started seeing errors at 14:05 UTC. About 20% of payments are failing.</p><p class="traducao" lang="pt-BR">Começamos a ver erros às 14h05 UTC. Cerca de 20% dos pagamentos estão falhando.</p><p>We're investigating. The next update is in 15 minutes.</p><p class="traducao" lang="pt-BR">Estamos investigando. O próximo aviso sai em 15 minutos.</p></div><div class="falar"></div></div>
+<p><em lang="en">Heads up</em> é &quot;atenção, aviso&quot;. Diga o impacto, o que se sabe e <strong>quando</strong> virá a próxima notícia.</p>
+<h3 id="o-vocabulario">O vocabulário</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Termo</th>
+<th>Sentido</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">outage</em></td>
+<td>Sistema fora do ar</td>
+</tr>
+<tr>
+<td><em lang="en">degraded</em></td>
+<td>Funcionando mal</td>
+</tr>
+<tr>
+<td><em lang="en">to roll back</em></td>
+<td>Voltar à versão anterior</td>
+</tr>
+<tr>
+<td><em lang="en">to mitigate</em></td>
+<td>Reduzir o impacto</td>
+</tr>
+<tr>
+<td><em lang="en">workaround</em></td>
+<td>Solução provisória</td>
+</tr>
+<tr>
+<td><em lang="en">root cause</em></td>
+<td>Causa raiz</td>
+</tr>
+<tr>
+<td><em lang="en">to page someone</em></td>
+<td>Acionar quem está de plantão</td>
+</tr>
+</tbody></table></div>
+<p><em lang="en">Mitigated</em> não é <em lang="en">resolved</em>. O primeiro diz que o impacto parou; o segundo, que o problema acabou.</p>
+<h3 id="separar-fato-de-hipotese">Separar fato de hipótese</h3>
+<div class="ingles"><div lang="en"><p>We know that the errors started right after the deploy.</p><p class="traducao" lang="pt-BR">Sabemos que os erros começaram logo depois do deploy.</p><p>We suspect the new connection limit, but we haven't confirmed it yet.</p><p class="traducao" lang="pt-BR">Suspeitamos do novo limite de conexões, mas ainda não confirmamos.</p><p>We've ruled out the payment provider.</p><p class="traducao" lang="pt-BR">Descartamos o provedor de pagamentos.</p></div><div class="falar"></div></div>
+<p><em lang="en">Ruled out</em> é &quot;descartamos&quot;. <em lang="en">We suspect</em> e <em lang="en">it looks like</em> deixam claro que ainda é uma hipótese.</p>
+<h3 id="dividir-o-trabalho">Dividir o trabalho</h3>
+<p>Chame pelo nome e confirme:</p>
+<div class="ingles"><div lang="en"><p>Priya, can you roll back the last deploy?</p><p class="traducao" lang="pt-BR">Priya, você pode voltar o último deploy?</p><p>On it.</p><p class="traducao" lang="pt-BR">Pode deixar, estou fazendo.</p><p>Tom, please post an update on the status page and let me know when it's done.</p><p class="traducao" lang="pt-BR">Tom, por favor, publique um aviso na página de status e me avise quando terminar.</p></div><div class="falar"></div></div>
+<p><em lang="en">On it</em> quer dizer &quot;pode deixar, estou fazendo&quot;. É a resposta mais útil de um incidente.</p>
+<h3 id="escrever-o-relatorio-depois">Escrever o relatório depois</h3>
+<p>O texto fala do <strong>sistema</strong>, no passado, com horários:</p>
+<div class="ingles"><div lang="en"><p>At 14:02 UTC, a deploy lowered the connection limit from 100 to 10.</p><p class="traducao" lang="pt-BR">Às 14h02 UTC, um deploy reduziu o limite de conexões de 100 para 10.</p><p>The change passed review because the setting had no description.</p><p class="traducao" lang="pt-BR">A mudança passou na revisão porque a configuração não tinha descrição.</p><p>Alerts fired at 14:05, and we rolled back at 14:21.</p><p class="traducao" lang="pt-BR">Os alertas dispararam às 14h05, e voltamos a versão às 14h21.</p><p>We will add a check that blocks limits below 50.</p><p class="traducao" lang="pt-BR">Vamos adicionar uma verificação que bloqueia limites abaixo de 50.</p></div><div class="falar"></div></div>
+<p>A voz passiva é útil aqui: <em lang="en">the limit was lowered</em> <small class="traducao">o limite foi reduzido</small> em vez de <em lang="en">John lowered the limit</em> <small class="traducao">John reduziu o limite</small>. Mas não a use para esconder: diga <strong>como</strong> o sistema permitiu o erro.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Escreva o primeiro aviso: desde as 9h10 UTC, o login está lento para usuários da Europa; o time suspeita do cache; próximo aviso em 30 minutos.</p>
+<details><summary>Um modelo</summary>
+
+<div class="ingles"><div lang="en"><p>Heads up: logins have been slow for users in Europe since 9:10 UTC.</p><p class="traducao" lang="pt-BR">Atenção: o login está lento para usuários da Europa desde as 9h10 UTC.</p><p>We suspect the session cache, but we haven't confirmed it yet.</p><p class="traducao" lang="pt-BR">Suspeitamos do cache de sessões, mas ainda não confirmamos.</p><p>We're looking into it. The next update is in 30 minutes.</p><p class="traducao" lang="pt-BR">Estamos investigando. O próximo aviso sai em 30 minutos.</p></div><div class="falar"></div></div>
+<p><em lang="en">Have been slow since</em> é a forma certa para algo que começou antes e continua. <em lang="en">Are slow since</em> é uma tradução direta do português. <em lang="en">Look into</em> é investigar.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 11 de 20"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Incidentes: falar sob pressão"}],["$","$L13","ingles-11",{"aula":{"id":"ingles-11","nome":"Incidentes: falar sob pressão","trilha":"Inglês para tecnologia"},"audio":{"versao":"b1f6c95ef6a7","duracao":191.7,"capitulos":[{"secao":"avisar","inicio":12.21},{"secao":"o-vocabulario","inicio":35.21},{"secao":"separar-fato-de-hipotese","inicio":66.62},{"secao":"dividir-o-trabalho","inicio":87.82},{"secao":"escrever-o-relatorio-depois","inicio":108.82},{"secao":"pratique","inicio":145.9}]},"secoes":[{"id":"avisar","nome":"Avisar"},{"id":"o-vocabulario","nome":"O vocabulário"},{"id":"separar-fato-de-hipotese","nome":"Separar fato de hipótese"},{"id":"dividir-o-trabalho","nome":"Dividir o trabalho"},{"id":"escrever-o-relatorio-depois","nome":"Escrever o relatório depois"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-12","nome":"Escrever um documento de decisão"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16","$L17",false,false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-11","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Incidentes: falar sob pressão · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[77425,["$2","$3"],"FalarIngles"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","$L24",null,{}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"ingles-11","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-10","children":[["$","small",null,{"children":"Anterior"}],"Discordar, negociar e dizer não"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-12","children":[["$","small",null,{"children":"Próxima"}],"Escrever um documento de decisão"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

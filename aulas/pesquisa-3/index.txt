@@ -1,0 +1,97 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"pesquisa-3","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","pesquisa-3",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Te07,<p>Ideias novas parecem saltos, mas costumam vir de <strong>movimentos</strong> que podem ser praticados. Os exemplos abaixo são reconstruções simplificadas.</p>
+<div class="rolagem"><table><thead><tr>
+<th>Trabalho</th>
+<th>Suposição questionada</th>
+<th>Movimento</th>
+</tr>
+</thead><tbody><tr>
+<td>Sistema de arquivos em log (1991)</td>
+<td>Dados têm um lugar fixo no disco</td>
+<td>Leituras vão para o cache, então otimize só a escrita: <strong>o log é o dado</strong></td>
+</tr>
+<tr>
+<td>MapReduce (2004)</td>
+<td>Quem programa controla a distribuição</td>
+<td><strong>Restringir</strong> o que se pode escrever para a máquina cuidar do resto</td>
+</tr>
+<tr>
+<td>Bitcoin (2008)</td>
+<td>Acordo exige participantes conhecidos</td>
+<td>Trocar identidade por <strong>custo</strong></td>
+</tr>
+<tr>
+<td>Transformer (2017)</td>
+<td>Sequências exigem processamento em sequência</td>
+<td><strong>Remover</strong> a recorrência e manter a atenção</td>
+</tr>
+<tr>
+<td>Rust</td>
+<td>Segurança de memória exige coletor de lixo</td>
+<td>Levar a regra da execução para a <strong>compilação</strong></td>
+</tr>
+</tbody></table></div>
+<h3 id="movimentos-para-experimentar">Movimentos para experimentar</h3>
+<ul>
+<li><strong>Remover</strong> o componente que todos julgam essencial.</li>
+<li><strong>Restringir</strong> para ganhar uma garantia. Menos liberdade, mais automação.</li>
+<li><strong>Inverter</strong>: quem chama, quem guarda, quem paga, quem prova.</li>
+<li><strong>Mudar o momento</strong>: da execução para a compilação, da leitura para a escrita, de antes para depois.</li>
+<li><strong>Unificar</strong> duas coisas tratadas como diferentes.</li>
+<li><strong>Separar</strong> duas coisas sempre vistas juntas.</li>
+<li><strong>Enfraquecer</strong> uma garantia que quase ninguém usa.</li>
+<li><strong>Tornar explícito</strong> o que era implícito.</li>
+</ul>
+<h3 id="do-movimento-a-arquitetura">Do movimento à arquitetura</h3>
+<p>Uma arquitetura nova precisa de cinco respostas:</p>
+<ol>
+<li>Qual <strong>invariante</strong> ela mantém que as outras não mantêm?</li>
+<li>O que ela <strong>deixa de fazer</strong>? Se nada, desconfie.</li>
+<li>Qual o menor protótipo que mostra o efeito?</li>
+<li>Em que carga ela <strong>perde</strong>?</li>
+<li>O que fica simples que antes era difícil?</li>
+</ol>
+<h3 id="resista-a-ideia-bonita">Resista à ideia bonita</h3>
+<p>Escreva o argumento mais forte <strong>contra</strong> ela, assinado por um especialista cético. Depois procure o experimento mais barato que a mataria e faça-o primeiro. Uma ideia morta em uma tarde custou uma tarde.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Escolha um sistema que conhece bem e aplique os oito movimentos, um por vez, por dez minutos cada. Não julgue durante. Depois, responda às cinco perguntas para a melhor ideia.</p>
+<details><summary>Exemplo com agentes de IA</summary>
+
+<p>Sistema: agente com ferramentas. <strong>Separar</strong> o que o modelo planeja do que ele lê: o plano é fixado antes de qualquer conteúdo externo entrar, e os valores lidos carregam marcas de origem que limitam o que se pode fazer com eles. O invariante é que um dado externo não altera quais ações ocorrem. Ele deixa de fazer tarefas em que o próximo passo depende de ler o conteúdo. Pesquisando, você encontraria o CaMeL, em &quot;Defeating Prompt Injections by Design&quot;, que explora essa direção. Parece decepcionante e não é: você chegou a uma pergunta séria, e agora pode atacar o <strong>limite</strong> dela, como as tarefas que ela perde.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/pesquisa","children":"Pesquisa e criação"}]," ",["$","span",null,{"children":"Aula 3 de 17"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Como novas arquiteturas nascem"}],["$","$L19","pesquisa-3",{"aula":{"id":"pesquisa-3","nome":"Como novas arquiteturas nascem","trilha":"Pesquisa e criação"},"audio":{"versao":"f78d7c50e819","duracao":190.4,"capitulos":[{"secao":"movimentos-para-experimentar","inicio":62.95},{"secao":"do-movimento-a-arquitetura","inicio":94.97},{"secao":"resista-a-ideia-bonita","inicio":117.22},{"secao":"pratique","inicio":132.31}]},"secoes":[{"id":"movimentos-para-experimentar","nome":"Movimentos para experimentar"},{"id":"do-movimento-a-arquitetura","nome":"Do movimento à arquitetura"},{"id":"resista-a-ideia-bonita","nome":"Resista à ideia bonita"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"pesquisa-4","nome":"Experimentos em que se pode acreditar"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"pesquisa-3","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/pesquisa-2","children":[["$","small",null,{"children":"Anterior"}],"Encontrar problemas que valem anos"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/pesquisa-4","children":[["$","small",null,{"children":"Próxima"}],"Experimentos em que se pode acreditar"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Como novas arquiteturas nascem · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Pesquisa e criação, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

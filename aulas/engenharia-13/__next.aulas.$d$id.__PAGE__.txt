@@ -1,0 +1,172 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/engenharia","children":"Engenharia de software"}]," ",["$","span",null,{"children":"Aula 13 de 19"}]," ",["$","span",null,{"children":"5 min de leitura"}]]}],["$","h1",null,{"children":"Caso resolvido: do pedido à produção"}],["$","$L13","engenharia-13",{"aula":{"id":"engenharia-13","nome":"Caso resolvido: do pedido à produção","trilha":"Engenharia de software"},"audio":{"versao":"ef846d2aa4a6","duracao":276.2,"capitulos":[{"secao":"o-pedido","inicio":12.57},{"secao":"perguntas-antes-do-codigo","inicio":19.65},{"secao":"a-menor-versao-util","inicio":56.21},{"secao":"a-regra-separada-do-resto","inicio":69.71},{"secao":"enviar-uma-vez-so","inicio":93.06},{"secao":"a-lista-de-envio","inicio":112.72},{"secao":"a-publicacao","inicio":126.07},{"secao":"operar","inicio":159.11},{"secao":"o-resultado","inicio":170.67},{"secao":"o-que-levar","inicio":195.89},{"secao":"pratique","inicio":212.69}]},"secoes":[{"id":"o-pedido","nome":"O pedido"},{"id":"perguntas-antes-do-codigo","nome":"Perguntas, antes do código"},{"id":"a-menor-versao-util","nome":"A menor versão útil"},{"id":"a-regra-separada-do-resto","nome":"A regra, separada do resto"},{"id":"enviar-uma-vez-so","nome":"Enviar uma vez só"},{"id":"a-lista-de-envio","nome":"A lista de envio"},{"id":"a-publicacao","nome":"A publicação"},{"id":"operar","nome":"Operar"},{"id":"o-resultado","nome":"O resultado"},{"id":"o-que-levar","nome":"O que levar"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"engenharia-14","nome":"Quando o planejador erra"}}]]}],"$L14","$L15","$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"engenharia-13","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Caso resolvido: do pedido à produção · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[77575,["$2","$3"],"Indice"]
+24:I[96332,["$2","$3"],"ExemplosVivos"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+14:["$","$L22",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}]
+23:T4bb0,<p>Uma mudança pequena, do começo ao fim, com o raciocínio de cada etapa. A empresa é <strong>fictícia</strong>.</p>
+<h3 id="o-pedido">O pedido</h3>
+<p>&quot;Os clientes esquecem de pagar o boleto. Precisamos mandar um lembrete.&quot;</p>
+<h3 id="perguntas-antes-do-codigo">Perguntas, antes do código</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Pergunta</th>
+<th>Resposta obtida</th>
+</tr>
+</thead><tbody><tr>
+<td>Como saberemos que funcionou?</td>
+<td>Hoje 18% pagam com atraso; a meta é 14%</td>
+</tr>
+<tr>
+<td>Quando enviar?</td>
+<td>Dois dias antes do vencimento</td>
+</tr>
+<tr>
+<td>E se já pagou?</td>
+<td>Não enviar. O banco confirma em até um dia útil</td>
+</tr>
+<tr>
+<td>Por onde?</td>
+<td>E-mail. 97% dos clientes têm</td>
+</tr>
+<tr>
+<td>Pode desligar?</td>
+<td>Sim, e guardamos a escolha</td>
+</tr>
+<tr>
+<td>Quantos por dia?</td>
+<td>Uns 3 mil; 20 mil no dia 8</td>
+</tr>
+</tbody></table></div>
+<p>A terceira resposta esconde um caso feio: quem pagou ontem pode receber o lembrete. A solução é de <strong>texto</strong>, e não de código: &quot;Se você já pagou, desconsidere&quot;.</p>
+<h3 id="a-menor-versao-util">A menor versão útil</h3>
+<p>Fora da primeira entrega: SMS, horário preferido, modelos editáveis. Dentro: um e-mail, uma vez, com opção de sair. Estimativa: quatro dias, com publicação no segundo.</p>
+<h3 id="a-regra-separada-do-resto">A regra, separada do resto</h3>
+<p>A decisão é uma função pura: recebe tudo, inclusive a data de hoje, e não toca em nada.</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">from</span><span style="color:var(--cod-foreground)"> datetime </span><span style="color:var(--cod-token-keyword)">import</span><span style="color:var(--cod-foreground)"> date</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> timedelta</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> deve_lembrar</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">boleto</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> hoje</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> (</span><span style="color:var(--cod-token-keyword)">not</span><span style="color:var(--cod-foreground)"> boleto</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-token-string-expression)">"pago"</span><span style="color:var(--cod-token-punctuation)">]</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            and</span><span style="color:var(--cod-token-keyword)"> not</span><span style="color:var(--cod-foreground)"> boleto</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-token-string-expression)">"sem_lembrete"</span><span style="color:var(--cod-token-punctuation)">]</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            and</span><span style="color:var(--cod-foreground)"> hoje </span><span style="color:var(--cod-token-keyword)">&#x3C;=</span><span style="color:var(--cod-foreground)"> boleto</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-token-string-expression)">"vence"</span><span style="color:var(--cod-token-punctuation)">]</span><span style="color:var(--cod-token-keyword)"> &#x3C;=</span><span style="color:var(--cod-foreground)"> hoje </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-function)"> timedelta</span><span style="color:var(--cod-token-punctuation)">(days</span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-token-punctuation)">)</span><span style="color:var(--cod-foreground)">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-foreground)">base </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-punctuation)"> {</span><span style="color:var(--cod-token-string-expression)">"pago"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-constant)"> False</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-string-expression)"> "sem_lembrete"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-constant)"> False</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-string-expression)"> "vence"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-function)"> date</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">2026</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">10</span><span style="color:var(--cod-token-punctuation)">)}</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">casos </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> [</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    (base</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-function)"> date</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">2026</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">7</span><span style="color:var(--cod-token-punctuation)">),</span><span style="color:var(--cod-token-constant)"> False</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-comment)">                              # cedo</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    (base</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-function)"> date</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">2026</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">8</span><span style="color:var(--cod-token-punctuation)">),</span><span style="color:var(--cod-token-constant)"> True</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-comment)">                               # no dia certo</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    (base</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-function)"> date</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">2026</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">9</span><span style="color:var(--cod-token-punctuation)">),</span><span style="color:var(--cod-token-constant)"> True</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-comment)">                               # a tarefa não rodou ontem</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    (base</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-function)"> date</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">2026</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">10</span><span style="color:var(--cod-token-punctuation)">),</span><span style="color:var(--cod-token-constant)"> True</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    (base</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-function)"> date</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">2026</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">11</span><span style="color:var(--cod-token-punctuation)">),</span><span style="color:var(--cod-token-constant)"> False</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-comment)">                             # já venceu</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    (</span><span style="color:var(--cod-token-punctuation)">{</span><span style="color:var(--cod-token-keyword)">**</span><span style="color:var(--cod-foreground)">base</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-string-expression)"> "pago"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-constant)"> True</span><span style="color:var(--cod-token-punctuation)">},</span><span style="color:var(--cod-token-function)"> date</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">2026</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">8</span><span style="color:var(--cod-token-punctuation)">),</span><span style="color:var(--cod-token-constant)"> False</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    (</span><span style="color:var(--cod-token-punctuation)">{</span><span style="color:var(--cod-token-keyword)">**</span><span style="color:var(--cod-foreground)">base</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-string-expression)"> "sem_lembrete"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-constant)"> True</span><span style="color:var(--cod-token-punctuation)">},</span><span style="color:var(--cod-token-function)"> date</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">2026</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">8</span><span style="color:var(--cod-token-punctuation)">),</span><span style="color:var(--cod-token-constant)"> False</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">]</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-foreground)"> boleto</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> hoje</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> esperado </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> casos</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    assert</span><span style="color:var(--cod-token-function)"> deve_lembrar</span><span style="color:var(--cod-token-punctuation)">(boleto, hoje)</span><span style="color:var(--cod-token-keyword)"> ==</span><span style="color:var(--cod-foreground)"> esperado</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<div class="demonstracao" hidden>for boleto, hoje, _ in casos:
+    print(hoje, "lembra" if deve_lembrar(boleto, hoje) else "não lembra",
+          "| pago" if boleto["pago"] else "", "| pediu para não receber" if boleto["sem_lembrete"] else "")</div>
+<p>Por que uma <strong>faixa</strong>, e não <code>vence == hoje + 2</code>? Se a tarefa falhar um dia, a igualdade perde aqueles clientes para sempre. A faixa se recupera sozinha, mas pode repetir. Por isso, o próximo passo.</p>
+<h3 id="enviar-uma-vez-so">Enviar uma vez só</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">CREATE</span><span style="color:var(--cod-token-keyword)"> TABLE</span><span style="color:var(--cod-token-function)"> lembretes</span><span style="color:var(--cod-foreground)"> (</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">  boleto_id  </span><span style="color:var(--cod-token-keyword)">bigint</span><span style="color:var(--cod-token-keyword)"> PRIMARY KEY</span><span style="color:var(--cod-foreground)">,        </span><span style="color:var(--cod-token-comment)">-- um por boleto, garantido pelo banco</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">  situacao   </span><span style="color:var(--cod-token-keyword)">text</span><span style="color:var(--cod-token-keyword)"> NOT NULL</span><span style="color:var(--cod-foreground)">,             </span><span style="color:var(--cod-token-comment)">-- pendente, enviado, falhou</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">  tentativas </span><span style="color:var(--cod-token-keyword)">int</span><span style="color:var(--cod-token-keyword)">  NOT NULL</span><span style="color:var(--cod-token-keyword)"> DEFAULT</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-foreground)">,</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">  criado_em  </span><span style="color:var(--cod-token-keyword)">timestamptz</span><span style="color:var(--cod-token-keyword)"> NOT NULL</span><span style="color:var(--cod-token-keyword)"> DEFAULT</span><span style="color:var(--cod-token-keyword)"> now</span><span style="color:var(--cod-foreground)">()</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">);</span></span></code></pre><div class="vivo" data-executar="sql"></div>
+<div class="demonstracao" hidden>INSERT INTO lembretes (boleto_id, situacao) VALUES (10, 'pendente'), (11, 'pendente');
+INSERT INTO lembretes (boleto_id, situacao) VALUES (10, 'pendente') ON CONFLICT DO NOTHING;   -- repetido
+SELECT boleto_id, situacao, tentativas FROM lembretes;</div>
+<p>Uma tarefa <strong>decide</strong> e insere, ignorando os que já existem. Outra <strong>envia</strong> os pendentes, com limite de velocidade, e repete as falhas passageiras. Separadas, a lentidão do e-mail não atrapalha a decisão, e dá para ver quantos estão parados.</p>
+<h3 id="a-lista-de-envio">A lista de envio</h3>
+<p>Três mudanças, revisadas em separado:</p>
+<ol>
+<li>A tabela, sozinha.</li>
+<li>Decisão e envio, <strong>desligados</strong> por chave.</li>
+<li>O link para sair da lista.</li>
+</ol>
+<h3 id="a-publicacao">A publicação</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Dia</th>
+<th>Passo</th>
+<th>Conferir</th>
+</tr>
+</thead><tbody><tr>
+<td>2</td>
+<td>Decidir ligado, enviar desligado</td>
+<td>A quantidade bate com a conta feita à mão?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Enviar só para a equipe</td>
+<td>Texto, link, celular</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5% dos clientes</td>
+<td>Falhas, reclamações, pedidos de saída</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Todos</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>No dia 2, a quantidade veio <strong>maior</strong>: 4.100, e não 3 mil. Eram boletos cancelados, que ninguém citou. O modo &quot;decide mas não envia&quot; revelou o erro sem que cliente algum notasse.</p>
+<h3 id="operar">Operar</h3>
+<ul>
+<li><strong>Alerta</strong>: pendentes há mais de 6 horas; ou <strong>nenhum</strong> lembrete criado em um dia útil.</li>
+<li><strong>Como parar</strong>: a chave, em segundos.</li>
+<li><strong>Dono</strong>: o time de cobrança.</li>
+</ul>
+<h3 id="o-resultado">O resultado</h3>
+<p>O grupo com lembrete caiu de 18% para 15,1% de atraso. Os 10% mantidos <strong>sem</strong> lembrete durante um mês ficaram em 17,6%. A diferença verdadeira é de 2,5 pontos, e não de 2,9: parte da queda aconteceria de qualquer jeito. Ficou aquém da meta, e o time decidiu com esse número o que tentar depois.</p>
+<h3 id="o-que-levar">O que levar</h3>
+<ul>
+<li>A pergunta &quot;como saberemos?&quot; mudou o projeto: criou o grupo de comparação.</li>
+<li>A regra pura coube em uma tabela de testes que a área de cobrança <strong>leu e corrigiu</strong>.</li>
+<li>O banco garante o &quot;uma vez só&quot;.</li>
+<li>Cada etapa podia parar sem prejuízo.</li>
+</ul>
+<h3 id="pratique">Pratique</h3>
+<p>Um mês depois, pedem: &quot;mandar também por SMS, com texto diferente para quem já atrasou antes&quot;. Que partes mudam, e o que você pergunta primeiro?</p>
+<details><summary>Resposta comentada</summary>
+
+<p><strong>Pergunte</strong>: qual problema isso resolve que o e-mail não resolveu? Veja os números: quem atrasa <strong>abre</strong> o e-mail? Se abre e não paga, o canal não é o problema. SMS custa por envio, e o texto para &quot;quem já atrasou&quot; pode soar como ameaça; envolva o jurídico, porque há regras sobre cobrança. <strong>Se for adiante</strong>: a regra pura passa a devolver <strong>quais</strong> lembretes, e não sim ou não; a chave da tabela vira <code>(boleto_id, canal)</code>, em etapas, por expandir e contrair; o envio ganha uma implementação por canal; a opção de sair passa a ser por canal. E repita o método: grupo de comparação, modo sem enviar, 5%. O desenho aguenta a mudança porque decidir e enviar já estavam separados, e não porque alguém previu o SMS.</p>
+</details>
+
+15:["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$23"}}]
+16:["$","$L24",null,{}]
+17:["$","footer",null,{"children":[["$","$L25",null,{"aula":"engenharia-13","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/engenharia-12","children":[["$","small",null,{"children":"Anterior"}],"Observar o que você construiu"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/engenharia-14","children":[["$","small",null,{"children":"Próxima"}],"Quando o planejador erra"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

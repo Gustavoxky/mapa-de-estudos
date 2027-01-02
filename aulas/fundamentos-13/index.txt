@@ -1,0 +1,115 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"fundamentos-13","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","fundamentos-13",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T157c,<p>Sem método, investigar lentidão é olhar as ferramentas que você conhece até achar algo estranho. Quase sempre se acha, e quase nunca é a causa.</p>
+<h3 id="primeiro-o-problema">Primeiro, o problema</h3>
+<p>O que está lento, para quem, desde quando, comparado a quê? Mudou algo? &quot;Está lento&quot; costuma virar &quot;a exportação dos clientes grandes, desde terça&quot;.</p>
+<h3 id="recursos-uso-saturacao-e-erros">Recursos: uso, saturação e erros</h3>
+<p>Para <strong>cada</strong> recurso, faça três perguntas, na forma do método USE, de Brendan Gregg:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Recurso</th>
+<th>Uso</th>
+<th>Saturação</th>
+<th>Erros</th>
+</tr>
+</thead><tbody><tr>
+<td>CPU</td>
+<td>% ocupada por núcleo</td>
+<td>Fila de execução</td>
+<td>Raros</td>
+</tr>
+<tr>
+<td>Memória</td>
+<td>% em uso</td>
+<td>Troca com disco, processos mortos</td>
+<td>Falhas de alocação</td>
+</tr>
+<tr>
+<td>Disco</td>
+<td>% do tempo ocupado</td>
+<td>Fila de pedidos</td>
+<td>Erros de leitura</td>
+</tr>
+<tr>
+<td>Rede</td>
+<td>Banda usada</td>
+<td>Retransmissões, descartes</td>
+<td>Erros da placa</td>
+</tr>
+<tr>
+<td>Conexões do banco</td>
+<td>Em uso / máximo</td>
+<td>Esperando uma livre</td>
+<td>Prazos estourados</td>
+</tr>
+</tbody></table></div>
+<p>O valor está em ser <strong>completo</strong>: você sabe o que descartou. A última linha é a mais esquecida e a mais frequente em sistemas web.</p>
+<h3 id="servicos-taxa-erros-e-duracao">Serviços: taxa, erros e duração</h3>
+<p>Para cada serviço, veja pedidos por segundo, proporção de erros e distribuição da duração. As duas visões se completam: a do serviço diz <strong>onde</strong> dói; a dos recursos, <strong>por quê</strong>.</p>
+<h3 id="onde-o-tempo-passa">Onde o tempo passa</h3>
+<p>Uma requisição está <strong>executando</strong> ou <strong>esperando</strong>. São investigações diferentes:</p>
+<ul>
+<li>Muita CPU: use um <strong>perfil por amostragem</strong>.</li>
+<li>Pouca CPU e muita demora: ela espera por disco, rede, trava ou conexão. O perfil de CPU não mostra nada; use rastros.</li>
+</ul>
+<h3 id="ler-um-grafico-de-chamas">Ler um gráfico de chamas</h3>
+<p>O perfilador olha a pilha de chamadas, por exemplo, 99 vezes por segundo e conta. No gráfico:</p>
+<pre tabindex="0"><code>          [ comprimir 45% ]
+[ ler 10% ][ converter 70%             ]
+[ exportar 100%                              ]</code></pre>
+<ul>
+<li><strong>Largura</strong> é a proporção de amostras. É o que importa.</li>
+<li><strong>Altura</strong> é a profundidade das chamadas, não o custo.</li>
+<li>A ordem da esquerda para a direita <strong>não é tempo</strong>.</li>
+<li>Procure os <strong>topos largos</strong>: são eles que gastam CPU.</li>
+</ul>
+<p>Aqui, <code>comprimir</code> usa 45%. Mesmo que ficasse instantânea, o total cairia para 55%: ganho máximo de <strong>1,8 vez</strong>. É a lei de Amdahl, e serve para decidir se vale a pena <strong>antes</strong> de otimizar.</p>
+<h3 id="perguntar-ao-nucleo">Perguntar ao núcleo</h3>
+<p>No Linux, <strong>eBPF</strong> permite rodar pequenos programas verificados dentro do núcleo, sem alterá-lo. Dá para medir em produção, com baixo custo, coisas que nenhum log mostra:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-comment)"># distribuição da latência de leitura, por programa</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">sudo</span><span style="color:var(--cod-token-string)"> bpftrace</span><span style="color:var(--cod-token-string)"> -e</span><span style="color:var(--cod-token-string-expression)"> '</span></span>
+<span class="line"><span style="color:var(--cod-token-string-expression)">  tracepoint:syscalls:sys_enter_read { @i[tid] = nsecs; }</span></span>
+<span class="line"><span style="color:var(--cod-token-string-expression)">  tracepoint:syscalls:sys_exit_read /@i[tid]/ {</span></span>
+<span class="line"><span style="color:var(--cod-token-string-expression)">    @us[comm] = hist((nsecs - @i[tid]) / 1000); delete(@i[tid]); }'</span></span></code></pre><p>O resultado é um histograma. Duas corcovas costumam significar dois caminhos: cache e disco. A média ficaria no meio, onde <strong>não acontece nada</strong>.</p>
+<h3 id="mudar-uma-coisa">Mudar uma coisa</h3>
+<p>Escreva a hipótese e a previsão, mude uma coisa e meça de novo nas mesmas condições. Se melhorou sem você saber por quê, ainda não terminou.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Uma API tem p50 de 40 ms e p99 de 3 s. CPU em 30%, memória estável, banco responde em 5 ms. O conjunto tem 10 conexões, e cada requisição segura uma por 40 ms. Chegam 230 por segundo. O que houve?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Pela lei de Little, as conexões ocupadas são 230 × 0,04 = <strong>9,2</strong> de 10, um uso de 92%. Perto do limite, qualquer rajada forma fila, e o tempo aparece no p99, longe do banco. A CPU baixa era a pista: a requisição estava <strong>esperando</strong>. O dado estranho é segurar a conexão por 40 ms quando a consulta leva 5: ela provavelmente fica presa durante uma chamada externa ou montagem da resposta. Devolver a conexão logo após a consulta baixa a ocupação para cerca de 1,2. Aumentar o conjunto também aliviaria, mas esconderia o defeito e levaria a disputa para o banco.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/fundamentos","children":"Artigos e fundamentos explicados"}]," ",["$","span",null,{"children":"Aula 13 de 19"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Investigar desempenho com método"}],["$","$L19","fundamentos-13",{"aula":{"id":"fundamentos-13","nome":"Investigar desempenho com método","trilha":"Artigos e fundamentos explicados"},"audio":{"versao":"1ba86db8a862","duracao":251.1,"capitulos":[{"secao":"primeiro-o-problema","inicio":15.85},{"secao":"recursos-uso-saturacao-e-erros","inicio":27.37},{"secao":"servicos-taxa-erros-e-duracao","inicio":74.53},{"secao":"onde-o-tempo-passa","inicio":88.56},{"secao":"ler-um-grafico-de-chamas","inicio":107.58},{"secao":"perguntar-ao-nucleo","inicio":145.53},{"secao":"mudar-uma-coisa","inicio":170.52},{"secao":"pratique","inicio":181.8}]},"secoes":[{"id":"primeiro-o-problema","nome":"Primeiro, o problema"},{"id":"recursos-uso-saturacao-e-erros","nome":"Recursos: uso, saturação e erros"},{"id":"servicos-taxa-erros-e-duracao","nome":"Serviços: taxa, erros e duração"},{"id":"onde-o-tempo-passa","nome":"Onde o tempo passa"},{"id":"ler-um-grafico-de-chamas","nome":"Ler um gráfico de chamas"},{"id":"perguntar-ao-nucleo","nome":"Perguntar ao núcleo"},{"id":"mudar-uma-coisa","nome":"Mudar uma coisa"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"fundamentos-14","nome":"Ler um artigo de sistemas em três passadas"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"fundamentos-13","cartoes":4}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/fundamentos-12","children":[["$","small",null,{"children":"Anterior"}],"O sistema operacional que você usa sem ver"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/fundamentos-14","children":[["$","small",null,{"children":"Próxima"}],"Ler um artigo de sistemas em três passadas"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Investigar desempenho com método · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Artigos e fundamentos explicados, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

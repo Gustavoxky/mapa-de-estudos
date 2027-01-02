@@ -1,0 +1,64 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"pesquisa-5","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","pesquisa-5",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Taec,<p>Duas tradições próximas, com critérios diferentes.</p>
+<p><strong>Sistemas</strong> (SOSP, OSDI, NSDI, SIGMOD, VLDB) valoriza um projeto que ensina, construído e medido. <strong>Engenharia de software</strong> (ICSE, FSE, ASE) estuda também pessoas e processos, então usa métodos das ciências sociais. <strong>Linguagens</strong> (PLDI, POPL) valoriza formalização e prova.</p>
+<h3 id="o-que-um-artigo-de-sistemas-entrega">O que um artigo de sistemas entrega</h3>
+<p>Não é o sistema: é a <strong>ideia</strong> que sobrevive ao fim do código. Teste: outra equipe, em outra linguagem, aproveitaria algo? Se só o código tem valor, é um bom produto e um artigo fraco.</p>
+<h3 id="estudar-pessoas-e-repositorios">Estudar pessoas e repositórios</h3>
+<ul>
+<li><strong>Validade de construto</strong>: linhas de código medem produtividade? Medem outra coisa.</li>
+<li><strong>Validade interna</strong>: times que usam a ferramenta X entregam mais. Por causa dela, ou times melhores a escolheram?</li>
+<li><strong>Validade externa</strong>: vale fora de projetos abertos populares?</li>
+<li>Entrevistas e observação são métodos sérios, com regras próprias. Pesquisa com pessoas exige consentimento e, em instituições brasileiras, avaliação ética.</li>
+</ul>
+<h3 id="perguntas-abertas-que-valem-investigacao">Perguntas abertas que valem investigação</h3>
+<p>Verifique o estado atual antes de investir; a área muda rápido.</p>
+<ol>
+<li><strong>Evidência para código não lido</strong>: o que permite aceitar mudanças geradas por máquina sem inspeção completa?</li>
+<li><strong>Especificação como gargalo</strong>: como descobrir que a especificação está errada, se o código a cumpre?</li>
+<li><strong>Compreensão coletiva</strong>: como medir e preservar o que uma equipe entende do próprio sistema?</li>
+<li><strong>Interfaces para agentes</strong>: o que muda em bibliotecas e bancos quando o usuário principal não é humano?</li>
+<li><strong>Desfazer</strong>: que garantias transacionais são possíveis para ações no mundo real?</li>
+<li><strong>Falhas metaestáveis</strong>: dá para detectar a vulnerabilidade antes do gatilho, sem derrubar o sistema?</li>
+</ol>
+<h3 id="pratique">Pratique</h3>
+<p>Escolha uma das seis. Em duas horas, encontre os cinco trabalhos mais próximos e escreva em um parágrafo <strong>o que ainda falta</strong>.</p>
+<details><summary>Como procurar</summary>
+
+<p>Ache um artigo recente e bom, então ande nos dois sentidos: o que ele cita e quem o cita. Anote os termos que os autores usam; o seu nome para o problema quase nunca é o da literatura. Pare quando as referências começarem a se repetir. Se &quot;o que falta&quot; for apenas &quot;ninguém fez isso em Go&quot;, continue procurando.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/pesquisa","children":"Pesquisa e criação"}]," ",["$","span",null,{"children":"Aula 5 de 17"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Pesquisa em software e sistemas"}],["$","$L19","pesquisa-5",{"aula":{"id":"pesquisa-5","nome":"Pesquisa em software e sistemas","trilha":"Pesquisa e criação"},"audio":{"versao":"c0398de134bf","duracao":156.9,"capitulos":[{"secao":"o-que-um-artigo-de-sistemas-entrega","inicio":29.23},{"secao":"estudar-pessoas-e-repositorios","inicio":43.83},{"secao":"perguntas-abertas-que-valem-investigacao","inicio":73.96},{"secao":"pratique","inicio":119.57}]},"secoes":[{"id":"o-que-um-artigo-de-sistemas-entrega","nome":"O que um artigo de sistemas entrega"},{"id":"estudar-pessoas-e-repositorios","nome":"Estudar pessoas e repositórios"},{"id":"perguntas-abertas-que-valem-investigacao","nome":"Perguntas abertas que valem investigação"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"pesquisa-6","nome":"Pesquisa em IA"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"pesquisa-5","cartoes":2}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/pesquisa-4","children":[["$","small",null,{"children":"Anterior"}],"Experimentos em que se pode acreditar"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/pesquisa-6","children":[["$","small",null,{"children":"Próxima"}],"Pesquisa em IA"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Pesquisa em software e sistemas · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Pesquisa e criação, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

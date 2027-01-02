@@ -1,0 +1,131 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T2c80,<p>Depurar não é talento. É aplicar o método científico com pressa: observar, supor, testar <strong>uma</strong> coisa, anotar. Quem parece adivinhar só tem mais hipóteses guardadas.</p>
+<h3 id="o-roteiro">O roteiro</h3>
+<ol>
+<li><strong>Reproduza.</strong> Sem isso, você não saberá se corrigiu. Se só acontece às vezes, aumente a frequência: repita mil vezes, reduza a memória, atrase a rede.</li>
+<li><strong>Descreva a diferença.</strong> &quot;Não funciona&quot; não serve. &quot;Esperava 250, veio 500, só para a Ana.&quot;</li>
+<li><strong>Pergunte o que a torna especial.</strong> O que a Ana tem que os outros não têm? Quando começou? O que mudou naquele dia?</li>
+<li><strong>Corte o espaço pela metade.</strong> Veja o valor no meio do caminho. Está certo ali? O defeito está depois. Errado? Antes.</li>
+<li><strong>Escreva a hipótese antes de testar</strong>, com o resultado que a derrubaria.</li>
+<li><strong>Mude uma coisa por vez</strong>, e desfaça o que não ajudou.</li>
+<li><strong>Explique tudo.</strong> Se a correção funciona e você não sabe por quê, o defeito ainda está lá.</li>
+<li><strong>Deixe um teste</strong> que falhava antes.</li>
+</ol>
+<h3 id="reduzir-o-caso">Reduzir o caso</h3>
+<p>Um arquivo de 10 mil linhas faz o sistema falhar. Qual linha? Deixe a máquina cortar:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> reduzir</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">itens</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> falha</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)">    """Menor lista que ainda falha, removendo blocos cada vez menores."""</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    bloco </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(itens)</span><span style="color:var(--cod-token-keyword)"> //</span><span style="color:var(--cod-token-constant)"> 2</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    while</span><span style="color:var(--cod-foreground)"> bloco</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        i </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        while</span><span style="color:var(--cod-foreground)"> i </span><span style="color:var(--cod-token-keyword)">&#x3C;</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(itens):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            menor </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> itens</span><span style="color:var(--cod-token-punctuation)">[:</span><span style="color:var(--cod-foreground)">i</span><span style="color:var(--cod-token-punctuation)">]</span><span style="color:var(--cod-token-keyword)"> +</span><span style="color:var(--cod-foreground)"> itens</span><span style="color:var(--cod-token-punctuation)">[</span><span style="color:var(--cod-foreground)">i </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-foreground)"> bloco</span><span style="color:var(--cod-token-punctuation)">:]</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            if</span><span style="color:var(--cod-token-function)"> falha</span><span style="color:var(--cod-token-punctuation)">(menor):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">                itens </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> menor          </span><span style="color:var(--cod-token-comment)"># o bloco não era necessário</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            else</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">                i </span><span style="color:var(--cod-token-keyword)">+=</span><span style="color:var(--cod-foreground)"> bloco</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        bloco </span><span style="color:var(--cod-token-keyword)">//=</span><span style="color:var(--cod-token-constant)"> 2</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> itens</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-comment)"># falha quando há um negativo E um valor repetido</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">falha </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-keyword)"> lambda</span><span style="color:var(--cod-token-parameter)"> l</span><span style="color:var(--cod-foreground)">: </span><span style="color:var(--cod-token-function)">any</span><span style="color:var(--cod-token-punctuation)">(x </span><span style="color:var(--cod-token-keyword)">&#x3C;</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-token-keyword)"> for</span><span style="color:var(--cod-token-punctuation)"> x </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-token-punctuation)"> l)</span><span style="color:var(--cod-token-keyword)"> and</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">set</span><span style="color:var(--cod-token-punctuation)">(l))</span><span style="color:var(--cod-token-keyword)"> &#x3C;</span><span style="color:var(--cod-token-function)"> len</span><span style="color:var(--cod-token-punctuation)">(l)</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">print</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">reduzir</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">list</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">range</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">50</span><span style="color:var(--cod-token-punctuation)">)) </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-punctuation)"> [</span><span style="color:var(--cod-token-constant)">7</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-token-punctuation)">] </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-constant)"> list</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-function)">range</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-constant)">60</span><span style="color:var(--cod-token-punctuation)">, </span><span style="color:var(--cod-token-constant)">90</span><span style="color:var(--cod-token-punctuation)">)), falha))</span><span style="color:var(--cod-token-comment)">    # [7, 7, -3]</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<p>O caso mínimo quase sempre já é a explicação.</p>
+<h3 id="ler-a-pilha-de-erro">Ler a pilha de erro</h3>
+<p>Leia a <strong>última</strong> linha primeiro: tipo e mensagem. Depois suba até o primeiro arquivo que é <strong>seu</strong>. O erro aparece onde o valor ruim foi usado, e não onde nasceu. A pergunta seguinte é sempre: <em>de onde veio esse valor?</em></p>
+<h3 id="pistas-que-apontam-a-causa">Pistas que apontam a causa</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Sintoma</th>
+<th>Suspeite de</th>
+</tr>
+</thead><tbody><tr>
+<td>Só com alguns clientes</td>
+<td>Dados: nulo, acento, repetição, dois registros onde se espera um</td>
+</tr>
+<tr>
+<td>Só à noite, ou no dia 1º</td>
+<td>Fuso, virada de mês, tarefa agendada</td>
+</tr>
+<tr>
+<td>Só na primeira vez, ou nunca na primeira</td>
+<td>Cache, inicialização, estado que sobra</td>
+</tr>
+<tr>
+<td>Só com muita gente</td>
+<td>Disputa, limite de conexões</td>
+</tr>
+<tr>
+<td>Some ao depurar</td>
+<td>Disputa: o depurador muda o tempo</td>
+</tr>
+<tr>
+<td>Volta ao normal quando reinicia</td>
+<td>Vazamento, cache velho, conexão presa</td>
+</tr>
+<tr>
+<td>Funciona na minha máquina</td>
+<td>Versão, configuração, dados, maiúsculas no nome do arquivo</td>
+</tr>
+<tr>
+<td>Falha a partir do 10º ou do 100º</td>
+<td>Texto comparado como número</td>
+</tr>
+</tbody></table></div>
+<h3 id="ferramentas">Ferramentas</h3>
+<ul>
+<li><code>breakpoint()</code> no Python abre o depurador na linha. <code>p valor</code> mostra, <code>n</code> avança, <code>up</code> sobe na pilha.</li>
+<li><strong>Registro</strong> é melhor que depurador quando o problema depende de tempo ou está em produção.</li>
+<li><code>git bisect run ./teste.sh</code> acha sozinho o commit culpado, se o script devolver 0 para bom e 1 para ruim.</li>
+</ul>
+<h3 id="quando-travar">Quando travar</h3>
+<p>Após 30 minutos sem hipótese nova: explique o problema em voz alta, para alguém ou para ninguém. Liste o que você <strong>supõe</strong> e confira o mais óbvio: é este arquivo que está rodando? É este banco? Depois, descanse. E desconfie nesta ordem: do seu código, da sua configuração, da biblioteca e, só no fim, do compilador.</p>
+<p>O <strong>laboratório 14</strong> é um sistema pronto, com doze reclamações de clientes. Cada uma tem uma causa clássica.</p>
+<h3 id="pratique">Pratique</h3>
+<p>&quot;O relatório de ontem está certo quando rodo de manhã e errado quando rodo depois das 21 h.&quot; A loja fica em São Paulo. Qual é a sua hipótese, e que teste a derrubaria?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O horário é a pista: 21 h em São Paulo é meia-noite em UTC. <strong>Hipótese</strong>: o programa calcula &quot;ontem&quot; pelo relógio em UTC, então, depois das 21 h, &quot;ontem&quot; vira hoje. <strong>Teste</strong>: rodar com o relógio fixo em 20:59 e 21:01; se os dois derem o mesmo dia, a hipótese cai. Repare que a hora entra como <strong>parâmetro</strong> no teste. Se o código lê o relógio lá dentro, a primeira mudança é recebê-lo de fora. <strong>Correção</strong>: calcular o dia no fuso da loja e converter os limites para UTC na consulta. Depois procure o mesmo padrão no resto do sistema, porque ele raramente aparece uma vez só.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/engenharia","children":"Engenharia de software"}]," ",["$","span",null,{"children":"Aula 7 de 19"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Depurar com método"}],["$","$L13","engenharia-7",{"aula":{"id":"engenharia-7","nome":"Depurar com método","trilha":"Engenharia de software"},"audio":{"versao":"a546747bbcf3","duracao":241.3,"capitulos":[{"secao":"o-roteiro","inicio":16.3},{"secao":"reduzir-o-caso","inicio":66.73},{"secao":"ler-a-pilha-de-erro","inicio":80.44},{"secao":"pistas-que-apontam-a-causa","inicio":95.49},{"secao":"ferramentas","inicio":135.7},{"secao":"quando-travar","inicio":155.79},{"secao":"pratique","inicio":183.53}]},"secoes":[{"id":"o-roteiro","nome":"O roteiro"},{"id":"reduzir-o-caso","nome":"Reduzir o caso"},{"id":"ler-a-pilha-de-erro","nome":"Ler a pilha de erro"},{"id":"pistas-que-apontam-a-causa","nome":"Pistas que apontam a causa"},{"id":"ferramentas","nome":"Ferramentas"},{"id":"quando-travar","nome":"Quando travar"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"engenharia-8","nome":"Concorrência sem susto"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,"$L17",false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"engenharia-7","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Depurar com método · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[21921,["$2","$3"],"ListaExercicios"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L24",null,{"exercicios":[{"id":"paginacao","nome":"Conserte a paginação","nivel":"fácil","tema":"Código do dia a dia"}],"porTema":false}]]}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"engenharia-7","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/engenharia-6","children":[["$","small",null,{"children":"Anterior"}],"Entregar e operar"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/engenharia-8","children":[["$","small",null,{"children":"Próxima"}],"Concorrência sem susto"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

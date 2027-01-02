@@ -1,0 +1,103 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T2ade,<p>A demonstração mostra que o sistema <em>consegue</em>. O produto precisa funcionar na milésima vez, para quem escreve errado, com custo previsível.</p>
+<h3 id="que-tecnica-usar">Que técnica usar</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Problema</th>
+<th>Tente</th>
+</tr>
+</thead><tbody><tr>
+<td>Não segue o formato ou o tom</td>
+<td>Instrução e exemplos</td>
+</tr>
+<tr>
+<td>Não sabe um fato</td>
+<td>Busca nos documentos</td>
+</tr>
+<tr>
+<td>Precisa agir ou calcular</td>
+<td>Ferramentas</td>
+</tr>
+<tr>
+<td>Faz bem, mas é caro ou lento em grande volume</td>
+<td>Modelo menor, talvez ajustado</td>
+</tr>
+<tr>
+<td>Estilo muito específico, com milhares de exemplos</td>
+<td>Ajuste fino</td>
+</tr>
+</tbody></table></div>
+<p>Ajuste fino ensina <strong>comportamento</strong>, não é um bom lugar para fatos que mudam. Cada modelo novo obriga a refazer. Costuma ser o último passo.</p>
+<h3 id="arquitetura">Arquitetura</h3>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 275.80850000000004 562.3" width="318" role="img" aria-label="O modelo é uma peça entre várias. O registro de tudo alimenta a avaliação contínua."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="P" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="122.899,40.900000000000006 122.899,74.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="L" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="122.899,111.80000000000001 122.899,145.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="C" data-to="R" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="122.899,182.70000000000002 122.899,216.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="R" data-to="M" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="122.899,253.60000000000002 122.899,287.6" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="M" data-to="V" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="122.899,324.5 122.899,358.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="V" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="95.15933333333334,395.4 95.15933333333334,417.4 53.133,417.4 53.133,429.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="V" data-to="G" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="150.63866666666667,395.4 150.63866666666667,417.4 192.66500000000002,417.4 192.66500000000002,429.4" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="G" data-to="A" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="192.66500000000002,480.29999999999995 192.66500000000002,514.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="node" data-id="P" data-label="Pedido" data-shape="stadium"><rect x="81.17600000000002" y="4" width="83.446" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="122.89900000000002" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Pedido</text></g><g class="node" data-id="L" data-label="Limites e identidade" data-shape="rectangle"><rect x="44.867" y="74.9" width="156.06400000000002" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="122.899" y="93.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Limites e identidade</text></g><g class="node" data-id="C" data-label="Contexto: busca e memória" data-shape="rectangle"><rect x="24.489500000000028" y="145.8" width="196.81899999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="122.899" y="164.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Contexto: busca e memória</text></g><g class="node" data-id="R" data-label="Roteador de modelo" data-shape="rectangle"><rect x="44.12600000000001" y="216.70000000000002" width="157.546" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="122.899" y="235.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Roteador de modelo</text></g><g class="node" data-id="M" data-label="Modelo" data-shape="rectangle"><rect x="80.06450000000001" y="287.6" width="85.66900000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="122.89900000000002" y="306.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Modelo</text></g><g class="node" data-id="V" data-label="Verificação da saída" data-shape="rectangle"><rect x="39.680000000000014" y="358.5" width="166.438" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="122.899" y="376.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Verificação da saída</text></g><g class="node" data-id="S" data-label="Resposta" data-shape="stadium"><rect x="4" y="429.4" width="98.266" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="53.133" y="447.84999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Resposta</text></g><g class="node" data-id="G" data-label="Registro de tudo" data-shape="cylinder"><rect x="124.26600000000002" y="436.4" width="136.798" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="124.26600000000002" y1="436.4" x2="124.26600000000002" y2="473.29999999999995" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="261.064" y1="436.4" x2="261.064" y2="473.29999999999995" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="192.66500000000002" cy="473.29999999999995" rx="68.399" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="192.66500000000002" cy="436.4" rx="68.399" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="192.66500000000002" y="454.84999999999997" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Registro de tudo</text></g><g class="node" data-id="A" data-label="Avaliação contínua" data-shape="rectangle"><rect x="113.52150000000002" y="514.3" width="158.287" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="192.66500000000002" y="532.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Avaliação contínua</text></g></svg></div><figcaption>O modelo é uma peça entre várias. O registro de tudo alimenta a avaliação contínua.</figcaption></figure>
+<p>Coloque uma camada <strong>sua</strong> entre o produto e o provedor: instruções versionadas, registros, limites, troca de modelo. Ela não precisa ser grande.</p>
+<h3 id="custo-e-latencia">Custo e latência</h3>
+<p>Conta com preços <strong>hipotéticos</strong> de US$ 3 por milhão de tokens de entrada e US$ 15 de saída:</p>
+<pre tabindex="0"><code>6.000 de entrada × 3/10⁶  = 0,018
+  500 de saída   × 15/10⁶ = 0,0075
+por pergunta                0,0255
+100 mil perguntas por mês   US$ 2.550</code></pre>
+<p>A entrada domina. As reduções, em ordem de esforço: reaproveitar o prefixo, enviar menos trechos, usar modelo menor nas tarefas simples, processar em lote o que pode esperar. Em agentes, o histórico é reenviado a cada passo, então o gasto cresce mais rápido que o número de passos.</p>
+<p>Para a pessoa, importa o tempo até o <strong>primeiro</strong> token: mostre a resposta enquanto chega.</p>
+<h3 id="falhar-bem">Falhar bem</h3>
+<ul>
+<li>Prazo, nova tentativa com espera e um segundo modelo <strong>já avaliado</strong> com as suas instruções.</li>
+<li>Resposta alternativa sem IA: busca comum ou atendimento humano.</li>
+<li>Limite de gasto por usuário e por dia, com corte automático.</li>
+<li>Chave para desligar a funcionalidade em segundos.</li>
+</ul>
+<h3 id="desenhar-para-o-erro">Desenhar para o erro</h3>
+<p>O sistema vai errar. Pergunte: quem percebe, e quanto custa? Mostre fontes ao lado do texto, deixe editar antes de enviar e facilite desfazer. Uma ferramenta que <strong>propõe</strong> e deixa a pessoa decidir pode ser útil com 85% de acerto; a mesma, agindo sozinha, seria um desastre.</p>
+<h3 id="lancar">Lançar</h3>
+<ol>
+<li><strong>Sombra</strong>: roda sem mostrar, comparando com o que as pessoas fizeram.</li>
+<li><strong>Sugestão</strong> para um grupo interno.</li>
+<li><strong>Parte dos usuários</strong>, com medida de resultado do negócio.</li>
+<li><strong>Automação</strong> só das categorias em que os números sustentam.</li>
+</ol>
+<h3 id="pratique">Pratique</h3>
+<p>Um assistente responde dúvidas de RH com 90% de acerto. A diretoria quer liberar para 5 mil funcionários, sem revisão. O que você propõe?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Pergunte <strong>quais</strong> 10% ele erra. Errar o horário do refeitório é incômodo; errar sobre licença-maternidade prejudica alguém e gera passivo. Separe por assunto: informação simples responde direto, com link para a política interna; direitos, saúde e desligamento vão para uma pessoa, com a resposta pronta como rascunho. Comece com uma área, com botão &quot;isto está errado&quot; que chega a alguém. Defina antes o número que faz recuar. E verifique o acesso: o assistente não pode revelar dados de um funcionário a outro, algo que os 90% de acerto não mediram.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ia","children":"Engenharia e arquitetura de IA"}]," ",["$","span",null,{"children":"Aula 7 de 18"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Da demonstração ao produto"}],["$","$L13","ia-7",{"aula":{"id":"ia-7","nome":"Da demonstração ao produto","trilha":"Engenharia e arquitetura de IA"},"audio":{"versao":"e023ebd9a498","duracao":208,"capitulos":[{"secao":"que-tecnica-usar","inicio":15.07},{"secao":"arquitetura","inicio":44.58},{"secao":"custo-e-latencia","inicio":62},{"secao":"falhar-bem","inicio":96.08},{"secao":"desenhar-para-o-erro","inicio":115.67},{"secao":"lancar","inicio":135.1},{"secao":"pratique","inicio":152.27}]},"secoes":[{"id":"que-tecnica-usar","nome":"Que técnica usar"},{"id":"arquitetura","nome":"Arquitetura"},{"id":"custo-e-latencia","nome":"Custo e latência"},{"id":"falhar-bem","nome":"Falhar bem"},{"id":"desenhar-para-o-erro","nome":"Desenhar para o erro"},{"id":"lancar","nome":"Lançar"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ia-8","nome":"Treinar um modelo de verdade"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ia-7","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Da demonstração ao produto · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia e arquitetura de IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"ia-7","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ia-6","children":[["$","small",null,{"children":"Anterior"}],"Avaliar sistemas de IA"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ia-8","children":[["$","small",null,{"children":"Próxima"}],"Treinar um modelo de verdade"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

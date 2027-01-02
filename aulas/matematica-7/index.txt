@@ -1,0 +1,84 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"matematica-7","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","matematica-7",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Tf35,<p>Fourier queria entender como o calor se espalha. Para isso, propôs decompor funções em ondas, e a ideia foi muito além do calor.</p>
+<h3 id="funcoes-como-vetores">Funções como vetores</h3>
+<p>Em [−π, π], defina o produto interno <code>⟨f, g⟩ = ∫ f(x) g(x) dx</code>. Com ele, senos e cossenos de frequências inteiras são <strong>perpendiculares</strong> entre si. A série de Fourier é escrever um vetor em uma base ortogonal; cada coeficiente é uma projeção.</p>
+<p>Os objetos agora têm dimensão infinita. O espaço completo certo é <code>L²</code>, das funções de quadrado integrável, um <strong>espaço de Hilbert</strong>. Pitágoras continua valendo, com o nome de identidade de Parseval: a energia da função é a soma das energias das frequências.</p>
+<h3 id="pitagoras-calcula-uma-soma-famosa">Pitágoras calcula uma soma famosa</h3>
+<p>A série de <code>f(x) = x</code> é <code>Σ 2(−1)ⁿ⁺¹ sen(nx)/n</code>. Por Parseval:</p>
+<pre tabindex="0"><code>(1/π) ∫ x² dx  =  Σ (2/n)²
+   2π²/3       =  4 Σ 1/n²        logo   Σ 1/n² = π²/6 ≈ 1,6449</code></pre>
+<p>A soma dos inversos dos quadrados saiu de um teorema sobre ângulos retos em dimensão infinita.</p>
+<h3 id="por-que-funciona-com-equacoes">Por que funciona com equações</h3>
+<p>Derivar uma onda devolve uma onda da <strong>mesma</strong> frequência: <code>d²/dx² sen(nx) = −n² sen(nx)</code>. As ondas são os autovetores da segunda derivada. Na base certa, a equação diferencial vira uma lista de equações independentes.</p>
+<p>A equação do calor <code>u_t = u_xx</code> se resolve uma frequência por vez:</p>
+<pre tabindex="0"><code>cada modo:   sen(nx)  →  e^(−n²t) sen(nx)
+n = 1 em t = 1:   fator 0,368
+n = 3 em t = 1:   fator 0,000123</code></pre>
+<p>As frequências altas morrem primeiro. O calor <strong>alisa</strong> qualquer início, e pelo mesmo motivo não dá para inverter bem o processo: voltar no tempo multiplicaria o ruído por <code>e^(n²t)</code>.</p>
+<h3 id="tres-tipos-de-equacao">Três tipos de equação</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Tipo</th>
+<th>Exemplo</th>
+<th>Comportamento</th>
+</tr>
+</thead><tbody><tr>
+<td>Parabólica</td>
+<td>Calor</td>
+<td>Alisa e perde informação</td>
+</tr>
+<tr>
+<td>Hiperbólica</td>
+<td>Onda</td>
+<td>Transporta com velocidade finita</td>
+</tr>
+<tr>
+<td>Elíptica</td>
+<td>Laplace</td>
+<td>Equilíbrio: cada ponto é a média dos vizinhos</td>
+</tr>
+</tbody></table></div>
+<p>As três são lineares. Quando a equação <strong>não</strong> é linear, as frequências se misturam, e um início suave pode formar singularidades. É a dificuldade das equações de Navier e Stokes, para fluidos.</p>
+<h3 id="o-problema-bem-posto">O problema bem posto</h3>
+<p>Antes de calcular, três perguntas de Hadamard: existe solução? É única? Depende continuamente dos dados? Se a terceira falha, um erro mínimo na medição arruína a resposta. Desfocar uma foto é bem posto; recuperar o foco não é, e exige informação extra, a <strong>regularização</strong>.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Na DFT de um sinal amostrado 1000 vezes por segundo aparece um pico em 100 Hz. O equipamento medido só vibra em 900 Hz. A DFT está errada?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Não. É <strong>sobreposição</strong> (<em>aliasing</em>). Amostradas em instantes k/1000, as ondas de 900 Hz e de 100 Hz dão os mesmos valores, a menos de sinal: <code>sen(2π·900k/1000) = sen(2πk − 2π·100k/1000) = −sen(2π·100k/1000)</code>. Depois de amostrar, nenhuma conta as distingue. O teorema da amostragem exige taxa <strong>maior que o dobro</strong> da maior frequência: acima de 1800 por segundo. A correção é um filtro <strong>antes</strong> da amostragem. É um exemplo de unicidade perdida: a medição descartou a informação.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/matematica","children":"Matemática avançada"}]," ",["$","span",null,{"children":"Aula 7 de 14"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Fourier e equações diferenciais"}],["$","$L19","matematica-7",{"aula":{"id":"matematica-7","nome":"Fourier e equações diferenciais","trilha":"Matemática avançada"},"audio":{"versao":"1a615b744277","duracao":203.8,"capitulos":[{"secao":"funcoes-como-vetores","inicio":14.3},{"secao":"pitagoras-calcula-uma-soma-famosa","inicio":48.66},{"secao":"por-que-funciona-com-equacoes","inicio":67.66},{"secao":"tres-tipos-de-equacao","inicio":106.48},{"secao":"o-problema-bem-posto","inicio":136.22},{"secao":"pratique","inicio":155}]},"secoes":[{"id":"funcoes-como-vetores","nome":"Funções como vetores"},{"id":"pitagoras-calcula-uma-soma-famosa","nome":"Pitágoras calcula uma soma famosa"},{"id":"por-que-funciona-com-equacoes","nome":"Por que funciona com equações"},{"id":"tres-tipos-de-equacao","nome":"Três tipos de equação"},{"id":"o-problema-bem-posto","nome":"O problema bem posto"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"matematica-8","nome":"Primos e a função zeta"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"matematica-7","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/matematica-6","children":[["$","small",null,{"children":"Anterior"}],"Topologia: forma sem medida"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/matematica-8","children":[["$","small",null,{"children":"Próxima"}],"Primos e a função zeta"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Fourier e equações diferenciais · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Matemática avançada, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

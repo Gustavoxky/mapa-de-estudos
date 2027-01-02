@@ -1,0 +1,140 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1d:"ViewportBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:"MetadataBoundary"
+20:I[97367,["$2"],"$1f"]
+21:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T2f7b,<p>Uma API é uma promessa a pessoas que você não conhece. Publicar é fácil; mudar depois é que custa.</p>
+<h3 id="recursos-e-verbos">Recursos e verbos</h3>
+<p>Modele <strong>coisas</strong>, com poucos verbos padronizados:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Ação</th>
+<th>Forma</th>
+<th>Repetir é seguro?</th>
+</tr>
+</thead><tbody><tr>
+<td>Listar</td>
+<td><code>GET /pedidos</code></td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Ler</td>
+<td><code>GET /pedidos/42</code></td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Criar</td>
+<td><code>POST /pedidos</code></td>
+<td><strong>Não</strong>, sem uma chave</td>
+</tr>
+<tr>
+<td>Alterar parte</td>
+<td><code>PATCH /pedidos/42</code></td>
+<td>Depende do conteúdo</td>
+</tr>
+<tr>
+<td>Excluir</td>
+<td><code>DELETE /pedidos/42</code></td>
+<td>Sim</td>
+</tr>
+<tr>
+<td>Ação que não é cadastro</td>
+<td><code>POST /pedidos/42/cancelar</code></td>
+<td>Projete para ser</td>
+</tr>
+</tbody></table></div>
+<p>A última linha é legítima. Forçar &quot;cancelar&quot; a virar uma alteração de <code>status</code> esconde as regras.</p>
+<h3 id="criacao-com-chave-de-idempotencia">Criação com chave de idempotência</h3>
+<p>A rede caiu depois do envio: o pedido foi criado? O cliente manda um identificador próprio, e o servidor devolve o <strong>mesmo resultado</strong> para a mesma chave:</p>
+<pre tabindex="0"><code>POST /pagamentos
+Idempotency-Key: 7f3c-…</code></pre>
+<p>Guarde a chave, um resumo do corpo e a resposta. Mesma chave com corpo diferente é erro do cliente, não uma repetição.</p>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 420 375" width="483" role="img" aria-label="A resposta se perde, o cliente repete com a mesma chave, e a cobrança acontece uma vez só."><defs><marker id="seq-arrow" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" /></marker><marker id="seq-arrow-open" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto-start-reverse"><polyline points="0 0, 8 2.5, 0 5" fill="none" stroke="var(--_arrow)" stroke-width="1" /></marker></defs><line class="lifeline" data-actor="C" x1="70" y1="70" x2="70" y2="345" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" /><line class="lifeline" data-actor="A" x1="210" y1="70" x2="210" y2="345" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" /><line class="lifeline" data-actor="B" x1="350" y1="70" x2="350" y2="345" stroke="var(--_line)" stroke-width="0.75" stroke-dasharray="6 4" /><g class="message" data-from="C" data-to="A" data-label="pagar, chave 7f3c" data-line-style="solid" data-arrow-head="filled" data-self="false"><line x1="70" y1="90" x2="210" y2="90" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" /><text x="140" y="80" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">pagar, chave 7f3c</text></g><g class="message" data-from="A" data-to="B" data-label="grava tudo junto" data-line-style="solid" data-arrow-head="filled" data-self="false"><line x1="210" y1="130" x2="350" y2="130" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" /><text x="280" y="120" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">grava tudo junto</text></g><g class="message" data-from="C" data-to="A" data-label="repete, chave 7f3c" data-line-style="solid" data-arrow-head="filled" data-self="false"><line x1="70" y1="185" x2="210" y2="185" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" /><text x="140" y="175" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">repete, chave 7f3c</text></g><g class="message" data-from="A" data-to="B" data-label="a chave já existe?" data-line-style="solid" data-arrow-head="filled" data-self="false"><line x1="210" y1="225" x2="350" y2="225" stroke="var(--_line)" stroke-width="1" marker-end="url(#seq-arrow)" /><text x="280" y="215" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">a chave já existe?</text></g><g class="message" data-from="B" data-to="A" data-label="sim, com a resposta" data-line-style="dashed" data-arrow-head="filled" data-self="false"><line x1="350" y1="265" x2="210" y2="265" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" /><text x="280" y="255" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">sim, com a resposta</text></g><g class="message" data-from="A" data-to="C" data-label="a mesma resposta" data-line-style="dashed" data-arrow-head="filled" data-self="false"><line x1="210" y1="305" x2="70" y2="305" stroke="var(--_line)" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#seq-arrow)" /><text x="140" y="295" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">a mesma resposta</text></g><g class="note" data-position="over" data-actors="C,A"><polygon points="60.94399999999999,138 213.056,138 219.056,144 219.056,161 60.94399999999999,161" fill="var(--bg)" stroke="var(--_node-stroke)" stroke-width="0.75" /><polygon points="213.056,138 219.056,144 213.056,144" fill="var(--_inner-stroke)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="140" y="149.5" font-size="11" text-anchor="middle" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">a resposta se perde na rede</text></g><g class="actor" data-id="C" data-label="Cliente" data-type="participant"><rect x="30" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="70" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Cliente</text></g><g class="actor" data-id="A" data-label="API" data-type="participant"><rect x="170" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="210" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">API</text></g><g class="actor" data-id="B" data-label="Banco" data-type="participant"><rect x="310" y="30" width="80" height="40" rx="4" ry="4" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" /><text x="350" y="50" font-size="13" text-anchor="middle" font-weight="500" fill="var(--_text)" dy="4.55">Banco</text></g></svg></div><figcaption>A resposta se perde, o cliente repete com a mesma chave, e a cobrança acontece uma vez só.</figcaption></figure>
+<h3 id="listas">Listas</h3>
+<p>Todo método de lista nasce <strong>paginado</strong>. Acrescentar paginação depois quebra quem já usa. Devolva um marcador opaco em vez de número de página, e imponha um tamanho máximo.</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-foreground)">{</span><span style="color:var(--cod-token-keyword)">"pedidos"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-foreground)"> [{</span><span style="color:var(--cod-token-keyword)">"id"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-string-expression)"> "42"</span><span style="color:var(--cod-foreground)">}]</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-keyword)"> "proxima_pagina"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-string-expression)"> "eyJpZCI6NDJ9"</span><span style="color:var(--cod-foreground)">}</span></span></code></pre><h3 id="erros">Erros</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-foreground)">{</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">  "codigo"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-string-expression)"> "SALDO_INSUFICIENTE"</span><span style="color:var(--cod-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">  "mensagem"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-string-expression)"> "Saldo de R$ 20,00 é menor que o valor de R$ 50,00."</span><span style="color:var(--cod-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">  "detalhes"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-foreground)"> {</span><span style="color:var(--cod-token-keyword)">"saldo_centavos"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-constant)"> 2000</span><span style="color:var(--cod-foreground)">}</span><span style="color:var(--cod-token-punctuation)">,</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">  "rastro"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-string-expression)"> "a81f…"</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">}</span></span></code></pre><p>O <strong>código</strong> é para programas e nunca muda. A mensagem é para pessoas e pode mudar. O rastro liga a reclamação ao registro interno. Nunca devolva a pilha de execução.</p>
+<h3 id="o-que-quebra-um-cliente">O que quebra um cliente</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Seguro</th>
+<th>Quebra</th>
+</tr>
+</thead><tbody><tr>
+<td>Acrescentar campo opcional na entrada</td>
+<td>Tornar um campo obrigatório</td>
+</tr>
+<tr>
+<td>Acrescentar campo na resposta</td>
+<td>Remover, renomear ou mudar o tipo</td>
+</tr>
+<tr>
+<td>Acrescentar método</td>
+<td>Mudar o valor padrão</td>
+</tr>
+<tr>
+<td></td>
+<td>Novo valor em uma lista fechada, se o cliente não espera</td>
+</tr>
+</tbody></table></div>
+<p>Documente desde o início que clientes devem <strong>ignorar o que não conhecem</strong>. Crie nova versão só para quebras inevitáveis, com data de fim, medição de quem ainda usa a antiga e aviso direto a essas pessoas.</p>
+<h3 id="detalhes-que-salvam">Detalhes que salvam</h3>
+<ul>
+<li>Dinheiro em centavos inteiros ou decimal em texto, com a moeda. Nunca ponto flutuante.</li>
+<li>Datas em ISO 8601 com fuso.</li>
+<li>Identificadores como texto, mesmo que hoje sejam números.</li>
+<li>Operação demorada devolve um recurso de <strong>operação</strong> para consulta, não uma conexão aberta por minutos.</li>
+<li>Alteração concorrente: devolva uma versão (<code>ETag</code>) e exija-a ao gravar.</li>
+</ul>
+<h3 id="outros-formatos">Outros formatos</h3>
+<p><strong>gRPC</strong>: contrato forte e eficiente entre serviços internos. <strong>GraphQL</strong>: o cliente escolhe os campos; bom para muitas telas, exige limitar o custo das consultas e verificar permissão por campo. <strong>Eventos</strong>: quando quem produz não precisa de resposta.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Revise: <code>POST /api/getUserOrders</code>, corpo <code>{&quot;userId&quot;: 7}</code>, resposta <code>[{&quot;id&quot;:1,&quot;value&quot;:10.5,&quot;status&quot;:2}]</code>. Encontre ao menos seis problemas.</p>
+<details><summary>Resposta comentada</summary>
+
+<p>(1) Leitura com <code>POST</code>: perde cache e repetição segura; use <code>GET /usuarios/7/pedidos</code>. (2) Verbo no caminho. (3) Usuário vindo do corpo: se o servidor não conferir a posse, é acesso indevido. (4) Lista sem paginação. (5) Lista na raiz: não há onde acrescentar <code>proxima_pagina</code>. (6) Valor em ponto flutuante e sem moeda. (7) <code>status: 2</code> obriga a adivinhar; use um texto. (8) Identificador numérico, que revela volume e dificulta mudar. Os itens 3 a 5 são os urgentes, porque corrigi-los depois quebra os clientes.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/arquitetura","children":"Arquitetura de software"}]," ",["$","span",null,{"children":"Aula 5 de 18"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"APIs que envelhecem bem"}],["$","$L13","arquitetura-5",{"aula":{"id":"arquitetura-5","nome":"APIs que envelhecem bem","trilha":"Arquitetura de software"},"audio":{"versao":"eae82efd4a81","duracao":237.6,"capitulos":[{"secao":"recursos-e-verbos","inicio":12.12},{"secao":"criacao-com-chave-de-idempotencia","inicio":53.88},{"secao":"listas","inicio":82.66},{"secao":"erros","inicio":97.63},{"secao":"o-que-quebra-um-cliente","inicio":112.1},{"secao":"detalhes-que-salvam","inicio":142.54},{"secao":"outros-formatos","inicio":169},{"secao":"pratique","inicio":186.34}]},"secoes":[{"id":"recursos-e-verbos","nome":"Recursos e verbos"},{"id":"criacao-com-chave-de-idempotencia","nome":"Criação com chave de idempotência"},{"id":"listas","nome":"Listas"},{"id":"erros","nome":"Erros"},{"id":"o-que-quebra-um-cliente","nome":"O que quebra um cliente"},{"id":"detalhes-que-salvam","nome":"Detalhes que salvam"},{"id":"outros-formatos","nome":"Outros formatos"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"arquitetura-6","nome":"Medir a arquitetura que existe"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,"$L17","$L18",false,"$L19"]}],["$L1a"],"$L1b"]}],"p":"$@1c","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"arquitetura-5","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L20",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"APIs que envelhecem bem · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Arquitetura de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L21","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@22","v":null,"s":"$c"}},"u":"$@23","b":"mWp0d32V6eQpCA0JgOLqc"}
+24:I[96332,["$2","$3"],"ExemplosVivos"]
+25:I[21921,["$2","$3"],"ListaExercicios"]
+26:I[70148,["$2","$3"],"ListaPrs"]
+27:I[81303,["$2","$3"],"BotaoConcluir"]
+28:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L24",null,{}]
+17:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L25",null,{"exercicios":[{"id":"cursor","nome":"Paginar com a lista mudando","nivel":"médio","tema":"Sistemas"}],"porTema":false}]]}]
+18:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"PR para revisar"}],["$","$L26",null,{"prs":[{"id":"paginar-por-cursor","nome":"Paginar os pedidos por cursor","minutos":12,"linhas":75}]}]]}]
+19:["$","footer",null,{"children":[["$","$L27",null,{"aula":"arquitetura-5","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/arquitetura-4","children":[["$","small",null,{"children":"Anterior"}],"Modelar o domínio"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/arquitetura-6","children":[["$","small",null,{"children":"Próxima"}],"Medir a arquitetura que existe"]}]]}]]}]
+1a:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1b:["$","$L28",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@29"}]}]
+c:300
+29:null
+23:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+22:"$undefined"
+1c:"$undefined"

@@ -1,0 +1,62 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"problemas-abertos-7","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","problemas-abertos-7",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Tece,<p>Algumas perguntas abertas cabem em uma linha e têm séculos.</p>
+<h3 id="existe-um-numero-perfeito-impar">Existe um número perfeito ímpar?</h3>
+<p>Um número é perfeito se é a soma de seus divisores menores que ele: <code>6 = 1 + 2 + 3</code> e <code>28 = 1 + 2 + 4 + 7 + 14</code>. Euclides mostrou, e Euler completou, que os perfeitos <strong>pares</strong> são exatamente:</p>
+<pre tabindex="0"><code>2^(p−1) × (2ᵖ − 1)        com 2ᵖ − 1 primo</code></pre>
+<p>Conhecem-se 52, um para cada primo de Mersenne conhecido. Ninguém sabe se são <strong>infinitos</strong>.</p>
+<p>Ímpar, não se conhece nenhum. Se existir, tem mais de 1.500 algarismos, pelo menos 101 fatores primos contados com repetição e pelo menos 10 distintos. As restrições se acumulam e ainda não se contradizem.</p>
+<h3 id="a-constante-de-euler-e-racional">A constante de Euler é racional?</h3>
+<pre tabindex="0"><code>γ = lim (1 + 1/2 + 1/3 + … + 1/n − ln n) = 0,5772156649…</code></pre>
+<p>Ela aparece por toda parte, de tempos de espera a funções especiais. Foram calculados mais de um trilhão de algarismos, sem repetição à vista. Mas <strong>não se sabe se é irracional</strong>. Se fosse uma fração, o denominador teria mais de 244.663 algarismos.</p>
+<h3 id="somar-dois-numeros-conhecidos">Somar dois números conhecidos</h3>
+<p><code>π</code> e <code>e</code> são transcendentes: não são raízes de polinômio com coeficientes inteiros. E <code>π + e</code>? Pelos métodos estabelecidos, não se sabe nem se é irracional. O que se prova em três linhas é que <code>π + e</code> e <code>π × e</code> <strong>não podem ser ambos racionais</strong>, como mostra o exercício.</p>
+<p>A conjectura de Schanuel resolveria isso e muito mais. A OpenAI anunciou uma prova em 12 de dezembro de 2026, com Lean, e o código passou em uma conferência independente. Não encontrei revisão humana concluída. Se estiver certa, <code>π + e</code> é transcendente.</p>
+<h3 id="por-que-irracionalidade-e-dificil">Por que irracionalidade é difícil</h3>
+<p>A maioria das provas segue um roteiro: suponha que o número é <code>a/b</code> e ache frações que se aproximem dele <strong>depressa demais</strong>. Um racional não pode ser tão bem aproximado por outros. Para <code>e</code>, a série <code>Σ 1/n!</code> dá aproximações excelentes. Para γ, ninguém achou uma sequência rápida o bastante.</p>
+<p>O contraste é instrutivo: <strong>quase todos</strong> os reais são transcendentes, no sentido da medida. Sortear um é fácil. Provar que um número específico é, pode levar séculos.</p>
+<h3 id="os-algarismos-de-sao-equilibrados">Os algarismos de π são equilibrados?</h3>
+<p>Todas as contagens feitas sugerem que cada algarismo aparece 10% das vezes, e cada par, 1%. O nome é <strong>normalidade</strong>. Não está provada para π, <code>e</code> nem √2. Não se sabe nem se o algarismo 7 aparece infinitas vezes em π.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Prove que <code>π + e</code> e <code>π × e</code> não podem ser ambos racionais. Você pode usar que π é transcendente.</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Considere o polinômio de raízes π e e:</p>
+<pre tabindex="0"><code>(x − π)(x − e) = x² − (π + e)x + πe</code></pre>
+<p>Se <code>π + e</code> e <code>πe</code> fossem racionais, os coeficientes seriam racionais; multiplicando pelos denominadores, inteiros. Então π seria raiz de um polinômio com coeficientes inteiros, o que contradiz sua transcendência. Logo <strong>pelo menos um</strong> é irracional. A prova não diz qual. É um exemplo limpo de argumento não construtivo: sabe-se que a resposta está em uma de duas caixas, e nenhuma das duas foi aberta.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/problemas-abertos","children":"Problemas matemáticos em aberto"}]," ",["$","span",null,{"children":"Aula 7 de 16"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Números que não conhecemos"}],["$","$L19","problemas-abertos-7",{"aula":{"id":"problemas-abertos-7","nome":"Números que não conhecemos","trilha":"Problemas matemáticos em aberto"},"audio":{"versao":"ad8b1d16652a","duracao":220.4,"capitulos":[{"secao":"existe-um-numero-perfeito-impar","inicio":10.65},{"secao":"a-constante-de-euler-e-racional","inicio":50.41},{"secao":"somar-dois-numeros-conhecidos","inicio":83.08},{"secao":"por-que-irracionalidade-e-dificil","inicio":118.44},{"secao":"os-algarismos-de-sao-equilibrados","inicio":150.9},{"secao":"pratique","inicio":169.33}]},"secoes":[{"id":"existe-um-numero-perfeito-impar","nome":"Existe um número perfeito ímpar?"},{"id":"a-constante-de-euler-e-racional","nome":"A constante de Euler é racional?"},{"id":"somar-dois-numeros-conhecidos","nome":"Somar dois números conhecidos"},{"id":"por-que-irracionalidade-e-dificil","nome":"Por que irracionalidade é difícil"},{"id":"os-algarismos-de-sao-equilibrados","nome":"Os algarismos de π são equilibrados?"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"problemas-abertos-8","nome":"Hodge e Yang-Mills"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"problemas-abertos-7","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/problemas-abertos-6","children":[["$","small",null,{"children":"Anterior"}],"Ramsey e outros enigmas finitos"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/problemas-abertos-8","children":[["$","small",null,{"children":"Próxima"}],"Hodge e Yang-Mills"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Números que não conhecemos · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Problemas matemáticos em aberto, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

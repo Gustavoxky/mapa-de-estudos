@@ -1,0 +1,73 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:Tccc,<p>Implemente <code>Migrador</code> em <code>lab12_migracao.py</code>: copie um sistema legado para um novo enquanto os usuários continuam gravando, e faça a virada sem perder nada. Ele acompanha as aulas de integração e de migração, em Arquitetura de soluções.</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-function)">cd</span><span style="color:var(--cod-token-string)"> ~/esturos/conteudo/laboratorios</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">python3</span><span style="color:var(--cod-token-string)"> testes.py</span><span style="color:var(--cod-token-constant)"> 12</span></span></code></pre><h3 id="o-ambiente">O ambiente</h3>
+<p>Há duas fontes: páginas com o estado atual e um log de mudanças. O log repete entregas, às vezes fora de ordem, e não conhece os registros antigos. Uma página pode envelhecer entre a leitura e a gravação, porque outro migrador trabalha ao mesmo tempo. O processo cai antes ou depois de gravar. Alguns registros são inválidos.</p>
+<h3 id="invariantes">Invariantes</h3>
+<ol>
+<li>Terminado o trabalho, o novo é igual ao legado, inclusive no que foi <strong>excluído</strong>.</li>
+<li>Uma versão antiga nunca substitui uma recente, venha de onde vier.</li>
+<li>O marcador de progresso e os dados mudam <strong>juntos</strong>.</li>
+<li>Um registro ruim fica visível, e não para os demais.</li>
+<li>Se a virada falhar, o legado volta a aceitar escritas.</li>
+</ol>
+<h3 id="perguntas-antes-de-codar">Perguntas antes de codar</h3>
+<ul>
+<li>Um registro foi excluído, e depois chega uma página velha com ele. O que impede que ressuscite?</li>
+<li>A queda ocorre entre gravar os dados e avançar o marcador. E se for na ordem contrária?</li>
+<li>Por que comparar antes de congelar não prova nada?</li>
+<li>O log e a cópia podem ter <strong>uma só</strong> regra de gravação?</li>
+</ul>
+<details><summary>Os cinco defeitos mais comuns</summary>
+
+<p>(1) Apagar a linha na exclusão: a página velha a recria. Guarde a marca com a versão. (2) Avançar o marcador em outra transação. (3) Usar a posição da <strong>última</strong> mudança do lote, que pode ser uma repetida antiga. (4) Comparar só o que existe no legado, sem notar o que sobra no novo. (5) Deixar o legado congelado quando a comparação falha: a migração vira uma parada.</p>
+</details>
+
+<h3 id="extensoes-sem-gabarito">Extensões sem gabarito</h3>
+<ol>
+<li><strong>Volta</strong>: depois da virada, replique do novo para o legado, para poder desistir por uma semana. O que acontece com campos que só existem no novo?</li>
+<li><strong>Comparação barata</strong>: com 200 milhões de registros, compare resumos por faixa e desça só onde diferem. É a árvore de Merkle da aula sobre o Dynamo.</li>
+<li><strong>Ritmo</strong>: a cópia não pode deixar o legado lento. Regule a velocidade pela latência dele.</li>
+<li><strong>Leitura em sombra</strong>: antes da virada, leia dos dois e registre as diferenças, respondendo sempre com o legado.</li>
+<li><strong>Referências</strong>: pedidos apontam para clientes. Um pedido chega antes do cliente. E agora?</li>
+</ol>
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/especialista","children":"Laboratórios de especialista"}]," ",["$","span",null,{"children":"Aula 11 de 15"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Laboratório 12: migração sem parar"}],["$","$L13","especialista-11",{"aula":{"id":"especialista-11","nome":"Laboratório 12: migração sem parar","trilha":"Laboratórios de especialista"},"audio":{"versao":"93b7c04db455","duracao":164.7,"capitulos":[{"secao":"o-ambiente","inicio":23.79},{"secao":"invariantes","inicio":45.98},{"secao":"perguntas-antes-de-codar","inicio":69.44},{"secao":"extensoes-sem-gabarito","inicio":122.39}]},"secoes":[{"id":"o-ambiente","nome":"O ambiente"},{"id":"invariantes","nome":"Invariantes"},{"id":"perguntas-antes-de-codar","nome":"Perguntas antes de codar"},{"id":"extensoes-sem-gabarito","nome":"Extensões sem gabarito"}],"proxima":{"id":"especialista-12","nome":"Laboratório 13: eventos como fonte da verdade"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"especialista-11","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Laboratório 12: migração sem parar · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Laboratórios de especialista, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"especialista-11","cartoes":0}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/especialista-10","children":[["$","small",null,{"children":"Anterior"}],"Laboratório 10: busca com avaliação"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/especialista-12","children":[["$","small",null,{"children":"Próxima"}],"Laboratório 13: eventos como fonte da verdade"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

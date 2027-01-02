@@ -1,0 +1,126 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T14a0,<p>&quot;Ir para a nuvem&quot; não é objetivo. Reduzir o tempo de criar um ambiente, sair de um prédio com contrato vencendo ou parar de comprar servidores são objetivos. O motivo define quase todas as decisões seguintes.</p>
+<h3 id="sete-destinos-para-cada-sistema">Sete destinos para cada sistema</h3>
+<p>A lista conhecida como <strong>7 Rs</strong>:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Destino</th>
+<th>O que é</th>
+<th>Quando</th>
+</tr>
+</thead><tbody><tr>
+<td>Aposentar</td>
+<td>Desligar</td>
+<td>Ninguém usa</td>
+</tr>
+<tr>
+<td>Manter</td>
+<td>Deixar onde está, por ora</td>
+<td>Dependência, contrato, risco</td>
+</tr>
+<tr>
+<td>Mover como está</td>
+<td>Mesma aplicação, outra infraestrutura</td>
+<td>Prazo curto</td>
+</tr>
+<tr>
+<td>Realocar</td>
+<td>Mover a plataforma inteira de virtualização</td>
+<td>Muitas máquinas, pressa</td>
+</tr>
+<tr>
+<td>Trocar por pronto</td>
+<td>Adotar um produto</td>
+<td>Função genérica</td>
+</tr>
+<tr>
+<td>Ajustar</td>
+<td>Pequenas mudanças, como banco gerenciado</td>
+<td>Ganho claro e barato</td>
+</tr>
+<tr>
+<td>Redesenhar</td>
+<td>Refazer para a nuvem</td>
+<td>Sistema que diferencia a empresa</td>
+</tr>
+</tbody></table></div>
+<p>Redesenhar durante uma migração grande é desaconselhado: mistura dois riscos. Mova, estabilize e depois redesenhe o que merecer.</p>
+<p>Comece por <strong>aposentar</strong>. Todo inventário revela sistemas que ninguém abre. Desligue o acesso por um mês antes de apagar; alguém pode aparecer no fechamento anual.</p>
+<h3 id="descobrir">Descobrir</h3>
+<p>Para cada sistema: dono, uso real, dados, integrações, exigências legais, janela de parada aceitável, custo atual. As <strong>dependências</strong> são o mais importante e o mais mal documentado. Meça o tráfego por algumas semanas, incluindo um fechamento de mês.</p>
+<p>Agrupe o que conversa muito: aplicação e banco vão juntos. O grupo, e não o sistema, é a unidade de migração.</p>
+<h3 id="preparar-o-terreno">Preparar o terreno</h3>
+<p>Antes da primeira aplicação, a base: contas separadas, identidade, rede, registros centralizados, regras automáticas, etiquetas de custo, cópias. Leva semanas. Pular essa etapa resulta em cinquenta sistemas a corrigir depois.</p>
+<h3 id="ondas">Ondas</h3>
+<ol>
+<li><strong>Piloto</strong>: um sistema real, de baixo risco, com todas as etapas. Serve para corrigir o <strong>método</strong>.</li>
+<li><strong>Ondas pequenas</strong>, com um intervalo para aprender.</li>
+<li><strong>Os difíceis no meio</strong>, quando a equipe já tem prática e ainda há fôlego. Deixá-los para o fim cria a cauda que nunca termina.</li>
+</ol>
+<h3 id="o-roteiro-do-dia">O roteiro do dia</h3>
+<p>Escreva cada passo com responsável, duração e <strong>forma de voltar</strong>:</p>
+<pre tabindex="0"><code>18:00  congelar escritas             5 min    volta: descongelar
+18:05  sincronizar o que falta      10 min    volta: nada a fazer
+18:15  comparar contagens e somas   15 min    diferença &gt; 0 → decisão às 18:30
+18:30  apontar o tráfego             5 min    volta: apontar de novo
+18:35  testar 12 fluxos com donos   40 min
+19:15  LIMITE para voltar sem perda
+19:15  liberar escritas no novo</code></pre>
+<p>A linha do limite é a mais importante. Depois que clientes gravam no sistema novo, voltar significa <strong>perder ou recopiar</strong> dados. Decida antes quem decide e com que critério. Ensaie o roteiro inteiro ao menos uma vez, com cronômetro.</p>
+<h3 id="o-custo-que-ninguem-orca">O custo que ninguém orça</h3>
+<ul>
+<li><strong>Rodar em dobro</strong> durante a migração, por meses.</li>
+<li>Licenças com regras diferentes na nuvem.</li>
+<li>Transferência de saída.</li>
+<li>Pessoas aprendendo e operando dois mundos.</li>
+<li>Mover como está, sem ajustar o tamanho: servidores comprados para o pico de cinco anos continuam superdimensionados, agora pagos por hora.</li>
+</ul>
+<p>Migrar sem mudar nada frequentemente sai <strong>mais caro</strong> no primeiro ano. Diga isso na proposta.</p>
+<h3 id="terminar">Terminar</h3>
+<p>Um sistema só está migrado quando o antigo foi desligado, o contrato cancelado, os dados arquivados pelo prazo legal e a equipe responde por ele no plantão. Acompanhe <strong>quantos foram desligados</strong>, não quantos foram copiados.</p>
+<h3 id="pratique">Pratique</h3>
+<p>São 120 sistemas, e o contrato do prédio vence em 14 meses. A diretoria quer &quot;modernizar tudo&quot;. O que propõe?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O prazo é o fato mais duro; ele define o resto. Reserve dois meses para a base e o piloto e dois de folga no fim: sobram <strong>10 meses</strong>. Estime pela triagem: talvez 25 a aposentar, 15 a trocar por produto, 70 a mover com pequenos ajustes e 10 a tratar à parte. São cerca de 7 por mês nas ondas, o que exige equipes em paralelo e um método repetível. &quot;Modernizar tudo&quot; fica para depois da saída, com uma lista curta de sistemas que dão vantagem à empresa. Negocie já uma <strong>extensão</strong> do contrato do prédio, mesmo cara: ela é o seguro contra a cauda. E pergunte o que &quot;modernizar&quot; resolveria; pode ser um problema que mover já resolve, ou que nenhuma migração resolverá.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/solucoes","children":"Arquitetura de soluções"}]," ",["$","span",null,{"children":"Aula 9 de 17"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Migrar para a nuvem"}],["$","$L13","solucoes-9",{"aula":{"id":"solucoes-9","nome":"Migrar para a nuvem","trilha":"Arquitetura de soluções"},"audio":{"versao":"49569558e115","duracao":263.2,"capitulos":[{"secao":"sete-destinos-para-cada-sistema","inicio":18.84},{"secao":"descobrir","inicio":76.25},{"secao":"preparar-o-terreno","inicio":100.29},{"secao":"ondas","inicio":117.39},{"secao":"o-roteiro-do-dia","inicio":137.06},{"secao":"o-custo-que-ninguem-orca","inicio":159.56},{"secao":"terminar","inicio":188.05},{"secao":"pratique","inicio":203.13}]},"secoes":[{"id":"sete-destinos-para-cada-sistema","nome":"Sete destinos para cada sistema"},{"id":"descobrir","nome":"Descobrir"},{"id":"preparar-o-terreno","nome":"Preparar o terreno"},{"id":"ondas","nome":"Ondas"},{"id":"o-roteiro-do-dia","nome":"O roteiro do dia"},{"id":"o-custo-que-ninguem-orca","nome":"O custo que ninguém orça"},{"id":"terminar","nome":"Terminar"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"solucoes-10","nome":"Continuidade: quando tudo dá errado"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"solucoes-9","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Migrar para a nuvem · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Arquitetura de soluções, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"solucoes-9","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/solucoes-8","children":[["$","small",null,{"children":"Anterior"}],"Integrar com legado"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/solucoes-10","children":[["$","small",null,{"children":"Próxima"}],"Continuidade: quando tudo dá errado"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

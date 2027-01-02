@@ -1,0 +1,152 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T19b9,<p>Um bom documento técnico convence quem não estava na conversa. Em inglês, isso pede frases curtas, sujeito claro e a decisão logo no começo.</p>
+<h3 id="a-estrutura">A estrutura</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Seção</th>
+<th>Responde</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">Summary</em></td>
+<td>O que se propõe, em três frases</td>
+</tr>
+<tr>
+<td><em lang="en">Context</em></td>
+<td>Por que agora</td>
+</tr>
+<tr>
+<td><em lang="en">Goals and non-goals</em></td>
+<td>O que entra e o que fica de fora</td>
+</tr>
+<tr>
+<td><em lang="en">Proposal</em></td>
+<td>Como vai funcionar</td>
+</tr>
+<tr>
+<td><em lang="en">Alternatives considered</em></td>
+<td>O que mais foi avaliado, e por que não</td>
+</tr>
+<tr>
+<td><em lang="en">Risks</em></td>
+<td>O que pode dar errado</td>
+</tr>
+<tr>
+<td><em lang="en">Open questions</em></td>
+<td>O que falta decidir</td>
+</tr>
+</tbody></table></div>
+<p><em lang="en">Non-goals</em> não são objetivos ruins. São coisas razoáveis que você decidiu <strong>não</strong> fazer agora.</p>
+<h3 id="comece-pela-decisao">Comece pela decisão</h3>
+<div class="ingles"><div lang="en"><p>We propose moving image processing to a queue.</p><p class="traducao" lang="pt-BR">Propomos levar o processamento de imagens para uma fila.</p><p>Today, uploads fail when processing takes more than 30 seconds, which happens in 4% of cases.</p><p class="traducao" lang="pt-BR">Hoje, os envios falham quando o processamento passa de 30 segundos, o que acontece em 4% dos casos.</p><p>With a queue, the upload returns right away, and the image appears within a minute.</p><p class="traducao" lang="pt-BR">Com uma fila, o envio responde na hora, e a imagem aparece em até um minuto.</p></div><div class="falar"></div></div>
+<p>O padrão é proposta, problema com número e resultado.</p>
+<h3 id="frases-mais-curtas">Frases mais curtas</h3>
+<p>O português aceita frases longas. Em inglês técnico, uma ideia por frase:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Longo</th>
+<th>Curto</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">in order to</em> <small class="traducao">a fim de</small></td>
+<td><em lang="en">to</em></td>
+</tr>
+<tr>
+<td><em lang="en">due to the fact that</em> <small class="traducao">devido ao fato de que</small></td>
+<td><em lang="en">because</em></td>
+</tr>
+<tr>
+<td><em lang="en">at this point in time</em> <small class="traducao">neste momento</small></td>
+<td><em lang="en">now</em></td>
+</tr>
+<tr>
+<td><em lang="en">has the ability to</em> <small class="traducao">tem a capacidade de</small></td>
+<td><em lang="en">can</em></td>
+</tr>
+<tr>
+<td><em lang="en">it is important to note that</em> <small class="traducao">é importante notar que</small></td>
+<td>corte</td>
+</tr>
+</tbody></table></div>
+<p>E prefira a voz ativa quando o responsável importa: <em lang="en">The API validates the file</em> <small class="traducao">A API valida o arquivo</small>, e não <em lang="en">The file is validated</em> <small class="traducao">O arquivo é validado</small>.</p>
+<h3 id="ligar-as-ideias">Ligar as ideias</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Função</th>
+<th>Conectores</th>
+</tr>
+</thead><tbody><tr>
+<td>Contraste</td>
+<td><em lang="en">however</em>, <em lang="en">but</em>, <em lang="en">although</em></td>
+</tr>
+<tr>
+<td>Causa</td>
+<td><em lang="en">because</em>, <em lang="en">since</em></td>
+</tr>
+<tr>
+<td>Consequência</td>
+<td><em lang="en">so</em>, <em lang="en">therefore</em>, <em lang="en">as a result</em></td>
+</tr>
+<tr>
+<td>Exemplo</td>
+<td><em lang="en">for example</em>, <em lang="en">such as</em></td>
+</tr>
+<tr>
+<td>Condição</td>
+<td><em lang="en">if</em>, <em lang="en">unless</em>, <em lang="en">as long as</em></td>
+</tr>
+</tbody></table></div>
+<p><em lang="en">However</em> no começo da frase pede vírgula: <em lang="en">However, this adds latency.</em> <small class="traducao">No entanto, isso aumenta a latência.</small></p>
+<h3 id="descartar-alternativas-com-respeito">Descartar alternativas com respeito</h3>
+<div class="ingles"><div lang="en"><p>We considered increasing the timeout. It is simpler, but users would still wait, and mobile connections drop.</p><p class="traducao" lang="pt-BR">Consideramos aumentar o tempo limite. É mais simples, mas os usuários continuariam esperando, e conexões de celular caem.</p><p>We also looked at a managed service. It would work, but it costs three times more at our volume.</p><p class="traducao" lang="pt-BR">Também avaliamos um serviço gerenciado. Funcionaria, mas custa três vezes mais no nosso volume.</p></div><div class="falar"></div></div>
+<p>Mostre a vantagem de cada alternativa antes do motivo. Isso dá confiança em quem lê.</p>
+<h3 id="usar-ia-para-revisar">Usar IA para revisar</h3>
+<p>Escreva você e peça revisão, e não o texto pronto. Um pedido que ajuda a aprender:</p>
+<div class="ingles"><div lang="en"><p>Fix grammar and unnatural phrasing in this text. Keep my structure and meaning.</p><p class="traducao" lang="pt-BR">Corrija a gramática e as frases pouco naturais deste texto. Mantenha a minha estrutura e o sentido.</p><p>Then list the three most important corrections and explain each one.</p><p class="traducao" lang="pt-BR">Depois, liste as três correções mais importantes e explique cada uma.</p></div><div class="falar"></div></div>
+<p>Não cole dados de clientes ou segredos em ferramentas que a sua empresa não aprovou.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Corte pela metade: <em lang="en">Due to the fact that the current system does not have the ability to process more than 100 files at the same time, it is important to note that we need to make a change in order to support growth.</em> <small class="traducao">Devido ao fato de que o sistema atual não tem a capacidade de processar mais de 100 arquivos ao mesmo tempo, é importante notar que precisamos fazer uma mudança a fim de acompanhar o crescimento.</small></p>
+<details><summary>Uma boa versão</summary>
+
+<div class="ingles"><div lang="en"><p>The current system can't process more than 100 files at once. We need to change it to support growth.</p><p class="traducao" lang="pt-BR">O sistema atual não consegue processar mais de 100 arquivos ao mesmo tempo. Precisamos mudá-lo para acompanhar o crescimento.</p></div><div class="falar"></div></div>
+<p>De 40 palavras para 19, sem perder informação. Ainda dá para melhorar trocando <em lang="en">growth</em> por um número: <em lang="en">We expect 300 by December.</em> <small class="traducao">Esperamos 300 até dezembro.</small></p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 12 de 20"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Escrever um documento de decisão"}],["$","$L13","ingles-12",{"aula":{"id":"ingles-12","nome":"Escrever um documento de decisão","trilha":"Inglês para tecnologia"},"audio":{"versao":"148b9c7ab684","duracao":225.3,"capitulos":[{"secao":"a-estrutura","inicio":15.49},{"secao":"comece-pela-decisao","inicio":48.32},{"secao":"frases-mais-curtas","inicio":70.55},{"secao":"ligar-as-ideias","inicio":107.98},{"secao":"descartar-alternativas-com-respeito","inicio":135.27},{"secao":"usar-ia-para-revisar","inicio":158.22},{"secao":"pratique","inicio":182.16}]},"secoes":[{"id":"a-estrutura","nome":"A estrutura"},{"id":"comece-pela-decisao","nome":"Comece pela decisão"},{"id":"frases-mais-curtas","nome":"Frases mais curtas"},{"id":"ligar-as-ideias","nome":"Ligar as ideias"},{"id":"descartar-alternativas-com-respeito","nome":"Descartar alternativas com respeito"},{"id":"usar-ia-para-revisar","nome":"Usar IA para revisar"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-13","nome":"Entrevista: contar a sua história"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16","$L17",false,false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-12","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Escrever um documento de decisão · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[77425,["$2","$3"],"FalarIngles"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","$L24",null,{}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"ingles-12","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-11","children":[["$","small",null,{"children":"Anterior"}],"Incidentes: falar sob pressão"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-13","children":[["$","small",null,{"children":"Próxima"}],"Entrevista: contar a sua história"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

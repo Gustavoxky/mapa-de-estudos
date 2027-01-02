@@ -1,0 +1,110 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T3115,<h3 id="comece-pelo-acesso">Comece pelo acesso</h3>
+<p>Não pergunte &quot;SQL ou NoSQL?&quot;. Liste as <strong>consultas</strong> com frequência, volume e atraso aceitável. O modelo sai delas.</p>
+<div class="rolagem"><table><thead><tr>
+<th>Tipo</th>
+<th>Bom em</th>
+<th>Cuidado</th>
+</tr>
+</thead><tbody><tr>
+<td>Relacional</td>
+<td>Relações, transações, perguntas novas</td>
+<td>Escala de escrita exige trabalho</td>
+</tr>
+<tr>
+<td>Documento</td>
+<td>Objeto lido inteiro</td>
+<td>Relações entre documentos</td>
+</tr>
+<tr>
+<td>Chave-valor</td>
+<td>Acesso por chave, em grande volume</td>
+<td>Só responde ao que foi previsto</td>
+</tr>
+<tr>
+<td>Colunar</td>
+<td>Somar bilhões de linhas</td>
+<td>Alterar linha a linha</td>
+</tr>
+<tr>
+<td>Busca textual</td>
+<td>Relevância, texto livre</td>
+<td>Não é a fonte da verdade</td>
+</tr>
+<tr>
+<td>Grafo</td>
+<td>Muitos saltos entre relações</td>
+<td>Raramente necessário</td>
+</tr>
+<tr>
+<td>Série temporal</td>
+<td>Medidas por tempo, compressão</td>
+<td>Consultas fora do tempo</td>
+</tr>
+</tbody></table></div>
+<p>O padrão sensato é um banco <strong>relacional</strong>. Um servidor bem ajustado atende milhares de transações por segundo, e a maioria das empresas nunca passa disso. Saia quando tiver um número que ele não atende.</p>
+<h3 id="normalizar-e-duplicar">Normalizar e duplicar</h3>
+<p>Guardar cada fato <strong>uma vez</strong> evita contradições. Duplicar acelera a leitura e cria a obrigação de atualizar as cópias. Pergunte se a cópia é mesmo a mesma informação: o preço no pedido <strong>não</strong> é o preço do produto, é o preço <em>naquele momento</em>. Copiá-lo é modelar certo.</p>
+<h3 id="dois-mundos">Dois mundos</h3>
+<ul>
+<li><strong>Transacional</strong>: muitas operações pequenas, linhas inteiras, dados de agora.</li>
+<li><strong>Analítico</strong>: poucas consultas enormes, poucas colunas, anos de histórico.</li>
+</ul>
+<p>Um relatório pesado no banco de produção derruba a loja. Envie os dados para um armazém colunar: guardar por coluna lê só o necessário e comprime muito, porque valores parecidos ficam juntos.</p>
+<h3 id="fonte-da-verdade-e-derivados">Fonte da verdade e derivados</h3>
+<p>Para cada dado, declare <strong>um</strong> dono. Cache, índice de busca e armazém são derivados: podem ser apagados e reconstruídos. Alimente-os pelo log de mudanças do banco, e não com gravação dupla na aplicação. Teste: <em>se eu apagar o índice de busca agora, sei reconstruí-lo?</em></p>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 423.121 339.9" width="487" role="img" aria-label="Um dono e vários derivados: tudo o que vem depois do log pode ser apagado e reconstruído."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="grava só aqui" points="175.62199999999999,40.900000000000006 175.622,129.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="B" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="175.622,180.10000000000002 175.62199999999999,214.10000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="L" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="175.62199999999999,251.00000000000003 175.62199999999999,265.5 44.241,265.5 44.241,280" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="L" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="175.62199999999999,251.00000000000003 175.62199999999999,265.5 175.622,265.5 175.622,280" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="L" data-to="W" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="175.62199999999999,251.00000000000003 175.62199999999999,265.5 342.9415,265.5 342.9415,280" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="edge-label" data-from="A" data-to="B" data-label="grava só aqui"><rect x="134.622" y="69.9" width="81.802" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="175.52300000000002" y="85.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">grava só aqui</text></g><g class="node" data-id="A" data-label="Aplicação" data-shape="rectangle"><rect x="125.00699999999999" y="4" width="101.22999999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="175.62199999999999" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Aplicação</text></g><g class="node" data-id="B" data-label="Banco: fonte da verdade" data-shape="cylinder"><rect x="83.88150000000002" y="136.2" width="183.481" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="83.88150000000002" y1="136.2" x2="83.88150000000002" y2="173.1" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="267.3625" y1="136.2" x2="267.3625" y2="173.1" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="175.622" cy="173.1" rx="91.7405" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="175.622" cy="136.2" rx="91.7405" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="175.622" y="154.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Banco: fonte da verdade</text></g><g class="node" data-id="L" data-label="Log de mudanças" data-shape="subroutine"><rect x="102.77699999999999" y="214.10000000000002" width="145.69" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="110.77699999999999" y1="214.10000000000002" x2="110.77699999999999" y2="251.00000000000003" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="240.46699999999998" y1="214.10000000000002" x2="240.46699999999998" y2="251.00000000000003" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="175.62199999999999" y="232.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Log de mudanças</text></g><g class="node" data-id="C" data-label="Cache" data-shape="cylinder"><rect x="4" y="287" width="80.482" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="4" y1="287" x2="4" y2="323.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="84.482" y1="287" x2="84.482" y2="323.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="44.241" cy="323.9" rx="40.241" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="44.241" cy="287" rx="40.241" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="44.241" y="305.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Cache</text></g><g class="node" data-id="I" data-label="Índice de busca" data-shape="cylinder"><rect x="106.482" y="287" width="138.28" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="106.482" y1="287" x2="106.482" y2="323.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="244.762" y1="287" x2="244.762" y2="323.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="175.622" cy="323.9" rx="69.14" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="175.622" cy="287" rx="69.14" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="175.622" y="305.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Índice de busca</text></g><g class="node" data-id="W" data-label="Armazém analítico" data-shape="cylinder"><rect x="266.762" y="287" width="152.359" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="266.762" y1="287" x2="266.762" y2="323.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="419.121" y1="287" x2="419.121" y2="323.9" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="342.9415" cy="323.9" rx="76.1795" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="342.9415" cy="287" rx="76.1795" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="342.9415" y="305.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Armazém analítico</text></g></svg></div><figcaption>Um dono e vários derivados: tudo o que vem depois do log pode ser apagado e reconstruído.</figcaption></figure>
+<h3 id="isolamento-na-pratica">Isolamento, na prática</h3>
+<p>Dois plantonistas consultam &quot;há outro de plantão?&quot;, os dois veem que sim e os dois saem. Ninguém fica. Cada transação estava certa sozinha. Isso passa em níveis de isolamento comuns, inclusive por fotografia. Defesas: nível serializável com repetição, travar as linhas lidas com <code>SELECT … FOR UPDATE</code>, ou uma restrição no banco. A teoria está na aula de serializabilidade, em Artigos e fundamentos.</p>
+<p>Para saldo e estoque, evite ler, calcular e gravar. Faça em um comando, com a condição junto:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">UPDATE</span><span style="color:var(--cod-foreground)"> estoque </span><span style="color:var(--cod-token-keyword)">SET</span><span style="color:var(--cod-foreground)"> qtd </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> qtd </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-keyword)"> WHERE</span><span style="color:var(--cod-foreground)"> item </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)"> 9</span><span style="color:var(--cod-token-keyword)"> AND</span><span style="color:var(--cod-foreground)"> qtd </span><span style="color:var(--cod-token-keyword)">>=</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-foreground)">;</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)">-- 0 linhas alteradas: esgotado</span></span></code></pre><div class="vivo" data-executar="sql"></div>
+<div class="demonstracao" hidden>UPDATE estoque SET qtd = qtd - 1 WHERE item = 9 AND qtd &gt;= 1;   -- o segundo comprador
+SELECT * FROM estoque WHERE item = 9;</div>
+<h3 id="pratique">Pratique</h3>
+<p>Um aplicativo de mensagens precisa: abrir as últimas 50 mensagens de uma conversa, listar conversas por atividade recente e buscar por palavra. Defina chaves e armazenamento.</p>
+<details><summary>Resposta comentada</summary>
+
+<p><strong>Mensagens</strong>: chave de partição <code>conversa_id</code>, ordenadas por um identificador crescente no tempo. As últimas 50 vêm de um só lugar, em sequência. <strong>Lista de conversas</strong>: outra tabela por <code>usuario_id</code>, com última atividade e contagem de não lidas, atualizada a cada mensagem; em grupos enormes, isso vira milhares de escritas, então atualize sob demanda. <strong>Busca</strong>: índice textual derivado, alimentado pelo log de mudanças e filtrado pelas conversas do usuário <strong>no servidor</strong>. Particionar mensagens por data poria toda a escrita do dia em um lugar só. Com até alguns milhões de mensagens por dia, tudo isso cabe em um PostgreSQL com bons índices.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/system-design","children":"System design"}]," ",["$","span",null,{"children":"Aula 4 de 18"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Escolher e modelar dados"}],["$","$L13","system-design-4",{"aula":{"id":"system-design-4","nome":"Escolher e modelar dados","trilha":"System design"},"audio":{"versao":"8f832a0928f1","duracao":232.9,"capitulos":[{"secao":"comece-pelo-acesso","inicio":5.16},{"secao":"normalizar-e-duplicar","inicio":65.28},{"secao":"dois-mundos","inicio":83.66},{"secao":"fonte-da-verdade-e-derivados","inicio":106.54},{"secao":"isolamento-na-pratica","inicio":131.81},{"secao":"pratique","inicio":169.11}]},"secoes":[{"id":"comece-pelo-acesso","nome":"Comece pelo acesso"},{"id":"normalizar-e-duplicar","nome":"Normalizar e duplicar"},{"id":"dois-mundos","nome":"Dois mundos"},{"id":"fonte-da-verdade-e-derivados","nome":"Fonte da verdade e derivados"},{"id":"isolamento-na-pratica","nome":"Isolamento, na prática"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"system-design-5","nome":"Projeto resolvido: linha do tempo de uma rede social"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"system-design-4","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Escolher e modelar dados · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha System design, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"system-design-4","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/system-design-3","children":[["$","small",null,{"children":"Anterior"}],"A teoria mínima dos sistemas distribuídos"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/system-design-5","children":[["$","small",null,{"children":"Próxima"}],"Projeto resolvido: linha do tempo de uma rede social"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

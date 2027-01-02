@@ -1,0 +1,80 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:Tdcd,<p>Em segurança existe um adversário que lê o seu artigo. Isso muda o que conta como evidência.</p>
+<h3 id="contribuicoes-tipicas">Contribuições típicas</h3>
+<ul>
+<li>Uma <strong>classe</strong> nova de falha, e não só uma ocorrência.</li>
+<li>Uma <strong>defesa</strong> com garantia clara sob um modelo definido.</li>
+<li>Uma <strong>medição</strong> em larga escala, feita com cuidado.</li>
+<li>Uma <strong>técnica de análise</strong> que encontra o que outras não encontram.</li>
+<li>A <strong>sistematização</strong> de uma área confusa.</li>
+</ul>
+<h3 id="modelo-de-ameaca">Modelo de ameaça</h3>
+<p>Antes de qualquer resultado: o que o adversário <strong>conhece</strong>, <strong>controla</strong> e <strong>quer</strong>? Uma defesa sem modelo de ameaça não pode ser avaliada. Suponha que ele conheça o seu método; segredo do projeto não é defesa.</p>
+<h3 id="avaliacao-adaptativa">Avaliação adaptativa</h3>
+<p>O erro que mais derruba defesas publicadas: testá-las só contra ataques <strong>antigos</strong>. O adversário real se adapta. Em &quot;The Attacker Moves Second&quot;, de 2025, os autores mostram ataques adaptativos superando a maior parte das defesas examinadas contra jailbreak e injeção de prompt, muitas das quais relatavam sucesso quase nulo dos ataques.</p>
+<p>Portanto, dedique à tentativa de quebrar sua própria defesa ao menos tanto esforço quanto dedicou a criá-la, e peça a outra pessoa que tente também.</p>
+<h3 id="garantia-ou-estatistica">Garantia ou estatística</h3>
+<p>&quot;Barrou 99% dos ataques testados&quot; e &quot;esta classe não pode ocorrer, dadas estas premissas&quot; são afirmações de naturezas diferentes. A primeira envelhece. Procure a segunda, mesmo que cubra menos: uma garantia pequena e verdadeira serve de base para outras.</p>
+<h3 id="etica">Ética</h3>
+<ol>
+<li>Só sistemas próprios, de laboratório ou com autorização.</li>
+<li>Medições na internet: volume baixo, identificação clara e forma de pedir exclusão.</li>
+<li><strong>Divulgação coordenada</strong>: mantenedor primeiro, prazo combinado, publicação depois da correção.</li>
+<li>Dados pessoais: colete o mínimo ou nada.</li>
+<li>Pergunte quem pode sair prejudicado se tudo der certo.</li>
+</ol>
+<p>As principais conferências, como USENIX Security, IEEE S&amp;P, CCS e NDSS, cobram essa discussão. Um trabalho brilhante pode ser recusado por ela.</p>
+<h3 id="perguntas-abertas">Perguntas abertas</h3>
+<ol>
+<li>Que utilidade um agente mantém quando recebe garantias fortes contra injeção?</li>
+<li>Como provar <strong>por quem</strong> e <strong>por que</strong> uma ação de agente foi autorizada, ao longo de várias delegações?</li>
+<li>É possível verificar a correção de uma vulnerabilidade gerada por máquina, e não só o sumiço do sintoma?</li>
+<li>Como migrar criptografia em sistemas que ninguém consegue inventariar?</li>
+</ol>
+<h3 id="pratique">Pratique</h3>
+<p>Escolha uma defesa publicada contra injeção de prompt. Leia apenas o modelo de ameaça e a avaliação. O que um adversário que conhece o método faria?</p>
+<details><summary>Como registrar sem causar dano</summary>
+
+<p>Escreva a hipótese em nível de <strong>suposição violada</strong>: &quot;a defesa supõe que instruções maliciosas têm aparência de instrução&quot;. Teste em modelo aberto, na sua máquina, com marcadores inofensivos. Se a hipótese se confirmar, escreva primeiro aos autores. Muitas boas colaborações começam assim.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/pesquisa","children":"Pesquisa e criação"}]," ",["$","span",null,{"children":"Aula 7 de 17"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Pesquisa em segurança"}],["$","$L13","pesquisa-7",{"aula":{"id":"pesquisa-7","nome":"Pesquisa em segurança","trilha":"Pesquisa e criação"},"audio":{"versao":"64262a8dcdd4","duracao":200.1,"capitulos":[{"secao":"contribuicoes-tipicas","inicio":11.57},{"secao":"modelo-de-ameaca","inicio":31.01},{"secao":"avaliacao-adaptativa","inicio":45.51},{"secao":"garantia-ou-estatistica","inicio":79.15},{"secao":"etica","inicio":98.02},{"secao":"perguntas-abertas","inicio":134.58},{"secao":"pratique","inicio":160.59}]},"secoes":[{"id":"contribuicoes-tipicas","nome":"Contribuições típicas"},{"id":"modelo-de-ameaca","nome":"Modelo de ameaça"},{"id":"avaliacao-adaptativa","nome":"Avaliação adaptativa"},{"id":"garantia-ou-estatistica","nome":"Garantia ou estatística"},{"id":"etica","nome":"Ética"},{"id":"perguntas-abertas","nome":"Perguntas abertas"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"pesquisa-8","nome":"Escrever, publicar e entrar na comunidade"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"pesquisa-7","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Pesquisa em segurança · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Pesquisa e criação, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"pesquisa-7","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/pesquisa-6","children":[["$","small",null,{"children":"Anterior"}],"Pesquisa em IA"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/pesquisa-8","children":[["$","small",null,{"children":"Próxima"}],"Escrever, publicar e entrar na comunidade"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

@@ -1,0 +1,103 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T2b13,<p>Os algoritmos modernos quase nunca são quebrados. O <strong>uso</strong> deles é. Esta aula trata dos erros de uso. Para os algoritmos em si, e para o que mudou em dezembro de 2026, siga para a trilha Pesquisa e criação, da aula 11 em diante.</p>
+<h3 id="que-propriedade-voce-quer">Que propriedade você quer?</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Necessidade</th>
+<th>Ferramenta</th>
+<th>Erro comum</th>
+</tr>
+</thead><tbody><tr>
+<td>Ninguém lê</td>
+<td>Cifra</td>
+<td>Achar que ela também impede alteração</td>
+</tr>
+<tr>
+<td>Ninguém altera sem ser notado</td>
+<td>MAC ou assinatura</td>
+<td>Usar um hash sem chave</td>
+</tr>
+<tr>
+<td>Ler <strong>e</strong> alterar</td>
+<td>Cifra autenticada (AES-GCM, ChaCha20-Poly1305)</td>
+<td>Repetir o nonce</td>
+</tr>
+<tr>
+<td>Provar autoria a terceiros</td>
+<td>Assinatura</td>
+<td>Usar MAC: quem verifica também pode criar</td>
+</tr>
+<tr>
+<td>Guardar senha</td>
+<td>Argon2id</td>
+<td>Hash rápido</td>
+</tr>
+<tr>
+<td>Derivar chaves</td>
+<td>HKDF</td>
+<td>Reusar a mesma chave para tudo</td>
+</tr>
+</tbody></table></div>
+<h3 id="por-que-cifrar-nao-basta">Por que cifrar não basta</h3>
+<p>Cifras de fluxo combinam a mensagem com uma sequência secreta por XOR. Trocar um bit do texto cifrado troca <strong>o mesmo bit</strong> do original. Quem conhece o formato altera um valor sem saber a chave. A cifra autenticada recusa qualquer alteração antes de devolver dados.</p>
+<h3 id="o-nonce">O nonce</h3>
+<p>Nonce é um número usado <strong>uma única vez</strong> com a mesma chave. Se ele se repete, a sequência secreta se repete:</p>
+<pre tabindex="0"><code>c1 = m1 ⊕ s
+c2 = m2 ⊕ s
+c1 ⊕ c2 = m1 ⊕ m2      a chave desapareceu</code></pre>
+<p>Em AES-GCM é pior: a repetição também permite forjar mensagens. Com nonce <strong>aleatório</strong> de 96 bits, a recomendação é não passar de 2³² mensagens por chave. Alternativas: contador persistente, ou XChaCha20, com nonce de 192 bits. Máquinas virtuais restauradas de uma cópia podem repetir contadores.</p>
+<h3 id="dados-associados">Dados associados</h3>
+<p>A cifra autenticada aceita dados que não são cifrados, mas ficam <strong>vinculados</strong>. Inclua neles o contexto, como <code>cliente=42;campo=cpf</code>. Sem isso, alguém com acesso ao banco copia o valor cifrado de uma linha para outra, e ele decifra sem erro.</p>
+<h3 id="troca-de-chaves">Troca de chaves</h3>
+<p>Diffie-Hellman permite combinar um segredo em canal aberto, mas não diz <strong>com quem</strong>. Sem autenticação, alguém no meio faz duas trocas. O TLS resolve com certificados. Chaves temporárias por sessão dão <strong>sigilo futuro</strong>: roubar a chave do servidor amanhã não abre as conversas gravadas hoje.</p>
+<h3 id="cifra-em-envelope">Cifra em envelope</h3>
+<p>Cada objeto tem sua chave de dados; ela é cifrada por uma chave mestra, que nunca sai do serviço de chaves. Rotacionar a mestra exige recifrar só chaves pequenas. Apagar a chave de um objeto equivale a apagá-lo, mesmo em cópias antigas.</p>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 338.4945 309.3" width="390" role="img" aria-label="Duas camadas de chave: a mestra nunca sai do serviço, e trocá-la não exige recifrar os objetos."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="M" data-to="K1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="cifra" points="117.38933333333335,40.900000000000006 117.38933333333335,62.900000000000006 74.25150000000001,62.900000000000006 74.25150000000001,129.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="M" data-to="K2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="cifra" points="195.8396666666667,40.900000000000006 195.8396666666667,62.900000000000006 238.97750000000002,62.900000000000006 238.97750000000002,129.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="K1" data-to="O1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="cifra" points="74.25150000000001,166.10000000000002 74.25150000000001,254.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="K2" data-to="O2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="cifra" points="238.97750000000002,166.10000000000002 238.97750000000002,254.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="edge-label" data-from="M" data-to="K1" data-label="cifra"><rect x="54.25150000000001" y="69.9" width="39.03399999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="73.7685" y="85.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">cifra</text></g><g class="edge-label" data-from="M" data-to="K2" data-label="cifra"><rect x="218.97750000000002" y="69.9" width="39.03399999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="238.49450000000002" y="85.05000000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">cifra</text></g><g class="edge-label" data-from="K1" data-to="O1" data-label="cifra"><rect x="54.25150000000001" y="195.10000000000002" width="39.03399999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="73.7685" y="210.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">cifra</text></g><g class="edge-label" data-from="K2" data-to="O2" data-label="cifra"><rect x="218.97750000000002" y="195.10000000000002" width="39.03399999999999" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="238.49450000000002" y="210.25000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">cifra</text></g><g class="node" data-id="M" data-label="Chave mestra: não sai do serviço" data-shape="rectangle"><rect x="38.939000000000036" y="4" width="235.35099999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="156.61450000000002" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Chave mestra: não sai do serviço</text></g><g class="node" data-id="K1" data-label="Chave do objeto 1" data-shape="rectangle"><rect x="4" y="129.2" width="140.50300000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="74.25150000000001" y="147.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Chave do objeto 1</text></g><g class="node" data-id="K2" data-label="Chave do objeto 2" data-shape="rectangle"><rect x="166.50300000000001" y="129.2" width="144.949" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="238.97750000000002" y="147.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Chave do objeto 2</text></g><g class="node" data-id="O1" data-label="Objeto 1" data-shape="cylinder"><rect x="32.158" y="261.40000000000003" width="84.18700000000001" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="32.158" y1="261.40000000000003" x2="32.158" y2="298.30000000000007" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="116.34500000000001" y1="261.40000000000003" x2="116.34500000000001" y2="298.30000000000007" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="74.25150000000001" cy="298.30000000000007" rx="42.093500000000006" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="74.25150000000001" cy="261.40000000000003" rx="42.093500000000006" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="74.25150000000001" y="279.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Objeto 1</text></g><g class="node" data-id="O2" data-label="Objeto 2" data-shape="cylinder"><rect x="194.66100000000003" y="261.40000000000003" width="88.633" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="194.66100000000003" y1="261.40000000000003" x2="194.66100000000003" y2="298.30000000000007" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="283.29400000000004" y1="261.40000000000003" x2="283.29400000000004" y2="298.30000000000007" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="238.97750000000002" cy="298.30000000000007" rx="44.3165" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="238.97750000000002" cy="261.40000000000003" rx="44.3165" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="238.97750000000002" y="279.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Objeto 2</text></g></svg></div><figcaption>Duas camadas de chave: a mestra nunca sai do serviço, e trocá-la não exige recifrar os objetos.</figcaption></figure>
+<h3 id="regra-de-ouro">Regra de ouro</h3>
+<p>Use bibliotecas de alto nível, como libsodium ou Tink. Se você precisa escolher modo, preenchimento e nonce, está em um nível baixo demais. Compare códigos de autenticação em <strong>tempo constante</strong>.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Um sistema cifra o papel do usuário em um cookie com AES-CTR, sem mais nada. O que está errado, e qual a correção?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Cifrou para obter <strong>integridade</strong>, e a cifra dá sigilo. Quem sabe onde está o texto pode alterá-lo mudando bits. Correção mínima: cifra autenticada, com o id do usuário e a validade nos dados associados. Correção melhor: não colocar o papel no cookie. Guarde só um identificador de sessão aleatório e consulte o papel no servidor, o que também permite revogar na hora. A boa pergunta de criptografia muitas vezes é <em>por que este dado está nas mãos do cliente?</em></p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/fundamentos","children":"Artigos e fundamentos explicados"}]," ",["$","span",null,{"children":"Aula 8 de 19"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Criptografia aplicada"}],["$","$L13","fundamentos-8",{"aula":{"id":"fundamentos-8","nome":"Criptografia aplicada","trilha":"Artigos e fundamentos explicados"},"audio":{"versao":"fd70d571b785","duracao":233.4,"capitulos":[{"secao":"que-propriedade-voce-quer","inicio":20.63},{"secao":"por-que-cifrar-nao-basta","inicio":59.5},{"secao":"o-nonce","inicio":78.76},{"secao":"dados-associados","inicio":111.62},{"secao":"troca-de-chaves","inicio":128.19},{"secao":"cifra-em-envelope","inicio":148.81},{"secao":"regra-de-ouro","inicio":172.69},{"secao":"pratique","inicio":186.95}]},"secoes":[{"id":"que-propriedade-voce-quer","nome":"Que propriedade você quer?"},{"id":"por-que-cifrar-nao-basta","nome":"Por que cifrar não basta"},{"id":"o-nonce","nome":"O nonce"},{"id":"dados-associados","nome":"Dados associados"},{"id":"troca-de-chaves","nome":"Troca de chaves"},{"id":"cifra-em-envelope","nome":"Cifra em envelope"},{"id":"regra-de-ouro","nome":"Regra de ouro"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"fundamentos-9","nome":"Segurança de memória"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"fundamentos-8","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Criptografia aplicada · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Artigos e fundamentos explicados, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"fundamentos-8","cartoes":4}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/fundamentos-7","children":[["$","small",null,{"children":"Anterior"}],"A matemática que move o aprendizado"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/fundamentos-9","children":[["$","small",null,{"children":"Próxima"}],"Segurança de memória"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

@@ -1,0 +1,97 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"ingles-1","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","ingles-1",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T1177,<p>Quem trabalha com tecnologia já lê muito inglês. O que costuma faltar é <strong>produzir</strong>: escrever sem medo e falar sem traduzir palavra por palavra. Esta trilha parte das situações do trabalho, e não da gramática.</p>
+<h3 id="quatro-habilidades-quatro-treinos">Quatro habilidades, quatro treinos</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Habilidade</th>
+<th>Treino que funciona</th>
+<th>Onde praticar</th>
+</tr>
+</thead><tbody><tr>
+<td>Ler</td>
+<td>Ler inteiro antes de procurar palavras</td>
+<td>Documentação que você já usa</td>
+</tr>
+<tr>
+<td>Ouvir</td>
+<td>Trechos curtos, repetidos, com texto ao lado</td>
+<td>Palestras técnicas</td>
+</tr>
+<tr>
+<td>Escrever</td>
+<td>Escrever, comparar com um modelo, reescrever</td>
+<td>Commits, pedidos de revisão</td>
+</tr>
+<tr>
+<td>Falar</td>
+<td>Repetir em voz alta, gravar, ouvir</td>
+<td>Sua explicação do próprio trabalho</td>
+</tr>
+</tbody></table></div>
+<p>Só ler não ensina a falar. Cada habilidade melhora com o uso dela mesma.</p>
+<h3 id="aprenda-blocos-nao-palavras">Aprenda blocos, não palavras</h3>
+<p>Um falante fluente não monta frases do zero. Ele encaixa <strong>blocos prontos</strong>. Guarde a frase inteira, com a situação em que serve:</p>
+<div class="ingles"><div lang="en"><p>I'm not sure I follow. Could you walk me through it?</p><p class="traducao" lang="pt-BR">Acho que não entendi bem. Você pode me explicar passo a passo?</p><p>Let me double-check and get back to you.</p><p class="traducao" lang="pt-BR">Vou conferir e te respondo depois.</p><p>It depends on how much traffic we expect.</p><p class="traducao" lang="pt-BR">Depende de quanto tráfego a gente espera.</p></div><div class="falar"></div></div>
+<p><em lang="en">Walk me through</em> é &quot;me explique passo a passo&quot;. <em lang="en">Get back to you</em> é &quot;te respondo depois&quot;. Traduzidas palavra por palavra, as duas ficam estranhas; como bloco, resolvem dezenas de reuniões.</p>
+<h3 id="a-tecnica-da-sombra">A técnica da sombra</h3>
+<p><em lang="en">Shadowing</em> é repetir junto com o áudio, quase ao mesmo tempo, imitando ritmo e entonação:</p>
+<ol>
+<li>Ouça a frase uma vez, sem falar.</li>
+<li>Ouça de novo, lendo o texto.</li>
+<li>Repita junto com a voz, três vezes.</li>
+<li>Fale sozinho, sem áudio, e grave.</li>
+</ol>
+<p>Os exemplos em inglês desta trilha têm o botão <strong>Ouvir em inglês</strong>. Use o botão <strong>Devagar</strong> nas primeiras vezes.</p>
+<h3 id="vinte-minutos-por-dia">Vinte minutos por dia</h3>
+<ul>
+<li><strong>5 min:</strong> cartões da revisão, respondidos em voz alta.</li>
+<li><strong>10 min:</strong> uma aula ou a repetição de uma aula anterior.</li>
+<li><strong>5 min:</strong> produza algo. Descreva em inglês o que você fez hoje.</li>
+</ul>
+<p>Frequência ganha de volume: cinco dias de vinte minutos rendem mais que um sábado de duas horas.</p>
+<h3 id="sotaque-nao-e-erro">Sotaque não é erro</h3>
+<p>O objetivo é ser entendido, e não parecer nativo. Boa parte das conversas de trabalho em inglês é entre pessoas que não nasceram falando inglês. Clareza, ritmo calmo e frases curtas valem mais que um sotaque perfeito.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Grave um minuto respondendo em inglês: <em lang="en">What do you do, and what are you working on?</em> <small class="traducao">O que você faz e em que está trabalhando?</small> Não prepare um texto. Guarde a gravação para comparar no fim da trilha.</p>
+<details><summary>Um modelo para comparar</summary>
+
+<div class="ingles"><div lang="en"><p>I'm a backend engineer at a logistics company.</p><p class="traducao" lang="pt-BR">Trabalho com engenharia de backend em uma empresa de logística.</p><p>Right now I'm working on our tracking service. We're moving it from polling to events, so customers see updates faster.</p><p class="traducao" lang="pt-BR">No momento, trabalho no nosso serviço de rastreamento. Estamos trocando a consulta periódica por eventos, para os clientes verem as atualizações mais rápido.</p><p>The tricky part is making sure we don't lose events during the switch.</p><p class="traducao" lang="pt-BR">A parte difícil é garantir que nenhum evento se perca durante a troca.</p></div><div class="falar"></div></div>
+<p>Repare na estrutura: papel, trabalho atual, dificuldade. São três frases curtas, todas no presente. Você pode usar a mesma estrutura em entrevistas e apresentações.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 1 de 20"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Um plano para sair do travado"}],["$","$L19","ingles-1",{"aula":{"id":"ingles-1","nome":"Um plano para sair do travado","trilha":"Inglês para tecnologia"},"audio":{"versao":"0ce36d341017","duracao":198,"capitulos":[{"secao":"quatro-habilidades-quatro-treinos","inicio":18.56},{"secao":"aprenda-blocos-nao-palavras","inicio":54.99},{"secao":"a-tecnica-da-sombra","inicio":86.84},{"secao":"vinte-minutos-por-dia","inicio":114.01},{"secao":"sotaque-nao-e-erro","inicio":134.4},{"secao":"pratique","inicio":150.16}]},"secoes":[{"id":"quatro-habilidades-quatro-treinos","nome":"Quatro habilidades, quatro treinos"},{"id":"aprenda-blocos-nao-palavras","nome":"Aprenda blocos, não palavras"},{"id":"a-tecnica-da-sombra","nome":"A técnica da sombra"},{"id":"vinte-minutos-por-dia","nome":"Vinte minutos por dia"},{"id":"sotaque-nao-e-erro","nome":"Sotaque não é erro"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-2","nome":"Ler documentação com precisão"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c","$L1d",false,false,false,"$L1e"]}]
+1f:I[96332,["$2","$3"],"ExemplosVivos"]
+20:I[77425,["$2","$3"],"FalarIngles"]
+21:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1f",null,{}]
+1d:["$","$L20",null,{}]
+1e:["$","footer",null,{"children":[["$","$L21",null,{"aula":"ingles-1","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":["$undefined",["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-2","children":[["$","small",null,{"children":"Próxima"}],"Ler documentação com precisão"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+22:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Um plano para sair do travado · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L22","3",{}]]

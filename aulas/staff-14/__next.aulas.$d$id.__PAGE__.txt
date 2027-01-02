@@ -1,0 +1,88 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T16d9,<p>Dois lados da mesma mesa. No primeiro, a promoção negada é a sua. No segundo, é você quem precisa negar. Quem só pensou em um dos lados conduz mal o outro.</p>
+<h3 id="a-situacao">A situação</h3>
+<p>Rafael é sênior há quatro anos. Neste ciclo, liderou a troca do sistema de busca, orientou duas pessoas e resolveu os três piores incidentes do ano. A promoção a staff foi negada. O retorno, em uma frase: <em>&quot;faltou impacto além do time&quot;</em>.</p>
+<details><summary>Pare aqui: o retorno é justo? O que Rafael deveria perguntar?</summary>
+
+<p>Pode ser justo e é inútil do jeito que veio. As perguntas que o tornam útil: <em>que exemplo, de alguém aprovado, mostra o que faltou no meu?</em> <em>Alguma das pessoas na sala não conhecia meu trabalho?</em> <em>Se eu fizer exatamente X em seis meses, você defende o caso?</em> A última é a mais importante. Se a resposta for vaga, o obstáculo não é o que está escrito.</p>
+</details>
+
+<h3 id="o-que-a-comissao-viu">O que a comissão viu</h3>
+<p>O caso dele, em uma página, dizia <strong>o que fez</strong>: &quot;liderou a migração da busca, com redução de 40% na latência&quot;. A comissão, que decide 30 casos em uma tarde, procurava outra coisa: o que mudou na <strong>organização</strong> porque ele estava lá.</p>
+<p>O material existia, e ele o deixou de fora por parecer pouco técnico:</p>
+<ul>
+<li>Convenceu outras duas equipes a abandonar a busca própria. Isso é impacto além do time, e apareceu como detalhe em um parágrafo.</li>
+<li>O modo de comparar resultados que ele criou hoje é usado por quatro equipes.</li>
+<li>Depois dos três incidentes, ele viu que tinham a mesma causa e <strong>não</strong> propôs nada. Resolveu cada um muito bem.</li>
+</ul>
+<p>O terceiro ponto era a lacuna verdadeira. Apagar o mesmo incêndio três vezes é trabalho excelente de sênior.</p>
+<h3 id="tres-diagnosticos-possiveis">Três diagnósticos possíveis</h3>
+<ol>
+<li><strong>Falta o trabalho.</strong> O escopo dele não permitia. É preciso outro problema, e não mais esforço no atual.</li>
+<li><strong>Falta a evidência.</strong> O trabalho existe, e quem decide não sabe. É preciso escrever melhor, e que outras pessoas falem dele.</li>
+<li><strong>Falta a vaga.</strong> A área já tem staff suficiente, ou não há orçamento. Nenhum esforço muda isso, e a pessoa merece saber.</li>
+</ol>
+<p>Trate um como se fosse outro e você perde um ano. O terceiro é o que menos se diz em voz alta. Pergunte diretamente: <em>se meu caso fosse perfeito, haveria lugar neste ciclo?</em></p>
+<h3 id="o-plano-de-rafael">O plano de Rafael</h3>
+<p>Ele escolheu <strong>um</strong> problema: os incidentes repetidos, que atravessavam três equipes. Combinou com a gestora o que contaria como sucesso. Pediu a uma principal de outra área que acompanhasse, com uma conversa por mês. E entregou a outra pessoa o que fazia melhor, a rotina da busca, para ter tempo.</p>
+<p>Repare no custo. Durante uns meses, ele pareceu <strong>menos</strong> produtivo. Sem o combinado prévio, isso o teria prejudicado.</p>
+<p>E definiu um limite: dois ciclos. Se fizesse o combinado e a resposta continuasse vaga, procuraria outro lugar, sem drama. Permanecer indefinidamente em um lugar que não consegue dizer o que falta também é uma decisão.</p>
+<h3 id="do-outro-lado-da-mesa">Do outro lado da mesa</h3>
+<p>Agora você é quem conta a alguém que não passou. O que respeita a pessoa:</p>
+<ul>
+<li><strong>Sem surpresa.</strong> Se ela não esperava, a falha foi sua, nos seis meses anteriores.</li>
+<li><strong>Diga a decisão na primeira frase.</strong> Três minutos de elogio antes da notícia são três minutos de angústia.</li>
+<li><strong>Um motivo, com exemplo</strong>, e não cinco. Cinco soam como desculpas.</li>
+<li><strong>O que é da pessoa e o que não é.</strong> Se foi orçamento, diga. Inventar uma lacuna para poupar a empresa faz alguém trabalhar um ano no problema errado.</li>
+<li><strong>Nada de promessa.</strong> &quot;Na próxima sai&quot; é uma dívida que você não controla. Prometa o que pode cumprir: defender o caso, abrir um problema do tamanho certo, revisar em três meses.</li>
+<li>Depois, <strong>silêncio</strong>. A pessoa não vai planejar nada naquele dia. Marque outra conversa para a semana seguinte.</li>
+</ul>
+<h3 id="quem-nao-aparece">Quem não aparece</h3>
+<p>Antes de aceitar que &quot;faltou impacto&quot;, olhe para quem recebe os problemas grandes. Eles costumam ir para quem já é conhecido, e quem faz o trabalho que mantém o time de pé, como organizar, receber e documentar, chega à comissão sem um caso. Se você distribui trabalho, conte: nos últimos doze meses, a quem você entregou os três problemas mais visíveis? Mudar essa lista tem mais efeito do que melhorar o formulário.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Escreva o seu caso para o próximo nível, em uma página, como se a comissão nunca tivesse ouvido falar de você. Depois, risque toda frase que um sênior forte também poderia escrever.</p>
+<details><summary>O que observar no que sobrou</summary>
+
+<p>Se sobrou quase nada, há dois caminhos, e você já sabe qual: o trabalho não existe ainda, ou você o contou pelo lado errado. Releia o que riscou e pergunte, a cada item, <em>e o que aconteceu por causa disso, com quem não era do meu time?</em> Muitas vezes a frase boa está um passo adiante da que você escreveu. Troque &quot;criei&quot; por &quot;hoje, quatro equipes usam&quot;, com nomes. Confira também se cada afirmação teria uma <strong>testemunha</strong>: alguém de fora que a confirmaria sem você pedir. Um caso sem testemunhas depende de a sua gestora falar bem, e ela terá dois minutos. E se nem você se convence com a página, melhor descobrir hoje do que no ciclo.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/staff","children":"Staff e principal"}]," ",["$","span",null,{"children":"Aula 14 de 15"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Caso: a promoção negada"}],["$","$L13","staff-14",{"aula":{"id":"staff-14","nome":"Caso: a promoção negada","trilha":"Staff e principal"},"audio":{"versao":"8889979acccc","duracao":324.1,"capitulos":[{"secao":"a-situacao","inicio":15.3},{"secao":"o-que-a-comissao-viu","inicio":63.42},{"secao":"tres-diagnosticos-possiveis","inicio":111.14},{"secao":"o-plano-de-rafael","inicio":147.58},{"secao":"do-outro-lado-da-mesa","inicio":187.91},{"secao":"quem-nao-aparece","inicio":236.85},{"secao":"pratique","inicio":263.65}]},"secoes":[{"id":"a-situacao","nome":"A situação"},{"id":"o-que-a-comissao-viu","nome":"O que a comissão viu"},{"id":"tres-diagnosticos-possiveis","nome":"Três diagnósticos possíveis"},{"id":"o-plano-de-rafael","nome":"O plano de Rafael"},{"id":"do-outro-lado-da-mesa","nome":"Do outro lado da mesa"},{"id":"quem-nao-aparece","nome":"Quem não aparece"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"staff-15","nome":"Uma semana de principal"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"staff-14","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Caso: a promoção negada · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Staff e principal, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"staff-14","cartoes":4}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/staff-13","children":[["$","small",null,{"children":"Anterior"}],"Caso: a data que já foi anunciada"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/staff-15","children":[["$","small",null,{"children":"Próxima"}],"Uma semana de principal"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

@@ -1,0 +1,140 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"arquitetura-12","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","arquitetura-12",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T46d9,<p>Um caso <strong>fictício</strong>, do diagnóstico às decisões. Leia a situação, escreva seu plano em uma página e só então continue.</p>
+<h3 id="a-situacao">A situação</h3>
+<p>Um sistema de gestão para clínicas, com 6 anos, 900 clientes e 14 desenvolvedores em três times. Publica a cada duas semanas, em uma janela de 3 horas, e uma em cada cinco publicações dá problema. No dia 1º de cada mês, o sistema fica lento. A diretoria aprovou &quot;migrar para microsserviços em um ano&quot;.</p>
+<h3 id="medir-antes-de-opinar">Medir antes de opinar</h3>
+<p>Duas semanas de investigação, com os métodos das aulas anteriores:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Pergunta</th>
+<th>Resposta</th>
+</tr>
+</thead><tbody><tr>
+<td>O que causa a lentidão do dia 1º?</td>
+<td>Relatórios: 65% do processamento do banco</td>
+</tr>
+<tr>
+<td>Por que publicar leva 3 horas?</td>
+<td>2 h 10 min são testes manuais; 25 min, alterações de banco</td>
+</tr>
+<tr>
+<td>O que causou as últimas 10 publicações ruins?</td>
+<td>6 alterações de banco, 3 regras de convênio, 1 configuração</td>
+</tr>
+<tr>
+<td>O que muda junto?</td>
+<td>Agenda e cobrança, em 58% das entregas</td>
+</tr>
+<tr>
+<td>Quem acessa a tabela <code>consultas</code>?</td>
+<td>11 dos 13 módulos</td>
+</tr>
+<tr>
+<td>Quem espera por quem?</td>
+<td>Os três times, pela mesma janela</td>
+</tr>
+</tbody></table></div>
+<p>Nenhuma dessas dores é resolvida por separar em serviços. Três delas <strong>piorariam</strong>: testes, alterações de banco e a tabela que 11 módulos acessam.</p>
+<h3 id="as-qualidades-escolhidas">As qualidades escolhidas</h3>
+<ol>
+<li><strong>Facilidade de mudar</strong>: publicar todo dia, com menos de 5% de problemas.</li>
+<li><strong>Isolamento entre clientes</strong>: são dados de saúde.</li>
+<li><strong>Desempenho previsível</strong>: agenda com p95 abaixo de 400 ms, também no dia 1º.</li>
+</ol>
+<p>Ficaram de fora, por escrito: escala dez vezes maior e operação em vários países.</p>
+<h3 id="as-decisoes">As decisões</h3>
+<p><strong>ADR 1. Monólito modular, não microsserviços.</strong> Alternativa: extrair cinco serviços. Rejeitada porque a tabela <code>consultas</code> seria compartilhada por todos. Consequência ruim: os três times continuam no mesmo processo. <em>Rever se</em> um módulo já isolado precisar de escala ou de publicação própria.</p>
+<p><strong>ADR 2. Relatórios saem do banco principal.</strong> Vão para uma réplica de leitura, com atraso aceito de até 5 minutos, indicado na tela. Alternativa: um armazém analítico, melhor no longo prazo, mas com meses de trabalho. Consequência ruim: a réplica repete o esquema, e os relatórios continuam acoplados a ele.</p>
+<p><strong>ADR 3. <code>consultas</code> vira três coisas.</strong> Horário na Agenda, atendimento no Prontuário, guia no Faturamento. É a decisão mais cara e a que destrava as outras. Feita por expandir e contrair, um leitor por vez.</p>
+<p><strong>ADR 4. Regras de convênio viram dados.</strong> Tabelas com vigência, testadas com guias reais, sem nomes. Consequência ruim: alguém precisa ser dono da tela que as edita.</p>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 486.33 131.8" width="560" role="img" aria-label="Antes: quatro partes do sistema disputam a mesma tabela."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="A1" data-to="X" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="47.946,46.900000000000006 47.946,61.900000000000006 233.1615,61.900000000000006 233.1615,76.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="A2" data-to="X" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="166.73,46.900000000000006 166.73,61.900000000000006 233.1615,61.900000000000006 233.1615,76.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="A3" data-to="X" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="299.59299999999996,46.900000000000006 299.59299999999996,61.900000000000006 233.1615,61.900000000000006 233.1615,76.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="A4" data-to="X" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="430.974,46.900000000000006 430.974,61.900000000000006 233.1615,61.900000000000006 233.1615,76.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="node" data-id="A1" data-label="Agenda" data-shape="rectangle"><rect x="4" y="10" width="87.892" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="47.946" y="28.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Agenda</text></g><g class="node" data-id="X" data-label="consultas" data-shape="cylinder"><rect x="183.2875" y="83.9" width="99.748" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="183.2875" y1="83.9" x2="183.2875" y2="120.80000000000001" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="283.0355" y1="83.9" x2="283.0355" y2="120.80000000000001" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="233.1615" cy="120.80000000000001" rx="49.874" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="233.1615" cy="83.9" rx="49.874" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="233.1615" y="102.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">consultas</text></g><g class="node" data-id="A2" data-label="Prontuário" data-shape="rectangle"><rect x="113.892" y="10" width="105.676" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="166.73" y="28.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Prontuário</text></g><g class="node" data-id="A3" data-label="Faturamento" data-shape="rectangle"><rect x="241.56799999999998" y="10" width="116.05000000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="299.59299999999996" y="28.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Faturamento</text></g><g class="node" data-id="A4" data-label="Relatórios" data-shape="rectangle"><rect x="379.618" y="10" width="102.71199999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="430.974" y="28.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Relatórios</text></g></svg></div><figcaption>Antes: quatro partes do sistema disputam a mesma tabela.</figcaption></figure>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 374.21500000000003 292.70000000000005" width="431" role="img" aria-label="Depois: três tabelas, cada uma com um dono, e os relatórios saem para a réplica."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="B1" data-to="Y1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="50.91,45.900000000000006 50.91,79.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="B2" data-to="Y2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="179.327,45.900000000000006 179.327,79.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="B3" data-to="Y3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="312.19000000000005,45.900000000000006 312.19,79.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="Y1" data-to="R" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="50.91,130.8 50.91,145.3 179.327,145.3 179.327,159.8" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="Y2" data-to="R" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="179.327,130.8 179.327,145.3 179.327,145.3 179.327,159.8" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="Y3" data-to="R" data-style="dotted" data-arrow-start="false" data-arrow-end="true" points="312.19,130.8 312.19,145.3 179.327,145.3 179.327,159.8" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="R" data-to="B4" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="179.327,210.70000000000002 179.327,244.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="node" data-id="B1" data-label="Agenda" data-shape="rectangle"><rect x="6.963999999999999" y="9" width="87.892" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="50.91" y="27.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Agenda</text></g><g class="node" data-id="Y1" data-label="horários" data-shape="cylinder"><rect x="4" y="86.9" width="93.82" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="4" y1="86.9" x2="4" y2="123.80000000000001" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="97.82" y1="86.9" x2="97.82" y2="123.80000000000001" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="50.91" cy="123.80000000000001" rx="46.91" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="50.91" cy="86.9" rx="46.91" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="50.91" y="105.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">horários</text></g><g class="node" data-id="B2" data-label="Prontuário" data-shape="rectangle"><rect x="126.489" y="9" width="105.676" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="179.327" y="27.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Prontuário</text></g><g class="node" data-id="Y2" data-label="atendimentos" data-shape="cylinder"><rect x="119.82" y="86.9" width="119.01400000000001" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="119.82" y1="86.9" x2="119.82" y2="123.80000000000001" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="238.834" y1="86.9" x2="238.834" y2="123.80000000000001" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="179.327" cy="123.80000000000001" rx="59.507000000000005" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="179.327" cy="86.9" rx="59.507000000000005" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="179.327" y="105.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">atendimentos</text></g><g class="node" data-id="B3" data-label="Faturamento" data-shape="rectangle"><rect x="254.16500000000002" y="9" width="116.05000000000001" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="312.19000000000005" y="27.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Faturamento</text></g><g class="node" data-id="Y3" data-label="guias" data-shape="cylinder"><rect x="274.913" y="86.9" width="74.554" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="274.913" y1="86.9" x2="274.913" y2="123.80000000000001" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="349.467" y1="86.9" x2="349.467" y2="123.80000000000001" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="312.19" cy="123.80000000000001" rx="37.277" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="312.19" cy="86.9" rx="37.277" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="312.19" y="105.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">guias</text></g><g class="node" data-id="R" data-label="Réplica de leitura" data-shape="cylinder"><rect x="107.964" y="166.8" width="142.726" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="107.964" y1="166.8" x2="107.964" y2="203.70000000000002" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="250.69" y1="166.8" x2="250.69" y2="203.70000000000002" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="179.327" cy="203.70000000000002" rx="71.363" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="179.327" cy="166.8" rx="71.363" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="179.327" y="185.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Réplica de leitura</text></g><g class="node" data-id="B4" data-label="Relatórios" data-shape="rectangle"><rect x="127.971" y="244.70000000000002" width="102.71199999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="179.327" y="263.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Relatórios</text></g></svg></div><figcaption>Depois: três tabelas, cada uma com um dono, e os relatórios saem para a réplica.</figcaption></figure>
+<h3 id="a-ordem">A ordem</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Meses</th>
+<th>Entrega</th>
+<th>O que melhora</th>
+</tr>
+</thead><tbody><tr>
+<td>1</td>
+<td>Relatórios na réplica; <code>lock_timeout</code> e alterações em etapas</td>
+<td>Dia 1º; publicações</td>
+</tr>
+<tr>
+<td>1 a 3</td>
+<td>Testes automáticos dos 20 fluxos mais usados</td>
+<td>Janela cai de 3 h para 40 min</td>
+</tr>
+<tr>
+<td>2 a 3</td>
+<td>Regra de módulos na CI, com as violações atuais registradas</td>
+<td>Para de piorar</td>
+</tr>
+<tr>
+<td>3 a 8</td>
+<td>Dividir <code>consultas</code></td>
+<td>Times se separam</td>
+</tr>
+<tr>
+<td>4 a 6</td>
+<td>Convênios como dados</td>
+<td>Menos publicações</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Segurança por linha no banco</td>
+<td>Isolamento garantido</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Reavaliar</strong>: algo precisa sair?</td>
+<td></td>
+</tr>
+</tbody></table></div>
+<p>O primeiro mês traz um resultado que a diretoria <strong>vê</strong>. Isso paga a paciência necessária para os meses de 3 a 8.</p>
+<h3 id="como-saber-se-deu-certo">Como saber se deu certo</h3>
+<p>Quatro números, medidos desde antes: publicações por semana, porcentagem com problema, p95 da agenda no dia 1º e violações entre módulos. Se após quatro meses o segundo número não cair, o diagnóstico está errado. Pare e refaça.</p>
+<h3 id="a-conversa-com-a-diretoria">A conversa com a diretoria</h3>
+<p>&quot;Vocês aprovaram microsserviços para publicar mais rápido e parar de cair no dia 1º. O dia 1º se resolve em um mês, por outro caminho. Publicar rápido depende de testes e de separar os dados, e isso é necessário <strong>com ou sem</strong> microsserviços. Proponho fazer essa parte primeiro. No mês 9, com os limites prontos, decidimos com números o que vale separar.&quot;</p>
+<p>O plano não diz que estavam errados. Mostra que o objetivo continua de pé e que a ordem mudou.</p>
+<h3 id="pratique">Pratique</h3>
+<p>No mês 5, um cliente grande exige integração com o próprio sistema, em seis semanas, e o time que divide <code>consultas</code> é o único que sabe fazê-la. O que você faz?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Primeiro, o estado da divisão. Expandir e contrair foi escolhido também por isto: em qualquer passo, dá para <strong>parar com segurança</strong>. Leve a migração até o fim do passo atual e pause, com a data de retomada escrita. O risco real é a pausa virar permanente, com gravação dupla para sempre. Segundo, reduza o pedido: a integração precisa de quê? Se for ler horários, a porta da Agenda, já pronta, pode bastar. É a primeira prova do valor do trabalho, então diga isso à diretoria. Terceiro, corrija a causa: só um time saber fazer é um risco que este episódio revelou. Coloque alguém de outro time junto. E informe o efeito no plano: seis semanas a mais, e não &quot;a gente compensa&quot;.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/arquitetura","children":"Arquitetura de software"}]," ",["$","span",null,{"children":"Aula 12 de 18"}]," ",["$","span",null,{"children":"5 min de leitura"}]]}],["$","h1",null,{"children":"Caso resolvido: o monólito da clínica"}],["$","$L19","arquitetura-12",{"aula":{"id":"arquitetura-12","nome":"Caso resolvido: o monólito da clínica","trilha":"Arquitetura de software"},"audio":{"versao":"1743211aca9c","duracao":344.1,"capitulos":[{"secao":"a-situacao","inicio":14.32},{"secao":"medir-antes-de-opinar","inicio":36.09},{"secao":"as-qualidades-escolhidas","inicio":85.52},{"secao":"as-decisoes","inicio":111.14},{"secao":"a-ordem","inicio":184.29},{"secao":"como-saber-se-deu-certo","inicio":234.17},{"secao":"a-conversa-com-a-diretoria","inicio":252.02},{"secao":"pratique","inicio":282.83}]},"secoes":[{"id":"a-situacao","nome":"A situação"},{"id":"medir-antes-de-opinar","nome":"Medir antes de opinar"},{"id":"as-qualidades-escolhidas","nome":"As qualidades escolhidas"},{"id":"as-decisoes","nome":"As decisões"},{"id":"a-ordem","nome":"A ordem"},{"id":"como-saber-se-deu-certo","nome":"Como saber se deu certo"},{"id":"a-conversa-com-a-diretoria","nome":"A conversa com a diretoria"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"arquitetura-13","nome":"Regras que atravessam módulos"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"arquitetura-12","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/arquitetura-11","children":[["$","small",null,{"children":"Anterior"}],"Avaliar uma arquitetura"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/arquitetura-13","children":[["$","small",null,{"children":"Próxima"}],"Regras que atravessam módulos"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Caso resolvido: o monólito da clínica · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Arquitetura de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

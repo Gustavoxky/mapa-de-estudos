@@ -1,0 +1,123 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"system-design-1","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","system-design-1",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Tf3c,<p>Projetar um sistema em 45 minutos não testa memória de tecnologias. Testa se você transforma um pedido vago em decisões justificadas.</p>
+<h3 id="o-roteiro">O roteiro</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Etapa</th>
+<th>Tempo</th>
+<th>Resultado</th>
+</tr>
+</thead><tbody><tr>
+<td>1. Requisitos</td>
+<td>5 min</td>
+<td>3 funções e 3 qualidades com número</td>
+</tr>
+<tr>
+<td>2. Contas</td>
+<td>5 min</td>
+<td>Requisições por segundo, volume, banda</td>
+</tr>
+<tr>
+<td>3. Entidades e API</td>
+<td>5 min</td>
+<td>Dados principais e operações</td>
+</tr>
+<tr>
+<td>4. Desenho simples</td>
+<td>10 min</td>
+<td>Algo que <strong>funciona</strong>, sem escala</td>
+</tr>
+<tr>
+<td>5. Aprofundar</td>
+<td>15 min</td>
+<td>Os dois pontos que vão quebrar primeiro</td>
+</tr>
+<tr>
+<td>6. Falhas e resumo</td>
+<td>5 min</td>
+<td>O que acontece quando cada parte cai</td>
+</tr>
+</tbody></table></div>
+<p>O erro mais comum é pular do pedido para as caixas. O segundo é aprofundar o que você domina, e não o que é difícil <strong>neste</strong> problema.</p>
+<h3 id="perguntas-que-mudam-o-desenho">Perguntas que mudam o desenho</h3>
+<ul>
+<li>Qual a proporção entre leitura e escrita?</li>
+<li>Quanto atraso é aceitável até todos verem um dado novo?</li>
+<li>O que é pior: responder errado ou não responder?</li>
+<li>O tráfego é constante ou tem picos?</li>
+<li>Algum item concentra o acesso, como um famoso com milhões de seguidores?</li>
+</ul>
+<h3 id="contas-de-cabeca">Contas de cabeça</h3>
+<p>Um dia tem 86.400 segundos; arredonde para <strong>100 mil</strong>. Então:</p>
+<pre tabindex="0"><code>1 milhão por dia  ≈ 10 por segundo
+pico              ≈ 2 a 5 vezes a média (10 ou mais em eventos)
+1 milhão × 1 KB   = 1 GB</code></pre>
+<p>Exemplo: 50 milhões de usuários leem 20 mensagens por dia. São 1 bilhão de leituras, ou <strong>10 mil por segundo</strong>, com picos de talvez 40 mil. Se cada um escreve uma mensagem de 1 KB a cada dez dias: 5 milhões por dia, 50 escritas por segundo, <strong>5 GB por dia</strong>, menos de 2 TB por ano. Conclusão: o desafio é ler, não guardar.</p>
+<p>A conta só serve se <strong>mudar uma decisão</strong>. Diga qual.</p>
+<h3 id="latencias-para-lembrar">Latências para lembrar</h3>
+<p>Ordens de grandeza:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Operação</th>
+<th>Tempo</th>
+</tr>
+</thead><tbody><tr>
+<td>Memória</td>
+<td>100 ns</td>
+</tr>
+<tr>
+<td>Leitura aleatória em SSD</td>
+<td>100 µs</td>
+</tr>
+<tr>
+<td>Ida e volta na mesma região</td>
+<td>0,5 ms</td>
+</tr>
+<tr>
+<td>Ida e volta entre São Paulo e o leste dos EUA</td>
+<td>110 a 130 ms</td>
+</tr>
+</tbody></table></div>
+<p>Uma tela que faz dez chamadas <strong>em sequência</strong> entre continentes passa de um segundo, com qualquer servidor.</p>
+<h3 id="diga-as-trocas-em-voz-alta">Diga as trocas em voz alta</h3>
+<p>Modelo: <em>&quot;Escolho X porque Y importa mais aqui. O preço é Z, e mudaria se W.&quot;</em> Uma frase assim vale mais que três tecnologias citadas.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Faça só as etapas 1 e 2 para um serviço de compartilhamento de fotos com 10 milhões de usuários ativos por dia. Cada um vê 50 fotos e 1 em cada 10 publica uma, de 2 MB.</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Leituras: 500 milhões por dia, cerca de <strong>5 mil por segundo</strong>, com pico de 15 a 25 mil. Escritas: 1 milhão por dia, 10 por segundo. Armazenamento: 2 TB por dia, <strong>730 TB por ano</strong>, sem cópias nem miniaturas. Banda de saída, com versões de 200 KB: 5 mil × 200 KB = 1 GB/s em média. Decisões que saem disso: arquivos em armazenamento de objetos, nunca no banco; rede de distribuição para a banda; várias resoluções; e um banco pequeno só para metadados. Se suas contas não levaram a essas quatro, volte e pergunte o que cada número implica.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/system-design","children":"System design"}]," ",["$","span",null,{"children":"Aula 1 de 18 · revisão opcional"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Um roteiro para qualquer sistema"}],["$","$L19","system-design-1",{"aula":{"id":"system-design-1","nome":"Um roteiro para qualquer sistema","trilha":"System design"},"audio":{"versao":"ed0547849014","duracao":213.9,"capitulos":[{"secao":"o-roteiro","inicio":15.19},{"secao":"perguntas-que-mudam-o-desenho","inicio":57.16},{"secao":"contas-de-cabeca","inicio":76.78},{"secao":"latencias-para-lembrar","inicio":112.65},{"secao":"diga-as-trocas-em-voz-alta","inicio":139.03},{"secao":"pratique","inicio":151.31}]},"secoes":[{"id":"o-roteiro","nome":"O roteiro"},{"id":"perguntas-que-mudam-o-desenho","nome":"Perguntas que mudam o desenho"},{"id":"contas-de-cabeca","nome":"Contas de cabeça"},{"id":"latencias-para-lembrar","nome":"Latências para lembrar"},{"id":"diga-as-trocas-em-voz-alta","nome":"Diga as trocas em voz alta"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"system-design-2","nome":"Os blocos de construção"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"system-design-1","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":["$undefined",["$","$L4",null,{"className":"seguinte","href":"/aulas/system-design-2","children":[["$","small",null,{"children":"Próxima"}],"Os blocos de construção"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Um roteiro para qualquer sistema · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha System design, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

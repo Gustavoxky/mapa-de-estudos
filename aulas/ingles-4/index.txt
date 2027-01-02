@@ -1,0 +1,138 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"ingles-4","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","ingles-4",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T154b,<p>Você não precisa apagar o sotaque. Precisa acertar os poucos sons que mudam a palavra e os termos que você diz todo dia.</p>
+<h3 id="nao-coloque-vogal-no-fim">Não coloque vogal no fim</h3>
+<p>Em português, quase toda palavra termina em vogal. Por isso <em lang="en">web</em> vira &quot;uébi&quot; e <em lang="en">check</em> vira &quot;tchéqui&quot;. Termine na consoante, seco:</p>
+<div class="ingles"><div lang="en"><p>web, stack, bug, Git, test, check, patch</p><p class="traducao" lang="pt-BR">web, pilha, defeito, Git, teste, verificação, correção</p></div><div class="falar"></div></div>
+<p>O mesmo vale para o começo: <em lang="en">Spring</em>, <em lang="en">stack</em> e <em lang="en">script</em> começam com o som de &quot;s&quot;, sem &quot;i&quot; antes.</p>
+<h3 id="os-finais-em-ed">Os finais em &quot;ed&quot;</h3>
+<p>São três sons, e só um deles acrescenta uma sílaba:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Som</th>
+<th>Quando</th>
+<th>Exemplos</th>
+</tr>
+</thead><tbody><tr>
+<td>t</td>
+<td>depois de som sem voz</td>
+<td><em lang="en">fixed</em>, <em lang="en">pushed</em>, <em lang="en">cached</em></td>
+</tr>
+<tr>
+<td>d</td>
+<td>depois de som com voz</td>
+<td><em lang="en">deployed</em>, <em lang="en">merged</em>, <em lang="en">failed</em></td>
+</tr>
+<tr>
+<td>id</td>
+<td>depois de &quot;t&quot; ou &quot;d&quot;</td>
+<td><em lang="en">tested</em>, <em lang="en">updated</em>, <em lang="en">loaded</em></td>
+</tr>
+</tbody></table></div>
+<p><em lang="en">Cached</em> tem <strong>uma</strong> sílaba. <em lang="en">Updated</em> tem três.</p>
+<h3 id="termos-que-costumam-sair-errados">Termos que costumam sair errados</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Palavra</th>
+<th>Dica</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">cache</em></td>
+<td>Igual a <em lang="en">cash</em>, dinheiro vivo</td>
+</tr>
+<tr>
+<td><em lang="en">queue</em></td>
+<td>Igual ao nome da letra <em lang="en">Q</em></td>
+</tr>
+<tr>
+<td><em lang="en">height</em></td>
+<td>Rima com <em lang="en">night</em></td>
+</tr>
+<tr>
+<td><em lang="en">width</em></td>
+<td>Uma sílaba só</td>
+</tr>
+<tr>
+<td><em lang="en">suite</em></td>
+<td>Igual a <em lang="en">sweet</em></td>
+</tr>
+<tr>
+<td><em lang="en">schema</em></td>
+<td>Começa com som de &quot;sk&quot;</td>
+</tr>
+<tr>
+<td><em lang="en">architecture</em></td>
+<td>O &quot;ch&quot; tem som de &quot;k&quot;</td>
+</tr>
+<tr>
+<td><em lang="en">debt</em></td>
+<td>O &quot;b&quot; é mudo</td>
+</tr>
+<tr>
+<td><em lang="en">hierarchy</em></td>
+<td>O &quot;ch&quot; tem som de &quot;k&quot;</td>
+</tr>
+<tr>
+<td><em lang="en">determine</em></td>
+<td>O final é &quot;min&quot;, e não &quot;main&quot;</td>
+</tr>
+</tbody></table></div>
+<h3 id="silaba-forte">Sílaba forte</h3>
+<p>Errar a sílaba forte atrapalha mais que errar um som. Muitas palavras mudam de sentido com ela: como substantivo, a força fica no começo; como verbo, no fim.</p>
+<div class="ingles"><div lang="en"><p>We keep a record of every change.</p><p class="traducao" lang="pt-BR">Mantemos um registro de cada mudança.</p><p>Please record the meeting.</p><p class="traducao" lang="pt-BR">Por favor, grave a reunião.</p></div><div class="falar"></div></div>
+<p>Nestas quatro, a força cai sempre na <strong>segunda</strong> sílaba, ao contrário do que o português sugere:</p>
+<div class="ingles"><div lang="en"><p>develop, component, analysis, parameter</p><p class="traducao" lang="pt-BR">desenvolver, componente, análise, parâmetro</p></div><div class="falar"></div></div>
+<h3 id="pares-que-confundem">Pares que confundem</h3>
+<p>O &quot;th&quot; de <em lang="en">think</em> sai com a ponta da língua entre os dentes. Se for difícil, tudo bem: o contexto ajuda. Mais importante é separar a vogal curta da longa:</p>
+<div class="ingles"><div lang="en"><p>ship, sheep</p><p class="traducao" lang="pt-BR">navio ou lançar, ovelha</p><p>live, leave</p><p class="traducao" lang="pt-BR">morar, sair</p><p>fill, feel</p><p class="traducao" lang="pt-BR">preencher, sentir</p></div><div class="falar"></div></div>
+<p><em lang="en">Let&#39;s ship it</em> é &quot;vamos lançar&quot;. A vogal é curta e relaxada.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Leia em voz alta e grave. Depois ouça o áudio e compare:</p>
+<div class="ingles"><div lang="en"><p>We cached the results and pushed the update.</p><p class="traducao" lang="pt-BR">Guardamos os resultados em cache e enviamos a atualização.</p><p>The queue was stuck, so we determined the root cause.</p><p class="traducao" lang="pt-BR">A fila estava travada, então descobrimos a causa raiz.</p><p>The architecture has some tech debt, but the test suite passed.</p><p class="traducao" lang="pt-BR">A arquitetura tem alguma dívida técnica, mas os testes passaram.</p></div><div class="falar"></div></div>
+<details><summary>O que conferir na gravação</summary>
+
+<ul>
+<li><em lang="en">cached</em> e <em lang="en">pushed</em>: uma sílaba cada, com final em &quot;t&quot;.</li>
+<li><em lang="en">queue</em>: uma sílaba, &quot;kiu&quot;.</li>
+<li><em lang="en">stuck</em>: sem &quot;i&quot; no começo nem no fim.</li>
+<li><em lang="en">determined</em>: três sílabas, com a força no meio.</li>
+<li><em lang="en">debt</em>: sem o &quot;b&quot;.</li>
+<li><em lang="en">suite</em>: igual a <em lang="en">sweet</em>.</li>
+</ul>
+<p>Escolha <strong>uma</strong> correção por semana. Tentar corrigir tudo ao mesmo tempo trava a fala.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 4 de 20"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Pronúncia que evita mal-entendidos"}],["$","$L19","ingles-4",{"aula":{"id":"ingles-4","nome":"Pronúncia que evita mal-entendidos","trilha":"Inglês para tecnologia"},"audio":{"versao":"9081c3c18813","duracao":203,"capitulos":[{"secao":"nao-coloque-vogal-no-fim","inicio":14.23},{"secao":"os-finais-em-ed","inicio":37.63},{"secao":"termos-que-costumam-sair-errados","inicio":66.11},{"secao":"silaba-forte","inicio":102.97},{"secao":"pares-que-confundem","inicio":129.2},{"secao":"pratique","inicio":151.39}]},"secoes":[{"id":"nao-coloque-vogal-no-fim","nome":"Não coloque vogal no fim"},{"id":"os-finais-em-ed","nome":"Os finais em ed"},{"id":"termos-que-costumam-sair-errados","nome":"Termos que costumam sair errados"},{"id":"silaba-forte","nome":"Sílaba forte"},{"id":"pares-que-confundem","nome":"Pares que confundem"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-5","nome":"Commits, issues e pull requests"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c","$L1d",false,false,false,"$L1e"]}]
+1f:I[96332,["$2","$3"],"ExemplosVivos"]
+20:I[77425,["$2","$3"],"FalarIngles"]
+21:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1f",null,{}]
+1d:["$","$L20",null,{}]
+1e:["$","footer",null,{"children":[["$","$L21",null,{"aula":"ingles-4","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-3","children":[["$","small",null,{"children":"Anterior"}],"Falsos cognatos e erros de brasileiro"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-5","children":[["$","small",null,{"children":"Próxima"}],"Commits, issues e pull requests"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+22:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Pronúncia que evita mal-entendidos · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L22","3",{}]]

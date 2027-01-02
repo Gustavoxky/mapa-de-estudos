@@ -1,0 +1,65 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"fundamentos-5","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","fundamentos-5",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Tc1c,<h3 id="a-virada-de-1991">A virada de 1991</h3>
+<p>Rosenblum e Ousterhout notaram uma mudança: com mais memória, as leituras seriam atendidas pelo cache, e o disco passaria a receber sobretudo <strong>escritas</strong>. Escritas pequenas e espalhadas desperdiçavam quase todo o tempo movendo a cabeça de leitura. A proposta: gravar tudo, dados e metadados, em sequência, em segmentos grandes. O log deixa de ser um auxiliar e passa a <strong>ser</strong> o armazenamento.</p>
+<h3 id="o-problema-que-sobra-limpeza">O problema que sobra: limpeza</h3>
+<p>Segmentos antigos acumulam dados mortos. Para recuperar um segmento com fração <code>u</code> de dados vivos, é preciso ler tudo, regravar <code>u</code> e só então ganhar <code>1 − u</code> de espaço. O custo por byte novo:</p>
+<pre tabindex="0"><code>custo = (1 + u + (1 − u)) / (1 − u) = 2 / (1 − u)
+
+u = 0,2 → 2,5
+u = 0,5 → 4
+u = 0,8 → 10</code></pre>
+<p>A 80% de ocupação, cada byte novo custa dez de tráfego. Essa curva reaparece em <strong>SSDs</strong>, em bancos do tipo LSM e na coleta de lixo por cópia. É um dos gráficos mais úteis da computação.</p>
+<h3 id="quente-e-frio">Quente e frio</h3>
+<p>Limpar sempre o segmento mais vazio parece ótimo e não é. Dados <strong>frios</strong> mudam pouco: espaço liberado ali dura muito. Dados <strong>quentes</strong> morrem sozinhos: vale esperar. O artigo escolhe pela relação:</p>
+<pre tabindex="0"><code>benefício / custo = (1 − u) × idade / (1 + u)</code></pre>
+<p>O resultado é uma separação em dois grupos: segmentos frios bem cheios e quentes quase vazios. <strong>Separar por tempo de vida</strong> é o princípio, e também explica a coleta de lixo por gerações.</p>
+<h3 id="as-tres-amplificacoes">As três amplificações</h3>
+<p>Estruturas LSM herdam o log e ordenam os dados em níveis. Todo projeto escolhe entre:</p>
+<ul>
+<li><strong>Escrita</strong>: bytes gravados por byte recebido.</li>
+<li><strong>Leitura</strong>: quantos lugares consultar por busca.</li>
+<li><strong>Espaço</strong>: bytes ocupados por byte útil.</li>
+</ul>
+<p>Não é possível minimizar as três. Compactar mais melhora leitura e espaço e piora escrita. Pergunte de um banco: <em>qual das três ele sacrifica, e isso combina com a minha carga?</em></p>
+<h3 id="pratique">Pratique</h3>
+<p>Um SSD quase cheio ficou muito mais lento em escritas aleatórias, sem defeito algum. Explique com a fórmula e proponha duas correções.</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O SSD não sobrescreve no lugar: grava em páginas livres e limpa blocos inteiros. Quase cheio, os blocos têm <code>u</code> alto, e o custo de limpeza dispara. Correções: deixar espaço livre, fisicamente reservado, o que baixa <code>u</code>; e avisar o que foi apagado, com TRIM, para que dados mortos não contem como vivos. Uma terceira: gravar em sequência e apagar em grandes blocos, de modo que os dados morram juntos. É por isso que estruturas em log combinam bem com SSDs, desde que as duas camadas não façam a mesma limpeza em dobro.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/fundamentos","children":"Artigos e fundamentos explicados"}]," ",["$","span",null,{"children":"Aula 5 de 19"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"O log como estrutura de dados"}],["$","$L19","fundamentos-5",{"aula":{"id":"fundamentos-5","nome":"O log como estrutura de dados","trilha":"Artigos e fundamentos explicados"},"audio":{"versao":"3c21c90ad75b","duracao":176.2,"capitulos":[{"secao":"a-virada-de-1991","inicio":6.55},{"secao":"o-problema-que-sobra-limpeza","inicio":34.25},{"secao":"quente-e-frio","inicio":64.47},{"secao":"as-tres-amplificacoes","inicio":94.84},{"secao":"pratique","inicio":123.36}]},"secoes":[{"id":"a-virada-de-1991","nome":"A virada de 1991"},{"id":"o-problema-que-sobra-limpeza","nome":"O problema que sobra: limpeza"},{"id":"quente-e-frio","nome":"Quente e frio"},{"id":"as-tres-amplificacoes","nome":"As três amplificações"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"fundamentos-6","nome":"A máquina por baixo do código"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"fundamentos-5","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/fundamentos-4","children":[["$","small",null,{"children":"Anterior"}],"Serializabilidade sem bloquear leitores"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/fundamentos-6","children":[["$","small",null,{"children":"Próxima"}],"A máquina por baixo do código"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"O log como estrutura de dados · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Artigos e fundamentos explicados, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

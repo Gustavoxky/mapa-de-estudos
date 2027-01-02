@@ -1,0 +1,140 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T44d5,<p>Um exemplo inteiro, com empresa e números <strong>fictícios</strong>. Leia o pedido, escreva a sua proposta em duas páginas e só então compare.</p>
+<h3 id="o-pedido">O pedido</h3>
+<p>Uma distribuidora de alimentos, com 12 filiais e 9 mil clientes, &quot;precisa de um aplicativo com IA&quot;. Recebe 1.800 pedidos por dia por telefone e mensagem, digitados em um sistema de gestão de 2009.</p>
+<h3 id="o-que-a-descoberta-mostrou">O que a descoberta mostrou</h3>
+<p>Dois dias sentado ao lado de quem digita:</p>
+<ul>
+<li>Cada pedido leva 6 minutos. São 180 horas por dia, ou <strong>30 pessoas</strong>.</li>
+<li>3% têm erro, a um custo médio de R$ 90 entre troca e frete: 54 por dia.</li>
+<li>70% dos pedidos <strong>repetem</strong> o anterior com pequenas mudanças.</li>
+<li>O sistema aceita importação de pedidos por arquivo, recurso que ninguém usa.</li>
+<li>Os vendedores temem perder a comissão se o cliente pedir sozinho.</li>
+</ul>
+<p>As duas últimas mudam o projeto mais que qualquer tecnologia.</p>
+<pre tabindex="0"><code>digitação   30 × R$ 5.500                = R$ 165 mil/mês
+erros       54 × R$ 90 × 22 dias         = R$ 107 mil/mês
+problema                                 ≈ R$ 272 mil/mês</code></pre>
+<h3 id="a-proposta">A proposta</h3>
+<p><strong>1. Problema.</strong> Digitar e corrigir pedidos custa cerca de R$ 272 mil por mês, e o crescimento exige contratar na mesma proporção.</p>
+<p><strong>2. Recomendação.</strong> Um portal simples em que o cliente repete e ajusta o último pedido, ligado ao sistema atual pela importação que já existe. Sem IA na primeira fase e sem trocar o sistema de gestão.</p>
+<p><strong>3. Desenho.</strong></p>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 412.149 458.20000000000005" width="474" role="img" aria-label="O portal fica ao lado do sistema de gestão e conversa com ele por arquivos, pela importação que já existe."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="C" data-to="P" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.3915,40.900000000000006 154.3915,74.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="P" data-to="L" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.3915,111.80000000000001 154.3915,132.3 74.622,132.3 74.622,152.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="P" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="154.3915,111.80000000000001 154.3915,132.3 234.161,132.3 234.161,152.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="B" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="pedidos aprovados" points="211.85533333333333,203.70000000000002 211.85533333333333,218.70000000000002 155.801,218.70000000000002 155.801,273 194.19483333333335,273 194.19483333333335,285" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="B" data-to="I" data-style="solid" data-arrow-start="true" data-arrow-end="false" data-label="preços, saldo e situação, a cada 10 min" points="256.4666666666667,203.70000000000002 256.4666666666667,218.70000000000002 312.521,218.70000000000002 312.521,273 274.12716666666665,273 274.12716666666665,285" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#arrowhead-start)" /><polyline class="edge" data-from="I" data-to="G" data-style="solid" data-arrow-start="true" data-arrow-end="true" data-label="arquivos" points="234.161,321.9 234.161,410.20000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" marker-start="url(#arrowhead-start)" /><g class="edge-label" data-from="B" data-to="I" data-label="pedidos aprovados"><rect x="100.80099999999999" y="225.70000000000002" width="109.72000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="155.661" y="240.85000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">pedidos aprovados</text></g><g class="edge-label" data-from="B" data-to="I" data-label="preços, saldo e situação, a cada 10 min"><rect x="214.521" y="225.70000000000002" width="195.25600000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="312.149" y="240.85000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">preços, saldo e situação, a cada 10 min</text></g><g class="edge-label" data-from="I" data-to="G" data-label="arquivos"><rect x="203.661" y="350.9000000000001" width="60.418000000000006" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="233.87" y="366.05000000000007" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">arquivos</text></g><g class="node" data-id="C" data-label="Cliente no celular" data-shape="stadium"><rect x="83.0285" y="4" width="142.726" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="154.3915" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Cliente no celular</text></g><g class="node" data-id="P" data-label="Portal" data-shape="rectangle"><rect x="115.6325" y="74.9" width="77.518" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="154.3915" y="93.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Portal</text></g><g class="node" data-id="L" data-label="Login por código" data-shape="rectangle"><rect x="4" y="152.8" width="141.244" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="74.622" y="171.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Login por código</text></g><g class="node" data-id="B" data-label="Banco do portal" data-shape="cylinder"><rect x="167.244" y="159.8" width="133.834" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" /><line x1="167.244" y1="159.8" x2="167.244" y2="196.70000000000002" stroke="var(--_node-stroke)" stroke-width="0.75" /><line x1="301.078" y1="159.8" x2="301.078" y2="196.70000000000002" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="234.161" cy="196.70000000000002" rx="66.917" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><ellipse cx="234.161" cy="159.8" rx="66.917" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="234.161" y="178.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Banco do portal</text></g><g class="node" data-id="I" data-label="Integrador, com conciliação diária" data-shape="rectangle"><rect x="114.26250000000002" y="285" width="239.79699999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="234.161" y="303.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Integrador, com conciliação diária</text></g><g class="node" data-id="G" data-label="Sistema de gestão" data-shape="rectangle"><rect x="160.575" y="410.20000000000005" width="147.17200000000003" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="234.161" y="428.65000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Sistema de gestão</text></g></svg></div><figcaption>O portal fica ao lado do sistema de gestão e conversa com ele por arquivos, pela importação que já existe.</figcaption></figure>
+<p><strong>4. Alternativas.</strong></p>
+<div class="rolagem"><table><thead><tr>
+<th>Opção</th>
+<th>Por que não agora</th>
+</tr>
+</thead><tbody><tr>
+<td>Trocar o sistema de gestão</td>
+<td>De 18 a 30 meses e risco na operação inteira</td>
+</tr>
+<tr>
+<td>Portal pronto do fornecedor</td>
+<td>Não trata preço por cliente; reavaliar na fase 2</td>
+</tr>
+<tr>
+<td>IA que lê mensagens</td>
+<td>Digita mais rápido, mas mantém o erro na origem. Boa fase 2 para quem não aderir</td>
+</tr>
+</tbody></table></div>
+<p><strong>5. Custo.</strong> Implantação de R$ 900 mil a R$ 1,3 milhão. Mensal de R$ 45 mil, incluindo operação e suporte.</p>
+<p><strong>6. Retorno.</strong> Se 60% dos pedidos migrarem em 12 meses:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> meses_para_pagar</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">adesao</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> investimento</span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)">1100</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> mensal</span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)">45</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> rampa</span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)">12</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)">    # em milhares de reais; no portal, supomos 80% menos erros</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    economia </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> adesao </span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-foreground)"> (</span><span style="color:var(--cod-token-constant)">165</span><span style="color:var(--cod-token-keyword)"> +</span><span style="color:var(--cod-token-constant)"> 107</span><span style="color:var(--cod-token-keyword)"> *</span><span style="color:var(--cod-token-constant)"> 0.8</span><span style="color:var(--cod-foreground)">)</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">    saldo</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> mes </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-keyword)"> -</span><span style="color:var(--cod-foreground)">investimento</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    while</span><span style="color:var(--cod-foreground)"> saldo </span><span style="color:var(--cod-token-keyword)">&#x3C;</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        mes </span><span style="color:var(--cod-token-keyword)">+=</span><span style="color:var(--cod-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        saldo </span><span style="color:var(--cod-token-keyword)">+=</span><span style="color:var(--cod-foreground)"> economia </span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-token-function)"> min</span><span style="color:var(--cod-token-punctuation)">(mes </span><span style="color:var(--cod-token-keyword)">/</span><span style="color:var(--cod-token-punctuation)"> rampa, </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-token-punctuation)">)</span><span style="color:var(--cod-token-keyword)"> -</span><span style="color:var(--cod-foreground)"> mensal</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> mes </span><span style="color:var(--cod-token-keyword)">></span><span style="color:var(--cod-token-constant)"> 120</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            return</span><span style="color:var(--cod-token-constant)"> None</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-foreground)"> mes</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">for</span><span style="color:var(--cod-foreground)"> adesao </span><span style="color:var(--cod-token-keyword)">in</span><span style="color:var(--cod-foreground)"> (</span><span style="color:var(--cod-token-constant)">0.15</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 0.35</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 0.60</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-constant)"> 0.75</span><span style="color:var(--cod-foreground)">)</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">    print</span><span style="color:var(--cod-token-punctuation)">(adesao, </span><span style="color:var(--cod-token-function)">meses_para_pagar</span><span style="color:var(--cod-token-punctuation)">(adesao))</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<p>O resultado é de <strong>19 meses</strong> com 60% de adesão, <strong>38</strong> com 35%, e <strong>nunca</strong> com 15%. O dinheiro não está em risco pela tecnologia, e sim pela <strong>adesão</strong>.</p>
+<p><strong>7. Riscos.</strong></p>
+<div class="rolagem"><table><thead><tr>
+<th>Risco</th>
+<th>Ação</th>
+</tr>
+</thead><tbody><tr>
+<td>Vendedores sabotam</td>
+<td>Comissão mantida nos pedidos do portal, decidida <strong>antes</strong> do piloto</td>
+</tr>
+<tr>
+<td>Saldo desatualizado</td>
+<td>Mostrar &quot;sujeito a confirmação&quot;; medir a divergência no piloto</td>
+</tr>
+<tr>
+<td>Importação falha em silêncio</td>
+<td>Conciliação diária e alerta de arquivo ausente</td>
+</tr>
+<tr>
+<td>Cliente não adere</td>
+<td>Piloto mede isso primeiro</td>
+</tr>
+</tbody></table></div>
+<p><strong>8. Fases.</strong></p>
+<ul>
+<li><strong>Fase 0, 3 semanas, R$ 60 mil</strong>: uma filial, 40 clientes, telas simples e uma pessoa importando o arquivo <strong>à mão</strong>. Pergunta: eles pedem sozinhos? Continuar se 40% dos pedidos deles vierem pelo portal.</li>
+<li><strong>Fase 1, 4 meses</strong>: integração automática e três filiais.</li>
+<li><strong>Fase 2</strong>: demais filiais, e leitura de mensagens para quem ficou.</li>
+</ul>
+<p><strong>9. O que preciso de vocês.</strong> Decisão sobre a comissão até o dia 10. Um responsável com 50% do tempo. Acesso à base de testes do sistema de gestão.</p>
+<h3 id="por-que-funciona">Por que funciona</h3>
+<ul>
+<li>O cliente pediu IA e recebeu um <strong>não justificado</strong>, com lugar para ela depois.</li>
+<li>A fase 0 testa a maior incerteza por 5% do valor, com trabalho manual no lugar da integração.</li>
+<li>O retorno mostra o cenário ruim. Uma proposta só com o bom perde a confiança na primeira pergunta.</li>
+<li>Há um critério para <strong>parar</strong>.</li>
+</ul>
+<p>A economia só aparece se as 30 pessoas forem realocadas ou se o crescimento for absorvido sem contratar. Escreva qual dos dois, porque economia que ninguém realiza não paga projeto.</p>
+<h3 id="pratique">Pratique</h3>
+<p>A diretora financeira diz: &quot;gostei, mas quero preço fixo de R$ 1 milhão pelo projeto inteiro&quot;. O que responde?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Ela quer <strong>previsibilidade</strong>, e isso é legítimo. Preço fixo sobre escopo incerto leva a um de dois finais: margem embutida para cobrir o risco, ou briga por cada mudança. Ofereça fixo onde a incerteza é pequena: a fase 0, já, por R$ 60 mil. Ao final dela, um preço fixo para a fase 1, com escopo conhecido. Para o conjunto, um <strong>teto</strong>, com lista do que sai primeiro se ele se aproximar. Mostre o que ela ganha: se a adesão fracassar, gasta 60 mil, e não 1 milhão. Se ainda assim exigir o fixo total, dê o preço do topo da faixa e diga por quê.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/solucoes","children":"Arquitetura de soluções"}]," ",["$","span",null,{"children":"Aula 11 de 17"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Proposta resolvida: portal de pedidos"}],["$","$L13","solucoes-11",{"aula":{"id":"solucoes-11","nome":"Proposta resolvida: portal de pedidos","trilha":"Arquitetura de soluções"},"audio":{"versao":"c010c2a8df5b","duracao":289.8,"capitulos":[{"secao":"o-pedido","inicio":14.92},{"secao":"o-que-a-descoberta-mostrou","inicio":30.61},{"secao":"a-proposta","inicio":68.38},{"secao":"por-que-funciona","inicio":204.84},{"secao":"pratique","inicio":237.79}]},"secoes":[{"id":"o-pedido","nome":"O pedido"},{"id":"o-que-a-descoberta-mostrou","nome":"O que a descoberta mostrou"},{"id":"a-proposta","nome":"A proposta"},{"id":"por-que-funciona","nome":"Por que funciona"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"solucoes-12","nome":"Várias regiões ativas"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"solucoes-11","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Proposta resolvida: portal de pedidos · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Arquitetura de soluções, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"solucoes-11","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/solucoes-10","children":[["$","small",null,{"children":"Anterior"}],"Continuidade: quando tudo dá errado"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/solucoes-12","children":[["$","small",null,{"children":"Próxima"}],"Várias regiões ativas"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

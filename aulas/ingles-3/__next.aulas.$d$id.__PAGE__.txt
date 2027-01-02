@@ -1,0 +1,155 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T188c,<p>Alguns erros vêm direto do português. Como são sempre os mesmos, dá para eliminá-los um a um.</p>
+<h3 id="palavras-que-enganam">Palavras que enganam</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Inglês</th>
+<th>Significa</th>
+<th>Para dizer em inglês</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">actually</em></td>
+<td>na verdade</td>
+<td>atualmente: <em lang="en">currently</em></td>
+</tr>
+<tr>
+<td><em lang="en">eventually</em></td>
+<td>no fim, em algum momento</td>
+<td>eventualmente: <em lang="en">occasionally</em></td>
+</tr>
+<tr>
+<td><em lang="en">assume</em></td>
+<td>supor</td>
+<td>assumir uma tarefa: <em lang="en">take on</em></td>
+</tr>
+<tr>
+<td><em lang="en">realize</em></td>
+<td>perceber</td>
+<td>realizar: <em lang="en">carry out</em></td>
+</tr>
+<tr>
+<td><em lang="en">pretend</em></td>
+<td>fingir</td>
+<td>pretender: <em lang="en">intend</em></td>
+</tr>
+<tr>
+<td><em lang="en">support</em></td>
+<td>dar suporte, aceitar</td>
+<td>suportar algo ruim: <em lang="en">put up with</em></td>
+</tr>
+<tr>
+<td><em lang="en">resume</em></td>
+<td>retomar</td>
+<td>resumir: <em lang="en">summarize</em></td>
+</tr>
+<tr>
+<td><em lang="en">sensible</em></td>
+<td>sensato</td>
+<td>sensível: <em lang="en">sensitive</em></td>
+</tr>
+</tbody></table></div>
+<p><em lang="en">Sensitive data</em> são dados sensíveis. <em lang="en">A sensible default</em> é um padrão sensato.</p>
+<h3 id="estruturas-que-denunciam-a-traducao">Estruturas que denunciam a tradução</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Evite</th>
+<th>Prefira</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">I have a doubt</em></td>
+<td><em lang="en">I have a question</em> <small class="traducao">Tenho uma dúvida</small></td>
+</tr>
+<tr>
+<td><em lang="en">I have 30 years</em></td>
+<td><em lang="en">I&#39;m 30 years old</em> <small class="traducao">Tenho 30 anos</small></td>
+</tr>
+<tr>
+<td><em lang="en">Explain me this</em></td>
+<td><em lang="en">Explain this to me</em> <small class="traducao">Explique isto para mim</small></td>
+</tr>
+<tr>
+<td><em lang="en">It depends of the case</em></td>
+<td><em lang="en">It depends on the case</em> <small class="traducao">Depende do caso</small></td>
+</tr>
+<tr>
+<td><em lang="en">I am agree</em></td>
+<td><em lang="en">I agree</em> <small class="traducao">Eu concordo</small></td>
+</tr>
+<tr>
+<td><em lang="en">The people is</em></td>
+<td><em lang="en">People are</em> <small class="traducao">As pessoas são</small></td>
+</tr>
+<tr>
+<td><em lang="en">Is slow</em></td>
+<td><em lang="en">It is slow</em> <small class="traducao">Está lento</small></td>
+</tr>
+<tr>
+<td><em lang="en">We discussed about it</em></td>
+<td><em lang="en">We discussed it</em> <small class="traducao">Nós discutimos isso</small></td>
+</tr>
+</tbody></table></div>
+<p>A frase em inglês quase sempre precisa de <strong>sujeito</strong>. Onde o português começa com o verbo, coloque <em lang="en">it</em> ou <em lang="en">there</em>:</p>
+<div class="ingles"><div lang="en"><p>It takes about ten minutes to deploy.</p><p class="traducao" lang="pt-BR">O deploy leva uns dez minutos.</p><p>There are two ways to fix this.</p><p class="traducao" lang="pt-BR">Há duas formas de corrigir isso.</p></div><div class="falar"></div></div>
+<h3 id="palavras-sem-plural">Palavras sem plural</h3>
+<p>Estas não ganham &quot;s&quot; nem <em lang="en">an</em>: <em lang="en">information</em>, <em lang="en">feedback</em>, <em lang="en">software</em>, <em lang="en">hardware</em>, <em lang="en">advice</em>, <em lang="en">equipment</em>. Para contar, use <em lang="en">a piece of</em>:</p>
+<div class="ingles"><div lang="en"><p>I got some useful feedback on the design.</p><p class="traducao" lang="pt-BR">Recebi comentários úteis sobre o projeto.</p><p>That's a good piece of advice.</p><p class="traducao" lang="pt-BR">Esse é um bom conselho.</p></div><div class="falar"></div></div>
+<h3 id="passado-simples-ou-presente-perfeito">Passado simples ou presente perfeito</h3>
+<ul>
+<li><strong>Quando</strong> aconteceu importa: passado simples. <em lang="en">I fixed the bug yesterday.</em> <small class="traducao">Corrigi o defeito ontem.</small></li>
+<li>O <strong>resultado agora</strong> importa: presente perfeito. <em lang="en">I&#39;ve fixed the bug.</em> <small class="traducao">Já corrigi o defeito.</small></li>
+</ul>
+<p>Com <em lang="en">yesterday</em>, <em lang="en">last week</em> ou <em lang="en">in 2024</em>, use sempre o passado simples. Para algo que começou antes e continua, use <em lang="en">I&#39;ve worked here for three years</em> <small class="traducao">Trabalho aqui há três anos</small>, e não <em lang="en">I work here for three years</em>.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Corrija as quatro frases:</p>
+<ol>
+<li><em lang="en">I have a doubt about the API.</em> <small class="traducao">O que se quis dizer: tenho uma dúvida sobre a API.</small></li>
+<li><em lang="en">Actually we are using version 2, but eventually we use version 1.</em> <small class="traducao">O que se quis dizer: atualmente usamos a versão 2, mas eventualmente usamos a 1.</small></li>
+<li><em lang="en">Is possible to see the logs?</em> <small class="traducao">O que se quis dizer: é possível ver os logs?</small></li>
+<li><em lang="en">I work in this team since 2023.</em> <small class="traducao">O que se quis dizer: trabalho neste time desde 2023.</small></li>
+</ol>
+<details><summary>Correção</summary>
+
+<div class="ingles"><div lang="en"><p>I have a question about the API.</p><p class="traducao" lang="pt-BR">Tenho uma dúvida sobre a API.</p><p>We're currently using version 2, but we occasionally use version 1.</p><p class="traducao" lang="pt-BR">Atualmente usamos a versão 2, mas de vez em quando usamos a versão 1.</p><p>Is it possible to see the logs?</p><p class="traducao" lang="pt-BR">É possível ver os logs?</p><p>I've been on this team since 2023.</p><p class="traducao" lang="pt-BR">Estou neste time desde 2023.</p></div><div class="falar"></div></div>
+<p>Na primeira, <em lang="en">doubt</em> existe, mas significa desconfiança: <em lang="en">I have doubts about this design</em> quer dizer que você não acredita nele. Na última, <em lang="en">since</em> marca algo que continua até hoje, e por isso pede o presente perfeito.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 3 de 20"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Falsos cognatos e erros de brasileiro"}],["$","$L13","ingles-3",{"aula":{"id":"ingles-3","nome":"Falsos cognatos e erros de brasileiro","trilha":"Inglês para tecnologia"},"audio":{"versao":"eb91d50153f2","duracao":233.1,"capitulos":[{"secao":"palavras-que-enganam","inicio":12.36},{"secao":"estruturas-que-denunciam-a-traducao","inicio":71.93},{"secao":"palavras-sem-plural","inicio":128.89},{"secao":"passado-simples-ou-presente-perfeito","inicio":148.02},{"secao":"pratique","inicio":174.78}]},"secoes":[{"id":"palavras-que-enganam","nome":"Palavras que enganam"},{"id":"estruturas-que-denunciam-a-traducao","nome":"Estruturas que denunciam a tradução"},{"id":"palavras-sem-plural","nome":"Palavras sem plural"},{"id":"passado-simples-ou-presente-perfeito","nome":"Passado simples ou presente perfeito"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-4","nome":"Pronúncia que evita mal-entendidos"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16","$L17",false,false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-3","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Falsos cognatos e erros de brasileiro · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[77425,["$2","$3"],"FalarIngles"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","$L24",null,{}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"ingles-3","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-2","children":[["$","small",null,{"children":"Anterior"}],"Ler documentação com precisão"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-4","children":[["$","small",null,{"children":"Próxima"}],"Pronúncia que evita mal-entendidos"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

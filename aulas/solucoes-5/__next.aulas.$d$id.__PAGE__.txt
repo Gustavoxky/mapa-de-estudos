@@ -1,0 +1,109 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T1017,<p>Na nuvem, cada decisão técnica é também uma compra. Custo é uma característica da arquitetura, como latência.</p>
+<h3 id="o-ciclo">O ciclo</h3>
+<ol>
+<li><strong>Enxergar</strong>: etiquetas obrigatórias de produto, ambiente e dono. Gasto sem dono não diminui.</li>
+<li><strong>Otimizar</strong>: desligar, reduzir, comprometer.</li>
+<li><strong>Operar</strong>: orçamento, alerta de anomalia e revisão mensal com quem <strong>causa</strong> o gasto.</li>
+</ol>
+<h3 id="custo-unitario">Custo unitário</h3>
+<p>A conta total subiu 30%. É ruim? Depende. Divida pelo que gera valor:</p>
+<pre tabindex="0"><code>custo por pedido = custo do produto no mês / pedidos no mês
+
+janeiro    R$ 40.000 / 200.000 = R$ 0,20
+junho      R$ 52.000 / 400.000 = R$ 0,13</code></pre>
+<p>A conta cresceu, e o negócio ficou mais eficiente. É esse número que vai à diretoria.</p>
+<h3 id="onde-o-dinheiro-se-esconde">Onde o dinheiro se esconde</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Item</th>
+<th>Por que surpreende</th>
+</tr>
+</thead><tbody><tr>
+<td>Transferência de dados</td>
+<td>Saída para a internet e tráfego entre zonas são cobrados por GB</td>
+</tr>
+<tr>
+<td>Registros e métricas</td>
+<td>Cobrados por volume; um nível de detalhe esquecido custa mais que o serviço</td>
+</tr>
+<tr>
+<td>Ambientes de teste</td>
+<td>Rodam à noite e no fim de semana</td>
+</tr>
+<tr>
+<td>Discos e cópias órfãos</td>
+<td>Sobram quando a máquina é apagada</td>
+</tr>
+<tr>
+<td>Porta de saída de rede (NAT)</td>
+<td>Cobra por hora e por GB processado</td>
+</tr>
+<tr>
+<td>Tokens de IA</td>
+<td>Crescem com o tamanho do contexto, não só com o uso</td>
+</tr>
+</tbody></table></div>
+<h3 id="a-ordem-certa">A ordem certa</h3>
+<ol>
+<li><strong>Desligar</strong> o que ninguém usa.</li>
+<li><strong>Agendar</strong>: ambiente de teste ligado 12 horas em 5 dias são 60 de 168 horas, uma economia de <strong>64%</strong> nas máquinas.</li>
+<li><strong>Ajustar o tamanho</strong> com base no uso real.</li>
+<li><strong>Mudar a arquitetura</strong>: guardar em cache, mover dados frios, processar em lote.</li>
+<li><strong>Só então comprometer</strong> com desconto por um ou três anos. Fazer antes trava o desperdício em contrato.</li>
+</ol>
+<p>Máquinas interrompíveis custam uma fração do preço e podem sumir com pouco aviso. Servem para lotes e filas, desde que o trabalho seja retomável.</p>
+<h3 id="estimar-antes-de-construir">Estimar antes de construir</h3>
+<p>Faça três cenários, com as premissas escritas: agora, 10 vezes mais, e o pior mês. Exemplo de um serviço que guarda 1 TB novo por mês, a um preço <strong>hipotético</strong> de US$ 0,023 por GB ao mês:</p>
+<pre tabindex="0"><code>mês 1:   1.000 GB × 0,023 =  US$ 23
+mês 12: 12.000 GB × 0,023 = US$ 276
+soma do ano = 23 × (1 + 2 + … + 12) = 23 × 78 = US$ 1.794</code></pre>
+<p>Muita gente calcula 12 × 23 = 276 e erra por mais de seis vezes, porque esquece que o dado <strong>acumula</strong>. Consulte sempre o preço atual da sua região.</p>
+<h3 id="quando-nao-economizar">Quando não economizar</h3>
+<p>Uma semana de duas pessoas custa mais que muitos anos de uma máquina pequena. Ordene por economia <strong>anual</strong> dividida pelo esforço, e pare quando a próxima ação não pagar o próprio salário.</p>
+<h3 id="pratique">Pratique</h3>
+<p>A conta subiu de 30 para 45 mil em um mês, sem aumento de clientes. Como você investiga em uma hora?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Agrupe por <strong>serviço</strong> e compare dia a dia, não mês a mês: um degrau tem data, e a data aponta um deploy. Depois quebre o serviço culpado por <strong>tipo de uso</strong> e por etiqueta. Suspeitos usuais: registro detalhado ligado e esquecido, tráfego entre zonas após mover um serviço, um laço de repetição, um ambiente de teste de carga ativo, ou uma credencial vazada minerando criptomoedas em uma região que ninguém usa. Verifique este último primeiro, porque é incidente de segurança e não de custo. No fim, crie o alerta diário que teria avisado no segundo dia.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/solucoes","children":"Arquitetura de soluções"}]," ",["$","span",null,{"children":"Aula 5 de 17"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Custos de nuvem"}],["$","$L13","solucoes-5",{"aula":{"id":"solucoes-5","nome":"Custos de nuvem","trilha":"Arquitetura de soluções"},"audio":{"versao":"15aa1aa50b4d","duracao":214,"capitulos":[{"secao":"o-ciclo","inicio":12.61},{"secao":"custo-unitario","inicio":30.27},{"secao":"onde-o-dinheiro-se-esconde","inicio":45.49},{"secao":"a-ordem-certa","inicio":77.86},{"secao":"estimar-antes-de-construir","inicio":117.3},{"secao":"quando-nao-economizar","inicio":147.75},{"secao":"pratique","inicio":161.36}]},"secoes":[{"id":"o-ciclo","nome":"O ciclo"},{"id":"custo-unitario","nome":"Custo unitário"},{"id":"onde-o-dinheiro-se-esconde","nome":"Onde o dinheiro se esconde"},{"id":"a-ordem-certa","nome":"A ordem certa"},{"id":"estimar-antes-de-construir","nome":"Estimar antes de construir"},{"id":"quando-nao-economizar","nome":"Quando não economizar"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"solucoes-6","nome":"Redes para arquitetos"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"solucoes-5","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Custos de nuvem · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Arquitetura de soluções, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"solucoes-5","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/solucoes-4","children":[["$","small",null,{"children":"Anterior"}],"Infraestrutura como código"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/solucoes-6","children":[["$","small",null,{"children":"Próxima"}],"Redes para arquitetos"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

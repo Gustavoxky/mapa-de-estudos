@@ -1,0 +1,85 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T119f,<p>O objetivo do experimento não é confirmar. É dar à sua ideia uma chance justa de <strong>falhar</strong>.</p>
+<h3 id="seu-primeiro-experimento">Seu primeiro experimento</h3>
+<p>A pasta <code>pesquisa</code> traz um que roda em poucos segundos. Cinquenta servidores recebem tarefas, e a informação sobre as filas chega com atraso T. Olhar <strong>todos</strong> os servidores é melhor que olhar dois?</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-function)">cd</span><span style="color:var(--cod-token-string)"> ~/esturos/conteudo/pesquisa</span></span>
+<span class="line"><span style="color:var(--cod-token-comment)"># escreva sua previsão em previsao.md antes de rodar</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">python3</span><span style="color:var(--cod-token-string)"> experimento.py</span></span></code></pre><details><summary>Resultado (só abra depois de prever)</summary>
+
+<pre tabindex="0"><code>tempo medio na fila + servico [intervalo de 95%]
+T=0    acaso:   9.99 [ 9.79, 10.19]  duas:   2.69 [ 2.67,  2.70]  todas:   1.17 [ 1.16,  1.18]
+T=1    acaso:   9.99 [ 9.79, 10.19]  duas:   3.01 [ 3.00,  3.03]  todas:   4.39 [ 4.33,  4.45]
+T=5    acaso:   9.99 [ 9.79, 10.19]  duas:   4.06 [ 4.04,  4.08]  todas:  12.92 [12.75, 13.09]
+T=20   acaso:   9.99 [ 9.78, 10.19]  duas:   7.19 [ 7.15,  7.22]  todas:  62.49 [59.69, 65.46]</code></pre>
+<p>Com informação perfeita, olhar todos vence. Com um pequeno atraso, passa a perder para apenas dois, e com atraso grande fica muito pior que <strong>sortear</strong>. O motivo: todos enxergam o mesmo servidor &quot;livre&quot; e correm para ele. Mais informação, porém velha, sincroniza os erros. Michael Mitzenmacher estudou esse efeito há mais de vinte anos; você acabou de reproduzir a ideia central.</p>
+</details>
+
+<h3 id="um-erro-que-aconteceu-aqui">Um erro que aconteceu aqui</h3>
+<p>A primeira versão deste experimento usava 30 mil tarefas. A política ao acaso deu média <strong>8,98</strong>, com intervalo de 95% entre 8,61 e 9,37. Parecia preciso. Mas a teoria de filas dá o valor exato para esse caso: 1 / (1 − 0,9) = <strong>10</strong>.</p>
+<p>O sistema começava vazio, e o aquecimento era curto demais. O intervalo mede a <strong>variação</strong> entre execuções; não enxerga um <strong>viés</strong> presente em todas. A lição: inclua sempre um caso cuja resposta você já conhece.</p>
+<h3 id="lista-de-verificacao">Lista de verificação</h3>
+<ol>
+<li><strong>Pergunta e previsão</strong> escritas antes.</li>
+<li><strong>Linha de base forte</strong>, ajustada com o mesmo esforço dado à sua ideia. Comparar com um adversário mal configurado é o erro mais comum da área.</li>
+<li><strong>Unidade correta</strong>: mil requisições de uma execução não são mil amostras independentes.</li>
+<li><strong>Incerteza</strong>: intervalos, não só médias.</li>
+<li><strong>Remoção</strong>: retire cada parte da sua ideia. Se tudo funciona sem ela, ela não é a causa.</li>
+<li><strong>Sensibilidade</strong>: varie os parâmetros que você fixou.</li>
+<li><strong>Onde perde</strong>: mostre.</li>
+<li><strong>Um comando</strong> recria cada figura.</li>
+</ol>
+<h3 id="armadilhas">Armadilhas</h3>
+<ul>
+<li>Testar vinte variações e contar só a que deu certo.</li>
+<li>Parar de coletar quando o resultado agrada.</li>
+<li>Mudar a pergunta depois de ver a resposta, sem avisar.</li>
+<li>Confundir diferença <strong>detectável</strong> com diferença <strong>importante</strong>.</li>
+</ul>
+<p>Explorar é ótimo; só não apresente exploração como confirmação. Achou algo interessante? Repita com sementes novas.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Estenda o experimento com uma pergunta sua. Exemplos: existe um número ótimo de servidores a consultar para cada atraso? E se o balanceador contar as tarefas que ele mesmo enviou desde a última atualização? E se os servidores tiverem velocidades diferentes?</p>
+<details><summary>O que um revisor perguntaria</summary>
+
+<p>(1) O resultado muda com serviço de duração muito desigual, comum na prática? (2) Com 50 e 5.000 servidores? (3) Seu método e as linhas de base usam a <strong>mesma</strong> informação? (4) Existe uma explicação simples que preveja o ponto em que as curvas se cruzam? Só a quarta transforma seu gráfico em conhecimento.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/pesquisa","children":"Pesquisa e criação"}]," ",["$","span",null,{"children":"Aula 4 de 17"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Experimentos em que se pode acreditar"}],["$","$L13","pesquisa-4",{"aula":{"id":"pesquisa-4","nome":"Experimentos em que se pode acreditar","trilha":"Pesquisa e criação"},"audio":{"versao":"aed74e4ef8de","duracao":208.9,"capitulos":[{"secao":"seu-primeiro-experimento","inicio":12.04},{"secao":"um-erro-que-aconteceu-aqui","inicio":63.39},{"secao":"lista-de-verificacao","inicio":98.62},{"secao":"armadilhas","inicio":137.89},{"secao":"pratique","inicio":161.86}]},"secoes":[{"id":"seu-primeiro-experimento","nome":"Seu primeiro experimento"},{"id":"um-erro-que-aconteceu-aqui","nome":"Um erro que aconteceu aqui"},{"id":"lista-de-verificacao","nome":"Lista de verificação"},{"id":"armadilhas","nome":"Armadilhas"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"pesquisa-5","nome":"Pesquisa em software e sistemas"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"pesquisa-4","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Experimentos em que se pode acreditar · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Pesquisa e criação, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"pesquisa-4","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/pesquisa-3","children":[["$","small",null,{"children":"Anterior"}],"Como novas arquiteturas nascem"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/pesquisa-5","children":[["$","small",null,{"children":"Próxima"}],"Pesquisa em software e sistemas"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

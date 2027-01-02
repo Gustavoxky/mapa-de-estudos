@@ -1,0 +1,116 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T2404,<h3 id="sobrecarga-e-o-modo-de-falha-padrao">Sobrecarga é o modo de falha padrão</h3>
+<p>Perto do limite, a espera cresce de forma brusca. Em um modelo simples de fila, o tempo total é o de serviço dividido por <code>1 − uso</code>:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Uso</th>
+<th>Tempo, em vezes o de serviço</th>
+</tr>
+</thead><tbody><tr>
+<td>50%</td>
+<td>2</td>
+</tr>
+<tr>
+<td>80%</td>
+<td>5</td>
+</tr>
+<tr>
+<td>90%</td>
+<td>10</td>
+</tr>
+<tr>
+<td>95%</td>
+<td>20</td>
+</tr>
+</tbody></table></div>
+<p>Por isso &quot;ainda tem 10% livre&quot; não tranquiliza. A <strong>lei de Little</strong> completa: itens no sistema = chegada × tempo de permanência. A 200 requisições por segundo, se cada uma leva 50 ms, há 10 em andamento; se passar a levar 2 s, há 400. Se você tem 100 conexões, acabou.</p>
+<h3 id="defesas">Defesas</h3>
+<ol>
+<li><strong>Recusar cedo.</strong> Um erro em 1 ms é melhor que uma resposta em 40 s que ninguém espera mais.</li>
+<li><strong>Filas curtas.</strong> Fila longa transforma sobrecarga em trabalho vencido.</li>
+<li><strong>Prazo repassado.</strong> Se restam 200 ms ao cliente, avise o serviço de trás.</li>
+<li><strong>Prioridade.</strong> Descarte primeiro o que é opcional.</li>
+<li><strong>Repetição com orçamento</strong>: no máximo 10% de chamadas extras, por exemplo.</li>
+</ol>
+<h3 id="um-limitador-de-taxa">Um limitador de taxa</h3>
+<p>O <strong>balde de fichas</strong> permite rajadas curtas e segura a média:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">class</span><span style="color:var(--cod-token-function)"> Balde</span><span style="color:var(--cod-foreground)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    def</span><span style="color:var(--cod-token-function)"> __init__</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">self</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> por_segundo</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> capacidade</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        self</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">taxa</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> self</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">cap </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> por_segundo</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> capacidade</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        self</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">fichas</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-foreground)"> self</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">ultimo </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)"> float</span><span style="color:var(--cod-token-punctuation)">(capacidade),</span><span style="color:var(--cod-token-constant)"> None</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    def</span><span style="color:var(--cod-token-function)"> permitir</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">self</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-parameter)"> agora</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> self</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">ultimo </span><span style="color:var(--cod-token-keyword)">is</span><span style="color:var(--cod-token-keyword)"> not</span><span style="color:var(--cod-token-constant)"> None</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            self</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">fichas </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-function)"> min</span><span style="color:var(--cod-token-punctuation)">(self.cap, self.fichas </span><span style="color:var(--cod-token-keyword)">+</span><span style="color:var(--cod-token-punctuation)"> (agora </span><span style="color:var(--cod-token-keyword)">-</span><span style="color:var(--cod-token-punctuation)"> self.ultimo) </span><span style="color:var(--cod-token-keyword)">*</span><span style="color:var(--cod-token-punctuation)"> self.taxa)</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        self</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">ultimo </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-foreground)"> agora</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> self</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">fichas </span><span style="color:var(--cod-token-keyword)">>=</span><span style="color:var(--cod-token-constant)"> 1</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">            self</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">fichas </span><span style="color:var(--cod-token-keyword)">-=</span><span style="color:var(--cod-token-constant)"> 1</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            return</span><span style="color:var(--cod-token-constant)"> True</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        return</span><span style="color:var(--cod-token-constant)"> False</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<div class="demonstracao" hidden>balde = Balde(por_segundo=1, capacidade=3)
+for agora in (0, 0, 0, 0, 0.5, 1.2, 5, 5):
+    print(f"t = {agora:&gt;3} s -&gt;", "passa" if balde.permitir(agora) else "recusado")</div>
+<p>Use um relógio <strong>monotônico</strong>, que nunca volta. Limite por cliente, não só no total, para que um não consuma a cota de todos.</p>
+<h3 id="como-testar-as-promessas-de-um-banco">Como testar as promessas de um banco</h3>
+<p>O método dos testes de consistência, popularizado pelo projeto Jepsen:</p>
+<ol>
+<li>Vários clientes fazem operações e anotam <strong>início, fim e resultado</strong>, inclusive &quot;não sei&quot;.</li>
+<li>Enquanto isso, provoque falhas: corte a rede entre nós, pause processos, mude relógios.</li>
+<li>No fim, verifique se existe <strong>alguma ordem</strong> das operações que explique tudo o que foi visto.</li>
+</ol>
+<p>Se não existe, a promessa foi quebrada. O método já encontrou perda de dados confirmados em produtos conhecidos, muitas vezes na configuração <strong>padrão</strong>. A lição para o dia a dia: leia o que o banco garante com a <em>sua</em> configuração, não o que diz a página inicial.</p>
+<h3 id="falhas-que-se-repetem">Falhas que se repetem</h3>
+<ul>
+<li>Configuração publicada em todo lugar de uma vez.</li>
+<li>Certificado vencido.</li>
+<li>Disco cheio de registros.</li>
+<li>Dependência circular: a ferramenta para consertar depende do que caiu.</li>
+<li>Cópia de segurança que nunca foi restaurada.</li>
+<li>Tarefas agendadas todas à meia-noite.</li>
+</ul>
+<h3 id="pratique">Pratique</h3>
+<p>Um serviço atende 1.000 requisições por segundo e cai com 1.200. O banco falha por 30 segundos, e cada cliente repete 3 vezes, na hora. O que acontece quando o banco volta? O que muda no projeto?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Durante a falha, cada pedido vira até 4 chamadas: <strong>4.000 por segundo</strong> contra uma capacidade de 1.200. Quando o banco volta, a carga continua acima do limite, as respostas estouram o prazo, e isso gera novas repetições. O sistema não volta sozinho, embora a causa tenha sumido. Mudanças: espera crescente com sorteio; orçamento de repetição, que limita o total a cerca de 1.100; recusa imediata acima de 1.200; e descarte de pedidos cujo cliente já desistiu. Para sair da situação agora: cortar o tráfego na entrada e devolvê-lo aos poucos.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/system-design","children":"System design"}]," ",["$","span",null,{"children":"Aula 6 de 18"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Aprender com falhas reais"}],["$","$L13","system-design-6",{"aula":{"id":"system-design-6","nome":"Aprender com falhas reais","trilha":"System design"},"audio":{"versao":"53d4f0eb9206","duracao":212.2,"capitulos":[{"secao":"sobrecarga-e-o-modo-de-falha-padrao","inicio":5.33},{"secao":"defesas","inicio":46.6},{"secao":"um-limitador-de-taxa","inicio":75.93},{"secao":"como-testar-as-promessas-de-um-banco","inicio":92.84},{"secao":"falhas-que-se-repetem","inicio":134.07},{"secao":"pratique","inicio":154.57}]},"secoes":[{"id":"sobrecarga-e-o-modo-de-falha-padrao","nome":"Sobrecarga é o modo de falha padrão"},{"id":"defesas","nome":"Defesas"},{"id":"um-limitador-de-taxa","nome":"Um limitador de taxa"},{"id":"como-testar-as-promessas-de-um-banco","nome":"Como testar as promessas de um banco"},{"id":"falhas-que-se-repetem","nome":"Falhas que se repetem"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"system-design-7","nome":"Projeto resolvido: mensagens em tempo real"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"system-design-6","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Aprender com falhas reais · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha System design, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"system-design-6","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/system-design-5","children":[["$","small",null,{"children":"Anterior"}],"Projeto resolvido: linha do tempo de uma rede social"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/system-design-7","children":[["$","small",null,{"children":"Próxima"}],"Projeto resolvido: mensagens em tempo real"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

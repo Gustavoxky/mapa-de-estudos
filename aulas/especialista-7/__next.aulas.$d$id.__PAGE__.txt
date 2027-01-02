@@ -1,0 +1,66 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T7f5,<p>Implemente <code>rajadas</code> em <code>lab6_desempenho.py</code>: o mesmo resultado da versão lenta, pelo menos 80 vezes mais rápido e com pouca memória.</p>
+<h3 id="o-metodo-importa-mais-que-o-truque">O método importa mais que o truque</h3>
+<ol>
+<li><strong>Preveja</strong> o ganho antes de medir, com a conta escrita.</li>
+<li>Meça várias vezes e use o <strong>menor</strong> tempo para código isolado: ruído só atrasa. Para serviços, use a distribuição.</li>
+<li>Se a previsão errou por mais de duas vezes, pare e descubra por quê. É aí que se aprende.</li>
+</ol>
+<h3 id="invariantes">Invariantes</h3>
+<ol>
+<li>Resultado idêntico ao da versão lenta, inclusive nas bordas da janela.</li>
+<li>Memória proporcional aos eventos <strong>dentro</strong> da janela, não ao total.</li>
+</ol>
+<details><summary>Pista, se estiver travado</summary>
+
+<p>Os eventos chegam em ordem. O que já saiu da janela nunca mais volta a importar para aquele usuário. Cada evento entra uma vez e sai no máximo uma vez.</p>
+</details>
+
+<h3 id="extensoes-sem-gabarito">Extensões sem gabarito</h3>
+<ol>
+<li><strong>Usuários infinitos</strong>: a memória ainda cresce com a quantidade de usuários. Expulse os inativos sem percorrer todos.</li>
+<li><strong>Fora de ordem</strong>: aceite eventos com até 5 segundos de atraso. Quando um resultado pode ser considerado final?</li>
+<li><strong>Outra linguagem</strong>: reescreva em C, Rust ou Go. Meça falhas de cache e compare um array circular com uma lista encadeada.</li>
+<li><strong>Paralelo</strong>: divida entre 8 núcleos e explique por que o ganho não foi de 8 vezes.</li>
+<li><strong>Latência sob carga</strong>: coloque atrás de um servidor e meça o p99,9 com taxa de chegada <strong>fixa</strong>. Muitas ferramentas esperam a resposta antes de mandar o próximo pedido; se o servidor trava por 1 s, elas registram um pedido lento em vez das centenas que teriam chegado. É a <strong>omissão coordenada</strong>. Reproduza o erro e meça a diferença.</li>
+</ol>
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/especialista","children":"Laboratórios de especialista"}]," ",["$","span",null,{"children":"Aula 7 de 15"}]," ",["$","span",null,{"children":"1 min de leitura"}]]}],["$","h1",null,{"children":"Laboratório 6: desempenho"}],["$","$L13","especialista-7",{"aula":{"id":"especialista-7","nome":"Laboratório 6: desempenho","trilha":"Laboratórios de especialista"},"audio":{"versao":"6d667ad2e7f0","duracao":120.3,"capitulos":[{"secao":"o-metodo-importa-mais-que-o-truque","inicio":15.36},{"secao":"invariantes","inicio":35.88},{"secao":"extensoes-sem-gabarito","inicio":66.16}]},"secoes":[{"id":"o-metodo-importa-mais-que-o-truque","nome":"O método importa mais que o truque"},{"id":"invariantes","nome":"Invariantes"},{"id":"extensoes-sem-gabarito","nome":"Extensões sem gabarito"}],"proxima":{"id":"especialista-8","nome":"Laboratório 8: bilheteria sob falhas"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"especialista-7","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Laboratório 6: desempenho · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Laboratórios de especialista, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"especialista-7","cartoes":0}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/especialista-6","children":[["$","small",null,{"children":"Anterior"}],"Laboratório 5: auditoria de segurança"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/especialista-8","children":[["$","small",null,{"children":"Próxima"}],"Laboratório 8: bilheteria sob falhas"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

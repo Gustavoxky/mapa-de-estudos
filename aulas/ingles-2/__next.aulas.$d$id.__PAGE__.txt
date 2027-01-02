@@ -1,0 +1,137 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T127a,<p>Em documentação, uma palavra pequena muda o que o sistema garante. Esta aula é sobre as palavras que mais causam erro.</p>
+<h3 id="os-verbos-que-valem-contrato">Os verbos que valem contrato</h3>
+<p>A RFC 2119 define palavras que muitas especificações usam, em maiúsculas, com sentido exato:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Palavra</th>
+<th>Sentido</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">must</em></td>
+<td>Obrigatório</td>
+</tr>
+<tr>
+<td><em lang="en">must not</em></td>
+<td>Proibido</td>
+</tr>
+<tr>
+<td><em lang="en">should</em></td>
+<td>Recomendado: só deixe de fazer com um bom motivo</td>
+</tr>
+<tr>
+<td><em lang="en">may</em></td>
+<td>Opcional</td>
+</tr>
+</tbody></table></div>
+<p><em lang="en">You must not</em> é proibição. <em lang="en">You don&#39;t have to</em> é só falta de obrigação. Confundir os dois inverte o sentido:</p>
+<div class="ingles"><div lang="en"><p>You must not retry this request.</p><p class="traducao" lang="pt-BR">Você não pode repetir esta requisição.</p><p>You don't have to retry this request.</p><p class="traducao" lang="pt-BR">Você não precisa repetir esta requisição.</p></div><div class="falar"></div></div>
+<p>A primeira proíbe tentar de novo. A segunda diz que não é preciso, mas pode.</p>
+<h3 id="pilhas-de-substantivos">Pilhas de substantivos</h3>
+<p>O inglês técnico empilha substantivos, e o principal é o <strong>último</strong>. Leia de trás para a frente:</p>
+<ul>
+<li><em lang="en">connection pool size limit</em>: o limite do tamanho do conjunto de conexões</li>
+<li><em lang="en">user session token refresh failure</em>: a falha ao renovar o token da sessão do usuário</li>
+</ul>
+<h3 id="palavras-pequenas-que-mudam-tudo">Palavras pequenas que mudam tudo</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Palavra</th>
+<th>Sentido</th>
+<th>Cuidado</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">unless</em></td>
+<td>a não ser que</td>
+<td>Inverte a condição</td>
+</tr>
+<tr>
+<td><em lang="en">otherwise</em></td>
+<td>caso contrário</td>
+<td>Refere-se ao que veio antes</td>
+</tr>
+<tr>
+<td><em lang="en">up to</em></td>
+<td>até, no máximo</td>
+<td>Pode ser menos</td>
+</tr>
+<tr>
+<td><em lang="en">at least</em></td>
+<td>no mínimo</td>
+<td><em lang="en">At least once</em> permite repetição</td>
+</tr>
+<tr>
+<td><em lang="en">by default</em></td>
+<td>por padrão</td>
+<td>Dá para mudar</td>
+</tr>
+<tr>
+<td><em lang="en">deprecated</em></td>
+<td>ainda funciona, mas evite</td>
+<td>Não é &quot;removido&quot;</td>
+</tr>
+<tr>
+<td><em lang="en">eventually</em></td>
+<td>em algum momento, no fim</td>
+<td>Não é &quot;eventualmente&quot;</td>
+</tr>
+</tbody></table></div>
+<p><em lang="en">Eventually consistent</em> não quer dizer &quot;consistente às vezes&quot;. Quer dizer que, sem novas escritas, as cópias <strong>acabam</strong> ficando iguais.</p>
+<h3 id="um-metodo-de-leitura">Um método de leitura</h3>
+<ol>
+<li><strong>Varra</strong> títulos, exemplos e avisos. Decida se é a página certa.</li>
+<li>Leia o trecho que importa <strong>inteiro</strong>, sem parar nas palavras desconhecidas.</li>
+<li>Volte e procure só as que se repetem ou que mudam a decisão.</li>
+<li>Escreva em uma frase o que você entendeu.</li>
+</ol>
+<p>Se for usar um tradutor, traduza o parágrafo, e não a palavra solta. E confira os verbos da primeira tabela no original.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Leia e responda: quantas vezes o cliente pode tentar, e o que acontece se não enviar a chave?</p>
+<div class="ingles"><div lang="en"><p>Clients may retry a failed request up to three times, unless the response is a 4xx.</p><p>Requests should include an idempotency key. Otherwise, a retry may create a duplicate charge.</p><p>Keys expire after 24 hours by default.</p></div><div class="falar"></div></div>
+<details><summary>Resposta comentada</summary>
+
+<p>O cliente <strong>pode</strong> tentar de novo, no máximo três vezes, e <strong>não</strong> quando a resposta for da família 4xx: <em lang="en">unless</em> cria a exceção. A chave é recomendada, mas não obrigatória, por causa de <em lang="en">should</em>. Sem ela, uma nova tentativa <strong>pode</strong> cobrar duas vezes. O prazo de 24 horas é só o padrão, então confira se alguém mudou.</p>
+<p>Em português: os clientes podem repetir uma requisição que falhou até três vezes, a não ser que a resposta seja 4xx. As requisições devem incluir uma chave de idempotência. Caso contrário, uma repetição pode gerar uma cobrança duplicada. As chaves expiram em 24 horas por padrão.</p>
+<p>O erro mais comum é ler <em lang="en">may retry</em> como &quot;deve tentar&quot;. É permissão, e não obrigação.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 2 de 20"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Ler documentação com precisão"}],["$","$L13","ingles-2",{"aula":{"id":"ingles-2","nome":"Ler documentação com precisão","trilha":"Inglês para tecnologia"},"audio":{"versao":"7b245e81ad4b","duracao":230.2,"capitulos":[{"secao":"os-verbos-que-valem-contrato","inicio":13.83},{"secao":"pilhas-de-substantivos","inicio":55.02},{"secao":"palavras-pequenas-que-mudam-tudo","inicio":74.81},{"secao":"um-metodo-de-leitura","inicio":122.89},{"secao":"pratique","inicio":150.37}]},"secoes":[{"id":"os-verbos-que-valem-contrato","nome":"Os verbos que valem contrato"},{"id":"pilhas-de-substantivos","nome":"Pilhas de substantivos"},{"id":"palavras-pequenas-que-mudam-tudo","nome":"Palavras pequenas que mudam tudo"},{"id":"um-metodo-de-leitura","nome":"Um método de leitura"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-3","nome":"Falsos cognatos e erros de brasileiro"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16","$L17",false,false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ingles-2","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ler documentação com precisão · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[77425,["$2","$3"],"FalarIngles"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","$L24",null,{}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"ingles-2","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-1","children":[["$","small",null,{"children":"Anterior"}],"Um plano para sair do travado"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-3","children":[["$","small",null,{"children":"Próxima"}],"Falsos cognatos e erros de brasileiro"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

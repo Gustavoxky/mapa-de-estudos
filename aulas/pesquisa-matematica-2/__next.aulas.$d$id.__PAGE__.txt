@@ -1,0 +1,101 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T2f14,<p>Pesquisa com IA falha menos por falta de ideias do que por falta de <strong>processo</strong>: respostas boas perdidas em conversas, provas que ninguém conferiu, buscas que não se repetem. O laboratório resolve isso antes de o problema começar.</p>
+<h3 id="o-ciclo">O ciclo</h3>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 311.04499999999996 711.2" width="358" role="img" aria-label="O ciclo de pesquisa: a IA acelera cada etapa, e em cada passagem há uma conferência que não depende dela."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="A" data-to="B" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="134.3685,40.900000000000006 134.3685,74.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="B" data-to="C" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="103.66483333333335,111.80000000000001 103.66483333333335,133.8 57.579,133.8 57.579,145.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="C" data-to="D" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="57.579,182.70000000000002 57.579,204.70000000000002 102.5545,204.70000000000002 102.5545,216.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="B" data-to="D" data-style="solid" data-arrow-start="true" data-arrow-end="false" data-label="não: o contraexemplo vira dado" points="165.07216666666667,111.80000000000001 165.07216666666667,150.4 211.158,150.4 211.158,204.70000000000002 166.1825,204.70000000000002 166.1825,216.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#arrowhead-start)" /><polyline class="edge" data-from="D" data-to="E" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="sim" points="134.3685,253.60000000000002 134.3685,341.90000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="E" data-to="F" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="134.3685,378.8 134.3685,412.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="F" data-to="G" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="112.06283333333334,449.7 112.06283333333334,526 98.232,526 98.232,538" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="F" data-to="G" data-style="solid" data-arrow-start="true" data-arrow-end="false" data-label="buraco" points="156.67416666666668,449.7 156.67416666666668,471.70000000000005 170.505,471.70000000000005 170.505,538" fill="none" stroke="var(--_line)" stroke-width="1" marker-start="url(#arrowhead-start)" /><polyline class="edge" data-from="G" data-to="H" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="passou" points="134.36849999999998,574.9000000000001 134.36849999999998,663.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><g class="edge-label" data-from="B" data-to="D" data-label="não: o contraexemplo vira dado"><rect x="129.158" y="157.4" width="163.774" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="211.045" y="172.55" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">não: o contraexemplo vira dado</text></g><g class="edge-label" data-from="D" data-to="E" data-label="sim"><rect x="117.36850000000001" y="282.6" width="33.093999999999994" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="133.9155" y="297.75" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">sim</text></g><g class="edge-label" data-from="F" data-to="G" data-label="buraco"><rect x="144.005" y="478.70000000000005" width="52.102" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="170.05599999999998" y="493.85" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">buraco</text></g><g class="edge-label" data-from="G" data-to="H" data-label="passou"><rect x="107.3685" y="603.9000000000001" width="53.29" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" /><text x="134.0135" y="619.0500000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">passou</text></g><g class="node" data-id="A" data-label="Pergunta exata" data-shape="stadium"><rect x="68.56300000000002" y="4" width="131.611" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.3685" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Pergunta exata</text></g><g class="node" data-id="B" data-label="Dados: casos pequenos" data-shape="rectangle"><rect x="42.257500000000014" y="74.9" width="184.22199999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.3685" y="93.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Dados: casos pequenos</text></g><g class="node" data-id="C" data-label="Conjectura" data-shape="rectangle"><rect x="4" y="145.8" width="107.158" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="57.579" y="164.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Conjectura</text></g><g class="node" data-id="D" data-label="Sobrevive ao ataque?" data-shape="hexagon"><polygon points="48.15150000000001,216.70000000000002 220.5855,216.70000000000002 229.8105,235.15000000000003 220.5855,253.60000000000002 48.15150000000001,253.60000000000002 38.92650000000001,235.15000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.3685" y="235.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Sobrevive ao ataque?</text></g><g class="node" data-id="E" data-label="Literatura: alguém já fez?" data-shape="rectangle"><rect x="40.40500000000002" y="341.90000000000003" width="187.92699999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.3685" y="360.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Literatura: alguém já fez?</text></g><g class="node" data-id="F" data-label="Prova em lemas" data-shape="rectangle"><rect x="67.45150000000001" y="412.8" width="133.834" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.3685" y="431.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Prova em lemas</text></g><g class="node" data-id="G" data-label="Conferência independente" data-shape="hexagon"><polygon points="35.18400000000001,538 233.55299999999997,538 242.77799999999996,556.45 233.55299999999997,574.9 35.18400000000001,574.9 25.95900000000001,556.45" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.36849999999998" y="556.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Conferência independente</text></g><g class="node" data-id="H" data-label="Escrita" data-shape="stadium"><rect x="91.90449999999998" y="663.2" width="84.928" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.36849999999998" y="681.6500000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Escrita</text></g></svg></div><figcaption>O ciclo de pesquisa: a IA acelera cada etapa, e em cada passagem há uma conferência que não depende dela.</figcaption></figure>
+<h3 id="quem-faz-o-que">Quem faz o quê</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Tarefa</th>
+<th>Quem lidera</th>
+<th>Como se confere</th>
+</tr>
+</thead><tbody><tr>
+<td>Escolher a pergunta</td>
+<td>Você</td>
+<td>Alguém da área acha que importa?</td>
+</tr>
+<tr>
+<td>Programar buscas e tabelas</td>
+<td>IA</td>
+<td>Testes, um segundo programa independente</td>
+</tr>
+<tr>
+<td>Sugerir conjecturas</td>
+<td>Os dois</td>
+<td>Dados que não foram usados para formulá-la</td>
+</tr>
+<tr>
+<td>Achar referências</td>
+<td>IA</td>
+<td>Abrir <strong>cada</strong> artigo e ler o teorema</td>
+</tr>
+<tr>
+<td>Propor provas</td>
+<td>Os dois</td>
+<td>Leitura hostil, casos-limite, Lean</td>
+</tr>
+<tr>
+<td>Explicar por que é verdade</td>
+<td>Você</td>
+<td>Ensinar a alguém sem olhar o texto</td>
+</tr>
+</tbody></table></div>
+<p>A regra que organiza a tabela: <strong>use a IA à vontade onde conferir é mais barato do que produzir</strong>. Um contraexemplo se confere em segundos. Uma prova de trinta páginas, não.</p>
+<h3 id="o-caderno">O caderno</h3>
+<p>Uma pasta com controle de versão basta:</p>
+<pre tabindex="0"><code>pergunta.md       enunciado, definições, negação, casos que NÃO contam
+diario.md         data, tentativa, resultado, motivo da falha
+dados/            tabelas, com o programa e a semente que as geraram
+lemas/            um arquivo por lema: situação, prova, quem conferiu
+referencias.md    teorema citado, página, "li" ou "não li"
+ia.md             modelo, versão, data, pedido e o que foi aproveitado</code></pre>
+<p>Cada lema tem uma <strong>situação</strong> explícita: suspeito, testado, provado no papel, conferido por outra pessoa, formalizado. Nunca promova um lema porque o modelo disse que está certo.</p>
+<p>O <code>ia.md</code> parece burocracia até a hora de publicar. Aí ele vira a declaração de uso de ferramentas, e evita reconstruir meses de memória.</p>
+<h3 id="quanto-custa">Quanto custa</h3>
+<p>Na rodada de outubro do First Proof, uma consulta única por problema custou 36 dólares no total e acertou 7 de 10. O melhor sistema, com vários modelos em conjunto, custou 1.888 e acertou 9. Outro gastou 5.323 e acertou 4. Mais cálculo pode ajudar, mas gasto não é qualidade. Comece barato e só aumente em lemas que já resistiram a um ataque seu.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Depois de um mês, você tem 80 conversas com modelos, três lemas &quot;provados&quot; e não lembra qual versão do lema 2 é usada no lema 3. O que fazer?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Pare de avançar. Escreva os três <strong>enunciados</strong> em arquivos separados, com todas as hipóteses, sem copiar provas. Desenhe quem usa quem. Para o lema 3, confira se a hipótese que ele precisa é mesmo a conclusão do lema 2: é nesse encaixe que provas feitas em conversas diferentes costumam quebrar, porque o modelo reenuncia o lema com uma pequena mudança. Só então recupere as provas, uma por vez, e rebaixe para &quot;suspeito&quot; toda aquela que você não consegue refazer sozinho. As outras 77 conversas viram, no máximo, linhas no diário do que falhou.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/pesquisa-matematica","children":"Pesquisa matemática com IA"}]," ",["$","span",null,{"children":"Aula 2 de 18"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Montar o laboratório"}],["$","$L13","pesquisa-matematica-2",{"aula":{"id":"pesquisa-matematica-2","nome":"Montar o laboratório","trilha":"Pesquisa matemática com IA"},"audio":{"versao":"f4ec3a46bc8e","duracao":184,"capitulos":[{"secao":"o-ciclo","inicio":19.67},{"secao":"quem-faz-o-que","inicio":29.19},{"secao":"o-caderno","inicio":77.03},{"secao":"quanto-custa","inicio":103.3},{"secao":"pratique","inicio":129.85}]},"secoes":[{"id":"o-ciclo","nome":"O ciclo"},{"id":"quem-faz-o-que","nome":"Quem faz o quê"},{"id":"o-caderno","nome":"O caderno"},{"id":"quanto-custa","nome":"Quanto custa"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"pesquisa-matematica-3","nome":"Escolher e enunciar a pergunta"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"pesquisa-matematica-2","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Montar o laboratório · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Pesquisa matemática com IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"pesquisa-matematica-2","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/pesquisa-matematica-1","children":[["$","small",null,{"children":"Anterior"}],"O que a IA já faz, e com que frequência"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/pesquisa-matematica-3","children":[["$","small",null,{"children":"Próxima"}],"Escolher e enunciar a pergunta"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

@@ -1,0 +1,139 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/engenharia","children":"Engenharia de software"}]," ",["$","span",null,{"children":"Aula 3 de 19 · revisão opcional"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Design de código e refatoração"}],["$","$L13","engenharia-3",{"aula":{"id":"engenharia-3","nome":"Design de código e refatoração","trilha":"Engenharia de software"},"audio":{"versao":"606572c35a8c","duracao":206.9,"capitulos":[{"secao":"o-inimigo-e-a-complexidade","inicio":6.23},{"secao":"modulos-profundos","inicio":24.86},{"secao":"padroes-que-resolvem-problemas-reais","inicio":40.86},{"secao":"duplicacao-e-abstracao-errada","inicio":87.2},{"secao":"refatorar-e-mudar-a-forma-sem-mudar-o-comportamento","inicio":107.63},{"secao":"torne-o-errado-impossivel","inicio":147.68},{"secao":"pratique","inicio":164.3}]},"secoes":[{"id":"o-inimigo-e-a-complexidade","nome":"O inimigo é a complexidade"},{"id":"modulos-profundos","nome":"Módulos profundos"},{"id":"padroes-que-resolvem-problemas-reais","nome":"Padrões que resolvem problemas reais"},{"id":"duplicacao-e-abstracao-errada","nome":"Duplicação e abstração errada"},{"id":"refatorar-e-mudar-a-forma-sem-mudar-o-comportamento","nome":"Refatorar é mudar a forma sem mudar o comportamento"},{"id":"torne-o-errado-impossivel","nome":"Torne o errado impossível"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"engenharia-4","nome":"Algoritmos para o dia a dia"}}]]}],"$L14","$L15","$L16",false,false,"$L17",false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"engenharia-3","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Design de código e refatoração · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[77575,["$2","$3"],"Indice"]
+25:I[96332,["$2","$3"],"ExemplosVivos"]
+26:I[70148,["$2","$3"],"ListaPrs"]
+27:I[81303,["$2","$3"],"BotaoConcluir"]
+28:I[97367,["$2"],"OutletBoundary"]
+14:["$","$L23",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}]
+24:T264f,<h3 id="o-inimigo-e-a-complexidade">O inimigo é a complexidade</h3>
+<p>Código é complexo quando uma mudança simples exige tocar em muitos lugares, saber muitas coisas ou adivinhar o que pode quebrar. Duas forças ajudam:</p>
+<ul>
+<li><strong>Coesão</strong>: o que muda junto fica junto.</li>
+<li><strong>Baixo acoplamento</strong>: o que muda separado não se conhece.</li>
+</ul>
+<h3 id="modulos-profundos">Módulos profundos</h3>
+<p>Um bom módulo esconde muito atrás de pouco. <code>arquivo.ler()</code> esconde blocos, cache e permissões. Já uma classe que só repassa chamadas acrescenta interface sem esconder nada. Pergunta útil: <em>o que quem usa deixa de precisar saber?</em></p>
+<h3 id="padroes-que-resolvem-problemas-reais">Padrões que resolvem problemas reais</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Problema</th>
+<th>Padrão</th>
+<th>Forma simples hoje</th>
+</tr>
+</thead><tbody><tr>
+<td>Vários algoritmos para a mesma tarefa</td>
+<td>Estratégia</td>
+<td>Passar uma função</td>
+</tr>
+<tr>
+<td>Biblioteca externa com interface ruim</td>
+<td>Adaptador</td>
+<td>Uma classe sua na borda</td>
+</tr>
+<tr>
+<td>Avisar interessados sem conhecê-los</td>
+<td>Observador</td>
+<td>Evento</td>
+</tr>
+<tr>
+<td>Acrescentar comportamento sem alterar</td>
+<td>Decorador</td>
+<td>Função que envolve função</td>
+</tr>
+<tr>
+<td>Montagem complexa de objetos</td>
+<td>Fábrica</td>
+<td>Uma função com nome claro</td>
+</tr>
+<tr>
+<td>Regras diferentes por situação</td>
+<td>Estado</td>
+<td>Tabela de transições</td>
+</tr>
+</tbody></table></div>
+<p>O padrão é um nome para uma conversa, não uma meta. Se você ainda não tem o problema, não precisa da solução.</p>
+<h3 id="duplicacao-e-abstracao-errada">Duplicação e abstração errada</h3>
+<p>Código igual por <strong>acaso</strong> não é duplicação. Duas validações idênticas para cliente e fornecedor vão divergir quando a regra de um deles mudar. Unir cedo cria uma função cheia de parâmetros booleanos. Regra prática: na terceira repetição, e somente se as três mudam pelo <strong>mesmo motivo</strong>.</p>
+<h3 id="refatorar-e-mudar-a-forma-sem-mudar-o-comportamento">Refatorar é mudar a forma sem mudar o comportamento</h3>
+<p>Passos pequenos, com testes verdes entre eles. As transformações mais usadas:</p>
+<ol>
+<li><strong>Extrair função</strong>, quando um comentário explica um bloco. O comentário vira o nome.</li>
+<li><strong>Trocar condicional aninhado por saídas antecipadas.</strong></li>
+<li><strong>Criar um objeto</strong> para parâmetros que sempre andam juntos.</li>
+<li><strong>Mover função</strong> para perto dos dados que ela usa.</li>
+<li><strong>Separar consulta de alteração</strong>: quem responde não modifica.</li>
+</ol>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-comment)"># Antes</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> frete</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">p</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    if</span><span style="color:var(--cod-foreground)"> p </span><span style="color:var(--cod-token-keyword)">is</span><span style="color:var(--cod-token-keyword)"> not</span><span style="color:var(--cod-token-constant)"> None</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        if</span><span style="color:var(--cod-foreground)"> p</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">itens</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            if</span><span style="color:var(--cod-foreground)"> p</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">total </span><span style="color:var(--cod-token-keyword)">></span><span style="color:var(--cod-token-constant)"> 200</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">                return</span><span style="color:var(--cod-token-constant)"> 0</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            else</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">                return</span><span style="color:var(--cod-token-constant)"> 20</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        else</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            raise</span><span style="color:var(--cod-token-constant)"> ValueError</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"vazio"</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    else</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        raise</span><span style="color:var(--cod-token-constant)"> ValueError</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"sem pedido"</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-comment)"># Depois</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> frete</span><span style="color:var(--cod-foreground)">(</span><span style="color:var(--cod-token-parameter)">pedido</span><span style="color:var(--cod-foreground)">):</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    if</span><span style="color:var(--cod-foreground)"> pedido </span><span style="color:var(--cod-token-keyword)">is</span><span style="color:var(--cod-token-constant)"> None</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        raise</span><span style="color:var(--cod-token-constant)"> ValueError</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"sem pedido"</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    if</span><span style="color:var(--cod-token-keyword)"> not</span><span style="color:var(--cod-foreground)"> pedido</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">itens</span><span style="color:var(--cod-token-punctuation)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">        raise</span><span style="color:var(--cod-token-constant)"> ValueError</span><span style="color:var(--cod-token-punctuation)">(</span><span style="color:var(--cod-token-string-expression)">"vazio"</span><span style="color:var(--cod-token-punctuation)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    return</span><span style="color:var(--cod-token-constant)"> 0</span><span style="color:var(--cod-token-keyword)"> if</span><span style="color:var(--cod-foreground)"> pedido</span><span style="color:var(--cod-token-punctuation)">.</span><span style="color:var(--cod-foreground)">total </span><span style="color:var(--cod-token-keyword)">></span><span style="color:var(--cod-token-constant)"> 200</span><span style="color:var(--cod-token-keyword)"> else</span><span style="color:var(--cod-token-constant)"> 20</span></span></code></pre><div class="vivo" data-executar="python"></div>
+<div class="demonstracao" hidden>from types import SimpleNamespace as Pedido
+
+for pedido in (Pedido(itens=["livro"], total=250), Pedido(itens=["livro"], total=80), Pedido(itens=[], total=0), None):
+    try:
+        print(pedido, "-&gt; frete", frete(pedido))
+    except ValueError as e:
+        print(pedido, "-&gt; erro:", e)</div>
+<p>Refatoração e mudança de regra vão em <strong>commits separados</strong>. Misturadas, ninguém consegue revisar.</p>
+<h3 id="torne-o-errado-impossivel">Torne o errado impossível</h3>
+<p>O melhor tratamento de erro é não haver erro. Em vez de um pedido com <code>pago: bool</code> e <code>data_pagamento</code> opcional, que permite &quot;pago sem data&quot;, use dois tipos: <code>PedidoAberto</code> e <code>PedidoPago(data)</code>. O estado inválido deixa de existir.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Uma função <code>enviar(msg, urgente, por_email, por_sms, silencioso)</code> tem quatro booleanos. Quantas combinações ela aceita, e como você a redesenha?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>São <strong>16</strong> combinações, e várias não fazem sentido: silencioso e urgente, ou nenhum canal. Liste primeiro as que aparecem no código; em geral são três ou quatro. Crie funções com nomes para elas, como <code>alertar(msg)</code> e <code>notificar(msg, canais)</code>, em que <code>canais</code> é uma lista não vazia. Migre os usos um a um e apague a antiga. O ganho não é estético: quem lê <code>enviar(m, True, False, True, False)</code> não sabe o que acontece.</p>
+</details>
+
+15:["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$24"}}]
+16:["$","$L25",null,{}]
+17:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"PR para revisar"}],["$","$L26",null,{"prs":[{"id":"simplificar-fechamento","nome":"Simplificar o fechamento do pedido","minutos":18,"linhas":75}]}]]}]
+18:["$","footer",null,{"children":[["$","$L27",null,{"aula":"engenharia-3","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/engenharia-2","children":[["$","small",null,{"children":"Anterior"}],"Testes que dão coragem"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/engenharia-4","children":[["$","small",null,{"children":"Próxima"}],"Algoritmos para o dia a dia"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L28",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@29"}]}]
+c:300
+29:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

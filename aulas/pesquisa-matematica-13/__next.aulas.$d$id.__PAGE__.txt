@@ -1,0 +1,142 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T212d,<p>As próximas seis aulas são <strong>avançadas</strong> e tratam do que muda quando a máquina escreve mais do que alguém consegue ler. O ponto de partida é real: a prova formal da hipótese de Riemann, de novembro de 2026. O que ela afirma está em Problemas em aberto. Aqui interessa <strong>como</strong> se passou a confiar nela.</p>
+<p>Este app foi escrito com ajuda do Claude, o modelo que participou da prova. Leia com essa informação.</p>
+<h3 id="tres-perguntas-que-nao-se-misturam">Três perguntas que não se misturam</h3>
+<ol>
+<li><strong>O enunciado diz o que queremos?</strong> Só gente responde.</li>
+<li><strong>O verificador aceitou de verdade?</strong> Máquinas respondem, e podem ser várias.</li>
+<li><strong>Alguém entende por quê?</strong> É outra pergunta, e pode demorar anos.</li>
+</ol>
+<p>Quase toda confusão pública sobre o caso veio de responder a uma como se fosse outra.</p>
+<h3 id="a-parte-que-se-le">A parte que se lê</h3>
+<p>O repositório tem um arquivo só de enunciados, com vinte linhas. A primeira definição é esta:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">def</span><span style="color:var(--cod-token-function)"> RiemannZetaZerosOnLine</span><span style="color:var(--cod-foreground)"> : </span><span style="color:var(--cod-token-keyword)">Prop</span><span style="color:var(--cod-foreground)"> :=</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">  ∀ s : ℂ, riemannZeta s = </span><span style="color:var(--cod-token-constant)">0</span><span style="color:var(--cod-foreground)"> → (¬∃ n : ℕ, s = -</span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-foreground)"> * ((n : ℂ) + </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-foreground)">)) → s ≠ </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-foreground)"> → s.re = </span><span style="color:var(--cod-token-constant)">1</span><span style="color:var(--cod-foreground)"> / </span><span style="color:var(--cod-token-constant)">2</span></span></code></pre><p>Se zeta é zero em <code>s</code>, e <code>s</code> não é um dos zeros triviais nem o ponto 1, então a parte real é 1/2. <code>riemannZeta</code> vem da <strong>Mathlib</strong>, a biblioteca da comunidade, escrita antes e por outras pessoas. É o que dá valor à leitura: quem propõe a prova não escolheu o significado das palavras.</p>
+<h3 id="a-parte-que-se-confere">A parte que se confere</h3>
+<p>Andrew Sutherland, do MIT, publicou o registro de cada conferência da versão original:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Conferência</th>
+<th>Contra que falha</th>
+<th>Resultado e custo</th>
+</tr>
+</thead><tbody><tr>
+<td>Compilar os 175.187 arquivos</td>
+<td>Prova incompleta</td>
+<td>Aceito</td>
+</tr>
+<tr>
+<td>Listar os axiomas</td>
+<td>Suposição escondida</td>
+<td>Só os três padrão</td>
+</tr>
+<tr>
+<td>Comparar com um desafio à parte</td>
+<td>Enunciado trocado</td>
+<td>Os cinco teoremas conferem</td>
+</tr>
+<tr>
+<td>Refazer a compilação isolada, sem rede</td>
+<td>Ambiente adulterado</td>
+<td>Arquivo final idêntico, com mais de 61 GB</td>
+</tr>
+<tr>
+<td>Verificador do próprio Lean</td>
+<td>Compilador que pula etapas</td>
+<td>Aceito, em 48 horas</td>
+</tr>
+<tr>
+<td>nanoda, escrito em Rust por outra equipe</td>
+<td>Falha no verificador do Lean</td>
+<td>Aceito, em 28 minutos, com 80 linhas de execução</td>
+</tr>
+</tbody></table></div>
+<p>Repare na coluna do meio. Cada conferência responde a <strong>uma</strong> maneira de estar errado. Repetir a mesma dez vezes não substitui as outras.</p>
+<p>O registro também mostra o que não deu certo: duas ferramentas antigas recusaram o arquivo por não conhecerem um tipo usado na prova, e a página explica que recusa por falta de suporte <strong>não é</strong> rejeição. Um relatório sem nenhuma linha assim merece desconfiança.</p>
+<h3 id="a-critica-que-errou-o-alvo">A crítica que errou o alvo</h3>
+<p>Dias depois, circulou uma crítica: no caminho da prova, uma condição chamada &quot;geometria&quot; está definida como <code>True</code>, ou seja, não exige nada. Logo, dizia o texto, tudo seria uma tautologia.</p>
+<p>A observação está certa, e a conclusão, não. Um exemplo pequeno, tirado da auditoria que respondeu a ela:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">structure</span><span style="color:var(--cod-token-function)"> Certificado</span><span style="color:var(--cod-foreground)"> (n : Nat) </span><span style="color:var(--cod-token-keyword)">where</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">  geometria : True</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">  conta : n = </span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-foreground)"> + </span><span style="color:var(--cod-token-constant)">3</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">theorem</span><span style="color:var(--cod-token-function)"> certo</span><span style="color:var(--cod-foreground)"> : </span><span style="color:var(--cod-token-constant)">5</span><span style="color:var(--cod-foreground)"> = </span><span style="color:var(--cod-token-constant)">2</span><span style="color:var(--cod-foreground)"> + </span><span style="color:var(--cod-token-constant)">3</span><span style="color:var(--cod-foreground)"> := (Certificado.mk trivial rfl : Certificado </span><span style="color:var(--cod-token-constant)">5</span><span style="color:var(--cod-foreground)">).conta</span></span></code></pre><p>O campo <code>geometria</code> é vazio, e o teorema continua verdadeiro, porque a conclusão vem do <strong>outro</strong> campo. Um passo inútil no meio não estraga uma dedução. O que estraga é um enunciado final vazio, e esse foi lido.</p>
+<p>A auditoria percorreu as 1,48 milhão de constantes de que o teorema depende e não achou nenhum uso da condição vazia para concluir algo. Foi também honesta no limite: &quot;não é uma certificação da prova&quot;.</p>
+<h3 id="de-17-milhoes-para-menos-de-meio-milhao">De 17 milhões para menos de meio milhão</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Versão</th>
+<th>Linhas</th>
+<th>Como surgiu</th>
+</tr>
+</thead><tbody><tr>
+<td>Original</td>
+<td>17,4 milhões</td>
+<td>Publicada em 20 de novembro</td>
+</tr>
+<tr>
+<td>Consolidada</td>
+<td>14,6 milhões</td>
+<td>Voluntários removeram o que sobrava</td>
+</tr>
+<tr>
+<td>Legível</td>
+<td>477 mil</td>
+<td>Reescrita, publicada em 25 de novembro</td>
+</tr>
+<tr>
+<td>Compacta</td>
+<td>113 mil</td>
+<td>Reescrita, na mesma data</td>
+</tr>
+</tbody></table></div>
+<p>Um estudo mediu o que a poda poderia fazer. Na versão consolidada, 94,8% das declarações são alcançadas a partir dos teoremas finais. Apagar todas as outras cortaria só 2,8% das linhas. Os 97% de redução vieram de <strong>escrever de novo</strong>, com outros lemas, e não de limpar.</p>
+<p>A lição vale para código: ferramenta que remove o que ninguém usa não simplifica uma ideia ruim. Para isso, alguém precisa ter entendido o suficiente para recomeçar.</p>
+<h3 id="pratique">Pratique</h3>
+<p>O enunciado exclui o ponto <code>s = 1</code>. Um colega desconfia: &quot;e se houver um zero ali, escondido por essa condição?&quot; Responda e diga o que esse tipo de pergunta ensina.</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Na matemática usual, zeta nem está definida em 1: ela cresce sem limite perto dali. Em Lean, toda função tem algum valor em todo ponto, e a Mathlib escolheu um valor convencional para <code>riemannZeta 1</code>. A exclusão existe por causa dessa convenção. Segundo a exposição de William Banks, o valor escolhido <strong>não é zero</strong>, então a condição não esconde nada.</p>
+<p>A pergunta é boa, e é a certa a fazer: cada hipótese do enunciado precisa de um motivo. O caminho para responder é abrir a definição e a documentação da biblioteca, e não a prova. Repare no custo: a dúvida se resolve lendo poucas linhas, sem tocar nas outras 17 milhões.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"ambar","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/pesquisa-matematica","children":"Pesquisa matemática com IA"}]," ",["$","span",null,{"children":"Aula 13 de 18"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Anatomia de uma prova de 17 milhões de linhas"}],["$","$L13","pesquisa-matematica-13",{"aula":{"id":"pesquisa-matematica-13","nome":"Anatomia de uma prova de 17 milhões de linhas","trilha":"Pesquisa matemática com IA"},"audio":{"versao":"58bdc0cf170d","duracao":330,"capitulos":[{"secao":"tres-perguntas-que-nao-se-misturam","inicio":31.85},{"secao":"a-parte-que-se-le","inicio":54.67},{"secao":"a-parte-que-se-confere","inicio":82.53},{"secao":"a-critica-que-errou-o-alvo","inicio":163.11},{"secao":"de-17-milhoes-para-menos-de-meio-milhao","inicio":211.87},{"secao":"pratique","inicio":270.09}]},"secoes":[{"id":"tres-perguntas-que-nao-se-misturam","nome":"Três perguntas que não se misturam"},{"id":"a-parte-que-se-le","nome":"A parte que se lê"},{"id":"a-parte-que-se-confere","nome":"A parte que se confere"},{"id":"a-critica-que-errou-o-alvo","nome":"A crítica que errou o alvo"},{"id":"de-17-milhoes-para-menos-de-meio-milhao","nome":"De 17 milhões para menos de meio milhão"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"pesquisa-matematica-14","nome":"Auditar uma prova formal"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,"$L17",false,false,"$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"pesquisa-matematica-13","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Anatomia de uma prova de 17 milhões de linhas · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Pesquisa matemática com IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[21921,["$2","$3"],"ListaExercicios"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L24",null,{"exercicios":[{"id":"poda-ou-reescrita","nome":"Quanto a poda explicaria","nivel":"médio","tema":"Pesquisa matemática com IA"}],"porTema":false}]]}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"pesquisa-matematica-13","cartoes":4}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/pesquisa-matematica-12","children":[["$","small",null,{"children":"Anterior"}],"Caso resolvido: de uma tabela a um teorema"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/pesquisa-matematica-14","children":[["$","small",null,{"children":"Próxima"}],"Auditar uma prova formal"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

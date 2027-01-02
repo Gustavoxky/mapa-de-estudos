@@ -1,0 +1,99 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"ia-9","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","ia-9",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T1a54,<p>Ajuste fino continua o treino de um modelo pronto com exemplos seus. É poderoso, e muita gente o usa cedo demais.</p>
+<h3 id="antes-esgote-o-barato">Antes, esgote o barato</h3>
+<p>Instrução clara, exemplos no pedido, busca, modelo maior. Se o modelo maior <strong>consegue</strong> com uma boa instrução, o ajuste pode ensinar um menor a fazer o mesmo, mais barato. Se nenhum consegue, o ajuste raramente salva.</p>
+<p>Bons motivos: formato ou estilo difícil de descrever; tarefa estreita em grande volume; latência; rodar no seu servidor. Maus motivos: &quot;ensinar os documentos da empresa&quot;. Fatos mudam, e o modelo não sabe citar de onde tirou.</p>
+<h3 id="lora-mudar-pouco">LoRA: mudar pouco</h3>
+<p>Em vez de alterar a matriz <code>W</code>, congela-se <code>W</code> e treina-se uma correção de <strong>posto baixo</strong>:</p>
+<pre tabindex="0"><code>W' = W + escala × (A · B)      A: 4.096 × 16     B: 16 × 4.096
+
+W      4.096 × 4.096      = 16,8 milhões
+A e B  2 × 4.096 × 16     = 131 mil          0,8% do original</code></pre>
+<p>Funciona porque a adaptação costuma precisar de poucas direções. No fim, some a correção a <code>W</code>: o custo de uso não aumenta. Ou mantenha separada e troque de correção por cliente, com um só modelo base na memória.</p>
+<p>Uma das matrizes começa em <strong>zero</strong>. Assim, o primeiro passo parte do modelo original, sem estragá-lo.</p>
+<p>O posto (<code>r</code>) limita o quanto se pode mudar. A escala clássica é <code>alfa / r</code>; por isso mudar <code>r</code> sem mexer em <code>alfa</code> também muda a força da correção.</p>
+<p><strong>QLoRA</strong> guarda o modelo congelado em 4 bits e treina só as correções. O trabalho original, de 2023, relatou ajustar um modelo de 65 bilhões de parâmetros em uma única placa de 48 GB.</p>
+<h3 id="os-dados-sao-o-projeto">Os dados são o projeto</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Tipo</th>
+<th>Formato</th>
+<th>Ensina</th>
+</tr>
+</thead><tbody><tr>
+<td>Supervisionado (SFT)</td>
+<td>Pedido e boa resposta</td>
+<td>Como responder</td>
+</tr>
+<tr>
+<td>Preferência (DPO)</td>
+<td>Pedido, resposta escolhida, resposta rejeitada</td>
+<td>O que é melhor entre duas</td>
+</tr>
+<tr>
+<td>Reforço com verificador</td>
+<td>Pedido e um programa que dá nota</td>
+<td>Chegar a um resultado conferível</td>
+</tr>
+</tbody></table></div>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-foreground)">{</span><span style="color:var(--cod-token-keyword)">"prompt"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-string-expression)"> "Classifique: 'cobraram duas vezes'"</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-keyword)"> "completion"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-string-expression)"> "pagamento"</span><span style="color:var(--cod-foreground)">}</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">{</span><span style="color:var(--cod-token-keyword)">"prompt"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-string-expression)"> "Responda ao cliente..."</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-keyword)"> "chosen"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-string-expression)"> "Vi a cobrança repetida..."</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-keyword)"> "rejected"</span><span style="color:var(--cod-token-punctuation)">:</span><span style="color:var(--cod-token-string-expression)"> "Prezado, informamos que..."</span><span style="color:var(--cod-foreground)">}</span></span></code></pre><p>Regras que valem mais que qualquer ajuste de parâmetro:</p>
+<ul>
+<li><strong>Qualidade antes de quantidade.</strong> Centenas de exemplos consistentes vencem milhares contraditórios. Se duas pessoas da equipe dariam respostas diferentes, decida a regra primeiro.</li>
+<li><strong>O mesmo formato</strong> do uso real, inclusive marcações da conversa. Usar um modelo de conversa diferente no treino e no uso é o defeito mais comum.</li>
+<li><strong>Casos difíceis e recusas</strong>, não só os fáceis. Se todo exemplo tem resposta, ele desaprende a dizer &quot;não sei&quot;.</li>
+<li><strong>Separar por cliente ou por data</strong>, para o teste não repetir o treino.</li>
+<li><strong>Nada pessoal ou secreto.</strong> O modelo pode decorar e repetir.</li>
+</ul>
+<p>Usar um modelo maior para gerar exemplos, a <strong>destilação</strong>, funciona bem. Verifique os termos de uso dele, e revise uma amostra, porque os erros também são copiados.</p>
+<h3 id="treinar">Treinar</h3>
+<ol>
+<li>Meça a <strong>linha de base</strong>: o modelo sem ajuste, com a melhor instrução.</li>
+<li>Treine com 100 exemplos, só para validar o caminho inteiro.</li>
+<li>Aumente e acompanhe a perda de validação. Pare quando ela subir; poucas passadas pelos dados costumam bastar.</li>
+<li>Calcule a perda só sobre a <strong>resposta</strong>, e não sobre o pedido.</li>
+<li>Compare com 100, 300 e 1.000 exemplos. Se a curva ainda sobe, mais dados ajudam. Se parou, o problema é outro.</li>
+</ol>
+<h3 id="o-que-se-perde">O que se perde</h3>
+<p>O ajuste estreita. Teste também o que <strong>não</strong> queria mudar: outras tarefas, português, segurança. Um ajuste inocente pode enfraquecer recusas aprendidas. E cada novo modelo base obriga a refazer: guarde dados, código e avaliação, que duram mais que o modelo.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Você ajustou um modelo pequeno com 2 mil conversas do suporte. Ele imita bem o tom, mas passou a inventar prazos de entrega. Por quê, e o que fazer?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Nas conversas reais, os atendentes escreviam &quot;chega dia 14&quot; porque <strong>viam</strong> o sistema. O modelo só viu o texto. Aprendeu, corretamente, que a boa resposta contém uma data específica, sem fonte: você o treinou a inventar. Correção: refazer os exemplos incluindo no pedido o que o atendente viu, como a resposta da consulta de entrega, de modo que a data venha <strong>do contexto</strong>. Acrescente casos em que a consulta falha, e a boa resposta é dizer isso. Regra geral: todo fato na resposta precisa estar no pedido. Um filtro simples, que procura datas e valores da resposta ausentes no pedido, acha os exemplos ruins.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ia","children":"Engenharia e arquitetura de IA"}]," ",["$","span",null,{"children":"Aula 9 de 18"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Ajuste fino na prática"}],["$","$L19","ia-9",{"aula":{"id":"ia-9","nome":"Ajuste fino na prática","trilha":"Engenharia e arquitetura de IA"},"audio":{"versao":"05842f4cd423","duracao":275.1,"capitulos":[{"secao":"antes-esgote-o-barato","inicio":13.76},{"secao":"lora-mudar-pouco","inicio":43.52},{"secao":"os-dados-sao-o-projeto","inicio":96.55},{"secao":"treinar","inicio":170.21},{"secao":"o-que-se-perde","inicio":199.73},{"secao":"pratique","inicio":217.7}]},"secoes":[{"id":"antes-esgote-o-barato","nome":"Antes, esgote o barato"},{"id":"lora-mudar-pouco","nome":"LoRA: mudar pouco"},{"id":"os-dados-sao-o-projeto","nome":"Os dados são o projeto"},{"id":"treinar","nome":"Treinar"},{"id":"o-que-se-perde","nome":"O que se perde"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ia-10","nome":"Servir modelos"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"ia-9","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ia-8","children":[["$","small",null,{"children":"Anterior"}],"Treinar um modelo de verdade"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ia-10","children":[["$","small",null,{"children":"Próxima"}],"Servir modelos"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Ajuste fino na prática · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia e arquitetura de IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

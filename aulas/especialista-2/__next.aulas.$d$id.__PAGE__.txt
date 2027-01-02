@@ -1,0 +1,71 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1c:"ViewportBoundary"
+1d:I[97367,["$2"],"$1c"]
+1e:"MetadataBoundary"
+1f:I[97367,["$2"],"$1e"]
+20:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T977,<p>Implemente <code>KV</code> em <code>lab1_wal.py</code>: um armazenamento em que um lote confirmado nunca se perde e um lote interrompido nunca aparece pela metade.</p>
+<h3 id="o-ambiente">O ambiente</h3>
+<p>O disco simulado se comporta como um disco real em seu pior dia. Se a energia cair, o que não foi sincronizado pode sumir, ficar pela metade ou voltar com um bit trocado. Os testes derrubam o processo em centenas de pontos diferentes e repetem a queda <strong>depois</strong> da recuperação.</p>
+<h3 id="invariantes">Invariantes</h3>
+<ol>
+<li>Se <code>aplicar</code> retornou, o lote sobrevive.</li>
+<li>Após a queda, cada lote existe inteiro ou não existe.</li>
+<li>Recuperar duas vezes dá o mesmo resultado que recuperar uma.</li>
+</ol>
+<h3 id="perguntas-antes-de-codar">Perguntas antes de codar</h3>
+<ul>
+<li>Como distinguir um registro incompleto de um corrompido? É preciso distinguir?</li>
+<li>O que acontece com um registro bom gravado <strong>depois</strong> de um pedaço de lixo?</li>
+<li>Em que instante o dado pode ficar visível para leitura?</li>
+</ul>
+<details><summary>Pista, se estiver travado</summary>
+
+<p>Todo registro precisa se descrever e se provar: tamanho e soma de verificação. A maior parte das tentativas falha na terceira ou quarta queda, porque o lixo do fim do arquivo não foi removido na recuperação.</p>
+</details>
+
+<h3 id="extensoes-sem-gabarito">Extensões sem gabarito</h3>
+<ol>
+<li><strong>Arquivo real</strong>: troque a simulação por arquivos. Ao <strong>criar</strong> ou <strong>renomear</strong>, é preciso sincronizar o arquivo e também a pasta; a aula sobre sistema operacional mostra como.</li>
+<li><strong>Compactação</strong>: evite que o log cresça para sempre, sem janela em que uma queda perca dados.</li>
+<li><strong>Confirmação em grupo</strong>: várias threads, uma sincronização. Meça vazão e latência.</li>
+<li><strong>Falha de sincronização</strong>: o que fazer se <code>fsync</code> retornar erro? Em 2018, a equipe do PostgreSQL descobriu que, no Linux, após uma falha o núcleo podia marcar as páginas como limpas: a segunda chamada retornava sucesso sem ter gravado nada. O banco passou a parar e se recuperar pelo log. Tentar de novo pode ser errado.</li>
+<li><strong>Corrupção no meio</strong>: um bit troca em um registro antigo. Parar silenciosamente ali perde dados confirmados. Como detectar e avisar?</li>
+</ol>
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"lilas","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/especialista","children":"Laboratórios de especialista"}]," ",["$","span",null,{"children":"Aula 2 de 15"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Laboratório 1: sobreviver a quedas"}],["$","$L13","especialista-2",{"aula":{"id":"especialista-2","nome":"Laboratório 1: sobreviver a quedas","trilha":"Laboratórios de especialista"},"audio":{"versao":"d520828f93d8","duracao":141.9,"capitulos":[{"secao":"o-ambiente","inicio":15.73},{"secao":"invariantes","inicio":34.96},{"secao":"perguntas-antes-de-codar","inicio":48.97},{"secao":"extensoes-sem-gabarito","inicio":86.6}]},"secoes":[{"id":"o-ambiente","nome":"O ambiente"},{"id":"invariantes","nome":"Invariantes"},{"id":"perguntas-antes-de-codar","nome":"Perguntas antes de codar"},{"id":"extensoes-sem-gabarito","nome":"Extensões sem gabarito"}],"proxima":{"id":"especialista-3","nome":"Laboratório 2: transações serializáveis"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,"$L17","$L18"]}],["$L19"],"$L1a"]}],"p":"$@1b","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"especialista-2","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Laboratório 1: sobreviver a quedas · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Laboratórios de especialista, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$c"}},"u":"$@22","b":"mWp0d32V6eQpCA0JgOLqc"}
+23:I[96332,["$2","$3"],"ExemplosVivos"]
+24:I[58407,["$2","$3"],"ListaCenarios"]
+25:I[81303,["$2","$3"],"BotaoConcluir"]
+26:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L23",null,{}]
+17:["$","aside",null,{"className":"praticar","children":["$","$L24",null,{"titulo":"Cenários para praticar","cenarios":[{"id":"disco-cheio","nome":"O disco encheu","resumo":"Um consumidor de eventos foi desligado há semanas, e ninguém avisou o banco. O WAL se acumula até o PostgreSQL parar. Traga-o de volta sem perder dados e sem apagar o que não deve.","minutos":25,"etapas":4},{"id":"apagaram-os-pedidos","nome":"Apagaram os pedidos","resumo":"A limpeza noturna rodou sem o WHERE, e a loja continua vendendo por cima. Recupere o banco até o instante anterior ao erro e devolva o que sumiu sem perder o que chegou depois.","minutos":35,"etapas":4}]}]}]
+18:["$","footer",null,{"children":[["$","$L25",null,{"aula":"especialista-2","cartoes":0}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/especialista-1","children":[["$","small",null,{"children":"Anterior"}],"Como usar os laboratórios"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/especialista-3","children":[["$","small",null,{"children":"Próxima"}],"Laboratório 2: transações serializáveis"]}]]}]]}]
+19:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+1a:["$","$L26",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+c:300
+27:null
+22:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+21:"$undefined"
+1b:"$undefined"

@@ -1,0 +1,104 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"ingles-15","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","ingles-15",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T20be,<p>Em português, você conduz uma discussão técnica quase sem pensar. Em inglês, a energia vai para as palavras, e a condução some: quem fala mais rápido decide. A saída é ter prontas as frases de <strong>conduzir</strong>, que são poucas e se repetem, e gastar o esforço no conteúdo.</p>
+<h3 id="abrir-dizendo-o-que-se-decide">Abrir dizendo o que se decide</h3>
+<p>Uma revisão sem pergunta vira aula. Diga na primeira frase qual decisão sai dali e qual não sai:</p>
+<div class="ingles"><div lang="en"><p>Thanks for joining. By the end of this hour, we need to decide whether to split the orders database.</p><p class="traducao" lang="pt-BR">Agradeço a presença. Até o fim desta hora, precisamos decidir se dividimos o banco de pedidos.</p><p>How we migrate is out of scope today.</p><p class="traducao" lang="pt-BR">Como migrar está fora do escopo de hoje.</p><p>I'll assume everyone has read the doc. Let's take two minutes for clarifying questions, and then go straight to the risks.</p><p class="traducao" lang="pt-BR">Vou supor que todos leram o documento. Vamos tirar dois minutos para dúvidas de entendimento e depois ir direto aos riscos.</p></div><div class="falar"></div></div>
+<p><em lang="en">Clarifying questions</em> são dúvidas para entender, e não objeções. Separar as duas coisas evita que a primeira crítica engula a reunião.</p>
+<h3 id="cortar-desvios-sem-cortar-a-pessoa">Cortar desvios sem cortar a pessoa</h3>
+<p>O padrão tem três partes: valor, motivo, destino.</p>
+<div class="ingles"><div lang="en"><p>That's a real problem, and I don't want to lose it.</p><p class="traducao" lang="pt-BR">Esse é um problema de verdade, e não quero que se perca.</p><p>It doesn't change today's decision, though.</p><p class="traducao" lang="pt-BR">Mas ele não muda a decisão de hoje.</p><p>Let me put it in the parking lot, and we'll pick it up on Thursday.</p><p class="traducao" lang="pt-BR">Vou anotá-lo para depois, e o retomamos na quinta.</p></div><div class="falar"></div></div>
+<p><em lang="en">Parking lot</em> é a lista de assuntos adiados. Só funciona se você <strong>voltar</strong> a ela. Da terceira vez que nada volta, as pessoas passam a insistir na hora.</p>
+<p>Cuidado com <em lang="en">to table</em>: nos Estados Unidos, <em lang="en">let&#39;s table this</em> quer dizer &quot;vamos adiar isto&quot;. No Reino Unido, é o contrário: &quot;vamos pôr isto em discussão&quot;. Prefira <em lang="en">let&#39;s postpone this</em> <small class="traducao">vamos adiar isto</small>.</p>
+<h3 id="transformar-opiniao-em-criterio">Transformar opinião em critério</h3>
+<div class="rolagem"><table><thead><tr>
+<th>O que a pessoa diz</th>
+<th>O que você pergunta</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">I don&#39;t like it.</em> <small class="traducao">Não gosto disso.</small></td>
+<td><em lang="en">What would break first?</em> <small class="traducao">O que quebraria primeiro?</small></td>
+</tr>
+<tr>
+<td><em lang="en">It won&#39;t scale.</em> <small class="traducao">Não vai escalar.</small></td>
+<td><em lang="en">At what load, roughly?</em> <small class="traducao">Com que carga, mais ou menos?</small></td>
+</tr>
+<tr>
+<td><em lang="en">We tried that before.</em> <small class="traducao">Já tentamos isso.</small></td>
+<td><em lang="en">What was different then?</em> <small class="traducao">O que era diferente na época?</small></td>
+</tr>
+<tr>
+<td><em lang="en">Everyone uses this.</em> <small class="traducao">Todo mundo usa isto.</small></td>
+<td><em lang="en">Which of our constraints does it solve?</em> <small class="traducao">Qual das nossas restrições ele resolve?</small></td>
+</tr>
+</tbody></table></div>
+<p>São perguntas curtas, sem <em lang="en">why</em>. Um <em lang="en">why did you</em> <small class="traducao">por que você</small> soa como cobrança mesmo quando é curiosidade. <em lang="en">What</em> e <em lang="en">how</em> pedem o mesmo sem acusar.</p>
+<h3 id="dar-a-palavra-a-quem-ficou-quieto">Dar a palavra a quem ficou quieto</h3>
+<p>Silêncio não é concordância. Mas <em lang="en">Does anyone disagree?</em> <small class="traducao">Alguém discorda?</small> quase nunca recebe resposta. Pergunte com nome, com aviso e com uma saída:</p>
+<div class="ingles"><div lang="en"><p>Mei, you've run this kind of migration before. I'd like to hear from you in a minute, if you're up for it.</p><p class="traducao" lang="pt-BR">Mei, você já fez esse tipo de migração. Queria ouvir você daqui a pouco, se topar.</p><p>Before we close, what's the strongest argument against this plan?</p><p class="traducao" lang="pt-BR">Antes de fechar, qual é o argumento mais forte contra este plano?</p></div><div class="falar"></div></div>
+<p>A segunda pergunta supõe que o argumento <strong>existe</strong>. Quem responde ajuda o grupo, em vez de atrapalhar.</p>
+<h3 id="fechar-a-decisao">Fechar a decisão</h3>
+<p>A parte mais esquecida. Diga a decisão em voz alta, registre a discordância e combine o que faria mudar:</p>
+<div class="ingles"><div lang="en"><p>Here's what I'm hearing: we split orders by region, starting with Brazil.</p><p class="traducao" lang="pt-BR">O que entendi foi isto: dividimos os pedidos por região, começando pelo Brasil.</p><p>Tom disagrees, because it makes global reports harder. I'll write that down as a known cost.</p><p class="traducao" lang="pt-BR">Tom discorda, porque isso dificulta os relatórios globais. Vou registrar como um custo conhecido.</p><p>We'll revisit this if the reports take more than an hour to run.</p><p class="traducao" lang="pt-BR">Vamos rever a decisão se os relatórios passarem de uma hora para rodar.</p><p>Can everyone live with that?</p><p class="traducao" lang="pt-BR">Todos conseguem conviver com isso?</p></div><div class="falar"></div></div>
+<p><em lang="en">Can everyone live with that?</em> pede menos que <em lang="en">Does everyone agree?</em> <small class="traducao">Todos concordam?</small>, e recebe respostas mais honestas. <em lang="en">Revisit</em> é voltar ao assunto; não quer dizer desfazer.</p>
+<h3 id="a-ata-que-serve-para-alguma-coisa">A ata que serve para alguma coisa</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Fraca</th>
+<th>Boa</th>
+</tr>
+</thead><tbody><tr>
+<td><em lang="en">We should look into reports.</em> <small class="traducao">Deveríamos ver os relatórios.</small></td>
+<td><em lang="en">Tom will measure the three slowest reports by June 12.</em> <small class="traducao">Tom vai medir os três relatórios mais lentos até 12 de junho.</small></td>
+</tr>
+<tr>
+<td><em lang="en">It was decided to split.</em> <small class="traducao">Foi decidido dividir.</small></td>
+<td><em lang="en">Decision: split orders by region. Owner: Mei.</em> <small class="traducao">Decisão: dividir os pedidos por região. Responsável: Mei.</small></td>
+</tr>
+</tbody></table></div>
+<p>Toda ação tem uma pessoa, um verbo e uma data. <em lang="en">We</em> não é uma pessoa.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Faltam dez minutos. Duas pessoas discutem o nome de uma tabela, e a decisão principal continua aberta. O que você diz, em até quatro frases?</p>
+<details><summary>Uma boa resposta</summary>
+
+<div class="ingles"><div lang="en"><p>I'm going to stop us here, because we have ten minutes left and one decision to make.</p><p class="traducao" lang="pt-BR">Vou parar por aqui, porque temos dez minutos e uma decisão a tomar.</p><p>Naming is easy to change later. Can you two settle it in the doc by tomorrow?</p><p class="traducao" lang="pt-BR">O nome é fácil de mudar depois. Vocês dois resolvem no documento até amanhã?</p><p>Back to the main question: do we split by region or by customer?</p><p class="traducao" lang="pt-BR">Voltando à questão principal: dividimos por região ou por cliente?</p><p>Ana, you were leaning towards region. What would change your mind?</p><p class="traducao" lang="pt-BR">Ana, você tendia para região. O que faria você mudar de ideia?</p></div><div class="falar"></div></div>
+<p>Você interrompe com um motivo que vale para todos: o tempo. O desvio ganha dono e prazo. E a retomada é uma pergunta fechada, dirigida a alguém. <em lang="en">I&#39;m going to stop us here</em> usa <em lang="en">us</em>, e não <em lang="en">you</em>: ninguém leva a bronca sozinho. <em lang="en">To lean towards</em> é tender para.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 15 de 20"}]," ",["$","span",null,{"children":"5 min de leitura"}]]}],["$","h1",null,{"children":"Conduzir uma revisão de arquitetura"}],["$","$L19","ingles-15",{"aula":{"id":"ingles-15","nome":"Conduzir uma revisão de arquitetura","trilha":"Inglês para tecnologia"},"audio":{"versao":"1f61303e5af0","duracao":288,"capitulos":[{"secao":"abrir-dizendo-o-que-se-decide","inicio":22.45},{"secao":"cortar-desvios-sem-cortar-a-pessoa","inicio":57.45},{"secao":"transformar-opiniao-em-criterio","inicio":96.75},{"secao":"dar-a-palavra-a-quem-ficou-quieto","inicio":138.05},{"secao":"fechar-a-decisao","inicio":167.23},{"secao":"a-ata-que-serve-para-alguma-coisa","inicio":205.06},{"secao":"pratique","inicio":228.6}]},"secoes":[{"id":"abrir-dizendo-o-que-se-decide","nome":"Abrir dizendo o que se decide"},{"id":"cortar-desvios-sem-cortar-a-pessoa","nome":"Cortar desvios sem cortar a pessoa"},{"id":"transformar-opiniao-em-criterio","nome":"Transformar opinião em critério"},{"id":"dar-a-palavra-a-quem-ficou-quieto","nome":"Dar a palavra a quem ficou quieto"},{"id":"fechar-a-decisao","nome":"Fechar a decisão"},{"id":"a-ata-que-serve-para-alguma-coisa","nome":"A ata que serve para alguma coisa"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-16","nome":"Falar com a diretoria"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c","$L1d","$L1e",false,false,"$L1f"]}]
+20:I[96332,["$2","$3"],"ExemplosVivos"]
+21:I[77425,["$2","$3"],"FalarIngles"]
+22:I[21921,["$2","$3"],"ListaExercicios"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L20",null,{}]
+1d:["$","$L21",null,{}]
+1e:["$","aside",null,{"className":"praticar","children":[["$","h2",null,{"children":"Exercícios com correção"}],["$","$L22",null,{"exercicios":[{"id":"ata-sem-dono","nome":"Ações sem dono nem data","nivel":"médio","tema":"Inglês para tecnologia"}],"porTema":false}]]}]
+1f:["$","footer",null,{"children":[["$","$L23",null,{"aula":"ingles-15","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-14","children":[["$","small",null,{"children":"Anterior"}],"Entrevista técnica: pensar em voz alta"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-16","children":[["$","small",null,{"children":"Próxima"}],"Falar com a diretoria"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+24:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Conduzir uma revisão de arquitetura · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L24","3",{}]]

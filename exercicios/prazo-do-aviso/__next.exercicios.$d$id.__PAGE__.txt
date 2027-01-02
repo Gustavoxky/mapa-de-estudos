@@ -1,0 +1,58 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/3ixnas-4y8qfx.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+19:"ViewportBoundary"
+1a:I[97367,["$2"],"$19"]
+1b:"MetadataBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+13:T5ac,<p>Uma equipe acompanha os avisos que deve às autoridades. As horas são números inteiros, contados de um mesmo início. Escreva <code>proximo_aviso(caso, agora)</code>, que devolve <code>(etapa, prazo, situacao)</code>.</p>
+<p><code>caso</code> tem <code>soube</code>, <code>tipo</code> (<code>&quot;vulnerabilidade&quot;</code> ou <code>&quot;incidente&quot;</code>), <code>correcao</code> (hora em que a correção ficou disponível, ou <code>None</code>) e <code>enviados</code>, que associa cada etapa entregue à hora do envio.</p>
+<p>As etapas, em ordem:</p>
+<ol>
+<li><code>&quot;alerta&quot;</code>: até 24 horas depois de <code>soube</code>;</li>
+<li><code>&quot;notificacao&quot;</code>: até 72 horas depois de <code>soube</code>;</li>
+<li><code>&quot;final&quot;</code>: para vulnerabilidade, até 14 dias depois de <code>correcao</code>. Para incidente, até 30 dias depois do <strong>envio</strong> da notificação.</li>
+</ol>
+<p>Devolva a primeira etapa ainda não enviada. <code>situacao</code> é <code>&quot;atrasado&quot;</code> se <code>agora</code> passou do prazo, e <code>&quot;no prazo&quot;</code> caso contrário. Se for a etapa final de uma vulnerabilidade sem correção, devolva <code>(&quot;final&quot;, None, &quot;aguarda correcao&quot;)</code>. Com tudo enviado, devolva <code>(None, None, &quot;encerrado&quot;)</code>.</p>
+<p>Este é um modelo para programar; o prazo real de um caso é assunto do jurídico.</p>
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"exercicio","data-cor":"ciano","children":[["$","p",null,{"className":"trilho","children":[["$","$L4",null,{"href":"/exercicios","children":"Exercícios"}]," ",["$","span",null,{"children":"Segurança, médio"}]]}],["$","h1",null,{"children":"O relógio começa ao saber"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$13"}}],"$L14","$L15"]}],["$L16"],"$L17"]}],"p":"$@18","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"prazo-do-aviso","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"exercicios","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"O relógio começa ao saber · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Trilhas de engenharia, arquitetura, IA e segurança em português, com exercícios comentados e revisão espaçada."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1d","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1e","v":null,"s":"$c"}},"u":"$@1f","b":"mWp0d32V6eQpCA0JgOLqc"}
+20:I[3114,["$2","$3"],"Exercicio"]
+22:I[97367,["$2"],"OutletBoundary"]
+21:T5ac,<p>Uma equipe acompanha os avisos que deve às autoridades. As horas são números inteiros, contados de um mesmo início. Escreva <code>proximo_aviso(caso, agora)</code>, que devolve <code>(etapa, prazo, situacao)</code>.</p>
+<p><code>caso</code> tem <code>soube</code>, <code>tipo</code> (<code>&quot;vulnerabilidade&quot;</code> ou <code>&quot;incidente&quot;</code>), <code>correcao</code> (hora em que a correção ficou disponível, ou <code>None</code>) e <code>enviados</code>, que associa cada etapa entregue à hora do envio.</p>
+<p>As etapas, em ordem:</p>
+<ol>
+<li><code>&quot;alerta&quot;</code>: até 24 horas depois de <code>soube</code>;</li>
+<li><code>&quot;notificacao&quot;</code>: até 72 horas depois de <code>soube</code>;</li>
+<li><code>&quot;final&quot;</code>: para vulnerabilidade, até 14 dias depois de <code>correcao</code>. Para incidente, até 30 dias depois do <strong>envio</strong> da notificação.</li>
+</ol>
+<p>Devolva a primeira etapa ainda não enviada. <code>situacao</code> é <code>&quot;atrasado&quot;</code> se <code>agora</code> passou do prazo, e <code>&quot;no prazo&quot;</code> caso contrário. Se for a etapa final de uma vulnerabilidade sem correção, devolva <code>(&quot;final&quot;, None, &quot;aguarda correcao&quot;)</code>. Com tudo enviado, devolva <code>(None, None, &quot;encerrado&quot;)</code>.</p>
+<p>Este é um modelo para programar; o prazo real de um caso é assunto do jurídico.</p>
+14:["$","$L20","prazo-do-aviso",{"exercicio":{"id":"prazo-do-aviso","nome":"O relógio começa ao saber","nivel":"médio","tema":"Segurança","linguagem":"python","aula":{"id":"futuro-17","nome":"Anatomia de um ataque à cadeia"},"cor":"ciano","enunciado":"$21","inicio":"def proximo_aviso(caso, agora):\n    prazo = caso[\"soube\"] + 24\n    return (\"alerta\", prazo, \"atrasado\" if agora > prazo else \"no prazo\")","solucao":"def proximo_aviso(caso, agora):\n    enviados = caso[\"enviados\"]\n    if \"alerta\" not in enviados:\n        etapa, prazo = \"alerta\", caso[\"soube\"] + 24\n    elif \"notificacao\" not in enviados:\n        etapa, prazo = \"notificacao\", caso[\"soube\"] + 72\n    elif \"final\" not in enviados:\n        etapa = \"final\"\n        if caso[\"tipo\"] == \"incidente\":\n            prazo = enviados[\"notificacao\"] + 30 * 24\n        elif caso[\"correcao\"] is None:\n            return (\"final\", None, \"aguarda correcao\")\n        else:\n            prazo = caso[\"correcao\"] + 14 * 24\n    else:\n        return (None, None, \"encerrado\")\n    return (etapa, prazo, \"atrasado\" if agora > prazo else \"no prazo\")","testes":"def C(tipo=\"vulnerabilidade\", correcao=None, **enviados):\n    return {\"soube\": 100, \"tipo\": tipo, \"correcao\": correcao, \"enviados\": enviados}\nproximo_aviso(C(), 110) → (\"alerta\", 124, \"no prazo\")\nproximo_aviso(C(), 124) → (\"alerta\", 124, \"no prazo\")\nproximo_aviso(C(), 125) → (\"alerta\", 124, \"atrasado\")\nproximo_aviso(C(alerta=130), 131) → (\"notificacao\", 172, \"no prazo\")\nproximo_aviso(C(alerta=110, notificacao=150), 200) → (\"final\", None, \"aguarda correcao\")\nproximo_aviso(C(correcao=0, alerta=110, notificacao=150), 400) → (\"final\", 336, \"atrasado\")\nproximo_aviso(C(correcao=300, alerta=110, notificacao=150), 400) → (\"final\", 636, \"no prazo\")\nproximo_aviso(C(tipo=\"incidente\", alerta=110, notificacao=150), 400) → (\"final\", 870, \"no prazo\")\nproximo_aviso(C(alerta=110, notificacao=150, final=500), 900) → (None, None, \"encerrado\")","verificar":"","dicas":["<p>Os dois primeiros prazos contam de <code>soube</code>, e não do envio anterior. Um alerta atrasado não empurra a notificação.</p>\n","<p>Só a etapa final depende do tipo de caso.</p>\n","<p><code>correcao</code> pode ser zero. Compare com <code>None</code>, e não com &quot;verdadeiro ou falso&quot;.</p>\n"]},"proximo":{"id":"fluxo-que-retoma","nome":"Retomar de onde parou"}}]
+15:["$","p",null,{"className":"trilho","children":["Para rever a teoria: ",["$","$L4",null,{"href":"/aulas/futuro-17","children":"Anatomia de um ataque à cadeia"}]]}]
+16:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/3ixnas-4y8qfx.js","async":true}]
+17:["$","$L22",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@23"}]}]
+c:300
+23:null
+1f:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+1e:"$undefined"
+18:"$undefined"

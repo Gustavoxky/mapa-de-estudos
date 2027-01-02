@@ -1,0 +1,89 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"ingles-10","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","ingles-10",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T1615,<p>Em muitos times internacionais, ficar em silêncio é lido como concordar. Discordar bem é parte do trabalho.</p>
+<h3 id="tres-passos-para-discordar">Três passos para discordar</h3>
+<ol>
+<li>Mostre que entendeu.</li>
+<li>Diga a preocupação, com um fato.</li>
+<li>Proponha ou pergunte.</li>
+</ol>
+<div class="ingles"><div lang="en"><p>I see why you want to rewrite it. The current code is hard to change.</p><p class="traducao" lang="pt-BR">Entendo por que você quer reescrever. O código atual é difícil de mudar.</p><p>My concern is that a rewrite would take a quarter, and we'd ship nothing new.</p><p class="traducao" lang="pt-BR">Minha preocupação é que uma reescrita levaria um trimestre, e não lançaríamos nada novo.</p><p>What if we start with the billing module and see how it goes?</p><p class="traducao" lang="pt-BR">E se começarmos pelo módulo de cobrança e virmos como fica?</p></div><div class="falar"></div></div>
+<p><em lang="en">I see why</em> reconhece sem concordar. <em lang="en">My concern is that</em> é mais preciso que <em lang="en">I don&#39;t like it</em>. <em lang="en">What if we</em> abre uma alternativa.</p>
+<h3 id="graus-de-discordancia">Graus de discordância</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Força</th>
+<th>Frase</th>
+</tr>
+</thead><tbody><tr>
+<td>Leve</td>
+<td><em lang="en">I&#39;m not sure about that.</em> <small class="traducao">Não tenho certeza disso.</small></td>
+</tr>
+<tr>
+<td>Média</td>
+<td><em lang="en">I see it differently.</em> <small class="traducao">Vejo de outra forma.</small></td>
+</tr>
+<tr>
+<td>Clara</td>
+<td><em lang="en">I don&#39;t think that will work, because...</em> <small class="traducao">Acho que isso não vai funcionar, porque...</small></td>
+</tr>
+<tr>
+<td>Forte</td>
+<td><em lang="en">I strongly disagree with this approach.</em> <small class="traducao">Discordo totalmente desta abordagem.</small></td>
+</tr>
+</tbody></table></div>
+<p>Entenda também o que <strong>ouve</strong>. Principalmente entre britânicos, <em lang="en">That&#39;s an interesting idea</em> <small class="traducao">É uma ideia interessante</small> e <em lang="en">I have a few minor comments</em> <small class="traducao">Tenho alguns comentários pequenos</small> podem esconder uma objeção séria. Na dúvida, pergunte: <em lang="en">Is this a blocker for you?</em> <small class="traducao">Isto impede você de aprovar?</small></p>
+<h3 id="dizer-nao-a-um-prazo">Dizer não a um prazo</h3>
+<p>&quot;Não dá&quot; fecha a conversa. Ofereça opções:</p>
+<div class="ingles"><div lang="en"><p>We can't do all of this by June.</p><p class="traducao" lang="pt-BR">Não conseguimos fazer tudo isso até junho.</p><p>We can ship the import by then, or the whole thing by the end of July.</p><p class="traducao" lang="pt-BR">Podemos lançar a importação até lá, ou tudo até o fim de julho.</p><p>Which one matters more to you?</p><p class="traducao" lang="pt-BR">Qual das duas importa mais para você?</p></div><div class="falar"></div></div>
+<p>A escolha volta para quem tem o contexto do negócio.</p>
+<h3 id="estimar-com-honestidade">Estimar com honestidade</h3>
+<div class="ingles"><div lang="en"><p>My best guess is two to three weeks.</p><p class="traducao" lang="pt-BR">Minha melhor estimativa é de duas a três semanas.</p><p>That assumes the vendor gives us access by Monday.</p><p class="traducao" lang="pt-BR">Isso supõe que o fornecedor nos dê acesso até segunda.</p><p>I'll have a better estimate once I've looked at the data.</p><p class="traducao" lang="pt-BR">Terei uma estimativa melhor depois de olhar os dados.</p></div><div class="falar"></div></div>
+<p><em lang="en">My best guess</em> sinaliza incerteza sem parecer descuido. <em lang="en">That assumes</em> mostra do que o prazo depende.</p>
+<h3 id="discordar-e-seguir">Discordar e seguir</h3>
+<p>Quando a decisão já foi tomada:</p>
+<div class="ingles"><div lang="en"><p>I still have some concerns, but I understand the decision, and I'm on board.</p><p class="traducao" lang="pt-BR">Ainda tenho algumas preocupações, mas entendo a decisão e estou dentro.</p><p>Can we agree on what would make us change course?</p><p class="traducao" lang="pt-BR">Podemos combinar o que nos faria mudar de rumo?</p></div><div class="falar"></div></div>
+<p><em lang="en">I&#39;m on board</em> quer dizer &quot;estou dentro&quot;. A pergunta final combina, antes, o sinal para rever a decisão.</p>
+<h3 id="pratique">Pratique</h3>
+<p>O gerente quer lançar na sexta à noite. Você acha arriscado, porque não há ninguém de plantão no fim de semana. Escreva três frases.</p>
+<details><summary>Uma boa resposta</summary>
+
+<div class="ingles"><div lang="en"><p>I understand we want this out before the campaign starts on Monday.</p><p class="traducao" lang="pt-BR">Entendo que queremos isso no ar antes de a campanha começar, na segunda.</p><p>My concern is that nobody is on call this weekend, so a problem on Friday night could last until Monday.</p><p class="traducao" lang="pt-BR">Minha preocupação é que não há ninguém de plantão neste fim de semana, então um problema na sexta à noite poderia durar até segunda.</p><p>Could we ship on Thursday morning, or turn it on for 5% of users on Friday and watch it?</p><p class="traducao" lang="pt-BR">Podemos lançar na quinta de manhã, ou ligar para 5% dos usuários na sexta e acompanhar?</p></div><div class="falar"></div></div>
+<p>A primeira frase mostra o objetivo do outro. A segunda traz um fato, e não uma opinião. A terceira dá duas saídas que atendem ao objetivo. <em lang="en">On call</em> é estar de plantão.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"rosa","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ingles","children":"Inglês para tecnologia"}]," ",["$","span",null,{"children":"Aula 10 de 20"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Discordar, negociar e dizer não"}],["$","$L19","ingles-10",{"aula":{"id":"ingles-10","nome":"Discordar, negociar e dizer não","trilha":"Inglês para tecnologia"},"audio":{"versao":"f8d6c6194e7a","duracao":183.9,"capitulos":[{"secao":"tres-passos-para-discordar","inicio":13.59},{"secao":"graus-de-discordancia","inicio":46.74},{"secao":"dizer-nao-a-um-prazo","inicio":74.91},{"secao":"estimar-com-honestidade","inicio":93.99},{"secao":"discordar-e-seguir","inicio":114.29},{"secao":"pratique","inicio":134.56}]},"secoes":[{"id":"tres-passos-para-discordar","nome":"Três passos para discordar"},{"id":"graus-de-discordancia","nome":"Graus de discordância"},{"id":"dizer-nao-a-um-prazo","nome":"Dizer não a um prazo"},{"id":"estimar-com-honestidade","nome":"Estimar com honestidade"},{"id":"discordar-e-seguir","nome":"Discordar e seguir"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ingles-11","nome":"Incidentes: falar sob pressão"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c","$L1d",false,false,false,"$L1e"]}]
+1f:I[96332,["$2","$3"],"ExemplosVivos"]
+20:I[77425,["$2","$3"],"FalarIngles"]
+21:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1f",null,{}]
+1d:["$","$L20",null,{}]
+1e:["$","footer",null,{"children":[["$","$L21",null,{"aula":"ingles-10","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ingles-9","children":[["$","small",null,{"children":"Anterior"}],"Explicar uma arquitetura"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ingles-11","children":[["$","small",null,{"children":"Próxima"}],"Incidentes: falar sob pressão"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+22:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Discordar, negociar e dizer não · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Inglês para tecnologia, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L22","3",{}]]

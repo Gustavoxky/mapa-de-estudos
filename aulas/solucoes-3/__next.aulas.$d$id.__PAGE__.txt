@@ -1,0 +1,149 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T4e30,<h3 id="o-que-e-um-conteiner">O que é um contêiner</h3>
+<p>Não é uma máquina virtual. É um <strong>processo comum</strong> do Linux, com visão restrita do sistema (<em>namespaces</em>) e consumo limitado (<em>cgroups</em>). O kernel é compartilhado, por isso ele inicia em instantes e isola menos que uma máquina.</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">FROM</span><span style="color:var(--cod-foreground)"> python:3.13-slim </span><span style="color:var(--cod-token-keyword)">AS</span><span style="color:var(--cod-foreground)"> base</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">WORKDIR</span><span style="color:var(--cod-foreground)"> /app</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">COPY</span><span style="color:var(--cod-foreground)"> requirements.txt .</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">RUN</span><span style="color:var(--cod-foreground)"> pip install --no-cache-dir -r requirements.txt</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">COPY</span><span style="color:var(--cod-foreground)"> . .</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">RUN</span><span style="color:var(--cod-foreground)"> useradd --system app</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">USER</span><span style="color:var(--cod-foreground)"> app</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">CMD</span><span style="color:var(--cod-foreground)"> [</span><span style="color:var(--cod-token-string-expression)">"python"</span><span style="color:var(--cod-foreground)">, </span><span style="color:var(--cod-token-string-expression)">"-m"</span><span style="color:var(--cod-foreground)">, </span><span style="color:var(--cod-token-string-expression)">"servidor"</span><span style="color:var(--cod-foreground)">]</span></span></code></pre><p>Cada instrução cria uma camada, reaproveitada se nada antes dela mudou. Por isso as dependências vêm <strong>antes</strong> do código. Rode sem root, fixe versões e não copie segredos: apagá-los em outra camada não os remove da imagem.</p>
+<h3 id="a-ideia-do-kubernetes">A ideia do Kubernetes</h3>
+<p>Você declara o <strong>estado desejado</strong>: &quot;quero 3 cópias desta versão&quot;. Controladores comparam com a realidade e corrigem, para sempre. Entender esse ciclo explica quase tudo, inclusive por que o pod que você apagou voltou.</p>
+<div class="rolagem"><table><thead><tr>
+<th>Objeto</th>
+<th>Papel</th>
+</tr>
+</thead><tbody><tr>
+<td>Pod</td>
+<td>Um ou mais contêineres que vivem juntos. Descartável</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Mantém N cópias e troca versões aos poucos</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Endereço estável para um grupo de pods</td>
+</tr>
+<tr>
+<td>Ingress ou Gateway</td>
+<td>Entrada HTTP externa</td>
+</tr>
+<tr>
+<td>ConfigMap e Secret</td>
+<td>Configuração e segredos</td>
+</tr>
+<tr>
+<td>StatefulSet</td>
+<td>Pods com identidade e disco próprios</td>
+</tr>
+<tr>
+<td>Job e CronJob</td>
+<td>Tarefa única ou agendada</td>
+</tr>
+</tbody></table></div>
+<figure class="diagrama"><div class="rolagem" tabindex="0"><svg viewBox="0 0 279.7915 335.6" width="322" role="img" aria-label="O caminho de um pedido até os pods. O Deployment compara o desejado com o real e recria o que faltar."><defs><marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker><marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto-start-reverse"><polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" /></marker></defs><polyline class="edge" data-from="U" data-to="I" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="134.4965,40.900000000000006 134.4965,74.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="I" data-to="S" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="134.4965,111.80000000000001 134.4965,145.8" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="S" data-to="P1" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="134.4965,182.70000000000002 134.4965,199.70000000000002 39.424499999999995,199.70000000000002 39.424499999999995,216.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="S" data-to="P2" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="134.4965,182.70000000000002 134.4965,199.70000000000002 134.4965,199.70000000000002 134.4965,216.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="S" data-to="P3" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="134.4965,182.70000000000002 134.4965,199.70000000000002 231.79149999999998,199.70000000000002 231.79149999999998,216.70000000000002" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" /><polyline class="edge" data-from="P1" data-to="D" data-style="dotted" data-arrow-start="true" data-arrow-end="false" points="39.424499999999995,253.60000000000002 39.424499999999995,270.6 134.4965,270.6 134.4965,287.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-start="url(#arrowhead-start)" /><polyline class="edge" data-from="P2" data-to="D" data-style="dotted" data-arrow-start="true" data-arrow-end="false" points="134.4965,253.60000000000002 134.4965,270.6 134.4965,270.6 134.4965,287.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-start="url(#arrowhead-start)" /><polyline class="edge" data-from="P3" data-to="D" data-style="dotted" data-arrow-start="true" data-arrow-end="false" points="231.79149999999998,253.60000000000002 231.79149999999998,270.6 134.4965,270.6 134.4965,287.6" fill="none" stroke="var(--_line)" stroke-width="1" stroke-dasharray="4 4" marker-start="url(#arrowhead-start)" /><g class="node" data-id="U" data-label="Pedido externo" data-shape="stadium"><rect x="68.691" y="4" width="131.611" height="36.900000000000006" rx="18.450000000000003" ry="18.450000000000003" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.4965" y="22.450000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Pedido externo</text></g><g class="node" data-id="I" data-label="Ingress ou Gateway" data-shape="rectangle"><rect x="55.7235" y="74.9" width="157.546" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.4965" y="93.35000000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Ingress ou Gateway</text></g><g class="node" data-id="S" data-label="Service: endereço estável" data-shape="rectangle"><rect x="35.7165" y="145.8" width="197.55999999999997" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.4965" y="164.25" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Service: endereço estável</text></g><g class="node" data-id="P1" data-label="Pod 1" data-shape="rectangle"><rect x="4" y="216.70000000000002" width="70.84899999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="39.424499999999995" y="235.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Pod 1</text></g><g class="node" data-id="P2" data-label="Pod 2" data-shape="rectangle"><rect x="96.84899999999999" y="216.70000000000002" width="75.295" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.4965" y="235.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Pod 2</text></g><g class="node" data-id="P3" data-label="Pod 3" data-shape="rectangle"><rect x="194.14399999999998" y="216.70000000000002" width="75.295" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="231.79149999999998" y="235.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Pod 3</text></g><g class="node" data-id="D" data-label="Deployment: quero 3 cópias" data-shape="rectangle"><rect x="33.123" y="287.6" width="202.74699999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" /><text x="134.4965" y="306.05" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Deployment: quero 3 cópias</text></g></svg></div><figcaption>O caminho de um pedido até os pods. O Deployment compara o desejado com o real e recria o que faltar.</figcaption></figure>
+<h3 id="um-exemplo-com-o-que-importa">Um exemplo com o que importa</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">apiVersion</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string-expression)"> apps/v1</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">kind</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string-expression)"> Deployment</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">metadata</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-foreground)"> {</span><span style="color:var(--cod-token-keyword)">name</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string)"> pedidos</span><span style="color:var(--cod-foreground)">}</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">spec</span><span style="color:var(--cod-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">  replicas</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-constant)"> 3</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">  selector</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-foreground)"> {</span><span style="color:var(--cod-token-keyword)">matchLabels</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-foreground)"> {</span><span style="color:var(--cod-token-keyword)">app</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string)"> pedidos</span><span style="color:var(--cod-foreground)">}}</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">  template</span><span style="color:var(--cod-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    metadata</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-foreground)"> {</span><span style="color:var(--cod-token-keyword)">labels</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-foreground)"> {</span><span style="color:var(--cod-token-keyword)">app</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string)"> pedidos</span><span style="color:var(--cod-foreground)">}}</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">    spec</span><span style="color:var(--cod-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">      containers</span><span style="color:var(--cod-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--cod-foreground)">        - </span><span style="color:var(--cod-token-keyword)">name</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string-expression)"> api</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">          image</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string-expression)"> registro.exemplo/pedidos:1.4.2</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">          ports</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-foreground)"> [{</span><span style="color:var(--cod-token-keyword)">containerPort</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-constant)"> 8080</span><span style="color:var(--cod-foreground)">}]</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">          resources</span><span style="color:var(--cod-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            requests</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-foreground)"> {</span><span style="color:var(--cod-token-keyword)">cpu</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string)"> 200m</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-keyword)"> memory</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string)"> 256Mi</span><span style="color:var(--cod-foreground)">}</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            limits</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-foreground)"> {</span><span style="color:var(--cod-token-keyword)">memory</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string)"> 256Mi</span><span style="color:var(--cod-foreground)">}</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">          readinessProbe</span><span style="color:var(--cod-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            httpGet</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-foreground)"> {</span><span style="color:var(--cod-token-keyword)">path</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string)"> /pronto</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-keyword)"> port</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-constant)"> 8080</span><span style="color:var(--cod-foreground)">}</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">          livenessProbe</span><span style="color:var(--cod-token-keyword)">:</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            httpGet</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-foreground)"> {</span><span style="color:var(--cod-token-keyword)">path</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-string)"> /vivo</span><span style="color:var(--cod-token-punctuation)">,</span><span style="color:var(--cod-token-keyword)"> port</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-constant)"> 8080</span><span style="color:var(--cod-foreground)">}</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">            periodSeconds</span><span style="color:var(--cod-token-keyword)">:</span><span style="color:var(--cod-token-constant)"> 20</span></span></code></pre><ul>
+<li><strong>requests</strong> é a reserva usada para escolher a máquina. Sem ela, tudo se amontoa.</li>
+<li><strong>Limite de memória</strong> excedido mata o processo. Limite de CPU só o deixa lento, muitas vezes de forma difícil de perceber.</li>
+<li><strong>Prontidão</strong> tira do tráfego. <strong>Vida</strong> reinicia. Se a de vida testar o banco, uma lentidão nele reinicia <strong>todos</strong> os pods.</li>
+</ul>
+<h3 id="encerrar-com-elegancia">Encerrar com elegância</h3>
+<p>Ao trocar de versão, o pod recebe <code>SIGTERM</code> e tem 30 segundos, por padrão. O processo deve parar de aceitar trabalho novo, terminar o atual e sair. Sem isso, cada deploy gera erros.</p>
+<h3 id="diagnostico-em-quatro-comandos">Diagnóstico em quatro comandos</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-function)">kubectl</span><span style="color:var(--cod-token-string)"> get</span><span style="color:var(--cod-token-string)"> pods</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">kubectl</span><span style="color:var(--cod-token-string)"> describe</span><span style="color:var(--cod-token-string)"> pod</span><span style="color:var(--cod-token-string)"> NOME</span><span style="color:var(--cod-token-comment)">          # leia os eventos no fim</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">kubectl</span><span style="color:var(--cod-token-string)"> logs</span><span style="color:var(--cod-token-string)"> NOME</span><span style="color:var(--cod-token-string)"> --previous</span><span style="color:var(--cod-token-comment)">       # registro do contêiner que morreu</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">kubectl</span><span style="color:var(--cod-token-string)"> get</span><span style="color:var(--cod-token-string)"> events</span><span style="color:var(--cod-token-string)"> --sort-by=.lastTimestamp</span></span></code></pre><div class="rolagem"><table><thead><tr>
+<th>Sintoma</th>
+<th>Causa provável</th>
+</tr>
+</thead><tbody><tr>
+<td><code>Pending</code></td>
+<td>Falta recurso ou regra impede a alocação</td>
+</tr>
+<tr>
+<td><code>ImagePullBackOff</code></td>
+<td>Nome da imagem ou permissão</td>
+</tr>
+<tr>
+<td><code>CrashLoopBackOff</code></td>
+<td>O processo sai: veja o registro anterior</td>
+</tr>
+<tr>
+<td><code>OOMKilled</code></td>
+<td>Passou do limite de memória</td>
+</tr>
+</tbody></table></div>
+<h3 id="voce-precisa-disso">Você precisa disso?</h3>
+<p>Kubernetes compensa com muitos serviços e gente para cuidar dele. Com três serviços e nenhum especialista, um contêiner gerenciado entrega o mesmo com uma fração do trabalho.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Após um deploy, 5% das requisições falham por alguns segundos e depois tudo normaliza. A prontidão está configurada. O que falta?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>O problema está na <strong>saída</strong> dos pods antigos. A remoção do pod da lista de destinos e o <code>SIGTERM</code> acontecem em paralelo; por instantes, chegam requisições a um processo que já fechou. Correção: ao receber o sinal, continue atendendo por alguns segundos, ou use um <code>preStop</code> com uma pausa curta, e só então feche, terminando o que está em andamento. Confirme que o processo recebe o sinal: se o contêiner inicia por um shell, ele pode não repassá-lo, e a aplicação é morta ao fim do prazo.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/solucoes","children":"Arquitetura de soluções"}]," ",["$","span",null,{"children":"Aula 3 de 17 · revisão opcional"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Contêineres e Kubernetes"}],["$","$L13","solucoes-3",{"aula":{"id":"solucoes-3","nome":"Contêineres e Kubernetes","trilha":"Arquitetura de soluções"},"audio":{"versao":"140ee557d1f0","duracao":206.6,"capitulos":[{"secao":"o-que-e-um-conteiner","inicio":5.63},{"secao":"a-ideia-do-kubernetes","inicio":37.32},{"secao":"um-exemplo-com-o-que-importa","inicio":84.95},{"secao":"encerrar-com-elegancia","inicio":110.08},{"secao":"diagnostico-em-quatro-comandos","inicio":124.19},{"secao":"voce-precisa-disso","inicio":143.82},{"secao":"pratique","inicio":157.47}]},"secoes":[{"id":"o-que-e-um-conteiner","nome":"O que é um contêiner"},{"id":"a-ideia-do-kubernetes","nome":"A ideia do Kubernetes"},{"id":"um-exemplo-com-o-que-importa","nome":"Um exemplo com o que importa"},{"id":"encerrar-com-elegancia","nome":"Encerrar com elegância"},{"id":"diagnostico-em-quatro-comandos","nome":"Diagnóstico em quatro comandos"},{"id":"voce-precisa-disso","nome":"Você precisa disso?"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"solucoes-4","nome":"Infraestrutura como código"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"solucoes-3","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Contêineres e Kubernetes · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Arquitetura de soluções, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"solucoes-3","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/solucoes-2","children":[["$","small",null,{"children":"Anterior"}],"Fundamentos de nuvem"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/solucoes-4","children":[["$","small",null,{"children":"Próxima"}],"Infraestrutura como código"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"

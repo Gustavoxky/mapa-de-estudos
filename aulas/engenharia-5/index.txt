@@ -1,0 +1,102 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"engenharia-5","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","engenharia-5",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T1c9b,<h3 id="o-indice-e-uma-lista-ordenada">O índice é uma lista ordenada</h3>
+<p>A maioria dos índices é uma <strong>árvore B</strong>: chaves em ordem, em blocos, com três ou quatro níveis mesmo para centenas de milhões de linhas. Quase tudo sobre índices decorre de uma imagem: uma <strong>lista telefônica</strong> ordenada por sobrenome e depois por nome.</p>
+<ul>
+<li>Achar todos os &quot;Silva&quot;: rápido.</li>
+<li>Achar &quot;Silva, Ana&quot;: rápido.</li>
+<li>Achar todas as &quot;Ana&quot;: é preciso ler a lista inteira.</li>
+</ul>
+<h3 id="ordem-das-colunas">Ordem das colunas</h3>
+<p>Para <code>WHERE cliente_id = 7 AND criado_em &gt;= &#39;2026-01-01&#39;</code>, o índice <code>(cliente_id, criado_em)</code> vai direto ao trecho. O inverso, <code>(criado_em, cliente_id)</code>, percorre todos os clientes do período. Regra: <strong>igualdade primeiro, faixa depois</strong>.</p>
+<p>Se a consulta também ordena, a ordem pode vir pronta:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">CREATE</span><span style="color:var(--cod-token-keyword)"> INDEX</span><span style="color:var(--cod-token-function)"> pedidos_cliente_data</span><span style="color:var(--cod-token-keyword)"> ON</span><span style="color:var(--cod-foreground)"> pedidos (cliente_id, criado_em </span><span style="color:var(--cod-token-keyword)">DESC</span><span style="color:var(--cod-foreground)">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">SELECT</span><span style="color:var(--cod-foreground)"> id, total </span><span style="color:var(--cod-token-keyword)">FROM</span><span style="color:var(--cod-foreground)"> pedidos</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">WHERE</span><span style="color:var(--cod-foreground)"> cliente_id </span><span style="color:var(--cod-token-keyword)">=</span><span style="color:var(--cod-token-constant)"> 7</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">ORDER BY</span><span style="color:var(--cod-foreground)"> criado_em </span><span style="color:var(--cod-token-keyword)">DESC</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">LIMIT</span><span style="color:var(--cod-token-constant)"> 20</span><span style="color:var(--cod-foreground)">;            </span><span style="color:var(--cod-token-comment)">-- lê cerca de 20 entradas, não importa quantos pedidos haja</span></span></code></pre><div class="vivo" data-executar="sql"></div>
+<div class="demonstracao" hidden>-- O cliente 7 ainda não tem pedidos. Cria 5 mil, de vários clientes, e olha o plano:
+INSERT INTO pedidos (id, cliente_id, total, criado_em)
+SELECT n, n % 100, n % 300, now() - n * interval '1 hour' FROM generate_series(100, 5099) AS n;
+ANALYZE pedidos;
+SELECT id, total FROM pedidos WHERE cliente_id = 7 ORDER BY criado_em DESC LIMIT 5;
+EXPLAIN SELECT id, total FROM pedidos WHERE cliente_id = 7 ORDER BY criado_em DESC LIMIT 20;</div>
+<h3 id="o-que-impede-o-uso-do-indice">O que impede o uso do índice</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Escrita</th>
+<th>Motivo</th>
+<th>Correção</th>
+</tr>
+</thead><tbody><tr>
+<td><code>WHERE lower(email) = &#39;a@b.c&#39;</code></td>
+<td>O índice guarda <code>email</code>, não <code>lower(email)</code></td>
+<td>Índice sobre a expressão</td>
+</tr>
+<tr>
+<td><code>WHERE nome LIKE &#39;%silva&#39;</code></td>
+<td>Não há começo para procurar</td>
+<td>Busca textual ou por trigramas</td>
+</tr>
+<tr>
+<td><code>WHERE date(criado_em) = &#39;2026-03-01&#39;</code></td>
+<td>Função na coluna</td>
+<td>Faixa: <code>&gt;= &#39;2026-03-01&#39; AND &lt; &#39;2026-03-02&#39;</code></td>
+</tr>
+<tr>
+<td>Coluna com poucos valores</td>
+<td>Ler a tabela é mais barato</td>
+<td>Índice parcial, se o valor buscado for raro</td>
+</tr>
+</tbody></table></div>
+<h3 id="ler-um-plano-de-execucao">Ler um plano de execução</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-foreground)">EXPLAIN (ANALYZE, BUFFERS) </span><span style="color:var(--cod-token-keyword)">SELECT</span><span style="color:var(--cod-foreground)"> ...;</span></span></code></pre><p>Procure, nesta ordem: linhas <strong>estimadas</strong> muito diferentes das reais, o que indica estatística ruim; leitura completa de tabela grande para devolver pouco; laço aninhado repetido milhares de vezes; ordenação que foi para o disco. <code>ANALYZE</code> <strong>executa</strong> a consulta: cuidado com alterações.</p>
+<h3 id="paginacao">Paginação</h3>
+<p><code>OFFSET 100000 LIMIT 20</code> lê e joga fora cem mil linhas. Use a última chave vista:</p>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-keyword)">WHERE</span><span style="color:var(--cod-foreground)"> (criado_em, id) </span><span style="color:var(--cod-token-keyword)">&#x3C;</span><span style="color:var(--cod-foreground)"> (</span><span style="color:var(--cod-token-string-expression)">'2026-03-01 10:00'</span><span style="color:var(--cod-foreground)">, </span><span style="color:var(--cod-token-constant)">991</span><span style="color:var(--cod-foreground)">)</span></span>
+<span class="line"><span style="color:var(--cod-token-keyword)">ORDER BY</span><span style="color:var(--cod-foreground)"> criado_em </span><span style="color:var(--cod-token-keyword)">DESC</span><span style="color:var(--cod-foreground)">, id </span><span style="color:var(--cod-token-keyword)">DESC</span><span style="color:var(--cod-token-keyword)"> LIMIT</span><span style="color:var(--cod-token-constant)"> 20</span></span></code></pre><p>É constante e não repete itens quando chegam novos. Em troca, não permite pular para a página 57.</p>
+<h3 id="o-problema-n-1">O problema N+1</h3>
+<p>Uma consulta traz 100 pedidos e o ORM faz mais 100 para buscar cada cliente. Em desenvolvimento ninguém percebe; em produção, cada uma paga a viagem de rede. Conte as consultas por requisição e falhe o teste se passarem de um limite.</p>
+<h3 id="o-preco">O preço</h3>
+<p>Todo índice deixa as escritas mais lentas e ocupa espaço. Liste os que nunca são usados e remova, depois de cobrir um ciclo completo, inclusive o fechamento do mês.</p>
+<h3 id="pratique">Pratique</h3>
+<p>A consulta filtra <code>status = &#39;pendente&#39;</code>, ordena por <code>criado_em</code> e pega 50. A tabela tem 80 milhões de linhas e só 3 mil pendentes. Que índice você cria?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Um índice <strong>parcial</strong>: <code>CREATE INDEX ON pedidos (criado_em) WHERE status = &#39;pendente&#39;</code>. Ele guarda cerca de 3 mil entradas, já em ordem, e quase não pesa nas escritas de linhas que não são pendentes. <code>(status, criado_em)</code> também funciona, mas guarda 80 milhões de entradas. Só <code>(status)</code> obrigaria a ordenar depois. No PostgreSQL, crie com <code>CONCURRENTLY</code> em produção, para não bloquear escritas.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/engenharia","children":"Engenharia de software"}]," ",["$","span",null,{"children":"Aula 5 de 19 · revisão opcional"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Bancos de dados e índices"}],["$","$L19","engenharia-5",{"aula":{"id":"engenharia-5","nome":"Bancos de dados e índices","trilha":"Engenharia de software"},"audio":{"versao":"75015f7ecd37","duracao":192.1,"capitulos":[{"secao":"o-indice-e-uma-lista-ordenada","inicio":5.67},{"secao":"ordem-das-colunas","inicio":31.4},{"secao":"o-que-impede-o-uso-do-indice","inicio":51.72},{"secao":"ler-um-plano-de-execucao","inicio":78.98},{"secao":"paginacao","inicio":101.34},{"secao":"o-problema-n-1","inicio":118.93},{"secao":"o-preco","inicio":136.63},{"secao":"pratique","inicio":149.04}]},"secoes":[{"id":"o-indice-e-uma-lista-ordenada","nome":"O índice é uma lista ordenada"},{"id":"ordem-das-colunas","nome":"Ordem das colunas"},{"id":"o-que-impede-o-uso-do-indice","nome":"O que impede o uso do índice"},{"id":"ler-um-plano-de-execucao","nome":"Ler um plano de execução"},{"id":"paginacao","nome":"Paginação"},{"id":"o-problema-n-1","nome":"O problema N+1"},{"id":"o-preco","nome":"O preço"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"engenharia-6","nome":"Entregar e operar"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"engenharia-5","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/engenharia-4","children":[["$","small",null,{"children":"Anterior"}],"Algoritmos para o dia a dia"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/engenharia-6","children":[["$","small",null,{"children":"Próxima"}],"Entregar e operar"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Bancos de dados e índices · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

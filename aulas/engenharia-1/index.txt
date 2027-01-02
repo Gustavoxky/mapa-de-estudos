@@ -1,0 +1,111 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"engenharia-1","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","engenharia-1",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:T159c,<p>Engenharia de software é programação somada a <strong>tempo</strong>, <strong>pessoas</strong> e <strong>trocas</strong>. Um script que roda uma vez só precisa funcionar hoje. Um sistema que vive dez anos precisa aceitar mudanças feitas por gente que nunca falou com você.</p>
+<h3 id="a-pergunta-do-tempo-de-vida">A pergunta do tempo de vida</h3>
+<p>Antes de escolher uma técnica, pergunte: <em>por quanto tempo este código vai existir?</em></p>
+<div class="rolagem"><table><thead><tr>
+<th>Tempo de vida</th>
+<th>O que vale a pena</th>
+</tr>
+</thead><tbody><tr>
+<td>Horas</td>
+<td>Fazer funcionar e apagar</td>
+</tr>
+<tr>
+<td>Meses</td>
+<td>Testes nos caminhos principais, dependências fixadas</td>
+</tr>
+<tr>
+<td>Anos</td>
+<td>Atualização contínua, contratos claros, documentação de decisões</td>
+</tr>
+</tbody></table></div>
+<p>Aplicar o rigor da última linha à primeira desperdiça dinheiro. O contrário cria legado.</p>
+<h3 id="todo-comportamento-visivel-vira-contrato">Todo comportamento visível vira contrato</h3>
+<p>Com usuários suficientes, alguém depende de cada detalhe observável do sistema, prometido ou não: a ordem de uma lista, o texto de um erro, a lentidão de uma chamada. A observação é conhecida como <strong>lei de Hyrum</strong>. Consequências:</p>
+<ul>
+<li>Exponha pouco. O que não aparece pode mudar.</li>
+<li>Embaralhe de propósito o que você não garante, como a ordem de um conjunto.</li>
+<li>Troque o texto de um erro com o mesmo cuidado de um campo.</li>
+</ul>
+<h3 id="git-como-ferramenta-de-raciocinio">Git como ferramenta de raciocínio</h3>
+<p>Um commit guarda uma <strong>fotografia</strong> do projeto e aponta para o anterior. Branch é só um nome móvel que aponta para um commit. Com isso em mente, os comandos fazem sentido:</p>
+<div class="rolagem"><table><thead><tr>
+<th>Quero</th>
+<th>Comando</th>
+</tr>
+</thead><tbody><tr>
+<td>Ver o que vai entrar no commit</td>
+<td><code>git diff --staged</code></td>
+</tr>
+<tr>
+<td>Separar mudanças misturadas</td>
+<td><code>git add -p</code></td>
+</tr>
+<tr>
+<td>Desfazer algo já publicado</td>
+<td><code>git revert &lt;commit&gt;</code></td>
+</tr>
+<tr>
+<td>Achar um commit &quot;perdido&quot;</td>
+<td><code>git reflog</code></td>
+</tr>
+<tr>
+<td>Descobrir qual commit quebrou</td>
+<td><code>git bisect start</code>, depois <code>bad</code> e <code>good</code></td>
+</tr>
+</tbody></table></div>
+<p>O <code>bisect</code> faz busca binária: em 1.000 commits, cerca de <strong>10</strong> testes bastam. Só funciona bem se cada commit compila e faz uma coisa.</p>
+<h3 id="o-terminal-que-rende">O terminal que rende</h3>
+<pre class="shiki estudos" style="background-color:var(--cod-background);color:var(--cod-foreground)" tabindex="0"><code><span class="line"><span style="color:var(--cod-token-comment)"># as 5 rotas com mais erros 500 em um log cujo 7º campo é a rota e o 9º é o status</span></span>
+<span class="line"><span style="color:var(--cod-token-function)">awk</span><span style="color:var(--cod-token-string-expression)"> '$9 == 500 {print $7}'</span><span style="color:var(--cod-token-string)"> acesso.log</span><span style="color:var(--cod-token-keyword)"> |</span><span style="color:var(--cod-token-function)"> sort</span><span style="color:var(--cod-token-keyword)"> |</span><span style="color:var(--cod-token-function)"> uniq</span><span style="color:var(--cod-token-string)"> -c</span><span style="color:var(--cod-token-keyword)"> |</span><span style="color:var(--cod-token-function)"> sort</span><span style="color:var(--cod-token-string)"> -rn</span><span style="color:var(--cod-token-keyword)"> |</span><span style="color:var(--cod-token-function)"> head</span><span style="color:var(--cod-token-string)"> -5</span></span></code></pre><p>Cada programa faz uma tarefa e passa texto ao próximo. Em scripts, comece com <code>set -euo pipefail</code>: ele para no primeiro erro, em variável não definida e em falha no meio de um cano. Coloque variáveis entre aspas, porque nomes de arquivo têm espaços.</p>
+<h3 id="revisao-de-codigo">Revisão de código</h3>
+<p>A revisão serve para espalhar conhecimento e manter o código compreensível; achar defeitos vem depois. O que funciona:</p>
+<ol>
+<li><strong>Mudanças pequenas.</strong> Acima de algumas centenas de linhas, a atenção cai e a aprovação vira formalidade.</li>
+<li><strong>Descrição com o porquê.</strong> O código já mostra o quê.</li>
+<li><strong>Resposta em até um dia útil.</strong> Revisão lenta incentiva mudanças enormes.</li>
+<li><strong>Separe gosto de defeito.</strong> Marque preferências como opcionais. Estilo é trabalho do formatador automático.</li>
+</ol>
+<p>A pergunta para aprovar não é &quot;está perfeito?&quot;, e sim &quot;o código fica <strong>melhor</strong> do que estava?&quot;.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Uma função interna devolve clientes em ordem de cadastro, por acaso. Você vai trocar o banco, e a ordem vai mudar. A documentação nunca prometeu ordem. O que faz?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>A documentação protege você na discussão, não na produção. Procure os usos e veja quem depende da ordem. Se forem poucos, corrija-os para ordenar de forma explícita e depois troque o banco. Se forem muitos ou desconhecidos, mantenha a ordem com um <code>ORDER BY</code> na nova versão e avise a retirada com prazo. Em ambiente de teste, embaralhe a resposta: quem depende da ordem aparece logo, e o problema não volta.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/engenharia","children":"Engenharia de software"}]," ",["$","span",null,{"children":"Aula 1 de 19 · revisão opcional"}]," ",["$","span",null,{"children":"3 min de leitura"}]]}],["$","h1",null,{"children":"Programar é uma coisa, manter é outra"}],["$","$L19","engenharia-1",{"aula":{"id":"engenharia-1","nome":"Programar é uma coisa, manter é outra","trilha":"Engenharia de software"},"audio":{"versao":"96a6ed934bf5","duracao":219.8,"capitulos":[{"secao":"a-pergunta-do-tempo-de-vida","inicio":20.25},{"secao":"todo-comportamento-visivel-vira-contrato","inicio":45.87},{"secao":"git-como-ferramenta-de-raciocinio","inicio":74.67},{"secao":"o-terminal-que-rende","inicio":113.17},{"secao":"revisao-de-codigo","inicio":133.12},{"secao":"pratique","inicio":172.56}]},"secoes":[{"id":"a-pergunta-do-tempo-de-vida","nome":"A pergunta do tempo de vida"},{"id":"todo-comportamento-visivel-vira-contrato","nome":"Todo comportamento visível vira contrato"},{"id":"git-como-ferramenta-de-raciocinio","nome":"Git como ferramenta de raciocínio"},{"id":"o-terminal-que-rende","nome":"O terminal que rende"},{"id":"revisao-de-codigo","nome":"Revisão de código"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"engenharia-2","nome":"Testes que dão coragem"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"engenharia-1","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":["$undefined",["$","$L4",null,{"className":"seguinte","href":"/aulas/engenharia-2","children":[["$","small",null,{"children":"Próxima"}],"Testes que dão coragem"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Programar é uma coisa, manter é outra · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia de software, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

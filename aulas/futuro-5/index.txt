@@ -1,0 +1,94 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+10:I[97367,["$2"],"OutletBoundary"]
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+:HL["/mapa-de-estudos/_next/static/media/10b40a20e4e62717.p.2dv7oiayrgfo5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/mapa-de-estudos/_next/static/media/53897e768d329f66-s.p.3t6q91iet4nsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+c:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$Lf",[["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true,"nonce":"$undefined"}]],["$","$L10",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"futuro-5","s":[]},"h":131584,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qe"}]]
+b:[["children",{"s":"aulas","h":262656,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$c"},"c":"$Qd"}]]
+0:{"P":null,"c":["","aulas","futuro-5",""],"q":"","i":false,"t":{"t":{"s":"","h":262672,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L9",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":false,"v":null},"c":"$Qb"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"mWp0d32V6eQpCA0JgOLqc"}
+19:I[86922,["$2","$3"],"Ouvir"]
+1a:I[77575,["$2","$3"],"Indice"]
+c:C
+1b:Te12,<p>Quem projeta sistemas de IA passa a precisar provar <strong>o que o sistema faz, com quais dados e quem responde</strong>. Esta aula orienta engenharia e não substitui orientação jurídica.</p>
+<h3 id="situacao-em-dezembro-de-2026">Situação em dezembro de 2026</h3>
+<ul>
+<li><strong>União Europeia</strong>: o AI Act classifica por risco. O Regulamento 2026/1744 adiou as obrigações dos sistemas independentes de alto risco para <strong>2 de dezembro de 2027</strong> e as de IA embutida em produtos regulados para <strong>2 de agosto de 2028</strong>. As práticas proibidas não foram adiadas, e a maior parte das regras de transparência vale desde agosto de 2026.</li>
+<li><strong>Brasil</strong>: o PL 2338/2023 passou pelo Senado em 2024 e segue na Câmara, com votação adiada para fevereiro de 2027. <strong>Não é lei</strong>. A <strong>LGPD</strong> já se aplica a sistemas de IA que tratam dados pessoais.</li>
+</ul>
+<p>O AI Act pode alcançar empresas de fora da Europa quando o sistema ou seu resultado é usado lá.</p>
+<h3 id="classificar-por-risco">Classificar por risco</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Nível</th>
+<th>Exemplo</th>
+<th>Consequência</th>
+</tr>
+</thead><tbody><tr>
+<td>Proibido</td>
+<td>Pontuação social</td>
+<td>Não pode</td>
+</tr>
+<tr>
+<td>Alto</td>
+<td>Seleção de candidatos, crédito</td>
+<td>Gestão de risco, registro, supervisão humana</td>
+</tr>
+<tr>
+<td>Transparência</td>
+<td>Chatbot, mídia sintética</td>
+<td>Informar a pessoa</td>
+</tr>
+<tr>
+<td>Mínimo</td>
+<td>Filtro de spam</td>
+<td>Boas práticas</td>
+</tr>
+</tbody></table></div>
+<h3 id="lgpd-aplicada-a-ia">LGPD aplicada a IA</h3>
+<ul>
+<li>Defina a <strong>base legal</strong> e a <strong>finalidade</strong> antes de usar dados. Ter o dado não autoriza qualquer uso.</li>
+<li>O <strong>artigo 20</strong> dá direito a pedir revisão de decisões tomadas unicamente de forma automatizada.</li>
+<li>Dados de saúde, biometria e religião são <strong>sensíveis</strong>, com regras mais estritas.</li>
+<li>Saiba se o fornecedor usa seus dados para treino, onde processa e por quanto tempo guarda.</li>
+</ul>
+<h3 id="o-que-construir-desde-o-inicio">O que construir desde o início</h3>
+<ol>
+<li><strong>Inventário</strong> de sistemas de IA, com dono e finalidade.</li>
+<li><strong>Ficha</strong> por sistema: dados, limites conhecidos, avaliações, versão.</li>
+<li><strong>Registro</strong> de decisões, suficiente para reconstruir um caso.</li>
+<li><strong>Supervisão com poder real</strong>: a pessoa tem tempo, informação e autoridade para discordar.</li>
+<li><strong>Avaliação por grupos</strong>, para achar diferenças de tratamento.</li>
+<li><strong>Processo de incidente</strong> e forma de desligar.</li>
+</ol>
+<p>Como estrutura, use o NIST AI RMF (governar, mapear, medir, gerenciar) ou a ISO/IEC 42001, que é certificável.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Uma empresa quer usar IA para ordenar currículos; o recrutador só olha os 20 primeiros. &quot;Há uma pessoa no processo, então está tudo bem.&quot; Concorda?</p>
+<details><summary>Resposta comentada</summary>
+
+<p>Não. Para quem ficou em 21º, a decisão foi, na prática, automática. Seleção de pessoal é alto risco no AI Act. Seria preciso: critérios ligados à vaga, comparação das taxas de seleção entre grupos, amostras de currículos fora do topo revisadas por pessoas, registro da versão e do motivo, aviso aos candidatos e um caminho de contestação. Pergunte também se a ordenação é necessária: filtros objetivos podem bastar.</p>
+</details>
+
+f:["$","article",null,{"className":"aula","data-cor":"ciano","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/futuro","children":"Temas para 2027 em diante"}]," ",["$","span",null,{"children":"Aula 5 de 20"}]," ",["$","span",null,{"children":"2 min de leitura"}]]}],["$","h1",null,{"children":"Regulação e governança de IA"}],["$","$L19","futuro-5",{"aula":{"id":"futuro-5","nome":"Regulação e governança de IA","trilha":"Temas para 2027 em diante"},"audio":{"versao":"16602be3186a","duracao":208.2,"capitulos":[{"secao":"situacao-em-dezembro-de-2026","inicio":18.07},{"secao":"classificar-por-risco","inicio":71.3},{"secao":"lgpd-aplicada-a-ia","inicio":94.59},{"secao":"o-que-construir-desde-o-inicio","inicio":121.5},{"secao":"pratique","inicio":160.03}]},"secoes":[{"id":"situacao-em-dezembro-de-2026","nome":"Situação em dezembro de 2026"},{"id":"classificar-por-risco","nome":"Classificar por risco"},{"id":"lgpd-aplicada-a-ia","nome":"LGPD aplicada a IA"},{"id":"o-que-construir-desde-o-inicio","nome":"O que construir desde o início"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"futuro-6","nome":"Plataformas internas e execução durável"}}]]}],["$","$L1a",null,{"secoes":"$f:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$1b"}}],"$L1c",false,false,false,false,"$L1d"]}]
+1e:I[96332,["$2","$3"],"ExemplosVivos"]
+1f:I[81303,["$2","$3"],"BotaoConcluir"]
+1c:["$","$L1e",null,{}]
+1d:["$","footer",null,{"children":[["$","$L1f",null,{"aula":"futuro-5","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/futuro-4","children":[["$","small",null,{"children":"Anterior"}],"Criptografia pós-quântica"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/futuro-6","children":[["$","small",null,{"children":"Próxima"}],"Plataformas internas e execução durável"]}]]}]]}]
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]
+20:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Regulação e governança de IA · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Temas para 2027 em diante, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L20","3",{}]]

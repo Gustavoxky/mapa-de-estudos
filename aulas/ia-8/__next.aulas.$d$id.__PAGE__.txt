@@ -1,0 +1,99 @@
+1:"$Sreact.fragment"
+2:"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js"
+3:"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js"
+4:I[22016,["$2","$3"],""]
+5:"$Sreact.suspense"
+6:I[37161,["$2"],"CampoBusca"]
+7:I[5730,["$2"],"Menu"]
+8:I[39756,["$2"],"default"]
+9:I[37457,["$2"],"default"]
+a:I[7718,["$2"],"Copia"]
+13:I[86922,["$2","$3"],"Ouvir"]
+14:I[77575,["$2","$3"],"Indice"]
+1b:"ViewportBoundary"
+1c:I[97367,["$2"],"$1b"]
+1d:"MetadataBoundary"
+1e:I[97367,["$2"],"$1d"]
+1f:I[27201,["$2"],"IconMark"]
+:HL["/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","style"]
+c:X
+f:X
+f:C
+15:T13f1,<p>O laboratório 9 treina um transformer com cerca de 3 mil parâmetros em segundos. Os grandes têm a mesma forma. Esta aula mostra o que muda com a escala, e o que não muda.</p>
+<h3 id="contar-parametros">Contar parâmetros</h3>
+<p>Com dimensão <code>D</code>, cada camada tem quatro matrizes de atenção (consulta, chave, valor e mistura) e duas de rede:</p>
+<pre tabindex="0"><code>atenção   4 × D²
+rede      D × 4D + 4D × D = 8 × D²
+camada    12 × D²</code></pre>
+<p>Com D = 768 e 12 camadas: 12 × 12 × 768² ≈ 85 milhões. Somando a tabela de 50 mil tokens, 39 milhões, chega-se a <strong>124 milhões</strong>, o tamanho do menor GPT-2. Dois terços de cada camada estão na rede simples, e não na atenção. Modelos atuais mudam as proporções, mas a conta serve de estimativa.</p>
+<h3 id="o-ciclo">O ciclo</h3>
+<pre tabindex="0"><code>lote → previsão → perda → gradiente → limitar o tamanho → passo do otimizador → registrar</code></pre>
+<p><strong>Adam</strong> guarda duas médias por parâmetro: a do gradiente, que dá direção, e a do quadrado, que dá escala. Cada parâmetro ganha um passo próprio. A taxa de aprendizado sobe aos poucos no início e desce no fim: no começo, as médias ainda não valem nada, e um passo grande pode estragar tudo.</p>
+<h3 id="verificacoes-que-poupam-dias">Verificações que poupam dias</h3>
+<p>Faça <strong>nesta ordem</strong>, antes de qualquer treino longo:</p>
+<ol>
+<li><strong>Perda inicial</strong> perto de ln(vocabulário). Com 6 símbolos, 1,79. Muito acima, a escala dos pesos está errada.</li>
+<li><strong>Decorar um lote</strong>: a perda em dois exemplos deve ir a quase zero. Se não for, há defeito, e mais dados não resolvem.</li>
+<li><strong>Espiar o futuro</strong>: mude o último token e veja se as previsões anteriores mudam. Não podem. Uma máscara errada dá uma perda linda e um modelo inútil.</li>
+<li><strong>Gradiente em todos</strong>: nenhum parâmetro parado em zero.</li>
+<li><strong>Uma referência simples</strong>: contar pares de palavras já dá uma perda. Seu modelo precisa vencê-la.</li>
+</ol>
+<h3 id="ler-a-curva">Ler a curva</h3>
+<div class="rolagem"><table><thead><tr>
+<th>Curva</th>
+<th>Causa provável</th>
+</tr>
+</thead><tbody><tr>
+<td>Não desce</td>
+<td>Taxa baixa demais, alvo desalinhado, gradiente que não chega</td>
+</tr>
+<tr>
+<td>Explode</td>
+<td>Taxa alta, falta de limite no gradiente</td>
+</tr>
+<tr>
+<td>Treino desce, validação sobe</td>
+<td>Está decorando: mais dados, menos passos</td>
+</tr>
+<tr>
+<td>Degraus súbitos para baixo</td>
+<td>Aprendeu um mecanismo novo; é normal</td>
+</tr>
+<tr>
+<td>Boa demais, cedo demais</td>
+<td>Vazamento ou máscara errada</td>
+</tr>
+</tbody></table></div>
+<p>No laboratório, a perda da referência oscila perto de 1,8 nos primeiros passos e cai para menos de 0,1 em cerca de 50, quando o modelo descobre para onde olhar. Depois do treino, mais de 90% do peso da atenção vai para <strong>três posições atrás</strong>. A sequência se repete a cada quatro, mas cada posição prevê o símbolo <strong>seguinte</strong>, e daí o três. Imprima os pesos antes e depois: é interpretabilidade em miniatura.</p>
+<h3 id="dados">Dados</h3>
+<p>Na escala grande, o trabalho é sobretudo de <strong>dados</strong>: remover repetição, lixo e testes que vazaram; equilibrar línguas e fontes; respeitar direitos e privacidade. Repetição faz o modelo decorar e gasta computação à toa.</p>
+<p>A perda cai de forma previsível quando crescem juntos parâmetros, dados e computação: são as <strong>leis de escala</strong>. Um estudo influente de 2022 sugeriu cerca de 20 tokens de treino por parâmetro para gastar bem uma verba fixa de treino. Na prática, treina-se um modelo menor com muito mais que isso, porque ele será <strong>usado</strong> bilhões de vezes, e modelo menor é mais barato de usar.</p>
+<h3 id="quando-treinar-do-zero">Quando treinar do zero</h3>
+<p>Quase nunca, para um produto. Vale para aprender, para dados que não se parecem com texto comum, como sequências de sensores, ou para modelos minúsculos que rodam no aparelho. Nos outros casos, parta de um modelo pronto.</p>
+<h3 id="pratique">Pratique</h3>
+<p>Seu modelo tem perda de treino de 0,02 após poucos minutos e gera texto sem sentido. Liste três causas e o teste que separa cada uma.</p>
+<details><summary>Resposta comentada</summary>
+
+<p><strong>Máscara errada</strong>: ele vê a resposta. Teste mudando um token futuro. <strong>Alvo desalinhado</strong>: você pede que preveja o próprio token, e não o seguinte; copiar a entrada zera a perda. Teste imprimindo pares de entrada e alvo como texto. <strong>Diferença entre treinar e gerar</strong>: a geração com cache usa posição errada ou perde uma chave. Teste comparando, passo a passo, as notas com cache e as da chamada completa. As duas primeiras explicam a perda baixa demais; a terceira só explica o texto ruim. Se nenhuma for, verifique se há poucos dados e ele os decorou: gere a partir de um trecho do treino e veja se sai perfeito.</p>
+</details>
+
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","article",null,{"className":"aula","data-cor":"verde","children":[["$","header",null,{"children":[["$","p",null,{"children":[["$","$L4",null,{"href":"/trilhas/ia","children":"Engenharia e arquitetura de IA"}]," ",["$","span",null,{"children":"Aula 8 de 18"}]," ",["$","span",null,{"children":"4 min de leitura"}]]}],["$","h1",null,{"children":"Treinar um modelo de verdade"}],["$","$L13","ia-8",{"aula":{"id":"ia-8","nome":"Treinar um modelo de verdade","trilha":"Engenharia e arquitetura de IA"},"audio":{"versao":"9a0fecde0ed3","duracao":280.2,"capitulos":[{"secao":"contar-parametros","inicio":17.05},{"secao":"o-ciclo","inicio":53.64},{"secao":"verificacoes-que-poupam-dias","inicio":74.98},{"secao":"ler-a-curva","inicio":117.85},{"secao":"dados","inicio":167.56},{"secao":"quando-treinar-do-zero","inicio":206.66},{"secao":"pratique","inicio":222.24}]},"secoes":[{"id":"contar-parametros","nome":"Contar parâmetros"},{"id":"o-ciclo","nome":"O ciclo"},{"id":"verificacoes-que-poupam-dias","nome":"Verificações que poupam dias"},{"id":"ler-a-curva","nome":"Ler a curva"},{"id":"dados","nome":"Dados"},{"id":"quando-treinar-do-zero","nome":"Quando treinar do zero"},{"id":"pratique","nome":"Pratique"}],"proxima":{"id":"ia-9","nome":"Ajuste fino na prática"}}]]}],["$","$L14",null,{"secoes":"$12:0:1:d:r:props:children:0:props:children:0:props:children:2:props:secoes"}],["$","div",null,{"className":"texto","dangerouslySetInnerHTML":{"__html":"$15"}}],"$L16",false,false,false,false,"$L17"]}],["$L18"],"$L19"]}],"p":"$@1a","v":null,"s":"$c"}}]]
+10:[["children",{"s":{"n":"id","t":"d","k":"ia-8","s":[]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@11","v":"$f","s":"$c"},"c":"$Q12"}]]
+d:[["children",{"s":"aulas","h":262240,"d":{"r":["$","$1","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$f","s":"$c"},"c":"$Q10"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/mapa-de-estudos/_next/static/chunks/09ykgo1r4glb_.css","precedence":"next"}],["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0oz7go-w1yx4o.js","async":true}]],["$","html",null,{"lang":"pt-BR","className":"_8EDoeW_variable vxH2YG_variable","children":[["$","head",null,{"children":["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; worker-src 'self' blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"}]}],["$","body",null,{"children":[["$","a",null,{"className":"pular","href":"#conteudo","children":"Pular para o conteúdo"}],["$","header",null,{"children":[["$","$L4",null,{"className":"marca","href":"/","children":[["$","svg",null,{"viewBox":"0 0 24 24","aria-hidden":"true","children":[["$","path",null,{"d":"M5 19V9a4 4 0 0 1 4-4h6"}],["$","circle",null,{"cx":"5","cy":"19","r":"2.5"}],["$","circle",null,{"cx":"18","cy":"5","r":"2.5"}],["$","path",null,{"d":"M5 14h8"}],["$","circle",null,{"cx":"16","cy":"14","r":"2.5"}]]}],["$","span",null,{"children":"Mapa de estudos"}]]}],["$","$5",null,{"fallback":["$","input",null,{"type":"search","placeholder":"Buscar nas aulas","aria-label":"Buscar nas aulas","disabled":true}],"children":["$","$L6",null,{}]}],["$","$L7",null,{"cartoes":{"engenharia":[3,3,3,3,3,3,3,3,3,3,3,3,3,5,5,5,5,5,4],"arquitetura":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"system-design":[3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"solucoes":[3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4],"ia":[3,3,3,3,3,3,3,3,3,4,3,3,4,4,4,4,4,4],"pentest":[2,2,3,3,3,2,3,3,3,3,4,3,3,3,3,3,4,3,3,4,4,4,4,4,3],"futuro":[3,3,3,3,3,2,3,2,2,2,2,2,2,2,4,4,4,4,4,4],"staff":[2,2,2,3,3,3,3,3,3,4,4,4,4,4,4],"especialista":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"fundamentos":[3,3,3,3,3,3,4,4,3,3,3,3,4,3,4,4,4,4,4],"pesquisa":[2,3,3,3,2,3,3,3,2,4,4,4,4,4,4,4,4],"matematica":[3,4,3,3,3,3,3,3,4,4,4,4,4,4],"matematica-ia":[3,3,3,3,3,3,3,3,4,4,4,4,4,4],"problemas-abertos":[3,3,3,3,4,3,3,3,3,3,3,3,3,3,3,3],"pesquisa-matematica":[3,3,3,3,3,3,3,3,4,3,3,3,4,4,4,3,4,4],"ingles":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}}]]}],["$","main",null,{"id":"conteudo","tabIndex":-1,"children":["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}],"notFound":[["$","div",null,{"className":"coluna","children":[["$","h1",null,{"children":"Página não encontrada"}],["$","p",null,{"className":"sub","children":"O endereço pode ter mudado."}],["$","$L4",null,{"className":"botao","href":"/","children":"Voltar ao mapa"}]]}],[]]}]}],["$","footer",null,{"children":["$","$La",null,{}]}]]}]]}]]}],"p":"$@b","v":null,"s":"$c"},"c":"$Qd"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1c",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#07090b"}],["$","meta","3",{"name":"color-scheme","content":"dark"}]]}],["$","$L1e",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Treinar um modelo de verdade · Mapa de estudos"}],["$","meta","1",{"name":"description","content":"Aula da trilha Engenharia e arquitetura de IA, com exercício comentado."}],["$","link","2",{"rel":"icon","href":"/mapa-de-estudos/icon.svg?icon.2r8kgp64pu8l0.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1f","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@20","v":null,"s":"$c"}},"u":"$@21","b":"mWp0d32V6eQpCA0JgOLqc"}
+22:I[96332,["$2","$3"],"ExemplosVivos"]
+23:I[81303,["$2","$3"],"BotaoConcluir"]
+24:I[97367,["$2"],"OutletBoundary"]
+16:["$","$L22",null,{}]
+17:["$","footer",null,{"children":[["$","$L23",null,{"aula":"ia-8","cartoes":3}],["$","nav",null,{"aria-label":"Outras aulas da trilha","children":[["$","$L4",null,{"href":"/aulas/ia-7","children":[["$","small",null,{"children":"Anterior"}],"Da demonstração ao produto"]}],["$","$L4",null,{"className":"seguinte","href":"/aulas/ia-9","children":[["$","small",null,{"children":"Próxima"}],"Ajuste fino na prática"]}]]}]]}]
+18:["$","script","script-0",{"src":"/mapa-de-estudos/_next/static/chunks/0-2ub-1eedyw4.js","async":true}]
+19:["$","$L24",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@25"}]}]
+c:300
+25:null
+21:true
+c:C
+11:"$undefined"
+e:"$undefined"
+b:"$undefined"
+20:"$undefined"
+1a:"$undefined"
